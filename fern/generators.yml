@@ -1,0 +1,26 @@
+# Fern generates the API client in src/segmentflow/_generated. Regenerate with:
+#   ./scripts/generate.sh
+# --local runs Fern's open-source generator in Docker: no Fern account, nothing
+# uploaded. The overrides and overlay are the same as the TypeScript SDK's
+# (segmentflow/segmentflow-node), so both SDKs have the same operations.
+#
+# openapi.json is a copy of Segmentflow's customer API spec. Refresh it with
+#   ./scripts/update-spec.sh <path to the segmentflow-ai checkout>
+api:
+  specs:
+    - openapi: ./openapi.json
+      overrides: ./openapi-overrides.yml
+      overlays: ./openapi-overlay.yml
+      settings:
+        only-include-referenced-schemas: true
+default-group: python
+groups:
+  python:
+    generators:
+      - name: fernapi/fern-python-sdk
+        version: 5.42.4
+        output:
+          location: local-file-system
+          path: ../src/segmentflow/_generated
+        config:
+          client_class_name: SegmentflowClient

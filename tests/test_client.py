@@ -1,0 +1,242 @@
+from __future__ import annotations
+
+import asyncio
+import json
+import re
+import typing
+
+import httpx
+import pytest
+
+from segmentflow import (
+    AsyncSegmentflowClient,
+    ConflictError,
+    SegmentflowClient,
+    SegmentflowError,
+    TooManyRequestsError,
+    UnauthorizedError,
+    __version__,
+)
+
+UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+# An EmailSend as the API returns it (the example in the API docs).
+QUEUED: typing.Dict[str, typing.Any] = {
+    "id": "018f7a35-1111-7111-8111-111111111111",
+    "status": "Queued",
+    "templateId": "2c2f9e13-7d0a-4b10-9f4b-35f6d96d7a70",
+    "source": {"type": "template", "templateId": "2c2f9e13-7d0a-4b10-9f4b-35f6d96d7a70"},
+    "frozenEmailInstanceId": "018f7a35-3333-7333-8333-333333333333",
+    "senderProfileId": "018f7a35-4444-7444-8444-444444444444",
+    "from": {"email": "receipts@example.com", "name": "Acme Receipts"},
+    "replyTo": None,
+    "subject": "Receipt for order 1042",
+    "subscriptionGroupId": None,
+    "profileId": "018f7a35-5555-7555-8555-555555555555",
+    "to": {"email": "ada@example.com"},
+    "cc": [],
+    "messageId": None,
+    "skippedReason": None,
+    "failureReason": None,
+    "failureMessage": None,
+    "createdAt": "2026-05-29T00:00:00.000Z",
+    "updatedAt": "2026-05-29T00:00:00.000Z",
+}
+
+
+class Recorder:
+    """An httpx transport that answers with canned responses and keeps requests."""
+
+    def __init__(self, *responses: httpx.Response) -> None:
+        self.responses = list(responses)
+        self.requests: typing.List[httpx.Request] = []
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        self.requests.append(request)
+        return self.responses.pop(0)
+
+    def body(self, index: int) -> typing.Any:
+        return json.loads(self.requests[index].content)
+
+
+def queued(status: int = 202, body: typing.Any = None, **headers: str) -> httpx.Response:
+    return httpx.Response(status, json=QUEUED if body is None else body, headers=headers)
+
+
+def client(recorder: Recorder, **kwargs: typing.Any) -> SegmentflowClient:
+    return SegmentflowClient(
+        api_key="sf_test_key",
+        httpx_client=httpx.Client(transport=httpx.MockTransport(recorder)),
+        **kwargs,
+    )
+
+
+def test_send_posts_to_production_with_the_api_key_and_an_idempotency_key() -> None:
+    recorder = Recorder(queued())
+
+    sent = client(recorder).emails.send(
+        template_id="018f7a35-2c2f-7e13-9b10-35f6d96d7a70",
+        to={"email": "ada@example.com"},
+        data={"order_number": "1042"},
+    )
+
+    assert sent.id == QUEUED["id"]
+    request = recorder.requests[0]
+    assert str(request.url) == "https://api.segmentflow.ai/api/v1/emails"
+    assert request.method == "POST"
+    assert request.headers["x-api-key"] == "sf_test_key"
+    assert request.headers["x-segmentflow-sdk"] == f"python/{__version__}"
+    assert UUID.match(request.headers["idempotency-key"])
+    assert recorder.body(0) == {
+        "templateId": "018f7a35-2c2f-7e13-9b10-35f6d96d7a70",
+        "to": {"email": "ada@example.com"},
+        "data": {"order_number": "1042"},
+    }
+
+
+def test_send_uses_the_callers_idempotency_key() -> None:
+    recorder = Recorder(queued())
+
+    client(recorder).emails.send(
+        template_id="t", to={"email": "ada@example.com"}, idempotency_key="order-1042-receipt"
+    )
+
+    assert recorder.requests[0].headers["idempotency-key"] == "order-1042-receipt"
+
+
+def test_each_send_gets_its_own_idempotency_key() -> None:
+    recorder = Recorder(queued(), queued())
+    segmentflow = client(recorder)
+
+    segmentflow.emails.send(template_id="t", to={"email": "ada@example.com"})
+    segmentflow.emails.send(template_id="t", to={"email": "ada@example.com"})
+
+    keys = {request.headers["idempotency-key"] for request in recorder.requests}
+    assert len(keys) == 2
+
+
+def test_a_retried_send_keeps_its_idempotency_key_so_the_email_is_sent_once() -> None:
+    recorder = Recorder(queued(503, {"error": "unavailable"}, **{"retry-after": "0"}), queued())
+
+    sent = client(recorder).emails.send(template_id="t", to={"email": "ada@example.com"})
+
+    assert sent.status == "Queued"
+    assert len(recorder.requests) == 2
+    first, second = (request.headers["idempotency-key"] for request in recorder.requests)
+    assert UUID.match(first)
+    assert second == first
+
+
+def test_send_html_sends_rendered_content_with_the_envelope() -> None:
+    recorder = Recorder(queued())
+
+    client(recorder).emails.send_html(
+        html="<p>Order 1042 is on its way</p>",
+        text="Order 1042 is on its way",
+        subject="Your order 1042",
+        purpose="transactional",
+        from_="Acme <orders@acme.example>",
+        to={"email": "ada@example.com"},
+        idempotency_key="order-1042-receipt",
+    )
+
+    assert recorder.body(0) == {
+        "content": {
+            "type": "rendered",
+            "renderer": "jsx-email",
+            "html": "<p>Order 1042 is on its way</p>",
+            "text": "Order 1042 is on its way",
+        },
+        "subject": "Your order 1042",
+        "purpose": "transactional",
+        "from": "Acme <orders@acme.example>",
+        "to": {"email": "ada@example.com"},
+    }
+    assert recorder.requests[0].headers["idempotency-key"] == "order-1042-receipt"
+
+
+def test_batch_send_takes_plain_dicts() -> None:
+    recorder = Recorder(queued(202, {"total": 0, "accepted": 0, "rejected": 0, "items": []}))
+
+    client(recorder).emails.batch_send(
+        defaults={"template_id": "t"},
+        items=[{"idempotency_key": "digest-1", "to": {"email": "ada@example.com"}}],
+    )
+
+    assert str(recorder.requests[0].url) == "https://api.segmentflow.ai/api/v1/emails/batch"
+    assert recorder.body(0) == {
+        "defaults": {"templateId": "t"},
+        "items": [{"idempotencyKey": "digest-1", "to": {"email": "ada@example.com"}}],
+    }
+
+
+def test_get_reads_an_email_send_by_id() -> None:
+    recorder = Recorder(queued(200, {**QUEUED, "status": "Sent"}))
+
+    email = client(recorder).emails.get(QUEUED["id"])
+
+    assert email.status == "Sent"
+    assert str(recorder.requests[0].url) == f"https://api.segmentflow.ai/api/v1/emails/{QUEUED['id']}"
+
+
+def test_templates_get_by_key_reads_the_template_path() -> None:
+    recorder = Recorder(queued(200, {"id": "t1", "templateKey": "order-receipt"}))
+
+    try:
+        client(recorder).templates.get_by_key("order-receipt")
+    except Exception:  # the canned body is not a full Template
+        pass
+
+    assert str(recorder.requests[0].url) == "https://api.segmentflow.ai/api/v1/templates/key/order-receipt"
+
+
+def test_api_errors_are_typed() -> None:
+    recorder = Recorder(
+        queued(401, {"errorCode": "INVALID_API_KEY", "message": "Invalid or revoked API key."}),
+        queued(409, {"errorCode": "IDEMPOTENCY_KEY_REUSED", "message": "Use a new key."}),
+        queued(429, {"error": {"code": "RATE_LIMITED"}}),
+    )
+    segmentflow = client(recorder, max_retries=0)
+
+    with pytest.raises(UnauthorizedError) as unauthorized:
+        segmentflow.emails.send(template_id="t", to={"email": "ada@example.com"})
+    assert unauthorized.value.status_code == 401
+    with pytest.raises(ConflictError):
+        segmentflow.emails.send(template_id="t", to={"email": "ada@example.com"})
+    with pytest.raises(TooManyRequestsError):
+        segmentflow.emails.send(template_id="t", to={"email": "ada@example.com"})
+
+
+def test_the_api_key_defaults_to_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SEGMENTFLOW_API_KEY", "sf_env_key")
+    recorder = Recorder(queued())
+    segmentflow = SegmentflowClient(httpx_client=httpx.Client(transport=httpx.MockTransport(recorder)))
+
+    segmentflow.emails.send(template_id="t", to={"email": "ada@example.com"})
+
+    assert recorder.requests[0].headers["x-api-key"] == "sf_env_key"
+
+
+def test_a_missing_api_key_fails_at_setup(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("SEGMENTFLOW_API_KEY", raising=False)
+
+    with pytest.raises(SegmentflowError, match="SEGMENTFLOW_API_KEY"):
+        SegmentflowClient()
+
+
+def test_the_async_client_sends_with_an_idempotency_key() -> None:
+    recorder = Recorder(queued())
+
+    async def send() -> str:
+        segmentflow = AsyncSegmentflowClient(
+            api_key="sf_test_key",
+            httpx_client=httpx.AsyncClient(transport=httpx.MockTransport(recorder)),
+        )
+        sent = await segmentflow.emails.send_html(
+            html="<p>Hi</p>", subject="Hi", purpose="transactional", to={"email": "ada@example.com"}
+        )
+        return sent.status
+
+    assert asyncio.run(send()) == "Queued"
+    request = recorder.requests[0]
+    assert UUID.match(request.headers["idempotency-key"])
+    assert recorder.body(0)["content"] == {"type": "rendered", "renderer": "jsx-email", "html": "<p>Hi</p>"}

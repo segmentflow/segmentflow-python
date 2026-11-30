@@ -1,0 +1,203 @@
+# Fern overrides for docs/mintlify/api-reference/openapi.json.
+# The SDK keeps only email sending and Template reads: client.emails.* and
+# client.templates.*. Every other operation is left out with x-fern-ignore.
+# To add an operation, give it a group and method name here.
+paths:
+  "/api/v1/profiles":
+    post:
+      x-fern-ignore: true
+    delete:
+      x-fern-ignore: true
+  "/api/v1/profiles/{profileId}":
+    get:
+      x-fern-ignore: true
+    patch:
+      x-fern-ignore: true
+    delete:
+      x-fern-ignore: true
+  "/api/v1/profiles/{profileId}/properties":
+    patch:
+      x-fern-ignore: true
+  "/api/v1/profiles/{profileId}/subscriptions":
+    get:
+      x-fern-ignore: true
+  "/api/v1/subscription-groups":
+    get:
+      x-fern-ignore: true
+    post:
+      x-fern-ignore: true
+  "/api/v1/subscription-groups/{id}":
+    get:
+      x-fern-ignore: true
+    put:
+      x-fern-ignore: true
+    delete:
+      x-fern-ignore: true
+  "/api/v1/assets":
+    get:
+      x-fern-ignore: true
+    post:
+      x-fern-ignore: true
+  "/api/v1/assets/upload-url":
+    post:
+      x-fern-ignore: true
+  "/api/v1/assets/{id}":
+    patch:
+      x-fern-ignore: true
+    delete:
+      x-fern-ignore: true
+  "/api/v1/assets/enrich":
+    post:
+      x-fern-ignore: true
+  "/api/v1/assets/{id}/enrich":
+    post:
+      x-fern-ignore: true
+  "/api/v1/assets/upload-request":
+    post:
+      x-fern-ignore: true
+  "/api/v1/assets/{assetId}/finalize":
+    post:
+      x-fern-ignore: true
+  "/api/v1/background-jobs/{workflowId}/status":
+    get:
+      x-fern-ignore: true
+  "/api/v1/brand-kit":
+    get:
+      x-fern-ignore: true
+    post:
+      x-fern-ignore: true
+  "/api/v1/brand-kit/{brandId}":
+    get:
+      x-fern-ignore: true
+    put:
+      x-fern-ignore: true
+    patch:
+      x-fern-ignore: true
+    delete:
+      x-fern-ignore: true
+  "/api/v1/brand-kit/{brandId}/clear":
+    post:
+      x-fern-ignore: true
+  "/api/v1/brand-kit/{brandId}/set-default":
+    post:
+      x-fern-ignore: true
+  "/api/v1/brand-kit/{brandId}/extraction-progress":
+    get:
+      x-fern-ignore: true
+  "/api/v1/brand-kit/{brandId}/extract":
+    post:
+      x-fern-ignore: true
+  "/api/v1/brand-kit/extract":
+    post:
+      x-fern-ignore: true
+  "/api/v1/catalog-products":
+    get:
+      x-fern-ignore: true
+  "/api/v1/catalog-products/unmatched-order-items":
+    get:
+      x-fern-ignore: true
+  "/api/v1/catalog-products/{id}":
+    get:
+      x-fern-ignore: true
+  "/api/v1/catalog-products/enrich":
+    post:
+      x-fern-ignore: true
+  "/api/v1/catalog-products/{id}/enrich":
+    post:
+      x-fern-ignore: true
+  "/api/v1/catalog-products/by-external-id/{externalId}":
+    put:
+      x-fern-ignore: true
+  "/api/v1/catalog-products/by-external-id/{externalId}/archive":
+    post:
+      x-fern-ignore: true
+  "/api/v1/catalog-products/batch":
+    post:
+      x-fern-ignore: true
+  "/api/v1/catalog-products/batch-archive":
+    post:
+      x-fern-ignore: true
+  "/api/v1/templates":
+    get:
+      x-fern-sdk-group-name: templates
+      x-fern-sdk-method-name: list
+    post:
+      x-fern-ignore: true
+  "/api/v1/templates/{id}/template-group":
+    put:
+      x-fern-ignore: true
+  "/api/v1/templates/key/{templateKey}":
+    get:
+      x-fern-sdk-group-name: templates
+      x-fern-sdk-method-name: getByKey
+  "/api/v1/templates/{id}":
+    get:
+      x-fern-sdk-group-name: templates
+      x-fern-sdk-method-name: get
+    put:
+      x-fern-ignore: true
+    delete:
+      x-fern-ignore: true
+  "/api/v1/templates/{id}/duplicate":
+    post:
+      x-fern-ignore: true
+  "/api/v1/templates/{id}/archive":
+    post:
+      x-fern-ignore: true
+  "/api/v1/templates/{id}/unarchive":
+    post:
+      x-fern-ignore: true
+  "/api/v1/broadcasts":
+    post:
+      x-fern-ignore: true
+  "/api/v1/broadcasts/{id}":
+    get:
+      x-fern-ignore: true
+  "/api/v1/broadcasts/{id}/stats":
+    get:
+      x-fern-ignore: true
+  "/api/v1/segments/{segmentKey}":
+    get:
+      x-fern-ignore: true
+  "/api/v1/segments/{segmentKey}/preview":
+    get:
+      x-fern-ignore: true
+  "/api/v1/journeys/{journeyKey}/trigger":
+    post:
+      x-fern-ignore: true
+  "/api/v1/journey-enrollments/{enrollmentId}":
+    get:
+      x-fern-ignore: true
+  "/api/v1/emails":
+    post:
+      x-fern-sdk-group-name: emails
+      x-fern-sdk-method-name: send
+  "/api/v1/emails/batch":
+    post:
+      x-fern-sdk-group-name: emails
+      x-fern-sdk-method-name: batchSend
+  "/api/v1/emails/{id}":
+    get:
+      x-fern-sdk-group-name: emails
+      x-fern-sdk-method-name: get
+  "/api/v1/events":
+    post:
+      x-fern-ignore: true
+  "/api/v1/events/order-transactions":
+    post:
+      x-fern-ignore: true
+  "/api/v1/events/order-transactions/batch":
+    post:
+      x-fern-ignore: true
+  "/api/v1/privacy-requests/exports":
+    post:
+      x-fern-ignore: true
+  "/api/v1/privacy-requests":
+    get:
+      x-fern-ignore: true
+  "/api/v1/privacy-requests/{requestId}":
+    get:
+      x-fern-ignore: true
+  "/api/v1/privacy-requests/{requestId}/download-link":
+    post:
+      x-fern-ignore: true

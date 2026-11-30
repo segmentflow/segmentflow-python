@@ -1,0 +1,85 @@
+from __future__ import annotations
+
+import os
+import typing
+
+from ._emails import AsyncEmailsClient, EmailsClient
+from ._generated.client import AsyncSegmentflowClient as _GeneratedAsyncClient
+from ._generated.client import SegmentflowClient as _GeneratedClient
+from ._version import __version__
+
+API_KEY_ENV = "SEGMENTFLOW_API_KEY"
+
+
+class SegmentflowError(Exception):
+    """A problem with how the client was set up, such as a missing API key."""
+
+
+def _resolve_api_key(api_key: typing.Optional[str]) -> str:
+    resolved = api_key or os.environ.get(API_KEY_ENV)
+    if not resolved:
+        raise SegmentflowError(
+            f"Missing Segmentflow API key. Pass api_key=... or set {API_KEY_ENV}."
+        )
+    return resolved
+
+
+def _with_sdk_header(
+    headers: typing.Optional[typing.Dict[str, str]],
+) -> typing.Dict[str, str]:
+    return {"X-Segmentflow-Sdk": f"python/{__version__}", **(headers or {})}
+
+
+class SegmentflowClient(_GeneratedClient):
+    """
+    Segmentflow API client for your server.
+
+        from segmentflow import SegmentflowClient
+
+        segmentflow = SegmentflowClient()  # reads SEGMENTFLOW_API_KEY
+        segmentflow.emails.send(template_id="...", to={"email": "ada@example.com"})
+    """
+
+    def __init__(
+        self,
+        *,
+        api_key: typing.Optional[str] = None,
+        headers: typing.Optional[typing.Dict[str, str]] = None,
+        **kwargs: typing.Any,
+    ) -> None:
+        super().__init__(
+            api_key=_resolve_api_key(api_key),
+            headers=_with_sdk_header(headers),
+            **kwargs,
+        )
+        self._segmentflow_emails: typing.Optional[EmailsClient] = None
+
+    @property
+    def emails(self) -> EmailsClient:
+        if self._segmentflow_emails is None:
+            self._segmentflow_emails = EmailsClient(client_wrapper=self._client_wrapper)
+        return self._segmentflow_emails
+
+
+class AsyncSegmentflowClient(_GeneratedAsyncClient):
+    """Async version of ``SegmentflowClient`` for asyncio apps (FastAPI, ...)."""
+
+    def __init__(
+        self,
+        *,
+        api_key: typing.Optional[str] = None,
+        headers: typing.Optional[typing.Dict[str, str]] = None,
+        **kwargs: typing.Any,
+    ) -> None:
+        super().__init__(
+            api_key=_resolve_api_key(api_key),
+            headers=_with_sdk_header(headers),
+            **kwargs,
+        )
+        self._segmentflow_emails: typing.Optional[AsyncEmailsClient] = None
+
+    @property
+    def emails(self) -> AsyncEmailsClient:
+        if self._segmentflow_emails is None:
+            self._segmentflow_emails = AsyncEmailsClient(client_wrapper=self._client_wrapper)
+        return self._segmentflow_emails

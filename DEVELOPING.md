@@ -1,0 +1,63 @@
+# Developing segmentflow (Python)
+
+PyPI gets the `segmentflow` package (wheel and sdist); everything else here
+stays in the repository. Development uses [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync          # create .venv with the package and dev tools
+uv run pytest    # tests
+uv run mypy      # types of the hand-written wrapper
+uv build         # dist/segmentflow-<version>-py3-none-any.whl and .tar.gz
+```
+
+## How the code is laid out
+
+- `src/segmentflow/_generated/` is the API client that Fern generates from
+  `fern/openapi.json`. Never edit it by hand.
+- `src/segmentflow/_client.py`, `_emails.py` and `__init__.py` are the
+  hand-written wrapper customers use: the API key from `SEGMENTFLOW_API_KEY`,
+  automatic idempotency keys and `emails.send_html`.
+
+## Update the API client
+
+`fern/openapi.json` is a copy of Segmentflow's customer API spec, which the
+segmentflow-ai monorepo generates from its API routes. When the API changes:
+
+```bash
+./scripts/update-spec.sh ~/git-projects/segmentflow-ai
+```
+
+That copies the spec and regenerates `src/segmentflow/_generated` with Fern's
+open-source generator in Docker (Docker and pnpm must be installed; no Fern
+account is needed). `./scripts/generate.sh` regenerates without copying a new
+spec.
+
+`fern/openapi-overrides.yml` and `fern/openapi-overlay.yml` are the same as in
+[segmentflow-node](https://github.com/segmentflow/segmentflow-node), so both
+SDKs offer the same operations. Change them in both repositories together.
+
+## Try a real send
+
+`uv run python scripts/smoke_send.py` sends one email and follows it to
+`Sent`. Its environment variables are in the docstring at the top of the
+script. Set `SEGMENTFLOW_BASE_URL` to try a local or staging API.
+
+## Release
+
+1. Set `__version__` in `src/segmentflow/_version.py` (the package version is
+   read from it) and merge to `main`.
+2. Tag the release and push the tag:
+
+   ```bash
+   git tag v0.1.1 && git push origin v0.1.1
+   ```
+
+3. The Release workflow tests, builds and publishes to PyPI with trusted
+   publishing (no token). Set it up once on PyPI: Account settings →
+   Publishing → add a pending publisher for project `segmentflow`, owner
+   `segmentflow`, repository `segmentflow-python`, workflow `release.yml`,
+   environment `pypi`. PyPI allows this before the project exists, so the
+   first release can come from the workflow too.
+
+To publish by hand instead: `uv build`, then `uv publish` with a PyPI API
+token.
