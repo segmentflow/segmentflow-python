@@ -134,5 +134,6 @@ SegmentflowClient(
 )
 ```
 
-Full API reference: <https://docs.segmentflow.ai>. The TypeScript SDK is
+Guides: <https://segmentflow.ai/docs/sdks>. API reference:
+<https://segmentflow.ai/docs/api-reference/overview>. The TypeScript SDK is
 [`@segmentflow/node`](https://www.npmjs.com/package/@segmentflow/node).
