@@ -38,7 +38,9 @@ class SegmentflowClient(_GeneratedClient):
         from segmentflow import SegmentflowClient
 
         segmentflow = SegmentflowClient()  # reads SEGMENTFLOW_API_KEY
-        segmentflow.emails.send(template_id="...", to={"email": "ada@example.com"})
+        segmentflow.emails.send(
+            template_id="...", from_="Acme <orders@acme.com>", to={"email": "ada@example.com"}
+        )
         segmentflow.forms.submit("<website form id>", email="ada@example.com")
     """
 
