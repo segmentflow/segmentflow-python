@@ -14,9 +14,10 @@ uv build         # dist/segmentflow-<version>-py3-none-any.whl and .tar.gz
 
 - `src/segmentflow/_generated/` is the API client that Fern generates from
   `fern/openapi.json`. Never edit it by hand.
-- `src/segmentflow/_client.py`, `_emails.py` and `__init__.py` are the
-  hand-written wrapper customers use: the API key from `SEGMENTFLOW_API_KEY`,
-  automatic idempotency keys and `emails.send_html`.
+- `src/segmentflow/_client.py`, `_emails.py`, `_forms.py` and `__init__.py`
+  are the hand-written wrapper customers use: the API key from
+  `SEGMENTFLOW_API_KEY`, automatic idempotency keys on `emails.send` and
+  `forms.submit`, and `emails.send_html`.
 
 ## Update the API client
 
@@ -31,6 +32,10 @@ That copies the spec and regenerates `src/segmentflow/_generated` with Fern's
 open-source generator in Docker (Docker and pnpm must be installed; no Fern
 account is needed). `./scripts/generate.sh` regenerates without copying a new
 spec.
+
+Fern generates every operation without `x-fern-ignore: true` in
+`fern/openapi-overrides.yml`, so each new operation in the spec needs an entry:
+a group and method name, or `x-fern-ignore: true`.
 
 `fern/openapi-overrides.yml` and `fern/openapi-overlay.yml` are the same as in
 [segmentflow-node](https://github.com/segmentflow/segmentflow-node), so both

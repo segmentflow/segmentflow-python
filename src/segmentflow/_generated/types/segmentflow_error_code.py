@@ -43,6 +43,7 @@ SegmentflowErrorCode = typing.Union[
         "DASHBOARD_EDITOR_REQUIRED",
         "TEMPLATE_NOT_FOUND",
         "TEMPLATE_NAME_EXISTS",
+        "TEMPLATE_KEY_EXISTS",
         "TEMPLATE_GROUP_NOT_FOUND",
         "TEMPLATE_GROUP_IN_USE",
         "PROFILE_NOT_FOUND",

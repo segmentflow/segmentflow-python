@@ -34,10 +34,11 @@ if typing.TYPE_CHECKING:
         ForbiddenError,
         InternalServerError,
         NotFoundError,
+        ServiceUnavailableError,
         TooManyRequestsError,
         UnauthorizedError,
     )
-    from . import emails, templates
+    from . import emails, forms, templates
     from ._default_clients import DefaultAioHttpClient, DefaultAsyncHttpxClient
     from .client import AsyncSegmentflowClient, SegmentflowClient
     from .emails import (
@@ -115,6 +116,7 @@ if typing.TYPE_CHECKING:
         SendEmailsResponseTo,
     )
     from .environment import SegmentflowClientEnvironment
+    from .forms import SubmitFormsResponse, SubmitFormsResponseStatus
     from .templates import (
         GetByKeyTemplatesResponse,
         GetByKeyTemplatesResponseDefinition,
@@ -500,6 +502,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SendEmailsResponseSource_Template": ".emails",
     "SendEmailsResponseStatus": ".emails",
     "SendEmailsResponseTo": ".emails",
+    "ServiceUnavailableError": ".errors",
+    "SubmitFormsResponse": ".forms",
+    "SubmitFormsResponseStatus": ".forms",
     "TemplateDiscount": ".types",
     "TemplateStatus": ".types",
     "TemplateStatusInput": ".types",
@@ -511,6 +516,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WarmingCapacityExhaustedErrorResponse": ".types",
     "WarmingCapacityExhaustedErrorResponseDetails": ".types",
     "emails": ".emails",
+    "forms": ".forms",
     "templates": ".templates",
 }
 
@@ -775,6 +781,9 @@ __all__ = [
     "SendEmailsResponseSource_Template",
     "SendEmailsResponseStatus",
     "SendEmailsResponseTo",
+    "ServiceUnavailableError",
+    "SubmitFormsResponse",
+    "SubmitFormsResponseStatus",
     "TemplateDiscount",
     "TemplateStatus",
     "TemplateStatusInput",
@@ -786,5 +795,6 @@ __all__ = [
     "WarmingCapacityExhaustedErrorResponse",
     "WarmingCapacityExhaustedErrorResponseDetails",
     "emails",
+    "forms",
     "templates",
 ]

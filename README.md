@@ -1,6 +1,7 @@
 # segmentflow
 
-Send email from your server with [Segmentflow](https://segmentflow.ai).
+Send email and Form sign-ups from your server with
+[Segmentflow](https://segmentflow.ai).
 
 ```bash
 pip install segmentflow
@@ -11,11 +12,14 @@ email as your Organization, so it must never reach a browser or a mobile app.
 
 ## Set up
 
-1. In the Segmentflow dashboard, verify a Sending Domain and add a sender
-   (Integrations → Email).
+1. In the Segmentflow dashboard, verify a Sending Domain and add a Sender
+   Profile (Data & Integrations → Integrations → Sending domain). Every send
+   names its sender with `from_`, the Sender Profile's From Email.
 2. Create an API Key (Settings → API Keys → Create API Key) with purpose
-   **Unified API** and scopes **Send emails**, and store it as
-   `SEGMENTFLOW_API_KEY`. Only Organization owners and admins can create keys.
+   **Unified API** and store it as `SEGMENTFLOW_API_KEY`. Only Organization
+   owners and admins can create keys. Give it the scopes for what you call:
+   `emails:write` and `emails:read` for `emails.*`, `templates:read` for
+   `templates.*`, `forms:write` for `forms.submit`.
 
 ```python
 from segmentflow import SegmentflowClient
@@ -34,11 +38,17 @@ in `data`, which the Template reads as `/data/<name>`.
 ```python
 sent = segmentflow.emails.send(
     template_id="018f7a35-2c2f-7e13-9b10-35f6d96d7a70",
+    from_="Acme <orders@acme.com>",
     to={"email": "ada@example.com"},
     data={"order_number": "1042", "total": "49.00"},
     idempotency_key="order-1042-receipt",
 )
 ```
+
+`from_` (the API's `from`) must exactly match the From Email of a Sender
+Profile on a verified Sending Domain; pass `sender_profile_id` instead if you
+prefer. Segmentflow doesn't fall back to a sender saved on the Template, so a
+send with neither fails with a `400`.
 
 ## Send your own HTML
 
@@ -69,7 +79,9 @@ from segmentflow import AsyncSegmentflowClient
 segmentflow = AsyncSegmentflowClient()
 
 async def send_receipt(email: str) -> None:
-    await segmentflow.emails.send(template_id="...", to={"email": email})
+    await segmentflow.emails.send(
+        template_id="...", from_="Acme <orders@acme.com>", to={"email": email}
+    )
 ```
 
 ## Check what happened
@@ -91,6 +103,29 @@ key, such as `"order-1042-receipt"`, to stay safe when your job restarts too:
 Segmentflow returns the first send instead of sending again. Reusing a key with
 different content fails with a `ConflictError`.
 
+## Sign a visitor up to a Form
+
+`forms.submit` sends a sign-up from your own form to a published Segmentflow
+Form, as if the visitor had filled in the Form on your site: Segmentflow
+creates or updates their Profile, adds them to the Form's Segment and starts its
+Journeys, such as the email that delivers a lead magnet. The first argument is
+the `data-sf-form-id` value in the Form's embed code.
+
+```python
+result = segmentflow.forms.submit(
+    "018f7a35-2c2f-7e13-9b10-35f6d96d7a70",
+    email="ada@example.com",
+    fields={"company": "Acme Motors"},  # the Form's other fields, by name
+    consent_given=True,
+    page_url="https://www.example.com/guide",
+    idempotency_key=f"signup-{signup.id}",  # optional
+)
+# result.message: the Form's success message; result.redirect_url when it redirects
+```
+
+Like `emails.send`, every call carries an idempotency key, so a retry never
+signs the visitor up twice.
+
 ## Many emails at once
 
 `emails.batch_send` takes up to 100 independent sends. Each item has its own
@@ -98,7 +133,7 @@ recipient, `data` and `idempotency_key`.
 
 ```python
 segmentflow.emails.batch_send(
-    defaults={"template_id": "..."},
+    defaults={"template_id": "...", "from_": "Acme <news@acme.com>"},
     items=[
         {
             "idempotency_key": f"digest-2026-48-{user.id}",
@@ -119,7 +154,9 @@ Failed requests raise a typed error, such as `BadRequestError` or
 from segmentflow import TooManyRequestsError
 
 try:
-    segmentflow.emails.send(template_id="...", to={"email": email})
+    segmentflow.emails.send(
+        template_id="...", from_="Acme <hello@acme.com>", to={"email": email}
+    )
 except TooManyRequestsError:
     ...  # The daily sending limit or warming capacity is used up; try later.
 ```

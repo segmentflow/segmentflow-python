@@ -20,9 +20,10 @@ checkout), whose `segmentflow-sdks` skill covers the full workflow.
 - **Keep the TypeScript SDK in step.** `fern/openapi-overrides.yml` and
   `fern/openapi-overlay.yml` are identical in both repositories; change them
   together, with the same operation names.
-- **The hand-written wrapper is `src/segmentflow/_client.py`, `_emails.py` and
-  `__init__.py`.** Keep: API key from `SEGMENTFLOW_API_KEY`, an idempotency key
-  on every send, `emails.send_html`, sync and async clients.
+- **The hand-written wrapper is `src/segmentflow/_client.py`, `_emails.py`,
+  `_forms.py` and `__init__.py`.** Keep: API key from `SEGMENTFLOW_API_KEY`, an
+  idempotency key on every send and Form sign-up, `emails.send_html`, sync and
+  async clients.
 - **Before committing:** `uv run pytest && uv run mypy && uv build`. The
   package needs Python 3.10+ (on 3.9, Fern's serializer can't read pydantic's
   type hints). Responses are validated with pydantic, so test fixtures need
@@ -35,8 +36,8 @@ checkout), whose `segmentflow-sdks` skill covers the full workflow.
   to PyPI with trusted publishing; check `https://pypi.org/project/segmentflow/`
   afterwards.
 - **Docs** are at `https://segmentflow.ai/docs` (built from
-  `segmentflow-main`'s `docs/mintlify`). Update `sdks.mdx`, `emails.mdx` and
-  `templates.mdx` there when the SDK surface changes.
+  `segmentflow-main`'s `docs/mintlify`). Update `sdks.mdx`, `emails.mdx`,
+  `templates.mdx` and `forms.mdx` there when the SDK surface changes.
 - Commits here use `git commit --no-verify` only because a global git template
   adds a `pre-commit` stub that errors when the tool is missing; this
   repository has no pre-commit config.

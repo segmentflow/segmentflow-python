@@ -11,6 +11,7 @@ from .environment import SegmentflowClientEnvironment
 
 if typing.TYPE_CHECKING:
     from .emails.client import AsyncEmailsClient, EmailsClient
+    from .forms.client import AsyncFormsClient, FormsClient
     from .templates.client import AsyncTemplatesClient, TemplatesClient
 
 
@@ -100,6 +101,7 @@ class SegmentflowClient:
         )
         self._templates: typing.Optional[TemplatesClient] = None
         self._emails: typing.Optional[EmailsClient] = None
+        self._forms: typing.Optional[FormsClient] = None
 
     @property
     def templates(self):
@@ -116,6 +118,14 @@ class SegmentflowClient:
 
             self._emails = EmailsClient(client_wrapper=self._client_wrapper)
         return self._emails
+
+    @property
+    def forms(self):
+        if self._forms is None:
+            from .forms.client import FormsClient  # noqa: E402
+
+            self._forms = FormsClient(client_wrapper=self._client_wrapper)
+        return self._forms
 
 
 def _make_default_async_client(
@@ -220,6 +230,7 @@ class AsyncSegmentflowClient:
         )
         self._templates: typing.Optional[AsyncTemplatesClient] = None
         self._emails: typing.Optional[AsyncEmailsClient] = None
+        self._forms: typing.Optional[AsyncFormsClient] = None
 
     @property
     def templates(self):
@@ -236,6 +247,14 @@ class AsyncSegmentflowClient:
 
             self._emails = AsyncEmailsClient(client_wrapper=self._client_wrapper)
         return self._emails
+
+    @property
+    def forms(self):
+        if self._forms is None:
+            from .forms.client import AsyncFormsClient  # noqa: E402
+
+            self._forms = AsyncFormsClient(client_wrapper=self._client_wrapper)
+        return self._forms
 
 
 def _get_base_url(*, base_url: typing.Optional[str] = None, environment: SegmentflowClientEnvironment) -> str:

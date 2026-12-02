@@ -2089,6 +2089,7 @@
           "DASHBOARD_EDITOR_REQUIRED",
           "TEMPLATE_NOT_FOUND",
           "TEMPLATE_NAME_EXISTS",
+          "TEMPLATE_KEY_EXISTS",
           "TEMPLATE_GROUP_NOT_FOUND",
           "TEMPLATE_GROUP_IN_USE",
           "PROFILE_NOT_FOUND",
@@ -6550,13 +6551,82 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "cost": {
+                      "type": "object",
+                      "properties": {
+                        "waiting": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "skipped": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "copies": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "free": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "paid": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "notCovered": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "aiCredits": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "aiCreditsNeeded": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "aiCreditsLeft": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "freeAnalysesLeft": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "waiting",
+                        "skipped",
+                        "copies",
+                        "free",
+                        "paid",
+                        "notCovered",
+                        "aiCredits",
+                        "aiCreditsNeeded",
+                        "aiCreditsLeft",
+                        "freeAnalysesLeft"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
                     "success",
                     "requestedCount",
                     "acceptedCount",
-                    "jobs"
+                    "jobs",
+                    "cost"
                   ],
                   "additionalProperties": false
                 }
@@ -6688,13 +6758,82 @@
                     },
                     "message": {
                       "type": "string"
+                    },
+                    "cost": {
+                      "type": "object",
+                      "properties": {
+                        "waiting": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "skipped": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "copies": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "free": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "paid": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "notCovered": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "aiCredits": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "aiCreditsNeeded": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "aiCreditsLeft": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "freeAnalysesLeft": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "waiting",
+                        "skipped",
+                        "copies",
+                        "free",
+                        "paid",
+                        "notCovered",
+                        "aiCredits",
+                        "aiCreditsNeeded",
+                        "aiCreditsLeft",
+                        "freeAnalysesLeft"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
                     "success",
                     "workflowId",
                     "status",
-                    "message"
+                    "message",
+                    "cost"
                   ],
                   "additionalProperties": false
                 }
@@ -49878,6 +50017,243 @@
         "x-segmentflow-exposure": "external"
       }
     },
+    "/api/v1/forms/{websiteFormId}/submissions": {
+      "post": {
+        "operationId": "Forms_Forms_Submit",
+        "summary": "Submit form",
+        "tags": [
+          "Forms"
+        ],
+        "description": "Sign a visitor up to a published Form from your server, as if they had filled in the Form on your site: Segmentflow creates or updates their Profile, records consent, adds them to the Form's Segment and starts its Journeys, such as the lead magnet delivery email.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "description": "The visitor's email address.",
+                    "type": "string"
+                  },
+                  "fields": {
+                    "description": "The Form's other fields, keyed by each field's name in the Form editor. Required fields must be present. File fields can't be sent here.",
+                    "type": "object",
+                    "additionalProperties": {
+                      "description": "Any JSON value.",
+                      "nullable": true
+                    }
+                  },
+                  "consentGiven": {
+                    "default": false,
+                    "description": "Whether the visitor ticked the Form's consent checkbox. Recorded with the submission.",
+                    "type": "boolean"
+                  },
+                  "pageUrl": {
+                    "description": "The page the visitor signed up on.",
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "referrerUrl": {
+                    "description": "The page that sent the visitor to it.",
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "locale": {
+                    "description": "The visitor's browser language, such as et-EE. Sets the Profile's language unless a Member, a contact file import or a store already set it. A value Segmentflow can't use is ignored.",
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "timezone": {
+                    "description": "The visitor's IANA time zone, such as Europe/Tallinn. A value Segmentflow can't use is ignored.",
+                    "type": "string",
+                    "maxLength": 255
+                  }
+                },
+                "required": [
+                  "email"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "websiteFormId",
+            "required": true,
+            "description": "The Form's ID on your Website: the `data-sf-form-id` value in the Form's embed code."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "in": "header",
+            "name": "idempotency-key",
+            "required": true,
+            "description": "Required idempotency key, one per sign-up. Retrying with the same key and request replays the original response without signing the visitor up again; reusing it on the same Form with a different request returns 409."
+          }
+        ],
+        "x-idempotency": {
+          "required": true,
+          "header": "Idempotency-Key",
+          "conflictStatus": 409
+        },
+        "x-required-scopes": [
+          "forms:write"
+        ],
+        "responses": {
+          "202": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "accepted"
+                      ],
+                      "description": "The sign-up was accepted: the Profile is created or updated, and the Form's Journeys start."
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "The Form's success message, to show the visitor."
+                    },
+                    "redirectUrl": {
+                      "description": "Where the Form sends visitors after signing up, when it is set to redirect.",
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
     "/api/v1/privacy-requests/exports": {
       "post": {
         "operationId": "Privacy-Requests_PrivacyRequests_CreateExport",
@@ -50757,6 +51133,10 @@
     {
       "name": "Events",
       "description": "Server-side business event tracking"
+    },
+    {
+      "name": "Forms",
+      "description": "Form sign-ups sent from your server"
     },
     {
       "name": "Assets",
