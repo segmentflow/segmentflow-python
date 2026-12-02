@@ -4,6 +4,7 @@ import os
 import typing
 
 from ._emails import AsyncEmailsClient, EmailsClient
+from ._forms import AsyncFormsClient, FormsClient
 from ._generated.client import AsyncSegmentflowClient as _GeneratedAsyncClient
 from ._generated.client import SegmentflowClient as _GeneratedClient
 from ._version import __version__
@@ -38,6 +39,7 @@ class SegmentflowClient(_GeneratedClient):
 
         segmentflow = SegmentflowClient()  # reads SEGMENTFLOW_API_KEY
         segmentflow.emails.send(template_id="...", to={"email": "ada@example.com"})
+        segmentflow.forms.submit("<website form id>", email="ada@example.com")
     """
 
     def __init__(
@@ -53,12 +55,19 @@ class SegmentflowClient(_GeneratedClient):
             **kwargs,
         )
         self._segmentflow_emails: typing.Optional[EmailsClient] = None
+        self._segmentflow_forms: typing.Optional[FormsClient] = None
 
     @property
     def emails(self) -> EmailsClient:
         if self._segmentflow_emails is None:
             self._segmentflow_emails = EmailsClient(client_wrapper=self._client_wrapper)
         return self._segmentflow_emails
+
+    @property
+    def forms(self) -> FormsClient:
+        if self._segmentflow_forms is None:
+            self._segmentflow_forms = FormsClient(client_wrapper=self._client_wrapper)
+        return self._segmentflow_forms
 
 
 class AsyncSegmentflowClient(_GeneratedAsyncClient):
@@ -77,9 +86,16 @@ class AsyncSegmentflowClient(_GeneratedAsyncClient):
             **kwargs,
         )
         self._segmentflow_emails: typing.Optional[AsyncEmailsClient] = None
+        self._segmentflow_forms: typing.Optional[AsyncFormsClient] = None
 
     @property
     def emails(self) -> AsyncEmailsClient:
         if self._segmentflow_emails is None:
             self._segmentflow_emails = AsyncEmailsClient(client_wrapper=self._client_wrapper)
         return self._segmentflow_emails
+
+    @property
+    def forms(self) -> AsyncFormsClient:
+        if self._segmentflow_forms is None:
+            self._segmentflow_forms = AsyncFormsClient(client_wrapper=self._client_wrapper)
+        return self._segmentflow_forms

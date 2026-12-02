@@ -1,4 +1,4 @@
-"""Send email from your server with Segmentflow."""
+"""Send email and Form sign-ups from your server with Segmentflow."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import typing
 from . import _generated
 from ._client import AsyncSegmentflowClient, SegmentflowClient, SegmentflowError
 from ._emails import AsyncEmailsClient, EmailsClient
+from ._forms import AsyncFormsClient, FormsClient
 from ._generated import (
     BadRequestError,
     BatchSendEmailsRequestDefaults,
@@ -24,6 +25,8 @@ from ._generated import (
     SendEmailsRequestContent,
     SendEmailsRequestTo,
     SendEmailsResponse,
+    ServiceUnavailableError,
+    SubmitFormsResponse,
     TooManyRequestsError,
     UnauthorizedError,
 )
@@ -33,6 +36,7 @@ from ._version import __version__
 __all__ = [
     "ApiError",
     "AsyncEmailsClient",
+    "AsyncFormsClient",
     "AsyncSegmentflowClient",
     "BadRequestError",
     "BatchSendEmailsRequestDefaults",
@@ -40,6 +44,7 @@ __all__ = [
     "BatchSendEmailsResponse",
     "ConflictError",
     "EmailsClient",
+    "FormsClient",
     "ForbiddenError",
     "GetByKeyTemplatesResponse",
     "GetEmailsResponse",
@@ -53,6 +58,8 @@ __all__ = [
     "SendEmailsRequestContent",
     "SendEmailsRequestTo",
     "SendEmailsResponse",
+    "ServiceUnavailableError",
+    "SubmitFormsResponse",
     "TooManyRequestsError",
     "UnauthorizedError",
     "__version__",
