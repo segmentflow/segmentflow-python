@@ -184,7 +184,7 @@ paths:
   "/api/v1/events":
     post:
       x-fern-ignore: true
-  "/api/v1/forms/{websiteFormId}/submissions":
+  "/api/v1/forms/{formId}/submissions":
     post:
       x-fern-sdk-group-name: forms
       x-fern-sdk-method-name: submit
@@ -204,5 +204,20 @@ paths:
     get:
       x-fern-ignore: true
   "/api/v1/privacy-requests/{requestId}/download-link":
+    post:
+      x-fern-ignore: true
+  "/api/v1/webhook-endpoints":
+    get:
+      x-fern-ignore: true
+    post:
+      x-fern-ignore: true
+  "/api/v1/webhook-endpoints/{endpointId}":
+    get:
+      x-fern-ignore: true
+    patch:
+      x-fern-ignore: true
+    delete:
+      x-fern-ignore: true
+  "/api/v1/webhook-endpoints/{endpointId}/rotate-secret":
     post:
       x-fern-ignore: true

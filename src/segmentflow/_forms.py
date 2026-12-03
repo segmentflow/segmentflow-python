@@ -20,7 +20,7 @@ class FormsClient(_GeneratedFormsClient):
 
     def submit(
         self,
-        website_form_id: str,
+        form_id: str,
         *,
         email: str,
         fields: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -33,7 +33,7 @@ class FormsClient(_GeneratedFormsClient):
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SubmitFormsResponse:
         return super().submit(
-            website_form_id,
+            form_id,
             email=email,
             fields=fields,
             consent_given=consent_given,
@@ -51,7 +51,7 @@ class AsyncFormsClient(_GeneratedAsyncFormsClient):
 
     async def submit(
         self,
-        website_form_id: str,
+        form_id: str,
         *,
         email: str,
         fields: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -64,7 +64,7 @@ class AsyncFormsClient(_GeneratedAsyncFormsClient):
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SubmitFormsResponse:
         return await super().submit(
-            website_form_id,
+            form_id,
             email=email,
             fields=fields,
             consent_given=consent_given,

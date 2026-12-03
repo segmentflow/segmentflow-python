@@ -46,6 +46,7 @@ SegmentflowErrorCode = typing.Union[
         "TEMPLATE_KEY_EXISTS",
         "TEMPLATE_GROUP_NOT_FOUND",
         "TEMPLATE_GROUP_IN_USE",
+        "FORM_NOT_DEPLOYED",
         "PROFILE_NOT_FOUND",
         "PROFILE_SUBSCRIPTION_GROUP_NOT_FOUND",
         "PROFILE_TRAITS_WRITE_UNSUPPORTED",
@@ -72,6 +73,8 @@ SegmentflowErrorCode = typing.Union[
         "WARMING_REQUIRED",
         "WARMING_CAPACITY_EXHAUSTED",
         "WARMING_NOT_REQUIRED",
+        "WEBHOOK_ENDPOINT_URL_INVALID",
+        "WEBHOOK_ENDPOINT_LIMIT_REACHED",
     ],
     typing.Any,
 ]
