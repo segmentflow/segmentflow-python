@@ -42,6 +42,7 @@ class SegmentflowClient(_GeneratedClient):
             template_id="...", from_="Acme <orders@acme.com>", to={"email": "ada@example.com"}
         )
         segmentflow.forms.submit("<website form id>", email="ada@example.com")
+        segmentflow.profiles.upsert(email="ada@example.com", first_name="Ada")
     """
 
     def __init__(

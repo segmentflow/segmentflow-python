@@ -1,9 +1,18 @@
 # Fern overrides for docs/mintlify/api-reference/openapi.json.
-# The SDK keeps email sending, Template reads and Form sign-ups:
-# client.emails.*, client.templates.* and client.forms.submit. Every other
-# operation is left out with x-fern-ignore.
+# The SDK keeps email sending, Template reads, Form sign-ups and pushing an
+# app's users: client.emails.*, client.templates.*, client.forms.submit and
+# client.profiles.upsert / batchUpsert. Every other operation is left out
+# with x-fern-ignore.
 # To add an operation, give it a group and method name here.
 paths:
+  "/api/v1/profiles/upsert":
+    post:
+      x-fern-sdk-group-name: profiles
+      x-fern-sdk-method-name: upsert
+  "/api/v1/profiles/upsert/batch":
+    post:
+      x-fern-sdk-group-name: profiles
+      x-fern-sdk-method-name: batchUpsert
   "/api/v1/profiles":
     post:
       x-fern-ignore: true
@@ -219,5 +228,8 @@ paths:
     delete:
       x-fern-ignore: true
   "/api/v1/webhook-endpoints/{endpointId}/rotate-secret":
+    post:
+      x-fern-ignore: true
+  "/api/v1/webhook-endpoints/{endpointId}/test":
     post:
       x-fern-ignore: true

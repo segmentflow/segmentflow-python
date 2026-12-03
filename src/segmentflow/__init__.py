@@ -1,4 +1,4 @@
-"""Send email and Form sign-ups from your server with Segmentflow."""
+"""Send email, Form sign-ups and your app's users from your server with Segmentflow."""
 
 from __future__ import annotations
 
@@ -13,6 +13,8 @@ from ._generated import (
     BatchSendEmailsRequestDefaults,
     BatchSendEmailsRequestItemsItem,
     BatchSendEmailsResponse,
+    BatchUpsertProfilesRequestProfilesItem,
+    BatchUpsertProfilesResponse,
     ConflictError,
     ForbiddenError,
     GetByKeyTemplatesResponse,
@@ -29,6 +31,7 @@ from ._generated import (
     SubmitFormsResponse,
     TooManyRequestsError,
     UnauthorizedError,
+    UpsertProfilesResponse,
 )
 from ._generated.core.api_error import ApiError
 from ._version import __version__
@@ -42,6 +45,8 @@ __all__ = [
     "BatchSendEmailsRequestDefaults",
     "BatchSendEmailsRequestItemsItem",
     "BatchSendEmailsResponse",
+    "BatchUpsertProfilesRequestProfilesItem",
+    "BatchUpsertProfilesResponse",
     "ConflictError",
     "EmailsClient",
     "FormsClient",
@@ -62,6 +67,7 @@ __all__ = [
     "SubmitFormsResponse",
     "TooManyRequestsError",
     "UnauthorizedError",
+    "UpsertProfilesResponse",
     "__version__",
 ]
 
