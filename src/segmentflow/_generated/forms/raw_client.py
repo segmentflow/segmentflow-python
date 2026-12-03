@@ -32,7 +32,7 @@ class RawFormsClient:
 
     def submit(
         self,
-        website_form_id: str,
+        form_id: str,
         *,
         email: str,
         fields: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -49,8 +49,8 @@ class RawFormsClient:
 
         Parameters
         ----------
-        website_form_id : str
-            The Form's ID on your Website: the `data-sf-form-id` value in the Form's embed code.
+        form_id : str
+            The Form's ID: the ID in the form page's address in the Segmentflow dashboard, also shown on its Connect your form screen. A Form on several websites takes the sign-up through the website it was added to first.
 
         email : str
             The visitor's email address.
@@ -84,7 +84,7 @@ class RawFormsClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/forms/{encode_path_param(website_form_id)}/submissions",
+            f"api/v1/forms/{encode_path_param(form_id)}/submissions",
             method="POST",
             json={
                 "email": email,
@@ -216,7 +216,7 @@ class AsyncRawFormsClient:
 
     async def submit(
         self,
-        website_form_id: str,
+        form_id: str,
         *,
         email: str,
         fields: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -233,8 +233,8 @@ class AsyncRawFormsClient:
 
         Parameters
         ----------
-        website_form_id : str
-            The Form's ID on your Website: the `data-sf-form-id` value in the Form's embed code.
+        form_id : str
+            The Form's ID: the ID in the form page's address in the Segmentflow dashboard, also shown on its Connect your form screen. A Form on several websites takes the sign-up through the website it was added to first.
 
         email : str
             The visitor's email address.
@@ -268,7 +268,7 @@ class AsyncRawFormsClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/forms/{encode_path_param(website_form_id)}/submissions",
+            f"api/v1/forms/{encode_path_param(form_id)}/submissions",
             method="POST",
             json={
                 "email": email,

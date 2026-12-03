@@ -108,12 +108,15 @@ different content fails with a `ConflictError`.
 `forms.submit` sends a sign-up from your own form to a published Segmentflow
 Form, as if the visitor had filled in the Form on your site: Segmentflow
 creates or updates their Profile, adds them to the Form's Segment and starts its
-Journeys, such as the email that delivers a lead magnet. The first argument is
-the `data-sf-form-id` value in the Form's embed code.
+Journeys, such as the email that delivers a lead magnet. `form_id` is the
+Form's ID, on the Form's page in the Segmentflow dashboard: open the Form, then
+its **Connect your form** screen.
 
 ```python
+import os
+
 result = segmentflow.forms.submit(
-    "018f7a35-2c2f-7e13-9b10-35f6d96d7a70",
+    form_id=os.environ["SEGMENTFLOW_FORM_ID"],
     email="ada@example.com",
     fields={"company": "Acme Motors"},  # the Form's other fields, by name
     consent_given=True,

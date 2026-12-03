@@ -15,7 +15,7 @@ actions:
   - target: "$.paths['/api/v1/emails'].post"
     update:
       x-fern-idempotent: true
-  - target: "$.paths['/api/v1/forms/{websiteFormId}/submissions'].post"
+  - target: "$.paths['/api/v1/forms/{formId}/submissions'].post"
     update:
       x-fern-idempotent: true
   - target: "$.paths.*.*.parameters[?(@.name == 'idempotency-key')]"

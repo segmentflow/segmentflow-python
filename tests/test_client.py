@@ -190,7 +190,7 @@ def test_templates_get_by_key_reads_the_template_path() -> None:
     assert str(recorder.requests[0].url) == "https://api.segmentflow.ai/api/v1/templates/key/order-receipt"
 
 
-WEBSITE_FORM_ID = "018f7a35-2222-7222-8222-222222222222"
+FORM_ID = "018f7a35-2222-7222-8222-222222222222"
 ACCEPTED: typing.Dict[str, typing.Any] = {"status": "accepted", "message": "Check your inbox."}
 
 
@@ -202,7 +202,7 @@ def test_forms_submit_posts_the_sign_up_with_an_idempotency_key() -> None:
     recorder = Recorder(accepted())
 
     result = client(recorder).forms.submit(
-        WEBSITE_FORM_ID,
+        form_id=FORM_ID,
         email="ada@example.com",
         fields={"company": "Acme Motors"},
         consent_given=True,
@@ -213,7 +213,7 @@ def test_forms_submit_posts_the_sign_up_with_an_idempotency_key() -> None:
     assert result.message == "Check your inbox."
     request = recorder.requests[0]
     assert request.method == "POST"
-    assert str(request.url) == f"https://api.segmentflow.ai/api/v1/forms/{WEBSITE_FORM_ID}/submissions"
+    assert str(request.url) == f"https://api.segmentflow.ai/api/v1/forms/{FORM_ID}/submissions"
     assert request.headers["x-api-key"] == "sf_test_key"
     assert UUID.match(request.headers["idempotency-key"])
     assert recorder.body(0) == {
@@ -227,7 +227,7 @@ def test_forms_submit_posts_the_sign_up_with_an_idempotency_key() -> None:
 def test_forms_submit_uses_the_callers_idempotency_key() -> None:
     recorder = Recorder(accepted())
 
-    client(recorder).forms.submit(WEBSITE_FORM_ID, email="ada@example.com", idempotency_key="signup-42")
+    client(recorder).forms.submit(FORM_ID, email="ada@example.com", idempotency_key="signup-42")
 
     assert recorder.requests[0].headers["idempotency-key"] == "signup-42"
 
@@ -235,7 +235,7 @@ def test_forms_submit_uses_the_callers_idempotency_key() -> None:
 def test_a_retried_sign_up_keeps_its_idempotency_key() -> None:
     recorder = Recorder(accepted(503, {"error": "unavailable"}, **{"retry-after": "0"}), accepted())
 
-    client(recorder).forms.submit(WEBSITE_FORM_ID, email="ada@example.com")
+    client(recorder).forms.submit(FORM_ID, email="ada@example.com")
 
     assert len(recorder.requests) == 2
     assert recorder.requests[1].headers["idempotency-key"] == recorder.requests[0].headers["idempotency-key"]
@@ -245,7 +245,7 @@ def test_forms_submit_raises_a_typed_error_for_an_unknown_form() -> None:
     recorder = Recorder(accepted(404, {"errorCode": "NOT_FOUND", "message": "Form not found or not published."}))
 
     with pytest.raises(NotFoundError):
-        client(recorder, max_retries=0).forms.submit(WEBSITE_FORM_ID, email="ada@example.com")
+        client(recorder, max_retries=0).forms.submit(FORM_ID, email="ada@example.com")
 
 
 def test_the_async_client_submits_a_sign_up() -> None:
@@ -256,7 +256,7 @@ def test_the_async_client_submits_a_sign_up() -> None:
             api_key="sf_test_key",
             httpx_client=httpx.AsyncClient(transport=httpx.MockTransport(recorder)),
         )
-        result = await segmentflow.forms.submit(WEBSITE_FORM_ID, email="ada@example.com")
+        result = await segmentflow.forms.submit(FORM_ID, email="ada@example.com")
         return result.status
 
     assert asyncio.run(submit()) == "accepted"

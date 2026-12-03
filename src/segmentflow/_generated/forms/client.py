@@ -28,7 +28,7 @@ class FormsClient:
 
     def submit(
         self,
-        website_form_id: str,
+        form_id: str,
         *,
         email: str,
         fields: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -45,8 +45,8 @@ class FormsClient:
 
         Parameters
         ----------
-        website_form_id : str
-            The Form's ID on your Website: the `data-sf-form-id` value in the Form's embed code.
+        form_id : str
+            The Form's ID: the ID in the form page's address in the Segmentflow dashboard, also shown on its Connect your form screen. A Form on several websites takes the sign-up through the website it was added to first.
 
         email : str
             The visitor's email address.
@@ -87,12 +87,12 @@ class FormsClient:
             api_key="YOUR_API_KEY",
         )
         client.forms.submit(
-            website_form_id="websiteFormId",
+            form_id="formId",
             email="email",
         )
         """
         _response = self._raw_client.submit(
-            website_form_id,
+            form_id,
             email=email,
             fields=fields,
             consent_given=consent_given,
@@ -123,7 +123,7 @@ class AsyncFormsClient:
 
     async def submit(
         self,
-        website_form_id: str,
+        form_id: str,
         *,
         email: str,
         fields: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
@@ -140,8 +140,8 @@ class AsyncFormsClient:
 
         Parameters
         ----------
-        website_form_id : str
-            The Form's ID on your Website: the `data-sf-form-id` value in the Form's embed code.
+        form_id : str
+            The Form's ID: the ID in the form page's address in the Segmentflow dashboard, also shown on its Connect your form screen. A Form on several websites takes the sign-up through the website it was added to first.
 
         email : str
             The visitor's email address.
@@ -187,7 +187,7 @@ class AsyncFormsClient:
 
         async def main() -> None:
             await client.forms.submit(
-                website_form_id="websiteFormId",
+                form_id="formId",
                 email="email",
             )
 
@@ -195,7 +195,7 @@ class AsyncFormsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.submit(
-            website_form_id,
+            form_id,
             email=email,
             fields=fields,
             consent_given=consent_given,
