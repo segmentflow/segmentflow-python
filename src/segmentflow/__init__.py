@@ -1,4 +1,4 @@
-"""Send email, Form sign-ups and your app's users from your server with Segmentflow."""
+"""Send email, Form sign-ups and your app's users from your server with Segmentflow, and verify its webhooks."""
 
 from __future__ import annotations
 
@@ -32,9 +32,42 @@ from ._generated import (
     TooManyRequestsError,
     UnauthorizedError,
     UpsertProfilesResponse,
+    WebhookEvent,
 )
 from ._generated.core.api_error import ApiError
+from ._generated.types.webhook_event import (
+    WebhookEvent_BroadcastFailed,
+    WebhookEvent_BroadcastSent,
+    WebhookEvent_EmailBounced,
+    WebhookEvent_EmailComplained,
+    WebhookEvent_EmailDelivered,
+    WebhookEvent_EmailDeliveryDelayed,
+    WebhookEvent_EmailDeliveryUnknown,
+    WebhookEvent_EmailFailed,
+    WebhookEvent_EmailSent,
+    WebhookEvent_EmailSkipped,
+    WebhookEvent_EmailSuppressed,
+    WebhookEvent_FormSubmitted,
+    WebhookEvent_JourneyEnrollmentCompleted,
+    WebhookEvent_JourneyEnrollmentExited,
+    WebhookEvent_JourneyEnrollmentFailed,
+    WebhookEvent_ProfileSubscribed,
+    WebhookEvent_ProfileSuppressed,
+    WebhookEvent_ProfileSuppressionReleased,
+    WebhookEvent_ProfileUnsubscribed,
+)
 from ._version import __version__
+from ._webhooks import (
+    KNOWN_WEBHOOK_EVENT_TYPES,
+    WEBHOOK_SECRET_ENV,
+    WEBHOOK_TIMESTAMP_TOLERANCE_SECONDS,
+    UnknownWebhookEvent,
+    WebhookVerificationError,
+    WebhookVerificationErrorReason,
+    Webhooks,
+    verify_webhook,
+    webhooks,
+)
 
 __all__ = [
     "ApiError",
@@ -55,6 +88,7 @@ __all__ = [
     "GetEmailsResponse",
     "GetTemplatesResponse",
     "InternalServerError",
+    "KNOWN_WEBHOOK_EVENT_TYPES",
     "ListTemplatesResponseItem",
     "NotFoundError",
     "SegmentflowClient",
@@ -67,8 +101,36 @@ __all__ = [
     "SubmitFormsResponse",
     "TooManyRequestsError",
     "UnauthorizedError",
+    "UnknownWebhookEvent",
     "UpsertProfilesResponse",
+    "WEBHOOK_SECRET_ENV",
+    "WEBHOOK_TIMESTAMP_TOLERANCE_SECONDS",
+    "WebhookEvent",
+    "WebhookEvent_BroadcastFailed",
+    "WebhookEvent_BroadcastSent",
+    "WebhookEvent_EmailBounced",
+    "WebhookEvent_EmailComplained",
+    "WebhookEvent_EmailDelivered",
+    "WebhookEvent_EmailDeliveryDelayed",
+    "WebhookEvent_EmailDeliveryUnknown",
+    "WebhookEvent_EmailFailed",
+    "WebhookEvent_EmailSent",
+    "WebhookEvent_EmailSkipped",
+    "WebhookEvent_EmailSuppressed",
+    "WebhookEvent_FormSubmitted",
+    "WebhookEvent_JourneyEnrollmentCompleted",
+    "WebhookEvent_JourneyEnrollmentExited",
+    "WebhookEvent_JourneyEnrollmentFailed",
+    "WebhookEvent_ProfileSubscribed",
+    "WebhookEvent_ProfileSuppressed",
+    "WebhookEvent_ProfileSuppressionReleased",
+    "WebhookEvent_ProfileUnsubscribed",
+    "WebhookVerificationError",
+    "WebhookVerificationErrorReason",
+    "Webhooks",
     "__version__",
+    "verify_webhook",
+    "webhooks",
 ]
 
 

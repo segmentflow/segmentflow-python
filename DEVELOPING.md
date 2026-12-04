@@ -14,10 +14,34 @@ uv build         # dist/segmentflow-<version>-py3-none-any.whl and .tar.gz
 
 - `src/segmentflow/_generated/` is the API client that Fern generates from
   `fern/openapi.json`. Never edit it by hand.
-- `src/segmentflow/_client.py`, `_emails.py`, `_forms.py` and `__init__.py`
-  are the hand-written wrapper customers use: the API key from
-  `SEGMENTFLOW_API_KEY`, automatic idempotency keys on `emails.send` and
-  `forms.submit`, and `emails.send_html`.
+- `src/segmentflow/_client.py`, `_emails.py`, `_forms.py`, `_webhooks.py`,
+  `_errors.py` and `__init__.py` are the hand-written wrapper customers use:
+  the API key from `SEGMENTFLOW_API_KEY`, automatic idempotency keys on
+  `emails.send` and `forms.submit`, `emails.send_html`, and
+  `webhooks.verify`.
+
+## Webhooks
+
+`src/segmentflow/_webhooks.py` verifies Standard Webhooks signatures with the
+standard library (`hmac`, `hashlib`, `base64`) and parses the event into
+Fern's pydantic models, generated from the spec's `WebhookEvent` component: no
+operation references that component, so `fern/openapi-overrides.yml` declares
+a webhook (`x-fern-webhook`) whose payload it is, plus a discriminator on
+`type`. A type this version has no model for parses as `UnknownWebhookEvent`,
+so a new subscription never fails verification.
+
+The tests use two fixtures in `tests/fixtures/` that
+`./scripts/update-spec.sh` copies from the monorepo with the spec:
+
+- `webhook-signature-vectors.json`, the API signer's own test vectors
+  (`packages/node/shared/fixtures/`);
+- `webhook-event-samples.json`, one sample of every event type
+  (`packages/node/api-schemas/fixtures/`), the data a dashboard test event
+  carries.
+
+A test checks that every event type in `fern/openapi.json` has a model and a
+sample, so a new event type in the spec fails the tests until both are
+there.
 
 ## Update the API client
 
@@ -28,7 +52,7 @@ segmentflow-ai monorepo generates from its API routes. When the API changes:
 ./scripts/update-spec.sh ~/git-projects/segmentflow-ai
 ```
 
-That copies the spec and regenerates `src/segmentflow/_generated` with Fern's
+That copies the spec and the webhook test fixtures, and regenerates `src/segmentflow/_generated` with Fern's
 open-source generator in Docker (Docker and pnpm must be installed; no Fern
 account is needed). `./scripts/generate.sh` regenerates without copying a new
 spec.

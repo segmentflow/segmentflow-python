@@ -2088,6 +2088,20 @@
             ],
             "description": "enabled: receives events; disabled: turned off by a Member; disabled_automatically: turned off by Segmentflow after failing for 5 days."
           },
+          "failingSince": {
+            "nullable": true,
+            "description": "When the first attempt failed since the last one that succeeded (test events left out); null while attempts succeed. After 24 hours Owners and Admins get an email, and after 5 days the endpoint is disabled automatically.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "disabledAt": {
+            "nullable": true,
+            "description": "When the endpoint was disabled, by a Member or automatically; null while it is enabled.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time",
@@ -2127,6 +2141,8 @@
           "eventTypes",
           "version",
           "status",
+          "failingSince",
+          "disabledAt",
           "createdAt",
           "updatedAt",
           "last24Hours"
@@ -2153,7 +2169,9 @@
           "email.delivery_delayed",
           "journey.enrollment.completed",
           "journey.enrollment.exited",
-          "journey.enrollment.failed"
+          "journey.enrollment.failed",
+          "email.suppressed",
+          "email.delivered"
         ]
       },
       "WebhookEndpointCreated": {
@@ -2195,6 +2213,20 @@
             ],
             "description": "enabled: receives events; disabled: turned off by a Member; disabled_automatically: turned off by Segmentflow after failing for 5 days."
           },
+          "failingSince": {
+            "nullable": true,
+            "description": "When the first attempt failed since the last one that succeeded (test events left out); null while attempts succeed. After 24 hours Owners and Admins get an email, and after 5 days the endpoint is disabled automatically.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "disabledAt": {
+            "nullable": true,
+            "description": "When the endpoint was disabled, by a Member or automatically; null while it is enabled.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time",
@@ -2217,6 +2249,8 @@
           "eventTypes",
           "version",
           "status",
+          "failingSince",
+          "disabledAt",
           "createdAt",
           "updatedAt",
           "secret"
@@ -2263,6 +2297,20 @@
             ],
             "description": "enabled: receives events; disabled: turned off by a Member; disabled_automatically: turned off by Segmentflow after failing for 5 days."
           },
+          "failingSince": {
+            "nullable": true,
+            "description": "When the first attempt failed since the last one that succeeded (test events left out); null while attempts succeed. After 24 hours Owners and Admins get an email, and after 5 days the endpoint is disabled automatically.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "disabledAt": {
+            "nullable": true,
+            "description": "When the endpoint was disabled, by a Member or automatically; null while it is enabled.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time",
@@ -2281,6 +2329,8 @@
           "eventTypes",
           "version",
           "status",
+          "failingSince",
+          "disabledAt",
           "createdAt",
           "updatedAt"
         ],
@@ -2326,6 +2376,20 @@
             ],
             "description": "enabled: receives events; disabled: turned off by a Member; disabled_automatically: turned off by Segmentflow after failing for 5 days."
           },
+          "failingSince": {
+            "nullable": true,
+            "description": "When the first attempt failed since the last one that succeeded (test events left out); null while attempts succeed. After 24 hours Owners and Admins get an email, and after 5 days the endpoint is disabled automatically.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "disabledAt": {
+            "nullable": true,
+            "description": "When the endpoint was disabled, by a Member or automatically; null while it is enabled.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time",
@@ -2354,6 +2418,8 @@
           "eventTypes",
           "version",
           "status",
+          "failingSince",
+          "disabledAt",
           "createdAt",
           "updatedAt",
           "secret",
@@ -2435,6 +2501,238 @@
         "additionalProperties": false,
         "description": "The result of a test event's one attempt: what the endpoint answered, or why it couldn't be reached."
       },
+      "WebhookDeliveryStatusInput": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "succeeded",
+          "failed"
+        ]
+      },
+      "WebhookDelivery": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The delivery's id."
+          },
+          "eventId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The Webhook Event id, sent as the `webhook-id` header and `id` in the body. A resend sends the same id."
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/WebhookEventType"
+          },
+          "test": {
+            "type": "boolean",
+            "description": "A test event: attempted once, never retried and never resent."
+          },
+          "occurredAt": {
+            "description": "When the event happened.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "status": {
+            "$ref": "#/components/schemas/WebhookDeliveryStatus"
+          },
+          "attemptCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "How many times it was sent. At most 8."
+          },
+          "nextAttemptAt": {
+            "nullable": true,
+            "description": "When a pending delivery is tried next.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "lastAttemptAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "lastResponseStatus": {
+            "nullable": true,
+            "description": "The HTTP status of the last answer; null when the endpoint didn't answer or nothing was sent yet.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "lastErrorKind": {
+            "nullable": true,
+            "description": "Why the last attempt failed; null after a success.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookDeliveryErrorKind"
+              }
+            ]
+          },
+          "completedAt": {
+            "nullable": true,
+            "description": "When it succeeded or failed for good.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "createdAt": {
+            "description": "When the delivery was queued: with the event, or by a resend.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          }
+        },
+        "required": [
+          "id",
+          "eventId",
+          "eventType",
+          "test",
+          "occurredAt",
+          "status",
+          "attemptCount",
+          "nextAttemptAt",
+          "lastAttemptAt",
+          "lastResponseStatus",
+          "lastErrorKind",
+          "completedAt",
+          "createdAt"
+        ],
+        "additionalProperties": false,
+        "description": "One Webhook Event owed to one endpoint: a row of the endpoint's delivery log (#3650)."
+      },
+      "WebhookDeliveryDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The delivery's id."
+          },
+          "eventId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The Webhook Event id, sent as the `webhook-id` header and `id` in the body. A resend sends the same id."
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/WebhookEventType"
+          },
+          "test": {
+            "type": "boolean",
+            "description": "A test event: attempted once, never retried and never resent."
+          },
+          "occurredAt": {
+            "description": "When the event happened.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "status": {
+            "$ref": "#/components/schemas/WebhookDeliveryStatus"
+          },
+          "attemptCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "How many times it was sent. At most 8."
+          },
+          "nextAttemptAt": {
+            "nullable": true,
+            "description": "When a pending delivery is tried next.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "lastAttemptAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "lastResponseStatus": {
+            "nullable": true,
+            "description": "The HTTP status of the last answer; null when the endpoint didn't answer or nothing was sent yet.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "lastErrorKind": {
+            "nullable": true,
+            "description": "Why the last attempt failed; null after a success.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookDeliveryErrorKind"
+              }
+            ]
+          },
+          "completedAt": {
+            "nullable": true,
+            "description": "When it succeeded or failed for good.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "createdAt": {
+            "description": "When the delivery was queued: with the event, or by a resend.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "requestBody": {
+            "type": "string",
+            "description": "The exact JSON body every attempt sent and signed. A resend sends the same body."
+          },
+          "attempts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebhookDeliveryAttempt"
+            },
+            "description": "Every attempt, oldest first."
+          }
+        },
+        "required": [
+          "id",
+          "eventId",
+          "eventType",
+          "test",
+          "occurredAt",
+          "status",
+          "attemptCount",
+          "nextAttemptAt",
+          "lastAttemptAt",
+          "lastResponseStatus",
+          "lastErrorKind",
+          "completedAt",
+          "createdAt",
+          "requestBody",
+          "attempts"
+        ],
+        "additionalProperties": false,
+        "description": "One delivery with the exact body sent and every attempt (#3650)."
+      },
+      "WebhookDeliveryResendFailedResult": {
+        "type": "object",
+        "properties": {
+          "queued": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "How many events were queued to send again: one per event, leaving out events already pending or delivered."
+          }
+        },
+        "required": [
+          "queued"
+        ],
+        "additionalProperties": false
+      },
       "WebhookEvent": {
         "oneOf": [
           {
@@ -2487,6 +2785,12 @@
           },
           {
             "$ref": "#/components/schemas/JourneyEnrollmentFailedWebhookEvent"
+          },
+          {
+            "$ref": "#/components/schemas/EmailSuppressedWebhookEvent"
+          },
+          {
+            "$ref": "#/components/schemas/EmailDeliveredWebhookEvent"
           }
         ],
         "description": "Every Webhook Event Segmentflow POSTs to a Webhook Endpoint, discriminated on `type`."
@@ -3946,6 +4250,205 @@
         ],
         "additionalProperties": false
       },
+      "EmailSuppressedWebhookEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Webhook Event's id. It is the same on every retry and resend, and is sent as the `webhook-id` header: use it to drop duplicates."
+          },
+          "version": {
+            "type": "number",
+            "enum": [
+              1
+            ],
+            "description": "The payload version. Within a version Segmentflow only adds fields."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the fact happened (RFC 3339, UTC). Events can arrive out of order: compare this to order them."
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Organization the event is about."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "True only for a test event sent from the endpoint's page."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "email.suppressed"
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/EmailSuppressedWebhookData"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "occurredAt",
+          "organizationId",
+          "test",
+          "type",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "`email.suppressed`: an email wasn't sent to a Profile because its address is suppressed: an earlier hard bounce, a complaint, repeated soft bounces, or the mail provider's suppression list."
+      },
+      "EmailSuppressedWebhookData": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "description": "The Message, only when one exists. A Broadcast or Newsletter issue recipient skipped while its audience was prepared, or an email skipped when `emails.send` accepted it, has none.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "emailId": {
+            "description": "The id `emails.send` returned, the one `emails.get` takes. Only for emails sent through the API.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "source": {
+            "$ref": "#/components/schemas/WebhookEmailSource"
+          },
+          "profile": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "email": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "email"
+            ],
+            "additionalProperties": false
+          },
+          "reason": {
+            "$ref": "#/components/schemas/EmailSuppressedWebhookReason"
+          }
+        },
+        "required": [
+          "source",
+          "profile",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "EmailDeliveredWebhookEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Webhook Event's id. It is the same on every retry and resend, and is sent as the `webhook-id` header: use it to drop duplicates."
+          },
+          "version": {
+            "type": "number",
+            "enum": [
+              1
+            ],
+            "description": "The payload version. Within a version Segmentflow only adds fields."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the fact happened (RFC 3339, UTC). Events can arrive out of order: compare this to order them."
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Organization the event is about."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "True only for a test event sent from the endpoint's page."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "email.delivered"
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/EmailDeliveredWebhookData"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "occurredAt",
+          "organizationId",
+          "test",
+          "type",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "`email.delivered`: the recipient's mail server accepted an email Segmentflow sent (an API email, Broadcast, Newsletter issue or Journey email). Sent once per delivered email, so a large Broadcast sends one per recipient."
+      },
+      "EmailDeliveredWebhookData": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Message: one email to one Profile. A Broadcast sends one Message per recipient."
+          },
+          "emailId": {
+            "description": "The id `emails.send` returned, the one `emails.get` takes. Only for emails sent through the API.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "source": {
+            "$ref": "#/components/schemas/WebhookEmailSource"
+          },
+          "profile": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "email": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "email"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "messageId",
+          "source",
+          "profile"
+        ],
+        "additionalProperties": false
+      },
       "JourneyEnrollmentCompletedWebhookEvent": {
         "type": "object",
         "properties": {
@@ -4365,7 +4868,9 @@
           "email.delivery_delayed",
           "journey.enrollment.completed",
           "journey.enrollment.exited",
-          "journey.enrollment.failed"
+          "journey.enrollment.failed",
+          "email.suppressed",
+          "email.delivered"
         ]
       },
       "SegmentflowErrorCode": {
@@ -4441,7 +4946,10 @@
           "WARMING_CAPACITY_EXHAUSTED",
           "WARMING_NOT_REQUIRED",
           "WEBHOOK_ENDPOINT_URL_INVALID",
-          "WEBHOOK_ENDPOINT_LIMIT_REACHED"
+          "WEBHOOK_ENDPOINT_LIMIT_REACHED",
+          "WEBHOOK_ENDPOINT_NOT_ENABLED",
+          "WEBHOOK_TEST_EVENT_NOT_RESENDABLE",
+          "WEBHOOK_RESEND_SINCE_TOO_OLD"
         ],
         "description": "Stable machine-readable error code. SDK codegen maps these to typed exception classes."
       },
@@ -5714,6 +6222,94 @@
           "http_status"
         ]
       },
+      "WebhookDeliveryStatus": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "succeeded",
+          "failed"
+        ]
+      },
+      "WebhookDeliveryErrorKind": {
+        "type": "string",
+        "enum": [
+          "timeout",
+          "connection_error",
+          "blocked_address",
+          "redirect",
+          "http_status",
+          "endpoint_disabled"
+        ]
+      },
+      "WebhookDeliveryAttempt": {
+        "type": "object",
+        "properties": {
+          "attemptNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "1 for the first attempt, up to 8."
+          },
+          "attemptedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "How long the attempt took, in milliseconds."
+          },
+          "responseStatus": {
+            "nullable": true,
+            "description": "The HTTP status the endpoint answered with; null when it didn't answer.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "responseExcerpt": {
+            "nullable": true,
+            "description": "Up to 4 KB of the endpoint's response body.",
+            "type": "string"
+          },
+          "errorKind": {
+            "nullable": true,
+            "description": "Why the attempt failed; null when it succeeded.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookAttemptErrorKind"
+              }
+            ]
+          },
+          "nextAttemptAt": {
+            "nullable": true,
+            "description": "When the next attempt was due; null when this attempt ended the delivery.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "requestHeaders": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "The headers sent with this attempt, except `webhook-signature`: Segmentflow doesn't keep signatures. `webhook-timestamp` is the second the attempt was signed in."
+          }
+        },
+        "required": [
+          "attemptNumber",
+          "attemptedAt",
+          "durationMs",
+          "responseStatus",
+          "responseExcerpt",
+          "errorKind",
+          "nextAttemptAt",
+          "requestHeaders"
+        ],
+        "additionalProperties": false,
+        "description": "One attempt to send a delivery: the headers sent and what the endpoint answered."
+      },
       "ProfileSuppressedWebhookEvent": {
         "type": "object",
         "properties": {
@@ -5955,6 +6551,15 @@
           "id"
         ],
         "additionalProperties": false
+      },
+      "EmailSuppressedWebhookReason": {
+        "type": "string",
+        "enum": [
+          "hard_bounced",
+          "complained",
+          "soft_bounce_suppressed",
+          "provider_suppression_list"
+        ]
       },
       "ComponentStyleInput": {
         "description": "Styling for a single UI element (button, input, link) extracted from brand website",
@@ -55361,6 +55966,653 @@
             }
           },
           "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/webhook-endpoints/{endpointId}/deliveries": {
+      "get": {
+        "operationId": "Webhook-Endpoints_WebhookDeliveries_List",
+        "summary": "List an endpoint's deliveries",
+        "tags": [
+          "Webhook-Endpoints"
+        ],
+        "description": "Lists the endpoint's delivery log, newest first: each Webhook Event owed to it, with its type, event id, status, attempts and last response. Filter by `status` or `eventType`, or pass an `eventId` (the `webhook-id` your endpoint received) to find every delivery of one event. Pages with `cursor` and `limit`. Deliveries are kept for 30 days.",
+        "parameters": [
+          {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/WebhookDeliveryStatusInput"
+                }
+              ]
+            },
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "description": "Only deliveries with this status."
+          },
+          {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/WebhookEventTypeInput"
+                }
+              ]
+            },
+            "in": "query",
+            "name": "eventType",
+            "required": false,
+            "description": "Only deliveries of this event type."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "eventId",
+            "required": false,
+            "description": "Only deliveries of this event (the `webhook-id` your endpoint received)."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "description": "`nextCursor` from the previous page."
+          },
+          {
+            "schema": {
+              "default": 25,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "endpointId",
+            "required": true
+          }
+        ],
+        "x-required-scopes": [
+          "webhooks:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/WebhookDelivery"
+                      }
+                    },
+                    "nextCursor": {
+                      "nullable": true,
+                      "description": "Pass as `cursor` for the next page; null on the last page.",
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "nextCursor"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/webhook-endpoints/{endpointId}/deliveries/{deliveryId}": {
+      "get": {
+        "operationId": "Webhook-Endpoints_WebhookDeliveries_Retrieve",
+        "summary": "Retrieve a delivery",
+        "tags": [
+          "Webhook-Endpoints"
+        ],
+        "description": "Returns one delivery with the exact body it sent and every attempt: the headers sent (all but `webhook-signature`, which isn't kept), the status, duration and up to 4 KB of each response.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "endpointId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "deliveryId",
+            "required": true
+          }
+        ],
+        "x-required-scopes": [
+          "webhooks:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookDeliveryDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/webhook-endpoints/{endpointId}/deliveries/{deliveryId}/resend": {
+      "post": {
+        "operationId": "Webhook-Endpoints_WebhookDeliveries_Resend",
+        "summary": "Resend a delivery",
+        "tags": [
+          "Webhook-Endpoints"
+        ],
+        "description": "Sends the delivery's event to the endpoint again, as a new delivery with the same event id and body and a fresh signature, retried on the usual schedule. The delivery you resend keeps its own attempts. If the event is already waiting to be sent to this endpoint, that delivery is returned and nothing is added. The endpoint must be enabled; test events can't be resent. Restricted to organization owners and admins.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "endpointId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "deliveryId",
+            "required": true
+          }
+        ],
+        "x-required-scopes": [
+          "webhooks:write"
+        ],
+        "responses": {
+          "202": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookDelivery"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/webhook-endpoints/{endpointId}/deliveries/resend-failed": {
+      "post": {
+        "operationId": "Webhook-Endpoints_WebhookDeliveries_ResendFailed",
+        "summary": "Resend failed deliveries",
+        "tags": [
+          "Webhook-Endpoints"
+        ],
+        "description": "Sends again every event whose delivery to the endpoint failed and was queued at or after `since`, at most 30 days ago: one new delivery per event, with the same event id and a fresh signature. Events already waiting to be sent or already delivered to this endpoint, and test events, are left out. Use it to catch up after an outage or after re-enabling an endpoint. The endpoint must be enabled. Restricted to organization owners and admins.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "since": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                    "description": "Resend deliveries that failed and were queued at or after this time (ISO 8601). At most 30 days ago."
+                  }
+                },
+                "required": [
+                  "since"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "endpointId",
+            "required": true
+          }
+        ],
+        "x-required-scopes": [
+          "webhooks:write"
+        ],
+        "responses": {
+          "202": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookDeliveryResendFailedResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
             "description": "Default Response",
             "content": {
               "application/json": {

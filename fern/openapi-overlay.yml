@@ -20,3 +20,12 @@ actions:
       x-fern-idempotent: true
   - target: "$.paths.*.*.parameters[?(@.name == 'idempotency-key')]"
     remove: true
+  # A form.submitted field value can be null, which the spec writes as
+  # { type: string, nullable: true, enum: [null] }. Fern's TypeScript
+  # generator turns that into invalid code, so the null member becomes
+  # nullable on the value itself.
+  - target: "$.components.schemas.FormSubmittedWebhookData.properties.fields.additionalProperties.anyOf[?(@.nullable == true)]"
+    remove: true
+  - target: "$.components.schemas.FormSubmittedWebhookData.properties.fields.additionalProperties"
+    update:
+      nullable: true

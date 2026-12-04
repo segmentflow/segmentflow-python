@@ -6,14 +6,111 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .broadcast_failed_webhook_event import BroadcastFailedWebhookEvent
+    from .broadcast_failed_webhook_event_data import BroadcastFailedWebhookEventData
+    from .broadcast_failed_webhook_event_data_broadcast import BroadcastFailedWebhookEventDataBroadcast
+    from .broadcast_failed_webhook_event_data_status import BroadcastFailedWebhookEventDataStatus
+    from .broadcast_sent_webhook_event import BroadcastSentWebhookEvent
+    from .broadcast_sent_webhook_event_data import BroadcastSentWebhookEventData
+    from .broadcast_sent_webhook_event_data_broadcast import BroadcastSentWebhookEventDataBroadcast
+    from .broadcast_sent_webhook_event_data_status import BroadcastSentWebhookEventDataStatus
     from .discount_kind import DiscountKind
+    from .email_bounced_webhook_data import EmailBouncedWebhookData
+    from .email_bounced_webhook_data_bounce_type import EmailBouncedWebhookDataBounceType
+    from .email_bounced_webhook_data_profile import EmailBouncedWebhookDataProfile
+    from .email_bounced_webhook_event import EmailBouncedWebhookEvent
+    from .email_complained_webhook_data import EmailComplainedWebhookData
+    from .email_complained_webhook_data_profile import EmailComplainedWebhookDataProfile
+    from .email_complained_webhook_event import EmailComplainedWebhookEvent
+    from .email_delivered_webhook_data import EmailDeliveredWebhookData
+    from .email_delivered_webhook_data_profile import EmailDeliveredWebhookDataProfile
+    from .email_delivered_webhook_event import EmailDeliveredWebhookEvent
+    from .email_delivery_delayed_webhook_data import EmailDeliveryDelayedWebhookData
+    from .email_delivery_delayed_webhook_data_profile import EmailDeliveryDelayedWebhookDataProfile
+    from .email_delivery_delayed_webhook_event import EmailDeliveryDelayedWebhookEvent
+    from .email_delivery_unknown_webhook_data import EmailDeliveryUnknownWebhookData
+    from .email_delivery_unknown_webhook_data_from import EmailDeliveryUnknownWebhookDataFrom
+    from .email_delivery_unknown_webhook_data_status import EmailDeliveryUnknownWebhookDataStatus
+    from .email_delivery_unknown_webhook_data_to import EmailDeliveryUnknownWebhookDataTo
+    from .email_delivery_unknown_webhook_event import EmailDeliveryUnknownWebhookEvent
+    from .email_failed_webhook_data import EmailFailedWebhookData
+    from .email_failed_webhook_data_failure_reason import EmailFailedWebhookDataFailureReason
+    from .email_failed_webhook_data_from import EmailFailedWebhookDataFrom
+    from .email_failed_webhook_data_status import EmailFailedWebhookDataStatus
+    from .email_failed_webhook_data_to import EmailFailedWebhookDataTo
+    from .email_failed_webhook_event import EmailFailedWebhookEvent
+    from .email_sent_webhook_data import EmailSentWebhookData
+    from .email_sent_webhook_data_from import EmailSentWebhookDataFrom
+    from .email_sent_webhook_data_status import EmailSentWebhookDataStatus
+    from .email_sent_webhook_data_to import EmailSentWebhookDataTo
+    from .email_sent_webhook_event import EmailSentWebhookEvent
+    from .email_skipped_webhook_data import EmailSkippedWebhookData
+    from .email_skipped_webhook_data_from import EmailSkippedWebhookDataFrom
+    from .email_skipped_webhook_data_skipped_reason import EmailSkippedWebhookDataSkippedReason
+    from .email_skipped_webhook_data_status import EmailSkippedWebhookDataStatus
+    from .email_skipped_webhook_data_to import EmailSkippedWebhookDataTo
+    from .email_skipped_webhook_event import EmailSkippedWebhookEvent
+    from .email_suppressed_webhook_data import EmailSuppressedWebhookData
+    from .email_suppressed_webhook_data_profile import EmailSuppressedWebhookDataProfile
+    from .email_suppressed_webhook_event import EmailSuppressedWebhookEvent
+    from .email_suppressed_webhook_reason import EmailSuppressedWebhookReason
     from .error_issue import ErrorIssue
     from .error_issue_path import ErrorIssuePath
     from .error_issue_path_one_item import ErrorIssuePathOneItem
     from .error_response import ErrorResponse
     from .error_response_details import ErrorResponseDetails
+    from .form_submitted_webhook_data import FormSubmittedWebhookData
+    from .form_submitted_webhook_data_fields_value import FormSubmittedWebhookDataFieldsValue
+    from .form_submitted_webhook_data_fields_value_files import FormSubmittedWebhookDataFieldsValueFiles
+    from .form_submitted_webhook_data_fields_value_files_files_item import (
+        FormSubmittedWebhookDataFieldsValueFilesFilesItem,
+    )
+    from .form_submitted_webhook_data_form import FormSubmittedWebhookDataForm
+    from .form_submitted_webhook_data_profile import FormSubmittedWebhookDataProfile
+    from .form_submitted_webhook_data_subscription_groups_joined_item import (
+        FormSubmittedWebhookDataSubscriptionGroupsJoinedItem,
+    )
+    from .form_submitted_webhook_event import FormSubmittedWebhookEvent
     from .iso_date_time_string import IsoDateTimeString
+    from .journey_enrollment_completed_webhook_data import JourneyEnrollmentCompletedWebhookData
+    from .journey_enrollment_completed_webhook_data_journey import JourneyEnrollmentCompletedWebhookDataJourney
+    from .journey_enrollment_completed_webhook_data_profile import JourneyEnrollmentCompletedWebhookDataProfile
+    from .journey_enrollment_completed_webhook_data_trigger_source import (
+        JourneyEnrollmentCompletedWebhookDataTriggerSource,
+    )
+    from .journey_enrollment_completed_webhook_event import JourneyEnrollmentCompletedWebhookEvent
+    from .journey_enrollment_exited_webhook_data import JourneyEnrollmentExitedWebhookData
+    from .journey_enrollment_exited_webhook_data_journey import JourneyEnrollmentExitedWebhookDataJourney
+    from .journey_enrollment_exited_webhook_data_profile import JourneyEnrollmentExitedWebhookDataProfile
+    from .journey_enrollment_exited_webhook_data_reason import JourneyEnrollmentExitedWebhookDataReason
+    from .journey_enrollment_exited_webhook_data_trigger_source import JourneyEnrollmentExitedWebhookDataTriggerSource
+    from .journey_enrollment_exited_webhook_event import JourneyEnrollmentExitedWebhookEvent
+    from .journey_enrollment_failed_webhook_data import JourneyEnrollmentFailedWebhookData
+    from .journey_enrollment_failed_webhook_data_journey import JourneyEnrollmentFailedWebhookDataJourney
+    from .journey_enrollment_failed_webhook_data_profile import JourneyEnrollmentFailedWebhookDataProfile
+    from .journey_enrollment_failed_webhook_data_reason import JourneyEnrollmentFailedWebhookDataReason
+    from .journey_enrollment_failed_webhook_data_trigger_source import JourneyEnrollmentFailedWebhookDataTriggerSource
+    from .journey_enrollment_failed_webhook_event import JourneyEnrollmentFailedWebhookEvent
     from .list_templates_request_default_design_eligible import ListTemplatesRequestDefaultDesignEligible
+    from .profile_subscribed_webhook_data import ProfileSubscribedWebhookData
+    from .profile_subscribed_webhook_data_profile import ProfileSubscribedWebhookDataProfile
+    from .profile_subscribed_webhook_data_scope import ProfileSubscribedWebhookDataScope
+    from .profile_subscribed_webhook_data_subscription_group import ProfileSubscribedWebhookDataSubscriptionGroup
+    from .profile_subscribed_webhook_event import ProfileSubscribedWebhookEvent
+    from .profile_subscription_change_source import ProfileSubscriptionChangeSource
+    from .profile_suppressed_webhook_data import ProfileSuppressedWebhookData
+    from .profile_suppressed_webhook_data_profile import ProfileSuppressedWebhookDataProfile
+    from .profile_suppressed_webhook_event import ProfileSuppressedWebhookEvent
+    from .profile_suppression_released_webhook_data import ProfileSuppressionReleasedWebhookData
+    from .profile_suppression_released_webhook_data_profile import ProfileSuppressionReleasedWebhookDataProfile
+    from .profile_suppression_released_webhook_data_released_by import ProfileSuppressionReleasedWebhookDataReleasedBy
+    from .profile_suppression_released_webhook_event import ProfileSuppressionReleasedWebhookEvent
+    from .profile_suppression_webhook_reason import ProfileSuppressionWebhookReason
+    from .profile_unsubscribed_webhook_data import ProfileUnsubscribedWebhookData
+    from .profile_unsubscribed_webhook_data_profile import ProfileUnsubscribedWebhookDataProfile
+    from .profile_unsubscribed_webhook_data_scope import ProfileUnsubscribedWebhookDataScope
+    from .profile_unsubscribed_webhook_data_subscription_group import ProfileUnsubscribedWebhookDataSubscriptionGroup
+    from .profile_unsubscribed_webhook_event import ProfileUnsubscribedWebhookEvent
     from .rate_limited_error_response import RateLimitedErrorResponse
     from .rate_limited_error_response_details import RateLimitedErrorResponseDetails
     from .rate_limited_error_response_error_code import RateLimitedErrorResponseErrorCode
@@ -28,15 +125,130 @@ if typing.TYPE_CHECKING:
     )
     from .warming_capacity_exhausted_error_response import WarmingCapacityExhaustedErrorResponse
     from .warming_capacity_exhausted_error_response_details import WarmingCapacityExhaustedErrorResponseDetails
+    from .webhook_email_source import WebhookEmailSource
+    from .webhook_email_source_type import WebhookEmailSourceType
+    from .webhook_event import (
+        WebhookEvent,
+        WebhookEvent_BroadcastFailed,
+        WebhookEvent_BroadcastSent,
+        WebhookEvent_EmailBounced,
+        WebhookEvent_EmailComplained,
+        WebhookEvent_EmailDelivered,
+        WebhookEvent_EmailDeliveryDelayed,
+        WebhookEvent_EmailDeliveryUnknown,
+        WebhookEvent_EmailFailed,
+        WebhookEvent_EmailSent,
+        WebhookEvent_EmailSkipped,
+        WebhookEvent_EmailSuppressed,
+        WebhookEvent_FormSubmitted,
+        WebhookEvent_JourneyEnrollmentCompleted,
+        WebhookEvent_JourneyEnrollmentExited,
+        WebhookEvent_JourneyEnrollmentFailed,
+        WebhookEvent_ProfileSubscribed,
+        WebhookEvent_ProfileSuppressed,
+        WebhookEvent_ProfileSuppressionReleased,
+        WebhookEvent_ProfileUnsubscribed,
+    )
 _dynamic_imports: typing.Dict[str, str] = {
+    "BroadcastFailedWebhookEvent": ".broadcast_failed_webhook_event",
+    "BroadcastFailedWebhookEventData": ".broadcast_failed_webhook_event_data",
+    "BroadcastFailedWebhookEventDataBroadcast": ".broadcast_failed_webhook_event_data_broadcast",
+    "BroadcastFailedWebhookEventDataStatus": ".broadcast_failed_webhook_event_data_status",
+    "BroadcastSentWebhookEvent": ".broadcast_sent_webhook_event",
+    "BroadcastSentWebhookEventData": ".broadcast_sent_webhook_event_data",
+    "BroadcastSentWebhookEventDataBroadcast": ".broadcast_sent_webhook_event_data_broadcast",
+    "BroadcastSentWebhookEventDataStatus": ".broadcast_sent_webhook_event_data_status",
     "DiscountKind": ".discount_kind",
+    "EmailBouncedWebhookData": ".email_bounced_webhook_data",
+    "EmailBouncedWebhookDataBounceType": ".email_bounced_webhook_data_bounce_type",
+    "EmailBouncedWebhookDataProfile": ".email_bounced_webhook_data_profile",
+    "EmailBouncedWebhookEvent": ".email_bounced_webhook_event",
+    "EmailComplainedWebhookData": ".email_complained_webhook_data",
+    "EmailComplainedWebhookDataProfile": ".email_complained_webhook_data_profile",
+    "EmailComplainedWebhookEvent": ".email_complained_webhook_event",
+    "EmailDeliveredWebhookData": ".email_delivered_webhook_data",
+    "EmailDeliveredWebhookDataProfile": ".email_delivered_webhook_data_profile",
+    "EmailDeliveredWebhookEvent": ".email_delivered_webhook_event",
+    "EmailDeliveryDelayedWebhookData": ".email_delivery_delayed_webhook_data",
+    "EmailDeliveryDelayedWebhookDataProfile": ".email_delivery_delayed_webhook_data_profile",
+    "EmailDeliveryDelayedWebhookEvent": ".email_delivery_delayed_webhook_event",
+    "EmailDeliveryUnknownWebhookData": ".email_delivery_unknown_webhook_data",
+    "EmailDeliveryUnknownWebhookDataFrom": ".email_delivery_unknown_webhook_data_from",
+    "EmailDeliveryUnknownWebhookDataStatus": ".email_delivery_unknown_webhook_data_status",
+    "EmailDeliveryUnknownWebhookDataTo": ".email_delivery_unknown_webhook_data_to",
+    "EmailDeliveryUnknownWebhookEvent": ".email_delivery_unknown_webhook_event",
+    "EmailFailedWebhookData": ".email_failed_webhook_data",
+    "EmailFailedWebhookDataFailureReason": ".email_failed_webhook_data_failure_reason",
+    "EmailFailedWebhookDataFrom": ".email_failed_webhook_data_from",
+    "EmailFailedWebhookDataStatus": ".email_failed_webhook_data_status",
+    "EmailFailedWebhookDataTo": ".email_failed_webhook_data_to",
+    "EmailFailedWebhookEvent": ".email_failed_webhook_event",
+    "EmailSentWebhookData": ".email_sent_webhook_data",
+    "EmailSentWebhookDataFrom": ".email_sent_webhook_data_from",
+    "EmailSentWebhookDataStatus": ".email_sent_webhook_data_status",
+    "EmailSentWebhookDataTo": ".email_sent_webhook_data_to",
+    "EmailSentWebhookEvent": ".email_sent_webhook_event",
+    "EmailSkippedWebhookData": ".email_skipped_webhook_data",
+    "EmailSkippedWebhookDataFrom": ".email_skipped_webhook_data_from",
+    "EmailSkippedWebhookDataSkippedReason": ".email_skipped_webhook_data_skipped_reason",
+    "EmailSkippedWebhookDataStatus": ".email_skipped_webhook_data_status",
+    "EmailSkippedWebhookDataTo": ".email_skipped_webhook_data_to",
+    "EmailSkippedWebhookEvent": ".email_skipped_webhook_event",
+    "EmailSuppressedWebhookData": ".email_suppressed_webhook_data",
+    "EmailSuppressedWebhookDataProfile": ".email_suppressed_webhook_data_profile",
+    "EmailSuppressedWebhookEvent": ".email_suppressed_webhook_event",
+    "EmailSuppressedWebhookReason": ".email_suppressed_webhook_reason",
     "ErrorIssue": ".error_issue",
     "ErrorIssuePath": ".error_issue_path",
     "ErrorIssuePathOneItem": ".error_issue_path_one_item",
     "ErrorResponse": ".error_response",
     "ErrorResponseDetails": ".error_response_details",
+    "FormSubmittedWebhookData": ".form_submitted_webhook_data",
+    "FormSubmittedWebhookDataFieldsValue": ".form_submitted_webhook_data_fields_value",
+    "FormSubmittedWebhookDataFieldsValueFiles": ".form_submitted_webhook_data_fields_value_files",
+    "FormSubmittedWebhookDataFieldsValueFilesFilesItem": ".form_submitted_webhook_data_fields_value_files_files_item",
+    "FormSubmittedWebhookDataForm": ".form_submitted_webhook_data_form",
+    "FormSubmittedWebhookDataProfile": ".form_submitted_webhook_data_profile",
+    "FormSubmittedWebhookDataSubscriptionGroupsJoinedItem": ".form_submitted_webhook_data_subscription_groups_joined_item",
+    "FormSubmittedWebhookEvent": ".form_submitted_webhook_event",
     "IsoDateTimeString": ".iso_date_time_string",
+    "JourneyEnrollmentCompletedWebhookData": ".journey_enrollment_completed_webhook_data",
+    "JourneyEnrollmentCompletedWebhookDataJourney": ".journey_enrollment_completed_webhook_data_journey",
+    "JourneyEnrollmentCompletedWebhookDataProfile": ".journey_enrollment_completed_webhook_data_profile",
+    "JourneyEnrollmentCompletedWebhookDataTriggerSource": ".journey_enrollment_completed_webhook_data_trigger_source",
+    "JourneyEnrollmentCompletedWebhookEvent": ".journey_enrollment_completed_webhook_event",
+    "JourneyEnrollmentExitedWebhookData": ".journey_enrollment_exited_webhook_data",
+    "JourneyEnrollmentExitedWebhookDataJourney": ".journey_enrollment_exited_webhook_data_journey",
+    "JourneyEnrollmentExitedWebhookDataProfile": ".journey_enrollment_exited_webhook_data_profile",
+    "JourneyEnrollmentExitedWebhookDataReason": ".journey_enrollment_exited_webhook_data_reason",
+    "JourneyEnrollmentExitedWebhookDataTriggerSource": ".journey_enrollment_exited_webhook_data_trigger_source",
+    "JourneyEnrollmentExitedWebhookEvent": ".journey_enrollment_exited_webhook_event",
+    "JourneyEnrollmentFailedWebhookData": ".journey_enrollment_failed_webhook_data",
+    "JourneyEnrollmentFailedWebhookDataJourney": ".journey_enrollment_failed_webhook_data_journey",
+    "JourneyEnrollmentFailedWebhookDataProfile": ".journey_enrollment_failed_webhook_data_profile",
+    "JourneyEnrollmentFailedWebhookDataReason": ".journey_enrollment_failed_webhook_data_reason",
+    "JourneyEnrollmentFailedWebhookDataTriggerSource": ".journey_enrollment_failed_webhook_data_trigger_source",
+    "JourneyEnrollmentFailedWebhookEvent": ".journey_enrollment_failed_webhook_event",
     "ListTemplatesRequestDefaultDesignEligible": ".list_templates_request_default_design_eligible",
+    "ProfileSubscribedWebhookData": ".profile_subscribed_webhook_data",
+    "ProfileSubscribedWebhookDataProfile": ".profile_subscribed_webhook_data_profile",
+    "ProfileSubscribedWebhookDataScope": ".profile_subscribed_webhook_data_scope",
+    "ProfileSubscribedWebhookDataSubscriptionGroup": ".profile_subscribed_webhook_data_subscription_group",
+    "ProfileSubscribedWebhookEvent": ".profile_subscribed_webhook_event",
+    "ProfileSubscriptionChangeSource": ".profile_subscription_change_source",
+    "ProfileSuppressedWebhookData": ".profile_suppressed_webhook_data",
+    "ProfileSuppressedWebhookDataProfile": ".profile_suppressed_webhook_data_profile",
+    "ProfileSuppressedWebhookEvent": ".profile_suppressed_webhook_event",
+    "ProfileSuppressionReleasedWebhookData": ".profile_suppression_released_webhook_data",
+    "ProfileSuppressionReleasedWebhookDataProfile": ".profile_suppression_released_webhook_data_profile",
+    "ProfileSuppressionReleasedWebhookDataReleasedBy": ".profile_suppression_released_webhook_data_released_by",
+    "ProfileSuppressionReleasedWebhookEvent": ".profile_suppression_released_webhook_event",
+    "ProfileSuppressionWebhookReason": ".profile_suppression_webhook_reason",
+    "ProfileUnsubscribedWebhookData": ".profile_unsubscribed_webhook_data",
+    "ProfileUnsubscribedWebhookDataProfile": ".profile_unsubscribed_webhook_data_profile",
+    "ProfileUnsubscribedWebhookDataScope": ".profile_unsubscribed_webhook_data_scope",
+    "ProfileUnsubscribedWebhookDataSubscriptionGroup": ".profile_unsubscribed_webhook_data_subscription_group",
+    "ProfileUnsubscribedWebhookEvent": ".profile_unsubscribed_webhook_event",
     "RateLimitedErrorResponse": ".rate_limited_error_response",
     "RateLimitedErrorResponseDetails": ".rate_limited_error_response_details",
     "RateLimitedErrorResponseErrorCode": ".rate_limited_error_response_error_code",
@@ -49,6 +261,28 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TooManyRequestsErrorBody_WarmingCapacityExhausted": ".too_many_requests_error_body",
     "WarmingCapacityExhaustedErrorResponse": ".warming_capacity_exhausted_error_response",
     "WarmingCapacityExhaustedErrorResponseDetails": ".warming_capacity_exhausted_error_response_details",
+    "WebhookEmailSource": ".webhook_email_source",
+    "WebhookEmailSourceType": ".webhook_email_source_type",
+    "WebhookEvent": ".webhook_event",
+    "WebhookEvent_BroadcastFailed": ".webhook_event",
+    "WebhookEvent_BroadcastSent": ".webhook_event",
+    "WebhookEvent_EmailBounced": ".webhook_event",
+    "WebhookEvent_EmailComplained": ".webhook_event",
+    "WebhookEvent_EmailDelivered": ".webhook_event",
+    "WebhookEvent_EmailDeliveryDelayed": ".webhook_event",
+    "WebhookEvent_EmailDeliveryUnknown": ".webhook_event",
+    "WebhookEvent_EmailFailed": ".webhook_event",
+    "WebhookEvent_EmailSent": ".webhook_event",
+    "WebhookEvent_EmailSkipped": ".webhook_event",
+    "WebhookEvent_EmailSuppressed": ".webhook_event",
+    "WebhookEvent_FormSubmitted": ".webhook_event",
+    "WebhookEvent_JourneyEnrollmentCompleted": ".webhook_event",
+    "WebhookEvent_JourneyEnrollmentExited": ".webhook_event",
+    "WebhookEvent_JourneyEnrollmentFailed": ".webhook_event",
+    "WebhookEvent_ProfileSubscribed": ".webhook_event",
+    "WebhookEvent_ProfileSuppressed": ".webhook_event",
+    "WebhookEvent_ProfileSuppressionReleased": ".webhook_event",
+    "WebhookEvent_ProfileUnsubscribed": ".webhook_event",
 }
 
 
@@ -74,14 +308,105 @@ def __dir__():
 
 
 __all__ = [
+    "BroadcastFailedWebhookEvent",
+    "BroadcastFailedWebhookEventData",
+    "BroadcastFailedWebhookEventDataBroadcast",
+    "BroadcastFailedWebhookEventDataStatus",
+    "BroadcastSentWebhookEvent",
+    "BroadcastSentWebhookEventData",
+    "BroadcastSentWebhookEventDataBroadcast",
+    "BroadcastSentWebhookEventDataStatus",
     "DiscountKind",
+    "EmailBouncedWebhookData",
+    "EmailBouncedWebhookDataBounceType",
+    "EmailBouncedWebhookDataProfile",
+    "EmailBouncedWebhookEvent",
+    "EmailComplainedWebhookData",
+    "EmailComplainedWebhookDataProfile",
+    "EmailComplainedWebhookEvent",
+    "EmailDeliveredWebhookData",
+    "EmailDeliveredWebhookDataProfile",
+    "EmailDeliveredWebhookEvent",
+    "EmailDeliveryDelayedWebhookData",
+    "EmailDeliveryDelayedWebhookDataProfile",
+    "EmailDeliveryDelayedWebhookEvent",
+    "EmailDeliveryUnknownWebhookData",
+    "EmailDeliveryUnknownWebhookDataFrom",
+    "EmailDeliveryUnknownWebhookDataStatus",
+    "EmailDeliveryUnknownWebhookDataTo",
+    "EmailDeliveryUnknownWebhookEvent",
+    "EmailFailedWebhookData",
+    "EmailFailedWebhookDataFailureReason",
+    "EmailFailedWebhookDataFrom",
+    "EmailFailedWebhookDataStatus",
+    "EmailFailedWebhookDataTo",
+    "EmailFailedWebhookEvent",
+    "EmailSentWebhookData",
+    "EmailSentWebhookDataFrom",
+    "EmailSentWebhookDataStatus",
+    "EmailSentWebhookDataTo",
+    "EmailSentWebhookEvent",
+    "EmailSkippedWebhookData",
+    "EmailSkippedWebhookDataFrom",
+    "EmailSkippedWebhookDataSkippedReason",
+    "EmailSkippedWebhookDataStatus",
+    "EmailSkippedWebhookDataTo",
+    "EmailSkippedWebhookEvent",
+    "EmailSuppressedWebhookData",
+    "EmailSuppressedWebhookDataProfile",
+    "EmailSuppressedWebhookEvent",
+    "EmailSuppressedWebhookReason",
     "ErrorIssue",
     "ErrorIssuePath",
     "ErrorIssuePathOneItem",
     "ErrorResponse",
     "ErrorResponseDetails",
+    "FormSubmittedWebhookData",
+    "FormSubmittedWebhookDataFieldsValue",
+    "FormSubmittedWebhookDataFieldsValueFiles",
+    "FormSubmittedWebhookDataFieldsValueFilesFilesItem",
+    "FormSubmittedWebhookDataForm",
+    "FormSubmittedWebhookDataProfile",
+    "FormSubmittedWebhookDataSubscriptionGroupsJoinedItem",
+    "FormSubmittedWebhookEvent",
     "IsoDateTimeString",
+    "JourneyEnrollmentCompletedWebhookData",
+    "JourneyEnrollmentCompletedWebhookDataJourney",
+    "JourneyEnrollmentCompletedWebhookDataProfile",
+    "JourneyEnrollmentCompletedWebhookDataTriggerSource",
+    "JourneyEnrollmentCompletedWebhookEvent",
+    "JourneyEnrollmentExitedWebhookData",
+    "JourneyEnrollmentExitedWebhookDataJourney",
+    "JourneyEnrollmentExitedWebhookDataProfile",
+    "JourneyEnrollmentExitedWebhookDataReason",
+    "JourneyEnrollmentExitedWebhookDataTriggerSource",
+    "JourneyEnrollmentExitedWebhookEvent",
+    "JourneyEnrollmentFailedWebhookData",
+    "JourneyEnrollmentFailedWebhookDataJourney",
+    "JourneyEnrollmentFailedWebhookDataProfile",
+    "JourneyEnrollmentFailedWebhookDataReason",
+    "JourneyEnrollmentFailedWebhookDataTriggerSource",
+    "JourneyEnrollmentFailedWebhookEvent",
     "ListTemplatesRequestDefaultDesignEligible",
+    "ProfileSubscribedWebhookData",
+    "ProfileSubscribedWebhookDataProfile",
+    "ProfileSubscribedWebhookDataScope",
+    "ProfileSubscribedWebhookDataSubscriptionGroup",
+    "ProfileSubscribedWebhookEvent",
+    "ProfileSubscriptionChangeSource",
+    "ProfileSuppressedWebhookData",
+    "ProfileSuppressedWebhookDataProfile",
+    "ProfileSuppressedWebhookEvent",
+    "ProfileSuppressionReleasedWebhookData",
+    "ProfileSuppressionReleasedWebhookDataProfile",
+    "ProfileSuppressionReleasedWebhookDataReleasedBy",
+    "ProfileSuppressionReleasedWebhookEvent",
+    "ProfileSuppressionWebhookReason",
+    "ProfileUnsubscribedWebhookData",
+    "ProfileUnsubscribedWebhookDataProfile",
+    "ProfileUnsubscribedWebhookDataScope",
+    "ProfileUnsubscribedWebhookDataSubscriptionGroup",
+    "ProfileUnsubscribedWebhookEvent",
     "RateLimitedErrorResponse",
     "RateLimitedErrorResponseDetails",
     "RateLimitedErrorResponseErrorCode",
@@ -94,4 +419,26 @@ __all__ = [
     "TooManyRequestsErrorBody_WarmingCapacityExhausted",
     "WarmingCapacityExhaustedErrorResponse",
     "WarmingCapacityExhaustedErrorResponseDetails",
+    "WebhookEmailSource",
+    "WebhookEmailSourceType",
+    "WebhookEvent",
+    "WebhookEvent_BroadcastFailed",
+    "WebhookEvent_BroadcastSent",
+    "WebhookEvent_EmailBounced",
+    "WebhookEvent_EmailComplained",
+    "WebhookEvent_EmailDelivered",
+    "WebhookEvent_EmailDeliveryDelayed",
+    "WebhookEvent_EmailDeliveryUnknown",
+    "WebhookEvent_EmailFailed",
+    "WebhookEvent_EmailSent",
+    "WebhookEvent_EmailSkipped",
+    "WebhookEvent_EmailSuppressed",
+    "WebhookEvent_FormSubmitted",
+    "WebhookEvent_JourneyEnrollmentCompleted",
+    "WebhookEvent_JourneyEnrollmentExited",
+    "WebhookEvent_JourneyEnrollmentFailed",
+    "WebhookEvent_ProfileSubscribed",
+    "WebhookEvent_ProfileSuppressed",
+    "WebhookEvent_ProfileSuppressionReleased",
+    "WebhookEvent_ProfileUnsubscribed",
 ]
