@@ -4,16 +4,16 @@ import os
 import typing
 
 from ._emails import AsyncEmailsClient, EmailsClient
+from ._errors import SegmentflowError
 from ._forms import AsyncFormsClient, FormsClient
 from ._generated.client import AsyncSegmentflowClient as _GeneratedAsyncClient
 from ._generated.client import SegmentflowClient as _GeneratedClient
 from ._version import __version__
+from ._webhooks import Webhooks, webhooks
 
 API_KEY_ENV = "SEGMENTFLOW_API_KEY"
 
-
-class SegmentflowError(Exception):
-    """A problem with how the client was set up, such as a missing API key."""
+__all__ = ["AsyncSegmentflowClient", "SegmentflowClient", "SegmentflowError"]
 
 
 def _resolve_api_key(api_key: typing.Optional[str]) -> str:
@@ -72,6 +72,11 @@ class SegmentflowClient(_GeneratedClient):
             self._segmentflow_forms = FormsClient(client_wrapper=self._client_wrapper)
         return self._segmentflow_forms
 
+    @property
+    def webhooks(self) -> Webhooks:
+        """``webhooks.verify(payload, headers)`` checks a webhook and returns its typed event."""
+        return webhooks
+
 
 class AsyncSegmentflowClient(_GeneratedAsyncClient):
     """Async version of ``SegmentflowClient`` for asyncio apps (FastAPI, ...)."""
@@ -102,3 +107,8 @@ class AsyncSegmentflowClient(_GeneratedAsyncClient):
         if self._segmentflow_forms is None:
             self._segmentflow_forms = AsyncFormsClient(client_wrapper=self._client_wrapper)
         return self._segmentflow_forms
+
+    @property
+    def webhooks(self) -> Webhooks:
+        """``webhooks.verify(payload, headers)`` checks a webhook and returns its typed event."""
+        return webhooks

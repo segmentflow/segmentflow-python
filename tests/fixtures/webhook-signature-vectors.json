@@ -1,0 +1,236 @@
+{
+  "$comment": "Standard Webhooks signing test vectors for Segmentflow Webhook Events (PRD #3631, #3636). The same file is used by the API's signer tests and by the segmentflow-node and segmentflow-python SDKs. Timestamps and nowSeconds are Unix seconds. The form.submitted bodies are complete events (the sample data a test event carries), so an SDK that parses events can verify them too. Every signing vector is cross-checked with the standardwebhooks reference library.",
+  "signing": [
+    {
+      "name": "standard-webhooks reference example",
+      "secret": "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw",
+      "id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+      "timestamp": 1614265330,
+      "body": "{\"test\": 2432232314}",
+      "signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+    },
+    {
+      "name": "form.submitted envelope",
+      "secret": "whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD",
+      "id": "0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e",
+      "timestamp": 1796206504,
+      "body": "{\"id\":\"0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e\",\"version\":1,\"occurredAt\":\"2026-12-02T10:15:04.120Z\",\"organizationId\":\"0192c8e0-1111-7222-8333-444455556666\",\"test\":false,\"type\":\"form.submitted\",\"data\":{\"submissionId\":\"00000000-0000-4000-8000-000000000101\",\"form\":{\"id\":\"00000000-0000-4000-8000-000000000102\",\"websiteFormId\":\"00000000-0000-4000-8000-000000000103\",\"name\":\"Newsletter sign-up (sample)\"},\"profile\":{\"id\":\"00000000-0000-4000-8000-000000000001\",\"email\":\"jane.doe@example.com\"},\"fields\":{\"firstName\":\"Jane\",\"interests\":[\"Running\",\"Hiking\"],\"newsletterFrequency\":\"weekly\"},\"consentGiven\":true,\"subscriptionGroupsJoined\":[{\"id\":\"00000000-0000-4000-8000-000000000104\",\"name\":\"Newsletter (sample)\"}]}}",
+      "signature": "v1,0/k+6ner3QlHTXgMsL0KpkgO3g4o+y+zZpP1PHp9C/w="
+    },
+    {
+      "name": "form.submitted envelope, second secret",
+      "secret": "whsec_dGVzdC1zZWNvbmQtc2VjcmV0LWZvci1yb3RhdGlvbg==",
+      "id": "0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e",
+      "timestamp": 1796206504,
+      "body": "{\"id\":\"0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e\",\"version\":1,\"occurredAt\":\"2026-12-02T10:15:04.120Z\",\"organizationId\":\"0192c8e0-1111-7222-8333-444455556666\",\"test\":false,\"type\":\"form.submitted\",\"data\":{\"submissionId\":\"00000000-0000-4000-8000-000000000101\",\"form\":{\"id\":\"00000000-0000-4000-8000-000000000102\",\"websiteFormId\":\"00000000-0000-4000-8000-000000000103\",\"name\":\"Newsletter sign-up (sample)\"},\"profile\":{\"id\":\"00000000-0000-4000-8000-000000000001\",\"email\":\"jane.doe@example.com\"},\"fields\":{\"firstName\":\"Jane\",\"interests\":[\"Running\",\"Hiking\"],\"newsletterFrequency\":\"weekly\"},\"consentGiven\":true,\"subscriptionGroupsJoined\":[{\"id\":\"00000000-0000-4000-8000-000000000104\",\"name\":\"Newsletter (sample)\"}]}}",
+      "signature": "v1,fuNDaRiRAkB5k70iBZ4ClrCOXHjJomrsqT/sRtOgn9o="
+    }
+  ],
+  "verification": [
+    {
+      "name": "valid",
+      "secrets": ["whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD"],
+      "headers": {
+        "webhook-id": "0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e",
+        "webhook-timestamp": "1796206504",
+        "webhook-signature": "v1,0/k+6ner3QlHTXgMsL0KpkgO3g4o+y+zZpP1PHp9C/w="
+      },
+      "body": "{\"id\":\"0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e\",\"version\":1,\"occurredAt\":\"2026-12-02T10:15:04.120Z\",\"organizationId\":\"0192c8e0-1111-7222-8333-444455556666\",\"test\":false,\"type\":\"form.submitted\",\"data\":{\"submissionId\":\"00000000-0000-4000-8000-000000000101\",\"form\":{\"id\":\"00000000-0000-4000-8000-000000000102\",\"websiteFormId\":\"00000000-0000-4000-8000-000000000103\",\"name\":\"Newsletter sign-up (sample)\"},\"profile\":{\"id\":\"00000000-0000-4000-8000-000000000001\",\"email\":\"jane.doe@example.com\"},\"fields\":{\"firstName\":\"Jane\",\"interests\":[\"Running\",\"Hiking\"],\"newsletterFrequency\":\"weekly\"},\"consentGiven\":true,\"subscriptionGroupsJoined\":[{\"id\":\"00000000-0000-4000-8000-000000000104\",\"name\":\"Newsletter (sample)\"}]}}",
+      "nowSeconds": 1796206504,
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid, secret without the whsec_ prefix",
+      "secrets": ["C2FVsBQIhrscChlQIMV+b5sSYspob7oD"],
+      "headers": {
+        "webhook-id": "0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e",
+        "webhook-timestamp": "1796206504",
+        "webhook-signature": "v1,0/k+6ner3QlHTXgMsL0KpkgO3g4o+y+zZpP1PHp9C/w="
+      },
+      "body": "{\"id\":\"0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e\",\"version\":1,\"occurredAt\":\"2026-12-02T10:15:04.120Z\",\"organizationId\":\"0192c8e0-1111-7222-8333-444455556666\",\"test\":false,\"type\":\"form.submitted\",\"data\":{\"submissionId\":\"00000000-0000-4000-8000-000000000101\",\"form\":{\"id\":\"00000000-0000-4000-8000-000000000102\",\"websiteFormId\":\"00000000-0000-4000-8000-000000000103\",\"name\":\"Newsletter sign-up (sample)\"},\"profile\":{\"id\":\"00000000-0000-4000-8000-000000000001\",\"email\":\"jane.doe@example.com\"},\"fields\":{\"firstName\":\"Jane\",\"interests\":[\"Running\",\"Hiking\"],\"newsletterFrequency\":\"weekly\"},\"consentGiven\":true,\"subscriptionGroupsJoined\":[{\"id\":\"00000000-0000-4000-8000-000000000104\",\"name\":\"Newsletter (sample)\"}]}}",
+      "nowSeconds": 1796206504,
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid within the 5-minute tolerance",
+      "secrets": ["whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD"],
+      "headers": {
+        "webhook-id": "0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e",
+        "webhook-timestamp": "1796206504",
+        "webhook-signature": "v1,0/k+6ner3QlHTXgMsL0KpkgO3g4o+y+zZpP1PHp9C/w="
+      },
+      "body": "{\"id\":\"0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e\",\"version\":1,\"occurredAt\":\"2026-12-02T10:15:04.120Z\",\"organizationId\":\"0192c8e0-1111-7222-8333-444455556666\",\"test\":false,\"type\":\"form.submitted\",\"data\":{\"submissionId\":\"00000000-0000-4000-8000-000000000101\",\"form\":{\"id\":\"00000000-0000-4000-8000-000000000102\",\"websiteFormId\":\"00000000-0000-4000-8000-000000000103\",\"name\":\"Newsletter sign-up (sample)\"},\"profile\":{\"id\":\"00000000-0000-4000-8000-000000000001\",\"email\":\"jane.doe@example.com\"},\"fields\":{\"firstName\":\"Jane\",\"interests\":[\"Running\",\"Hiking\"],\"newsletterFrequency\":\"weekly\"},\"consentGiven\":true,\"subscriptionGroupsJoined\":[{\"id\":\"00000000-0000-4000-8000-000000000104\",\"name\":\"Newsletter (sample)\"}]}}",
+      "nowSeconds": 1796206804,
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "two signatures during a secret rotation, the old secret",
+      "secrets": ["whsec_dGVzdC1zZWNvbmQtc2VjcmV0LWZvci1yb3RhdGlvbg=="],
+      "headers": {
+        "webhook-id": "0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e",
+        "webhook-timestamp": "1796206504",
+        "webhook-signature": "v1,0/k+6ner3QlHTXgMsL0KpkgO3g4o+y+zZpP1PHp9C/w= v1,fuNDaRiRAkB5k70iBZ4ClrCOXHjJomrsqT/sRtOgn9o="
+      },
+      "body": "{\"id\":\"0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e\",\"version\":1,\"occurredAt\":\"2026-12-02T10:15:04.120Z\",\"organizationId\":\"0192c8e0-1111-7222-8333-444455556666\",\"test\":false,\"type\":\"form.submitted\",\"data\":{\"submissionId\":\"00000000-0000-4000-8000-000000000101\",\"form\":{\"id\":\"00000000-0000-4000-8000-000000000102\",\"websiteFormId\":\"00000000-0000-4000-8000-000000000103\",\"name\":\"Newsletter sign-up (sample)\"},\"profile\":{\"id\":\"00000000-0000-4000-8000-000000000001\",\"email\":\"jane.doe@example.com\"},\"fields\":{\"firstName\":\"Jane\",\"interests\":[\"Running\",\"Hiking\"],\"newsletterFrequency\":\"weekly\"},\"consentGiven\":true,\"subscriptionGroupsJoined\":[{\"id\":\"00000000-0000-4000-8000-000000000104\",\"name\":\"Newsletter (sample)\"}]}}",
+      "nowSeconds": 1796206504,
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "receiver holding both secrets",
+      "secrets": [
+        "whsec_dGVzdC1zZWNvbmQtc2VjcmV0LWZvci1yb3RhdGlvbg==",
+        "whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD"
+      ],
+      "headers": {
+        "webhook-id": "0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e",
+        "webhook-timestamp": "1796206504",
+        "webhook-signature": "v1,0/k+6ner3QlHTXgMsL0KpkgO3g4o+y+zZpP1PHp9C/w="
+      },
+      "body": "{\"id\":\"0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e\",\"version\":1,\"occurredAt\":\"2026-12-02T10:15:04.120Z\",\"organizationId\":\"0192c8e0-1111-7222-8333-444455556666\",\"test\":false,\"type\":\"form.submitted\",\"data\":{\"submissionId\":\"00000000-0000-4000-8000-000000000101\",\"form\":{\"id\":\"00000000-0000-4000-8000-000000000102\",\"websiteFormId\":\"00000000-0000-4000-8000-000000000103\",\"name\":\"Newsletter sign-up (sample)\"},\"profile\":{\"id\":\"00000000-0000-4000-8000-000000000001\",\"email\":\"jane.doe@example.com\"},\"fields\":{\"firstName\":\"Jane\",\"interests\":[\"Running\",\"Hiking\"],\"newsletterFrequency\":\"weekly\"},\"consentGiven\":true,\"subscriptionGroupsJoined\":[{\"id\":\"00000000-0000-4000-8000-000000000104\",\"name\":\"Newsletter (sample)\"}]}}",
+      "nowSeconds": 1796206504,
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "wrong secret",
+      "secrets": ["whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw"],
+      "headers": {
+        "webhook-id": "0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e",
+        "webhook-timestamp": "1796206504",
+        "webhook-signature": "v1,0/k+6ner3QlHTXgMsL0KpkgO3g4o+y+zZpP1PHp9C/w="
+      },
+      "body": "{\"id\":\"0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e\",\"version\":1,\"occurredAt\":\"2026-12-02T10:15:04.120Z\",\"organizationId\":\"0192c8e0-1111-7222-8333-444455556666\",\"test\":false,\"type\":\"form.submitted\",\"data\":{\"submissionId\":\"00000000-0000-4000-8000-000000000101\",\"form\":{\"id\":\"00000000-0000-4000-8000-000000000102\",\"websiteFormId\":\"00000000-0000-4000-8000-000000000103\",\"name\":\"Newsletter sign-up (sample)\"},\"profile\":{\"id\":\"00000000-0000-4000-8000-000000000001\",\"email\":\"jane.doe@example.com\"},\"fields\":{\"firstName\":\"Jane\",\"interests\":[\"Running\",\"Hiking\"],\"newsletterFrequency\":\"weekly\"},\"consentGiven\":true,\"subscriptionGroupsJoined\":[{\"id\":\"00000000-0000-4000-8000-000000000104\",\"name\":\"Newsletter (sample)\"}]}}",
+      "nowSeconds": 1796206504,
+      "expected": {
+        "ok": false,
+        "reason": "invalid_signature"
+      }
+    },
+    {
+      "name": "tampered body",
+      "secrets": ["whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD"],
+      "headers": {
+        "webhook-id": "0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e",
+        "webhook-timestamp": "1796206504",
+        "webhook-signature": "v1,0/k+6ner3QlHTXgMsL0KpkgO3g4o+y+zZpP1PHp9C/w="
+      },
+      "body": "{\"id\":\"0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e\",\"version\":1,\"occurredAt\":\"2026-12-02T10:15:04.120Z\",\"organizationId\":\"0192c8e0-1111-7222-8333-444455556666\",\"test\":true,\"type\":\"form.submitted\",\"data\":{\"submissionId\":\"00000000-0000-4000-8000-000000000101\",\"form\":{\"id\":\"00000000-0000-4000-8000-000000000102\",\"websiteFormId\":\"00000000-0000-4000-8000-000000000103\",\"name\":\"Newsletter sign-up (sample)\"},\"profile\":{\"id\":\"00000000-0000-4000-8000-000000000001\",\"email\":\"jane.doe@example.com\"},\"fields\":{\"firstName\":\"Jane\",\"interests\":[\"Running\",\"Hiking\"],\"newsletterFrequency\":\"weekly\"},\"consentGiven\":true,\"subscriptionGroupsJoined\":[{\"id\":\"00000000-0000-4000-8000-000000000104\",\"name\":\"Newsletter (sample)\"}]}}",
+      "nowSeconds": 1796206504,
+      "expected": {
+        "ok": false,
+        "reason": "invalid_signature"
+      }
+    },
+    {
+      "name": "changed webhook-id",
+      "secrets": ["whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD"],
+      "headers": {
+        "webhook-id": "0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0f",
+        "webhook-timestamp": "1796206504",
+        "webhook-signature": "v1,0/k+6ner3QlHTXgMsL0KpkgO3g4o+y+zZpP1PHp9C/w="
+      },
+      "body": "{\"id\":\"0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e\",\"version\":1,\"occurredAt\":\"2026-12-02T10:15:04.120Z\",\"organizationId\":\"0192c8e0-1111-7222-8333-444455556666\",\"test\":false,\"type\":\"form.submitted\",\"data\":{\"submissionId\":\"00000000-0000-4000-8000-000000000101\",\"form\":{\"id\":\"00000000-0000-4000-8000-000000000102\",\"websiteFormId\":\"00000000-0000-4000-8000-000000000103\",\"name\":\"Newsletter sign-up (sample)\"},\"profile\":{\"id\":\"00000000-0000-4000-8000-000000000001\",\"email\":\"jane.doe@example.com\"},\"fields\":{\"firstName\":\"Jane\",\"interests\":[\"Running\",\"Hiking\"],\"newsletterFrequency\":\"weekly\"},\"consentGiven\":true,\"subscriptionGroupsJoined\":[{\"id\":\"00000000-0000-4000-8000-000000000104\",\"name\":\"Newsletter (sample)\"}]}}",
+      "nowSeconds": 1796206504,
+      "expected": {
+        "ok": false,
+        "reason": "invalid_signature"
+      }
+    },
+    {
+      "name": "timestamp older than 5 minutes",
+      "secrets": ["whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD"],
+      "headers": {
+        "webhook-id": "0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e",
+        "webhook-timestamp": "1796206504",
+        "webhook-signature": "v1,0/k+6ner3QlHTXgMsL0KpkgO3g4o+y+zZpP1PHp9C/w="
+      },
+      "body": "{\"id\":\"0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e\",\"version\":1,\"occurredAt\":\"2026-12-02T10:15:04.120Z\",\"organizationId\":\"0192c8e0-1111-7222-8333-444455556666\",\"test\":false,\"type\":\"form.submitted\",\"data\":{\"submissionId\":\"00000000-0000-4000-8000-000000000101\",\"form\":{\"id\":\"00000000-0000-4000-8000-000000000102\",\"websiteFormId\":\"00000000-0000-4000-8000-000000000103\",\"name\":\"Newsletter sign-up (sample)\"},\"profile\":{\"id\":\"00000000-0000-4000-8000-000000000001\",\"email\":\"jane.doe@example.com\"},\"fields\":{\"firstName\":\"Jane\",\"interests\":[\"Running\",\"Hiking\"],\"newsletterFrequency\":\"weekly\"},\"consentGiven\":true,\"subscriptionGroupsJoined\":[{\"id\":\"00000000-0000-4000-8000-000000000104\",\"name\":\"Newsletter (sample)\"}]}}",
+      "nowSeconds": 1796206805,
+      "expected": {
+        "ok": false,
+        "reason": "timestamp_too_old"
+      }
+    },
+    {
+      "name": "timestamp more than 5 minutes in the future",
+      "secrets": ["whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD"],
+      "headers": {
+        "webhook-id": "0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e",
+        "webhook-timestamp": "1796206504",
+        "webhook-signature": "v1,0/k+6ner3QlHTXgMsL0KpkgO3g4o+y+zZpP1PHp9C/w="
+      },
+      "body": "{\"id\":\"0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e\",\"version\":1,\"occurredAt\":\"2026-12-02T10:15:04.120Z\",\"organizationId\":\"0192c8e0-1111-7222-8333-444455556666\",\"test\":false,\"type\":\"form.submitted\",\"data\":{\"submissionId\":\"00000000-0000-4000-8000-000000000101\",\"form\":{\"id\":\"00000000-0000-4000-8000-000000000102\",\"websiteFormId\":\"00000000-0000-4000-8000-000000000103\",\"name\":\"Newsletter sign-up (sample)\"},\"profile\":{\"id\":\"00000000-0000-4000-8000-000000000001\",\"email\":\"jane.doe@example.com\"},\"fields\":{\"firstName\":\"Jane\",\"interests\":[\"Running\",\"Hiking\"],\"newsletterFrequency\":\"weekly\"},\"consentGiven\":true,\"subscriptionGroupsJoined\":[{\"id\":\"00000000-0000-4000-8000-000000000104\",\"name\":\"Newsletter (sample)\"}]}}",
+      "nowSeconds": 1796206203,
+      "expected": {
+        "ok": false,
+        "reason": "timestamp_in_future"
+      }
+    },
+    {
+      "name": "missing webhook-id",
+      "secrets": ["whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD"],
+      "headers": {
+        "webhook-timestamp": "1796206504",
+        "webhook-signature": "v1,0/k+6ner3QlHTXgMsL0KpkgO3g4o+y+zZpP1PHp9C/w="
+      },
+      "body": "{\"id\":\"0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e\",\"version\":1,\"occurredAt\":\"2026-12-02T10:15:04.120Z\",\"organizationId\":\"0192c8e0-1111-7222-8333-444455556666\",\"test\":false,\"type\":\"form.submitted\",\"data\":{\"submissionId\":\"00000000-0000-4000-8000-000000000101\",\"form\":{\"id\":\"00000000-0000-4000-8000-000000000102\",\"websiteFormId\":\"00000000-0000-4000-8000-000000000103\",\"name\":\"Newsletter sign-up (sample)\"},\"profile\":{\"id\":\"00000000-0000-4000-8000-000000000001\",\"email\":\"jane.doe@example.com\"},\"fields\":{\"firstName\":\"Jane\",\"interests\":[\"Running\",\"Hiking\"],\"newsletterFrequency\":\"weekly\"},\"consentGiven\":true,\"subscriptionGroupsJoined\":[{\"id\":\"00000000-0000-4000-8000-000000000104\",\"name\":\"Newsletter (sample)\"}]}}",
+      "nowSeconds": 1796206504,
+      "expected": {
+        "ok": false,
+        "reason": "missing_header"
+      }
+    },
+    {
+      "name": "missing webhook-timestamp",
+      "secrets": ["whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD"],
+      "headers": {
+        "webhook-id": "0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e",
+        "webhook-signature": "v1,0/k+6ner3QlHTXgMsL0KpkgO3g4o+y+zZpP1PHp9C/w="
+      },
+      "body": "{\"id\":\"0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e\",\"version\":1,\"occurredAt\":\"2026-12-02T10:15:04.120Z\",\"organizationId\":\"0192c8e0-1111-7222-8333-444455556666\",\"test\":false,\"type\":\"form.submitted\",\"data\":{\"submissionId\":\"00000000-0000-4000-8000-000000000101\",\"form\":{\"id\":\"00000000-0000-4000-8000-000000000102\",\"websiteFormId\":\"00000000-0000-4000-8000-000000000103\",\"name\":\"Newsletter sign-up (sample)\"},\"profile\":{\"id\":\"00000000-0000-4000-8000-000000000001\",\"email\":\"jane.doe@example.com\"},\"fields\":{\"firstName\":\"Jane\",\"interests\":[\"Running\",\"Hiking\"],\"newsletterFrequency\":\"weekly\"},\"consentGiven\":true,\"subscriptionGroupsJoined\":[{\"id\":\"00000000-0000-4000-8000-000000000104\",\"name\":\"Newsletter (sample)\"}]}}",
+      "nowSeconds": 1796206504,
+      "expected": {
+        "ok": false,
+        "reason": "missing_header"
+      }
+    },
+    {
+      "name": "missing webhook-signature",
+      "secrets": ["whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD"],
+      "headers": {
+        "webhook-id": "0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e",
+        "webhook-timestamp": "1796206504"
+      },
+      "body": "{\"id\":\"0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e\",\"version\":1,\"occurredAt\":\"2026-12-02T10:15:04.120Z\",\"organizationId\":\"0192c8e0-1111-7222-8333-444455556666\",\"test\":false,\"type\":\"form.submitted\",\"data\":{\"submissionId\":\"00000000-0000-4000-8000-000000000101\",\"form\":{\"id\":\"00000000-0000-4000-8000-000000000102\",\"websiteFormId\":\"00000000-0000-4000-8000-000000000103\",\"name\":\"Newsletter sign-up (sample)\"},\"profile\":{\"id\":\"00000000-0000-4000-8000-000000000001\",\"email\":\"jane.doe@example.com\"},\"fields\":{\"firstName\":\"Jane\",\"interests\":[\"Running\",\"Hiking\"],\"newsletterFrequency\":\"weekly\"},\"consentGiven\":true,\"subscriptionGroupsJoined\":[{\"id\":\"00000000-0000-4000-8000-000000000104\",\"name\":\"Newsletter (sample)\"}]}}",
+      "nowSeconds": 1796206504,
+      "expected": {
+        "ok": false,
+        "reason": "missing_header"
+      }
+    },
+    {
+      "name": "unknown signature version only",
+      "secrets": ["whsec_C2FVsBQIhrscChlQIMV+b5sSYspob7oD"],
+      "headers": {
+        "webhook-id": "0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e",
+        "webhook-timestamp": "1796206504",
+        "webhook-signature": "v1a,0/k+6ner3QlHTXgMsL0KpkgO3g4o+y+zZpP1PHp9C/w="
+      },
+      "body": "{\"id\":\"0193f4a2-7c1e-7b3a-9d2e-5f6a7b8c9d0e\",\"version\":1,\"occurredAt\":\"2026-12-02T10:15:04.120Z\",\"organizationId\":\"0192c8e0-1111-7222-8333-444455556666\",\"test\":false,\"type\":\"form.submitted\",\"data\":{\"submissionId\":\"00000000-0000-4000-8000-000000000101\",\"form\":{\"id\":\"00000000-0000-4000-8000-000000000102\",\"websiteFormId\":\"00000000-0000-4000-8000-000000000103\",\"name\":\"Newsletter sign-up (sample)\"},\"profile\":{\"id\":\"00000000-0000-4000-8000-000000000001\",\"email\":\"jane.doe@example.com\"},\"fields\":{\"firstName\":\"Jane\",\"interests\":[\"Running\",\"Hiking\"],\"newsletterFrequency\":\"weekly\"},\"consentGiven\":true,\"subscriptionGroupsJoined\":[{\"id\":\"00000000-0000-4000-8000-000000000104\",\"name\":\"Newsletter (sample)\"}]}}",
+      "nowSeconds": 1796206504,
+      "expected": {
+        "ok": false,
+        "reason": "invalid_signature"
+      }
+    }
+  ]
+}

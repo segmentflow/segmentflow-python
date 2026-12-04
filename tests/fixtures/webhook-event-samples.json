@@ -1,0 +1,414 @@
+[
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000001",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "form.submitted",
+    "data": {
+      "submissionId": "00000000-0000-4000-8000-000000000101",
+      "form": {
+        "id": "00000000-0000-4000-8000-000000000102",
+        "websiteFormId": "00000000-0000-4000-8000-000000000103",
+        "name": "Newsletter sign-up (sample)"
+      },
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "email": "jane.doe@example.com"
+      },
+      "fields": {
+        "firstName": "Jane",
+        "interests": [
+          "Running",
+          "Hiking"
+        ],
+        "newsletterFrequency": "weekly"
+      },
+      "consentGiven": true,
+      "subscriptionGroupsJoined": [
+        {
+          "id": "00000000-0000-4000-8000-000000000104",
+          "name": "Newsletter (sample)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000002",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "email.sent",
+    "data": {
+      "emailId": "00000000-0000-4000-8000-000000000201",
+      "templateId": "00000000-0000-4000-8000-000000000202",
+      "senderProfileId": "00000000-0000-4000-8000-000000000203",
+      "from": {
+        "email": "hello@example.com",
+        "name": "Example Store"
+      },
+      "profileId": "00000000-0000-4000-8000-000000000001",
+      "to": {
+        "email": "jane.doe@example.com"
+      },
+      "messageId": "00000000-0000-4000-8000-000000000204",
+      "referenceId": "order-1001",
+      "status": "Sent"
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000003",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "email.failed",
+    "data": {
+      "emailId": "00000000-0000-4000-8000-000000000201",
+      "templateId": "00000000-0000-4000-8000-000000000202",
+      "senderProfileId": "00000000-0000-4000-8000-000000000203",
+      "from": {
+        "email": "hello@example.com",
+        "name": "Example Store"
+      },
+      "profileId": "00000000-0000-4000-8000-000000000001",
+      "to": {
+        "email": "jane.doe@example.com"
+      },
+      "messageId": null,
+      "referenceId": "order-1001",
+      "status": "Failed",
+      "failureReason": "ProviderRejected"
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000004",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "email.skipped",
+    "data": {
+      "emailId": "00000000-0000-4000-8000-000000000201",
+      "templateId": "00000000-0000-4000-8000-000000000202",
+      "senderProfileId": "00000000-0000-4000-8000-000000000203",
+      "from": {
+        "email": "hello@example.com",
+        "name": "Example Store"
+      },
+      "profileId": "00000000-0000-4000-8000-000000000001",
+      "to": {
+        "email": "jane.doe@example.com"
+      },
+      "messageId": null,
+      "referenceId": "order-1001",
+      "status": "Skipped",
+      "skippedReason": "ProfileUnsubscribed"
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000005",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "email.delivery_unknown",
+    "data": {
+      "emailId": "00000000-0000-4000-8000-000000000201",
+      "templateId": "00000000-0000-4000-8000-000000000202",
+      "senderProfileId": "00000000-0000-4000-8000-000000000203",
+      "from": {
+        "email": "hello@example.com",
+        "name": "Example Store"
+      },
+      "profileId": "00000000-0000-4000-8000-000000000001",
+      "to": {
+        "email": "jane.doe@example.com"
+      },
+      "messageId": "00000000-0000-4000-8000-000000000204",
+      "referenceId": "order-1001",
+      "status": "DeliveryUnknown"
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000006",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "profile.suppressed",
+    "data": {
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "email": "jane.doe@example.com"
+      },
+      "reason": "hard_bounced",
+      "suppressedAt": "2026-12-01T09:30:00.000Z",
+      "messageId": "00000000-0000-4000-8000-000000000301"
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000007",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "profile.suppression_released",
+    "data": {
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "email": "jane.doe@example.com"
+      },
+      "reason": "hard_bounced",
+      "releasedAt": "2026-12-01T09:30:00.000Z",
+      "releasedBy": "member"
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000008",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "email.bounced",
+    "data": {
+      "messageId": "00000000-0000-4000-8000-000000000301",
+      "source": {
+        "type": "broadcast",
+        "id": "00000000-0000-4000-8000-000000000302"
+      },
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "email": "jane.doe@example.com"
+      },
+      "bounceType": "permanent",
+      "bounceSubType": "General",
+      "diagnosticCode": "smtp; 550 5.1.1 user unknown"
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000009",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "email.complained",
+    "data": {
+      "messageId": "00000000-0000-4000-8000-000000000301",
+      "source": {
+        "type": "broadcast",
+        "id": "00000000-0000-4000-8000-000000000302"
+      },
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "email": "jane.doe@example.com"
+      },
+      "complaintFeedbackType": "abuse"
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000010",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "broadcast.sent",
+    "data": {
+      "broadcast": {
+        "id": "00000000-0000-4000-8000-000000000302",
+        "name": "Winter sale (sample)"
+      },
+      "status": "Sent",
+      "sentCount": 1240,
+      "failedCount": 0,
+      "skippedCount": 12
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000011",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "broadcast.failed",
+    "data": {
+      "broadcast": {
+        "id": "00000000-0000-4000-8000-000000000302",
+        "name": "Winter sale (sample)"
+      },
+      "status": "Failed",
+      "sentCount": 0,
+      "failedCount": 1252,
+      "skippedCount": 0
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000012",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "profile.subscribed",
+    "data": {
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "email": "jane.doe@example.com"
+      },
+      "scope": "subscription_group",
+      "subscriptionGroup": {
+        "id": "00000000-0000-4000-8000-000000000104",
+        "name": "Newsletter (sample)"
+      },
+      "source": "form"
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000013",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "profile.unsubscribed",
+    "data": {
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "email": "jane.doe@example.com"
+      },
+      "scope": "subscription_group",
+      "subscriptionGroup": {
+        "id": "00000000-0000-4000-8000-000000000104",
+        "name": "Newsletter (sample)"
+      },
+      "source": "unsubscribe_link"
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000014",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "email.delivery_delayed",
+    "data": {
+      "messageId": "00000000-0000-4000-8000-000000000301",
+      "source": {
+        "type": "broadcast",
+        "id": "00000000-0000-4000-8000-000000000302"
+      },
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "email": "jane.doe@example.com"
+      },
+      "delayType": "mailbox_full",
+      "expiresAt": "2026-12-02T09:30:00.000Z",
+      "smtpStatus": "452 4.2.2",
+      "diagnosticCode": "smtp; 452 4.2.2 mailbox full"
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000015",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "journey.enrollment.completed",
+    "data": {
+      "enrollmentId": "00000000-0000-4000-8000-000000000401",
+      "journey": {
+        "id": "00000000-0000-4000-8000-000000000402",
+        "name": "Welcome series (sample)"
+      },
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "email": "jane.doe@example.com"
+      },
+      "triggerSource": "event",
+      "startedAt": "2026-12-01T09:30:00.000Z"
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000016",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "journey.enrollment.exited",
+    "data": {
+      "enrollmentId": "00000000-0000-4000-8000-000000000401",
+      "journey": {
+        "id": "00000000-0000-4000-8000-000000000402",
+        "name": "Welcome series (sample)"
+      },
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "email": "jane.doe@example.com"
+      },
+      "triggerSource": "event",
+      "startedAt": "2026-12-01T09:30:00.000Z",
+      "reason": "exit_condition"
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000017",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "journey.enrollment.failed",
+    "data": {
+      "enrollmentId": "00000000-0000-4000-8000-000000000401",
+      "journey": {
+        "id": "00000000-0000-4000-8000-000000000402",
+        "name": "Welcome series (sample)"
+      },
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "email": "jane.doe@example.com"
+      },
+      "triggerSource": "event",
+      "startedAt": "2026-12-01T09:30:00.000Z",
+      "reason": "invalid_definition"
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000018",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "email.suppressed",
+    "data": {
+      "messageId": "00000000-0000-4000-8000-000000000301",
+      "source": {
+        "type": "broadcast",
+        "id": "00000000-0000-4000-8000-000000000302"
+      },
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "email": "jane.doe@example.com"
+      },
+      "reason": "hard_bounced"
+    }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000019",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "email.delivered",
+    "data": {
+      "messageId": "00000000-0000-4000-8000-000000000301",
+      "source": {
+        "type": "broadcast",
+        "id": "00000000-0000-4000-8000-000000000302"
+      },
+      "profile": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "email": "jane.doe@example.com"
+      }
+    }
+  }
+]

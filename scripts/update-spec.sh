@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Copies Segmentflow's customer API spec from a segmentflow-ai checkout into
-# fern/openapi.json, then regenerates src/segmentflow/_generated.
+# fern/openapi.json, then regenerates src/segmentflow/_generated. Also copies
+# the webhook fixtures the tests use: the API's signing test vectors and one
+# sample of every Webhook Event type.
 #   ./scripts/update-spec.sh ~/git-projects/segmentflow-ai
 set -euo pipefail
 
@@ -18,5 +20,8 @@ if [ ! -f "$spec" ]; then
 fi
 
 cp "$spec" "$repo_root/fern/openapi.json"
+fixtures="$repo_root/tests/fixtures"
+cp "$1/packages/node/shared/fixtures/webhook-signature-vectors.json" "$fixtures/"
+cp "$1/packages/node/api-schemas/fixtures/webhook-event-samples.json" "$fixtures/"
 bash "$repo_root/scripts/generate.sh"
 echo "Spec updated and client regenerated. Review the diff, then run: uv run pytest"

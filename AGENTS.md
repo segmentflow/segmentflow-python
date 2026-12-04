@@ -21,9 +21,10 @@ checkout), whose `segmentflow-sdks` skill covers the full workflow.
   `fern/openapi-overlay.yml` are identical in both repositories; change them
   together, with the same operation names.
 - **The hand-written wrapper is `src/segmentflow/_client.py`, `_emails.py`,
-  `_forms.py` and `__init__.py`.** Keep: API key from `SEGMENTFLOW_API_KEY`, an
-  idempotency key on every send and Form sign-up, `emails.send_html`, sync and
-  async clients.
+  `_forms.py`, `_webhooks.py`, `_errors.py` and `__init__.py`.** Keep: API key
+  from `SEGMENTFLOW_API_KEY`, an idempotency key on every send and Form
+  sign-up, `emails.send_html`, sync and async clients, and `webhooks.verify`
+  on the standard library only (no new dependency).
 - **Before committing:** `uv run pytest && uv run mypy && uv build`. The
   package needs Python 3.10+ (on 3.9, Fern's serializer can't read pydantic's
   type hints). Responses are validated with pydantic, so test fixtures need

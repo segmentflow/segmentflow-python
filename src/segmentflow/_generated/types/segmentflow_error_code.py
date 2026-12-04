@@ -75,6 +75,9 @@ SegmentflowErrorCode = typing.Union[
         "WARMING_NOT_REQUIRED",
         "WEBHOOK_ENDPOINT_URL_INVALID",
         "WEBHOOK_ENDPOINT_LIMIT_REACHED",
+        "WEBHOOK_ENDPOINT_NOT_ENABLED",
+        "WEBHOOK_TEST_EVENT_NOT_RESENDABLE",
+        "WEBHOOK_RESEND_SINCE_TOO_OLD",
     ],
     typing.Any,
 ]

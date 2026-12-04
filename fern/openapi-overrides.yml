@@ -4,6 +4,11 @@
 # client.profiles.upsert / batchUpsert. Every other operation is left out
 # with x-fern-ignore.
 # To add an operation, give it a group and method name here.
+#
+# The Webhook Event types come from the spec's WebhookEvent component. No
+# operation references it, so the webhook below (x-fern-webhook, a path the API
+# doesn't serve) makes Fern generate it, and the discriminator turns it into a
+# union keyed on `type`. The SDK's webhooks.verify returns it.
 paths:
   "/api/v1/profiles/upsert":
     post:
@@ -233,3 +238,35 @@ paths:
   "/api/v1/webhook-endpoints/{endpointId}/test":
     post:
       x-fern-ignore: true
+  "/api/v1/webhook-endpoints/{endpointId}/deliveries":
+    get:
+      x-fern-ignore: true
+  "/api/v1/webhook-endpoints/{endpointId}/deliveries/{deliveryId}":
+    get:
+      x-fern-ignore: true
+  "/api/v1/webhook-endpoints/{endpointId}/deliveries/{deliveryId}/resend":
+    post:
+      x-fern-ignore: true
+  "/api/v1/webhook-endpoints/{endpointId}/deliveries/resend-failed":
+    post:
+      x-fern-ignore: true
+  "/webhooks/segmentflow-event":
+    post:
+      x-fern-webhook: true
+      x-fern-sdk-group-name: webhooks
+      operationId: webhookEvent
+      summary: A Webhook Event Segmentflow POSTs to a Webhook Endpoint
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WebhookEvent"
+      responses:
+        "200":
+          description: Any 2xx response acknowledges the event.
+components:
+  schemas:
+    WebhookEvent:
+      discriminator:
+        propertyName: type

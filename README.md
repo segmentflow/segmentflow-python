@@ -1,7 +1,7 @@
 # segmentflow
 
 Send email, Form sign-ups and your app's users from your server with
-[Segmentflow](https://segmentflow.ai).
+[Segmentflow](https://segmentflow.ai), and verify the webhooks it sends you.
 
 ```bash
 pip install segmentflow
@@ -180,6 +180,62 @@ segmentflow.emails.batch_send(
     ],
 )
 ```
+
+## Receive webhooks
+
+Segmentflow POSTs an event to your Webhook Endpoint when something happens,
+such as `form.submitted`, `email.bounced` or `profile.unsubscribed`. Add an
+endpoint in the dashboard (Settings → Webhooks) and store its signing secret
+(`whsec_...`) as `SEGMENTFLOW_WEBHOOK_SECRET`.
+
+`segmentflow.webhooks.verify` checks the request's signature and timestamp and
+returns the typed event. Pass the raw body exactly as received, before any
+JSON parsing. It is synchronous, uses the standard library only and needs no
+API key.
+
+```python
+import segmentflow
+from flask import Flask, request
+from segmentflow import WebhookEvent_EmailBounced, WebhookEvent_FormSubmitted
+
+app = Flask(__name__)
+
+
+@app.post("/webhooks/segmentflow")
+def segmentflow_webhook():
+    try:
+        event = segmentflow.webhooks.verify(request.get_data(), request.headers)
+    except segmentflow.WebhookVerificationError as error:
+        app.logger.warning("Rejected webhook: %s", error.reason)
+        return "", 400
+
+    if isinstance(event, WebhookEvent_FormSubmitted):
+        add_lead(event.data.profile.email, event.data.fields)
+    elif isinstance(event, WebhookEvent_EmailBounced):
+        flag_address(event.data.profile.email, event.data.bounce_type)
+    return "", 204
+```
+
+The raw body is `request.body` in Django and `await request.body()` in
+FastAPI; pass `request.headers` in each. A client you already have works too:
+`client.webhooks.verify(payload, headers)`.
+
+- **Errors:** `WebhookVerificationError.reason` is `missing_header`,
+  `invalid_signature`, `timestamp_too_old`, `timestamp_in_future` or
+  `invalid_payload`. Answer `400` and log it.
+- **Timestamps:** a request signed more than 5 minutes before or after your
+  server's clock is refused, so a captured request can't be replayed later.
+- **Rotating the secret:** for 24 hours each request is signed with the new and
+  the old secret. Pass both, `secret=[new_secret, old_secret]`, or just the new
+  one.
+- **Duplicates and order:** a retried event keeps its `id`; use it to skip
+  events you've handled. Events can arrive out of order; compare
+  `occurred_at`.
+- **Types:** each event is a pydantic model, such as
+  `WebhookEvent_FormSubmitted`; `WebhookEvent` is their union, and `event.type`
+  holds the type name. An event type newer than your SDK version still
+  verifies, as an `UnknownWebhookEvent` with `type` and a `data` dict: ignore
+  types you don't handle.
 
 ## Errors
 
