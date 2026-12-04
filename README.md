@@ -1,6 +1,6 @@
 # segmentflow
 
-Send email and Form sign-ups from your server with
+Send email, Form sign-ups and your app's users from your server with
 [Segmentflow](https://segmentflow.ai).
 
 ```bash
@@ -19,7 +19,8 @@ email as your Organization, so it must never reach a browser or a mobile app.
    **Unified API** and store it as `SEGMENTFLOW_API_KEY`. Only Organization
    owners and admins can create keys. Give it the scopes for what you call:
    `emails:write` and `emails:read` for `emails.*`, `templates:read` for
-   `templates.*`, `forms:write` for `forms.submit`.
+   `templates.*`, `forms:write` for `forms.submit`, `profiles:write` for
+   `profiles.upsert` and `profiles.batch_upsert`.
 
 ```python
 from segmentflow import SegmentflowClient
@@ -128,6 +129,38 @@ result = segmentflow.forms.submit(
 
 Like `emails.send`, every call carries an idempotency key, so a retry never
 signs the visitor up twice.
+
+## Add your app's users
+
+When someone signs up to your app, push them into Segmentflow with
+`profiles.upsert`, so your newsletters and Broadcasts reach them. Pushing the
+same person again updates their Profile; it never makes a duplicate.
+
+```python
+result = segmentflow.profiles.upsert(
+    email="ada@example.com",
+    first_name="Ada",
+    last_name="Lovelace",
+    external_customer_id="user_42",  # optional: your app's user ID
+    segment="trial-users",  # optional: a list, created the first time
+)
+# result.profile_id, result.created, result.subscription_status
+```
+
+They are subscribed to your Newsletter subscription group unless you pass
+`subscribed=False`; someone who unsubscribed stays unsubscribed. Adding them
+to `segment` starts its Journeys. To add the users you already have, send up
+to 100 at a time with `start_journeys=False`:
+
+```python
+result = segmentflow.profiles.batch_upsert(
+    profiles=[
+        {"email": user.email, "first_name": user.first_name, "start_journeys": False}
+        for user in users[:100]
+    ]
+)
+# result.results: one per person, "upserted" or "rejected" with a code
+```
 
 ## Many emails at once
 

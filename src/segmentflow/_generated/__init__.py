@@ -38,7 +38,7 @@ if typing.TYPE_CHECKING:
         TooManyRequestsError,
         UnauthorizedError,
     )
-    from . import emails, forms, templates
+    from . import emails, forms, profiles, templates
     from ._default_clients import DefaultAioHttpClient, DefaultAsyncHttpxClient
     from .client import AsyncSegmentflowClient, SegmentflowClient
     from .emails import (
@@ -117,6 +117,22 @@ if typing.TYPE_CHECKING:
     )
     from .environment import SegmentflowClientEnvironment
     from .forms import SubmitFormsResponse, SubmitFormsResponseStatus
+    from .profiles import (
+        BatchUpsertProfilesRequestProfilesItem,
+        BatchUpsertProfilesResponse,
+        BatchUpsertProfilesResponseResultsItem,
+        BatchUpsertProfilesResponseResultsItemRejected,
+        BatchUpsertProfilesResponseResultsItemRejectedCode,
+        BatchUpsertProfilesResponseResultsItemUpserted,
+        BatchUpsertProfilesResponseResultsItemUpsertedSegment,
+        BatchUpsertProfilesResponseResultsItemUpsertedSubscriptionStatus,
+        BatchUpsertProfilesResponseResultsItem_Rejected,
+        BatchUpsertProfilesResponseResultsItem_Upserted,
+        BatchUpsertProfilesResponseSummary,
+        UpsertProfilesResponse,
+        UpsertProfilesResponseSegment,
+        UpsertProfilesResponseSubscriptionStatus,
+    )
     from .templates import (
         GetByKeyTemplatesResponse,
         GetByKeyTemplatesResponseDefinition,
@@ -302,6 +318,17 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BatchSendEmailsResponseItemsItemRejectedError": ".emails",
     "BatchSendEmailsResponseItemsItem_Accepted": ".emails",
     "BatchSendEmailsResponseItemsItem_Rejected": ".emails",
+    "BatchUpsertProfilesRequestProfilesItem": ".profiles",
+    "BatchUpsertProfilesResponse": ".profiles",
+    "BatchUpsertProfilesResponseResultsItem": ".profiles",
+    "BatchUpsertProfilesResponseResultsItemRejected": ".profiles",
+    "BatchUpsertProfilesResponseResultsItemRejectedCode": ".profiles",
+    "BatchUpsertProfilesResponseResultsItemUpserted": ".profiles",
+    "BatchUpsertProfilesResponseResultsItemUpsertedSegment": ".profiles",
+    "BatchUpsertProfilesResponseResultsItemUpsertedSubscriptionStatus": ".profiles",
+    "BatchUpsertProfilesResponseResultsItem_Rejected": ".profiles",
+    "BatchUpsertProfilesResponseResultsItem_Upserted": ".profiles",
+    "BatchUpsertProfilesResponseSummary": ".profiles",
     "ConflictError": ".errors",
     "DefaultAioHttpClient": "._default_clients",
     "DefaultAsyncHttpxClient": "._default_clients",
@@ -513,10 +540,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TooManyRequestsErrorBody_RateLimited": ".types",
     "TooManyRequestsErrorBody_WarmingCapacityExhausted": ".types",
     "UnauthorizedError": ".errors",
+    "UpsertProfilesResponse": ".profiles",
+    "UpsertProfilesResponseSegment": ".profiles",
+    "UpsertProfilesResponseSubscriptionStatus": ".profiles",
     "WarmingCapacityExhaustedErrorResponse": ".types",
     "WarmingCapacityExhaustedErrorResponseDetails": ".types",
     "emails": ".emails",
     "forms": ".forms",
+    "profiles": ".profiles",
     "templates": ".templates",
 }
 
@@ -581,6 +612,17 @@ __all__ = [
     "BatchSendEmailsResponseItemsItemRejectedError",
     "BatchSendEmailsResponseItemsItem_Accepted",
     "BatchSendEmailsResponseItemsItem_Rejected",
+    "BatchUpsertProfilesRequestProfilesItem",
+    "BatchUpsertProfilesResponse",
+    "BatchUpsertProfilesResponseResultsItem",
+    "BatchUpsertProfilesResponseResultsItemRejected",
+    "BatchUpsertProfilesResponseResultsItemRejectedCode",
+    "BatchUpsertProfilesResponseResultsItemUpserted",
+    "BatchUpsertProfilesResponseResultsItemUpsertedSegment",
+    "BatchUpsertProfilesResponseResultsItemUpsertedSubscriptionStatus",
+    "BatchUpsertProfilesResponseResultsItem_Rejected",
+    "BatchUpsertProfilesResponseResultsItem_Upserted",
+    "BatchUpsertProfilesResponseSummary",
     "ConflictError",
     "DefaultAioHttpClient",
     "DefaultAsyncHttpxClient",
@@ -792,9 +834,13 @@ __all__ = [
     "TooManyRequestsErrorBody_RateLimited",
     "TooManyRequestsErrorBody_WarmingCapacityExhausted",
     "UnauthorizedError",
+    "UpsertProfilesResponse",
+    "UpsertProfilesResponseSegment",
+    "UpsertProfilesResponseSubscriptionStatus",
     "WarmingCapacityExhaustedErrorResponse",
     "WarmingCapacityExhaustedErrorResponseDetails",
     "emails",
     "forms",
+    "profiles",
     "templates",
 ]

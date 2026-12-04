@@ -10,6 +10,7 @@ import pytest
 
 from segmentflow import (
     AsyncSegmentflowClient,
+    BadRequestError,
     ConflictError,
     NotFoundError,
     SegmentflowClient,
@@ -314,3 +315,94 @@ def test_the_async_client_sends_with_an_idempotency_key() -> None:
     request = recorder.requests[0]
     assert UUID.match(request.headers["idempotency-key"])
     assert recorder.body(0)["content"] == {"type": "rendered", "renderer": "jsx-email", "html": "<p>Hi</p>"}
+
+
+PROFILE_ID = "018f7a35-3333-7333-8333-333333333333"
+UPSERTED: typing.Dict[str, typing.Any] = {
+    "profileId": PROFILE_ID,
+    "created": True,
+    "subscriptionStatus": "subscribed",
+    "segment": {"id": "seg-1", "key": "trial-users", "created": True, "added": True},
+}
+
+
+def test_profiles_upsert_pushes_one_of_your_apps_users() -> None:
+    recorder = Recorder(httpx.Response(200, json=UPSERTED))
+
+    result = client(recorder).profiles.upsert(
+        email="ada@example.com",
+        first_name="Ada",
+        last_name="Lovelace",
+        external_customer_id="user_42",
+        segment="trial-users",
+    )
+
+    assert result.profile_id == PROFILE_ID
+    assert result.created is True
+    assert result.subscription_status == "subscribed"
+    assert result.segment is not None and result.segment.key == "trial-users"
+    request = recorder.requests[0]
+    assert request.method == "POST"
+    assert str(request.url) == "https://api.segmentflow.ai/api/v1/profiles/upsert"
+    assert request.headers["x-api-key"] == "sf_test_key"
+    assert recorder.body(0) == {
+        "email": "ada@example.com",
+        "firstName": "Ada",
+        "lastName": "Lovelace",
+        "externalCustomerId": "user_42",
+        "segment": "trial-users",
+    }
+
+
+def test_profiles_upsert_sends_subscribed_and_start_journeys_when_set() -> None:
+    recorder = Recorder(httpx.Response(200, json={**UPSERTED, "subscriptionStatus": "not_subscribed", "segment": None}))
+
+    client(recorder).profiles.upsert(email="ada@example.com", subscribed=False, start_journeys=False)
+
+    assert recorder.body(0) == {"email": "ada@example.com", "subscribed": False, "startJourneys": False}
+
+
+def test_profiles_batch_upsert_takes_plain_dicts() -> None:
+    recorder = Recorder(
+        httpx.Response(
+            200,
+            json={
+                "results": [
+                    {"index": 0, "status": "upserted", **UPSERTED},
+                    {
+                        "index": 1,
+                        "status": "rejected",
+                        "code": "profile_erased",
+                        "message": "This email address was erased from Segmentflow.",
+                    },
+                ],
+                "summary": {"upserted": 1, "rejected": 1},
+            },
+        )
+    )
+
+    result = client(recorder).profiles.batch_upsert(
+        profiles=[
+            {"email": "ada@example.com", "first_name": "Ada", "start_journeys": False},
+            {"email": "erased@example.com", "start_journeys": False},
+        ]
+    )
+
+    assert result.summary.upserted == 1
+    assert result.results[1].status == "rejected"
+    assert str(recorder.requests[0].url) == "https://api.segmentflow.ai/api/v1/profiles/upsert/batch"
+    assert recorder.body(0) == {
+        "profiles": [
+            {"email": "ada@example.com", "firstName": "Ada", "startJourneys": False},
+            {"email": "erased@example.com", "startJourneys": False},
+        ]
+    }
+
+
+def test_profiles_upsert_raises_a_typed_error_for_a_rule_based_segment() -> None:
+    recorder = Recorder(
+        httpx.Response(400, json={"errorCode": "BAD_REQUEST", "message": 'Segment "big-spenders" is a rule-based Segment.'})
+    )
+
+    with pytest.raises(BadRequestError):
+        client(recorder, max_retries=0).profiles.upsert(email="ada@example.com", segment="big-spenders")

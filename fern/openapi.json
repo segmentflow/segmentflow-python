@@ -60,6 +60,7 @@
               "type": "string",
               "enum": [
                 "form_submission",
+                "api",
                 "csv_import",
                 "excel_import",
                 "tsv_import",
@@ -288,6 +289,7 @@
                     "unknown",
                     "manual_edit",
                     "form_submission",
+                    "api",
                     "api_sync",
                     "shopify",
                     "woocommerce",
@@ -2047,7 +2049,7 @@
         "additionalProperties": false,
         "description": "429 error envelope (ADR-0008) sent when an unproven Organization has used today's warming capacity."
       },
-      "WebhookEndpoint": {
+      "WebhookEndpointListItem": {
         "type": "object",
         "properties": {
           "id": {
@@ -2095,6 +2097,27 @@
             "type": "string",
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "last24Hours": {
+            "type": "object",
+            "properties": {
+              "succeeded": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "failed": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "succeeded",
+              "failed"
+            ],
+            "additionalProperties": false,
+            "description": "Deliveries to this endpoint that ended in the last 24 hours: accepted by the receiver (`succeeded`) or given up on (`failed`). Deliveries still being tried aren't counted."
           }
         },
         "required": [
@@ -2105,10 +2128,11 @@
           "version",
           "status",
           "createdAt",
-          "updatedAt"
+          "updatedAt",
+          "last24Hours"
         ],
         "additionalProperties": false,
-        "description": "A URL the Organization registered to receive Webhook Events. The signing secret is never returned here."
+        "description": "A Webhook Endpoint in the list, with how many deliveries to it ended in the last 24 hours."
       },
       "WebhookEventTypeInput": {
         "type": "string",
@@ -2117,7 +2141,19 @@
           "email.sent",
           "email.failed",
           "email.skipped",
-          "email.delivery_unknown"
+          "email.delivery_unknown",
+          "profile.suppressed",
+          "profile.suppression_released",
+          "email.bounced",
+          "email.complained",
+          "broadcast.sent",
+          "broadcast.failed",
+          "profile.subscribed",
+          "profile.unsubscribed",
+          "email.delivery_delayed",
+          "journey.enrollment.completed",
+          "journey.enrollment.exited",
+          "journey.enrollment.failed"
         ]
       },
       "WebhookEndpointCreated": {
@@ -2187,6 +2223,69 @@
         ],
         "additionalProperties": false,
         "description": "A Webhook Endpoint just created, with its Webhook Signing Secret. The secret is returned only once."
+      },
+      "WebhookEndpoint": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "url": {
+            "type": "string",
+            "description": "Where Segmentflow POSTs events."
+          },
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "eventTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebhookEventType"
+            },
+            "description": "The Webhook Event types this endpoint receives."
+          },
+          "version": {
+            "type": "number",
+            "enum": [
+              1
+            ],
+            "description": "The payload version this endpoint receives."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "enabled",
+              "disabled",
+              "disabled_automatically"
+            ],
+            "description": "enabled: receives events; disabled: turned off by a Member; disabled_automatically: turned off by Segmentflow after failing for 5 days."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "description",
+          "eventTypes",
+          "version",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false,
+        "description": "A URL the Organization registered to receive Webhook Events. The signing secret is never returned here."
       },
       "WebhookEndpointSecretRotated": {
         "type": "object",
@@ -2263,6 +2362,79 @@
         "additionalProperties": false,
         "description": "A Webhook Endpoint whose signing secret was just rotated, with the new secret. The previous secret keeps signing until `previousSecretExpiresAt` (#3638)."
       },
+      "WebhookTestEventResult": {
+        "type": "object",
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The test event's id, sent as the `webhook-id` header and `id` in the body."
+          },
+          "deliveryId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The test delivery's id in the endpoint's delivery log."
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/WebhookEventType"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "succeeded",
+              "failed"
+            ],
+            "description": "succeeded: the endpoint answered 2xx. A test event is attempted once and never retried."
+          },
+          "attemptedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "How long the attempt took, in milliseconds."
+          },
+          "responseStatus": {
+            "nullable": true,
+            "description": "The HTTP status the endpoint answered with; null when it didn't answer.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "responseExcerpt": {
+            "nullable": true,
+            "description": "Up to 4 KB of the endpoint's response body.",
+            "type": "string"
+          },
+          "errorKind": {
+            "nullable": true,
+            "description": "Why the attempt failed; null when it succeeded.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WebhookAttemptErrorKind"
+              }
+            ]
+          }
+        },
+        "required": [
+          "eventId",
+          "deliveryId",
+          "eventType",
+          "status",
+          "attemptedAt",
+          "durationMs",
+          "responseStatus",
+          "responseExcerpt",
+          "errorKind"
+        ],
+        "additionalProperties": false,
+        "description": "The result of a test event's one attempt: what the endpoint answered, or why it couldn't be reached."
+      },
       "WebhookEvent": {
         "oneOf": [
           {
@@ -2279,6 +2451,42 @@
           },
           {
             "$ref": "#/components/schemas/EmailDeliveryUnknownWebhookEvent"
+          },
+          {
+            "$ref": "#/components/schemas/ProfileSuppressedWebhookEvent"
+          },
+          {
+            "$ref": "#/components/schemas/ProfileSuppressionReleasedWebhookEvent"
+          },
+          {
+            "$ref": "#/components/schemas/EmailBouncedWebhookEvent"
+          },
+          {
+            "$ref": "#/components/schemas/EmailComplainedWebhookEvent"
+          },
+          {
+            "$ref": "#/components/schemas/BroadcastSentWebhookEvent"
+          },
+          {
+            "$ref": "#/components/schemas/BroadcastFailedWebhookEvent"
+          },
+          {
+            "$ref": "#/components/schemas/ProfileSubscribedWebhookEvent"
+          },
+          {
+            "$ref": "#/components/schemas/ProfileUnsubscribedWebhookEvent"
+          },
+          {
+            "$ref": "#/components/schemas/EmailDeliveryDelayedWebhookEvent"
+          },
+          {
+            "$ref": "#/components/schemas/JourneyEnrollmentCompletedWebhookEvent"
+          },
+          {
+            "$ref": "#/components/schemas/JourneyEnrollmentExitedWebhookEvent"
+          },
+          {
+            "$ref": "#/components/schemas/JourneyEnrollmentFailedWebhookEvent"
           }
         ],
         "description": "Every Webhook Event Segmentflow POSTs to a Webhook Endpoint, discriminated on `type`."
@@ -3100,6 +3308,1044 @@
         ],
         "additionalProperties": false
       },
+      "BroadcastSentWebhookEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Webhook Event's id. It is the same on every retry and resend, and is sent as the `webhook-id` header: use it to drop duplicates."
+          },
+          "version": {
+            "type": "number",
+            "enum": [
+              1
+            ],
+            "description": "The payload version. Within a version Segmentflow only adds fields."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the fact happened (RFC 3339, UTC). Events can arrive out of order: compare this to order them."
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Organization the event is about."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "True only for a test event sent from the endpoint's page."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "broadcast.sent"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "broadcast": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                    "description": "The Broadcast's id: the id `GET /api/v1/broadcasts/{id}` takes."
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "Sent"
+                ]
+              },
+              "sentCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Recipients the email was sent to."
+              },
+              "failedCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Recipients whose email failed to send."
+              },
+              "skippedCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Recipients skipped without sending: no email address, unsubscribed, or suppressed after a bounce or complaint."
+              }
+            },
+            "required": [
+              "broadcast",
+              "status",
+              "sentCount",
+              "failedCount",
+              "skippedCount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "occurredAt",
+          "organizationId",
+          "test",
+          "type",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "`broadcast.sent`: a Broadcast's send finished Sent. Sent once per send."
+      },
+      "BroadcastFailedWebhookEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Webhook Event's id. It is the same on every retry and resend, and is sent as the `webhook-id` header: use it to drop duplicates."
+          },
+          "version": {
+            "type": "number",
+            "enum": [
+              1
+            ],
+            "description": "The payload version. Within a version Segmentflow only adds fields."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the fact happened (RFC 3339, UTC). Events can arrive out of order: compare this to order them."
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Organization the event is about."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "True only for a test event sent from the endpoint's page."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "broadcast.failed"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "broadcast": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                    "description": "The Broadcast's id: the id `GET /api/v1/broadcasts/{id}` takes."
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "Failed"
+                ]
+              },
+              "sentCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Recipients the email was sent to."
+              },
+              "failedCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Recipients whose email failed to send."
+              },
+              "skippedCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Recipients skipped without sending: no email address, unsubscribed, or suppressed after a bounce or complaint."
+              }
+            },
+            "required": [
+              "broadcast",
+              "status",
+              "sentCount",
+              "failedCount",
+              "skippedCount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "occurredAt",
+          "organizationId",
+          "test",
+          "type",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "`broadcast.failed`: a Broadcast's send finished Failed: every email it attempted failed. Sent once per send."
+      },
+      "BroadcastFinishedWebhookData": {
+        "type": "object",
+        "properties": {
+          "broadcast": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                "description": "The Broadcast's id: the id `GET /api/v1/broadcasts/{id}` takes."
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Sent",
+              "Failed"
+            ],
+            "description": "How the send ended: `Sent` when it delivered email or attempted nobody, `Failed` when every email it attempted failed."
+          },
+          "sentCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Recipients the email was sent to."
+          },
+          "failedCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Recipients whose email failed to send."
+          },
+          "skippedCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Recipients skipped without sending: no email address, unsubscribed, or suppressed after a bounce or complaint."
+          }
+        },
+        "required": [
+          "broadcast",
+          "status",
+          "sentCount",
+          "failedCount",
+          "skippedCount"
+        ],
+        "additionalProperties": false
+      },
+      "ProfileSubscribedWebhookEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Webhook Event's id. It is the same on every retry and resend, and is sent as the `webhook-id` header: use it to drop duplicates."
+          },
+          "version": {
+            "type": "number",
+            "enum": [
+              1
+            ],
+            "description": "The payload version. Within a version Segmentflow only adds fields."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the fact happened (RFC 3339, UTC). Events can arrive out of order: compare this to order them."
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Organization the event is about."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "True only for a test event sent from the endpoint's page."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "profile.subscribed"
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/ProfileSubscribedWebhookData"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "occurredAt",
+          "organizationId",
+          "test",
+          "type",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "`profile.subscribed`: a Profile joined a Subscription Group."
+      },
+      "ProfileSubscribedWebhookData": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "email": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "email"
+            ],
+            "additionalProperties": false
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "subscription_group"
+            ],
+            "description": "A Profile always joins one Subscription Group at a time."
+          },
+          "subscriptionGroup": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                "description": "The Subscription Group's id."
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "source": {
+            "$ref": "#/components/schemas/ProfileSubscriptionChangeSource"
+          }
+        },
+        "required": [
+          "profile",
+          "scope",
+          "subscriptionGroup",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "ProfileUnsubscribedWebhookEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Webhook Event's id. It is the same on every retry and resend, and is sent as the `webhook-id` header: use it to drop duplicates."
+          },
+          "version": {
+            "type": "number",
+            "enum": [
+              1
+            ],
+            "description": "The payload version. Within a version Segmentflow only adds fields."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the fact happened (RFC 3339, UTC). Events can arrive out of order: compare this to order them."
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Organization the event is about."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "True only for a test event sent from the endpoint's page."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "profile.unsubscribed"
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/ProfileUnsubscribedWebhookData"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "occurredAt",
+          "organizationId",
+          "test",
+          "type",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "`profile.unsubscribed`: a Profile left a Subscription Group or unsubscribed from all email."
+      },
+      "ProfileUnsubscribedWebhookData": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "email": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "email"
+            ],
+            "additionalProperties": false
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "subscription_group",
+              "all"
+            ],
+            "description": "`subscription_group` when the Profile left one Subscription Group; `all` when it unsubscribed from all email, which also covers Subscription Groups created later."
+          },
+          "subscriptionGroup": {
+            "nullable": true,
+            "description": "The Subscription Group it left; null when `scope` is `all`.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                "description": "The Subscription Group's id."
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "source": {
+            "$ref": "#/components/schemas/ProfileSubscriptionChangeSource"
+          }
+        },
+        "required": [
+          "profile",
+          "scope",
+          "subscriptionGroup",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "ProfileSubscriptionChangeSource": {
+        "type": "string",
+        "enum": [
+          "unsubscribe_link",
+          "list_unsubscribe",
+          "preferences_page",
+          "form",
+          "api",
+          "dashboard",
+          "store_sync",
+          "spam_complaint",
+          "hard_bounce"
+        ]
+      },
+      "EmailDeliveryDelayedWebhookEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Webhook Event's id. It is the same on every retry and resend, and is sent as the `webhook-id` header: use it to drop duplicates."
+          },
+          "version": {
+            "type": "number",
+            "enum": [
+              1
+            ],
+            "description": "The payload version. Within a version Segmentflow only adds fields."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the fact happened (RFC 3339, UTC). Events can arrive out of order: compare this to order them."
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Organization the event is about."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "True only for a test event sent from the endpoint's page."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "email.delivery_delayed"
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/EmailDeliveryDelayedWebhookData"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "occurredAt",
+          "organizationId",
+          "test",
+          "type",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "`email.delivery_delayed`: the recipient's mail server deferred an email the mail provider is still retrying. The final outcome arrives later as `email.delivered` or `email.bounced`."
+      },
+      "EmailDeliveryDelayedWebhookData": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Message: one email to one Profile. A Broadcast sends one Message per recipient."
+          },
+          "emailId": {
+            "description": "The id `emails.send` returned, the one `emails.get` takes. Only for emails sent through the API.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "source": {
+            "$ref": "#/components/schemas/WebhookEmailSource"
+          },
+          "profile": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "email": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "email"
+            ],
+            "additionalProperties": false
+          },
+          "delayType": {
+            "type": "string",
+            "description": "Why the recipient's mail server deferred the email, in snake_case: for example `mailbox_full`, `spam_detected`, `recipient_server_error`, `sending_deferral` or `undetermined`. New values can appear."
+          },
+          "expiresAt": {
+            "nullable": true,
+            "description": "When the mail provider stops retrying (RFC 3339, UTC). Null when the provider didn't say.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "smtpStatus": {
+            "nullable": true,
+            "description": "The SMTP status the recipient's mail server answered, for example `4.2.2`.",
+            "type": "string"
+          },
+          "diagnosticCode": {
+            "nullable": true,
+            "description": "The recipient's mail server's answer, as it gave it.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "messageId",
+          "source",
+          "profile",
+          "delayType",
+          "expiresAt",
+          "smtpStatus",
+          "diagnosticCode"
+        ],
+        "additionalProperties": false
+      },
+      "JourneyEnrollmentCompletedWebhookEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Webhook Event's id. It is the same on every retry and resend, and is sent as the `webhook-id` header: use it to drop duplicates."
+          },
+          "version": {
+            "type": "number",
+            "enum": [
+              1
+            ],
+            "description": "The payload version. Within a version Segmentflow only adds fields."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the fact happened (RFC 3339, UTC). Events can arrive out of order: compare this to order them."
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Organization the event is about."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "True only for a test event sent from the endpoint's page."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "journey.enrollment.completed"
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/JourneyEnrollmentCompletedWebhookData"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "occurredAt",
+          "organizationId",
+          "test",
+          "type",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "`journey.enrollment.completed`: a Journey Enrollment reached the end of its Journey."
+      },
+      "JourneyEnrollmentCompletedWebhookData": {
+        "type": "object",
+        "properties": {
+          "enrollmentId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Journey Enrollment's id: what `GET /api/v1/journey-enrollments/{enrollmentId}` takes and the trigger endpoint returns."
+          },
+          "journey": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                "description": "The Journey's id."
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "profile": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "email": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "email"
+            ],
+            "additionalProperties": false
+          },
+          "triggerSource": {
+            "type": "string",
+            "enum": [
+              "api",
+              "event",
+              "segment",
+              "historical"
+            ],
+            "description": "What enrolled the Profile: `api` (the trigger endpoint), `event` (an event entry), `segment` (joining a Segment) or `historical` (past orders when the Journey started)."
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the Profile was enrolled (RFC 3339, UTC)."
+          }
+        },
+        "required": [
+          "enrollmentId",
+          "journey",
+          "profile",
+          "triggerSource",
+          "startedAt"
+        ],
+        "additionalProperties": false
+      },
+      "JourneyEnrollmentExitedWebhookEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Webhook Event's id. It is the same on every retry and resend, and is sent as the `webhook-id` header: use it to drop duplicates."
+          },
+          "version": {
+            "type": "number",
+            "enum": [
+              1
+            ],
+            "description": "The payload version. Within a version Segmentflow only adds fields."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the fact happened (RFC 3339, UTC). Events can arrive out of order: compare this to order them."
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Organization the event is about."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "True only for a test event sent from the endpoint's page."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "journey.enrollment.exited"
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/JourneyEnrollmentExitedWebhookData"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "occurredAt",
+          "organizationId",
+          "test",
+          "type",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "`journey.enrollment.exited`: a Journey Enrollment ended early, for the `reason` given."
+      },
+      "JourneyEnrollmentExitedWebhookData": {
+        "type": "object",
+        "properties": {
+          "enrollmentId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Journey Enrollment's id: what `GET /api/v1/journey-enrollments/{enrollmentId}` takes and the trigger endpoint returns."
+          },
+          "journey": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                "description": "The Journey's id."
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "profile": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "email": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "email"
+            ],
+            "additionalProperties": false
+          },
+          "triggerSource": {
+            "type": "string",
+            "enum": [
+              "api",
+              "event",
+              "segment",
+              "historical"
+            ],
+            "description": "What enrolled the Profile: `api` (the trigger endpoint), `event` (an event entry), `segment` (joining a Segment) or `historical` (past orders when the Journey started)."
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the Profile was enrolled (RFC 3339, UTC)."
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "exit_condition",
+              "rate_limited",
+              "re_entered",
+              "journey_stopped",
+              "order_cancelled",
+              "stopped"
+            ],
+            "description": "Why the Enrollment exited: `exit_condition` (the Journey's exit condition matched), `rate_limited` (a message step's frequency limit), `re_entered` (the Profile entered the Journey again), `journey_stopped` (the Journey was paused or stopped), `order_cancelled` (the order that started it was cancelled) or `stopped` (stopped by Segmentflow)."
+          }
+        },
+        "required": [
+          "enrollmentId",
+          "journey",
+          "profile",
+          "triggerSource",
+          "startedAt",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "JourneyEnrollmentFailedWebhookEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Webhook Event's id. It is the same on every retry and resend, and is sent as the `webhook-id` header: use it to drop duplicates."
+          },
+          "version": {
+            "type": "number",
+            "enum": [
+              1
+            ],
+            "description": "The payload version. Within a version Segmentflow only adds fields."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the fact happened (RFC 3339, UTC). Events can arrive out of order: compare this to order them."
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Organization the event is about."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "True only for a test event sent from the endpoint's page."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "journey.enrollment.failed"
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/JourneyEnrollmentFailedWebhookData"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "occurredAt",
+          "organizationId",
+          "test",
+          "type",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "`journey.enrollment.failed`: a Journey Enrollment could not finish, for the `reason` given."
+      },
+      "JourneyEnrollmentFailedWebhookData": {
+        "type": "object",
+        "properties": {
+          "enrollmentId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Journey Enrollment's id: what `GET /api/v1/journey-enrollments/{enrollmentId}` takes and the trigger endpoint returns."
+          },
+          "journey": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                "description": "The Journey's id."
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "profile": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "email": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "email"
+            ],
+            "additionalProperties": false
+          },
+          "triggerSource": {
+            "type": "string",
+            "enum": [
+              "api",
+              "event",
+              "segment",
+              "historical"
+            ],
+            "description": "What enrolled the Profile: `api` (the trigger endpoint), `event` (an event entry), `segment` (joining a Segment) or `historical` (past orders when the Journey started)."
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the Profile was enrolled (RFC 3339, UTC)."
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "invalid_definition",
+              "execution_lost"
+            ],
+            "description": "Why the Enrollment failed: `invalid_definition` (the Journey's steps could not be run) or `execution_lost` (Segmentflow lost track of the running Enrollment)."
+          }
+        },
+        "required": [
+          "enrollmentId",
+          "journey",
+          "profile",
+          "triggerSource",
+          "startedAt",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
       "WebhookEventType": {
         "type": "string",
         "enum": [
@@ -3107,7 +4353,19 @@
           "email.sent",
           "email.failed",
           "email.skipped",
-          "email.delivery_unknown"
+          "email.delivery_unknown",
+          "profile.suppressed",
+          "profile.suppression_released",
+          "email.bounced",
+          "email.complained",
+          "broadcast.sent",
+          "broadcast.failed",
+          "profile.subscribed",
+          "profile.unsubscribed",
+          "email.delivery_delayed",
+          "journey.enrollment.completed",
+          "journey.enrollment.exited",
+          "journey.enrollment.failed"
         ]
       },
       "SegmentflowErrorCode": {
@@ -4446,6 +5704,258 @@
         ],
         "description": "Discount kind: percentage, fixed (currency required), or free_shipping (amount and currency MUST be null)"
       },
+      "WebhookAttemptErrorKind": {
+        "type": "string",
+        "enum": [
+          "timeout",
+          "connection_error",
+          "blocked_address",
+          "redirect",
+          "http_status"
+        ]
+      },
+      "ProfileSuppressedWebhookEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Webhook Event's id. It is the same on every retry and resend, and is sent as the `webhook-id` header: use it to drop duplicates."
+          },
+          "version": {
+            "type": "number",
+            "enum": [
+              1
+            ],
+            "description": "The payload version. Within a version Segmentflow only adds fields."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the fact happened (RFC 3339, UTC). Events can arrive out of order: compare this to order them."
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Organization the event is about."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "True only for a test event sent from the endpoint's page."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "profile.suppressed"
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/ProfileSuppressedWebhookData"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "occurredAt",
+          "organizationId",
+          "test",
+          "type",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "`profile.suppressed`: Segmentflow stopped emailing an address after a hard bounce, a spam complaint or repeated soft bounces."
+      },
+      "ProfileSuppressionReleasedWebhookEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Webhook Event's id. It is the same on every retry and resend, and is sent as the `webhook-id` header: use it to drop duplicates."
+          },
+          "version": {
+            "type": "number",
+            "enum": [
+              1
+            ],
+            "description": "The payload version. Within a version Segmentflow only adds fields."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the fact happened (RFC 3339, UTC). Events can arrive out of order: compare this to order them."
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Organization the event is about."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "True only for a test event sent from the endpoint's page."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "profile.suppression_released"
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/ProfileSuppressionReleasedWebhookData"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "occurredAt",
+          "organizationId",
+          "test",
+          "type",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "`profile.suppression_released`: a Delivery Suppression ended, so Segmentflow can email the address again. It never subscribes the Profile again."
+      },
+      "EmailBouncedWebhookEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Webhook Event's id. It is the same on every retry and resend, and is sent as the `webhook-id` header: use it to drop duplicates."
+          },
+          "version": {
+            "type": "number",
+            "enum": [
+              1
+            ],
+            "description": "The payload version. Within a version Segmentflow only adds fields."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the fact happened (RFC 3339, UTC). Events can arrive out of order: compare this to order them."
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Organization the event is about."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "True only for a test event sent from the endpoint's page."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "email.bounced"
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/EmailBouncedWebhookData"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "occurredAt",
+          "organizationId",
+          "test",
+          "type",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "`email.bounced`: the recipient's mail server refused an email Segmentflow sent (an API email, Broadcast, Newsletter issue or Journey email)."
+      },
+      "EmailComplainedWebhookEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Webhook Event's id. It is the same on every retry and resend, and is sent as the `webhook-id` header: use it to drop duplicates."
+          },
+          "version": {
+            "type": "number",
+            "enum": [
+              1
+            ],
+            "description": "The payload version. Within a version Segmentflow only adds fields."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the fact happened (RFC 3339, UTC). Events can arrive out of order: compare this to order them."
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Organization the event is about."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "True only for a test event sent from the endpoint's page."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "email.complained"
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/EmailComplainedWebhookData"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "occurredAt",
+          "organizationId",
+          "test",
+          "type",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "`email.complained`: a recipient reported an email Segmentflow sent as spam. Segmentflow stops emailing the address."
+      },
+      "WebhookEmailSource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "email",
+              "broadcast",
+              "newsletter_issue",
+              "journey"
+            ],
+            "description": "What sent the email: `email` (`emails.send`), `broadcast`, `newsletter_issue` or `journey`."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The id of the email, Broadcast, Newsletter issue or Journey that sent it."
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "additionalProperties": false
+      },
       "ComponentStyleInput": {
         "description": "Styling for a single UI element (button, input, link) extracted from brand website",
         "nullable": true,
@@ -4523,6 +6033,229 @@
           "description": "Any JSON value.",
           "nullable": true
         }
+      },
+      "ProfileSuppressedWebhookData": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "nullable": true,
+                "description": "The Profile's id, or null when no Profile had the address when it happened.",
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "email": {
+                "type": "string",
+                "description": "The suppressed address, lowercased. Suppression applies to the address: a Profile with a new address can be emailed."
+              }
+            },
+            "required": [
+              "id",
+              "email"
+            ],
+            "additionalProperties": false
+          },
+          "reason": {
+            "$ref": "#/components/schemas/ProfileSuppressionWebhookReason"
+          },
+          "suppressedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When Segmentflow stopped emailing the address (RFC 3339, UTC)."
+          },
+          "messageId": {
+            "nullable": true,
+            "description": "The Message whose bounce or complaint caused the suppression, when Segmentflow knows it.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          }
+        },
+        "required": [
+          "profile",
+          "reason",
+          "suppressedAt",
+          "messageId"
+        ],
+        "additionalProperties": false
+      },
+      "ProfileSuppressionReleasedWebhookData": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "nullable": true,
+                "description": "The Profile's id, or null when no Profile had the address when it happened.",
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "email": {
+                "type": "string",
+                "description": "The suppressed address, lowercased. Suppression applies to the address: a Profile with a new address can be emailed."
+              }
+            },
+            "required": [
+              "id",
+              "email"
+            ],
+            "additionalProperties": false
+          },
+          "reason": {
+            "$ref": "#/components/schemas/ProfileSuppressionWebhookReason"
+          },
+          "releasedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When Segmentflow could email the address again (RFC 3339, UTC)."
+          },
+          "releasedBy": {
+            "type": "string",
+            "enum": [
+              "member",
+              "automatic"
+            ],
+            "description": "`member`: an Owner or Admin released it. `automatic`: a `soft_bounce_suppressed` suppression ended after 30 days."
+          }
+        },
+        "required": [
+          "profile",
+          "reason",
+          "releasedAt",
+          "releasedBy"
+        ],
+        "additionalProperties": false
+      },
+      "EmailBouncedWebhookData": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Message: one email to one Profile. A Broadcast sends one Message per recipient."
+          },
+          "emailId": {
+            "description": "The id `emails.send` returned, the one `emails.get` takes. Only for emails sent through the API.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "source": {
+            "$ref": "#/components/schemas/WebhookEmailSource"
+          },
+          "profile": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "email": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "email"
+            ],
+            "additionalProperties": false
+          },
+          "bounceType": {
+            "type": "string",
+            "enum": [
+              "permanent",
+              "transient",
+              "undetermined"
+            ],
+            "description": "`permanent`: the address doesn't accept email; Segmentflow stops emailing it. `transient`: a temporary failure, such as a full mailbox. `undetermined`: the mail server didn't say."
+          },
+          "bounceSubType": {
+            "nullable": true,
+            "description": "The mail provider's bounce subtype, for example `General`, `NoEmail` or `MailboxFull`.",
+            "type": "string"
+          },
+          "diagnosticCode": {
+            "nullable": true,
+            "description": "The recipient's mail server's reply, for example `smtp; 550 5.1.1 user unknown`, when it gave one.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "messageId",
+          "source",
+          "profile",
+          "bounceType",
+          "bounceSubType",
+          "diagnosticCode"
+        ],
+        "additionalProperties": false
+      },
+      "EmailComplainedWebhookData": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Message: one email to one Profile. A Broadcast sends one Message per recipient."
+          },
+          "emailId": {
+            "description": "The id `emails.send` returned, the one `emails.get` takes. Only for emails sent through the API.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "source": {
+            "$ref": "#/components/schemas/WebhookEmailSource"
+          },
+          "profile": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "email": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "email"
+            ],
+            "additionalProperties": false
+          },
+          "complaintFeedbackType": {
+            "nullable": true,
+            "description": "The feedback type the mailbox provider reported, for example `abuse`, when it gave one.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "messageId",
+          "source",
+          "profile",
+          "complaintFeedbackType"
+        ],
+        "additionalProperties": false
+      },
+      "ProfileSuppressionWebhookReason": {
+        "type": "string",
+        "enum": [
+          "hard_bounced",
+          "complained",
+          "soft_bounce_suppressed"
+        ]
       }
     }
   },
@@ -4761,6 +6494,563 @@
             }
           },
           "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/profiles/upsert": {
+      "post": {
+        "operationId": "Profiles_Profiles_Upsert",
+        "summary": "Add or update a person",
+        "tags": [
+          "Profiles"
+        ],
+        "description": "Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. By default it subscribes them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. Sending the same request again is safe.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "format": "email",
+                    "minLength": 1,
+                    "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$",
+                    "description": "The person's email address. Pushing the same address again updates the same Profile.",
+                    "type": "string"
+                  },
+                  "firstName": {
+                    "description": "The person's first name. Left out or blank, the stored name stays.",
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "lastName": {
+                    "description": "The person's last name. Left out or blank, the stored name stays.",
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "externalCustomerId": {
+                    "description": "The person's ID in your app. With it, a later push finds the same Profile even after the person changes their email address.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "segment": {
+                    "description": "The key of a static Segment (a list) to add the person to, such as `trial-users`. Segmentflow creates the list the first time you name it. A key that names a rule-based Segment is refused with 400.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "subscribed": {
+                    "default": true,
+                    "description": "Subscribe the person to your Newsletter subscription group, so your newsletters and Broadcasts reach them. Defaults to true. A person who unsubscribed stays unsubscribed. Set false to record no subscription.",
+                    "type": "boolean"
+                  },
+                  "startJourneys": {
+                    "default": true,
+                    "description": "Whether being added to the Segment starts its Journeys. Defaults to true. Set false when you backfill existing users.",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "email"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        },
+        "x-required-scopes": [
+          "profiles:write"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "profileId": {
+                      "type": "string",
+                      "description": "The Profile's ID."
+                    },
+                    "created": {
+                      "type": "boolean",
+                      "description": "True when this push created the Profile, false when it updated one."
+                    },
+                    "subscriptionStatus": {
+                      "type": "string",
+                      "enum": [
+                        "subscribed",
+                        "unsubscribed",
+                        "not_subscribed"
+                      ],
+                      "description": "The person's state in the Newsletter subscription group after the push. unsubscribed: they unsubscribed before, and Segmentflow kept that. not_subscribed: no subscription is recorded (you sent subscribed: false)."
+                    },
+                    "segment": {
+                      "nullable": true,
+                      "description": "The Segment the person is in, when you named one.",
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "The Segment's ID."
+                        },
+                        "key": {
+                          "type": "string",
+                          "description": "The Segment's key."
+                        },
+                        "created": {
+                          "type": "boolean",
+                          "description": "True when this push created the Segment."
+                        },
+                        "added": {
+                          "type": "boolean",
+                          "description": "True when the person joined the Segment with this push, false when they were already in it."
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "key",
+                        "created",
+                        "added"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "profileId",
+                    "created",
+                    "subscriptionStatus",
+                    "segment"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/profiles/upsert/batch": {
+      "post": {
+        "operationId": "Profiles_Profiles_BatchUpsert",
+        "summary": "Add or update people in a batch",
+        "tags": [
+          "Profiles"
+        ],
+        "description": "Push up to 100 of your app's users at once, for example to add the users you already have. Each person is handled like a single push, one by one in request order, with one result each: a person who can't be added is rejected without stopping the rest. Set `startJourneys` to false on each person when you backfill. A `segment` key that names a rule-based Segment refuses the whole batch with 400 before anyone is written. Sending a batch again is safe.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "profiles": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "email": {
+                          "format": "email",
+                          "minLength": 1,
+                          "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$",
+                          "description": "The person's email address. Pushing the same address again updates the same Profile.",
+                          "type": "string"
+                        },
+                        "firstName": {
+                          "description": "The person's first name. Left out or blank, the stored name stays.",
+                          "type": "string",
+                          "maxLength": 100
+                        },
+                        "lastName": {
+                          "description": "The person's last name. Left out or blank, the stored name stays.",
+                          "type": "string",
+                          "maxLength": 100
+                        },
+                        "externalCustomerId": {
+                          "description": "The person's ID in your app. With it, a later push finds the same Profile even after the person changes their email address.",
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        },
+                        "segment": {
+                          "description": "The key of a static Segment (a list) to add the person to, such as `trial-users`. Segmentflow creates the list the first time you name it. A key that names a rule-based Segment is refused with 400.",
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120
+                        },
+                        "subscribed": {
+                          "default": true,
+                          "description": "Subscribe the person to your Newsletter subscription group, so your newsletters and Broadcasts reach them. Defaults to true. A person who unsubscribed stays unsubscribed. Set false to record no subscription.",
+                          "type": "boolean"
+                        },
+                        "startJourneys": {
+                          "default": true,
+                          "description": "Whether being added to the Segment starts its Journeys. Defaults to true. Set false when you backfill existing users.",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "email"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "description": "Up to 100 people, pushed one by one in this order."
+                  }
+                },
+                "required": [
+                  "profiles"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        },
+        "x-required-scopes": [
+          "profiles:write"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "profileId": {
+                                "type": "string",
+                                "description": "The Profile's ID."
+                              },
+                              "created": {
+                                "type": "boolean",
+                                "description": "True when this push created the Profile, false when it updated one."
+                              },
+                              "subscriptionStatus": {
+                                "type": "string",
+                                "enum": [
+                                  "subscribed",
+                                  "unsubscribed",
+                                  "not_subscribed"
+                                ],
+                                "description": "The person's state in the Newsletter subscription group after the push. unsubscribed: they unsubscribed before, and Segmentflow kept that. not_subscribed: no subscription is recorded (you sent subscribed: false)."
+                              },
+                              "segment": {
+                                "nullable": true,
+                                "description": "The Segment the person is in, when you named one.",
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "description": "The Segment's ID."
+                                  },
+                                  "key": {
+                                    "type": "string",
+                                    "description": "The Segment's key."
+                                  },
+                                  "created": {
+                                    "type": "boolean",
+                                    "description": "True when this push created the Segment."
+                                  },
+                                  "added": {
+                                    "type": "boolean",
+                                    "description": "True when the person joined the Segment with this push, false when they were already in it."
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "key",
+                                  "created",
+                                  "added"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "index": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "upserted"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "profileId",
+                              "created",
+                              "subscriptionStatus",
+                              "segment",
+                              "index",
+                              "status"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "index": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "rejected"
+                                ]
+                              },
+                              "code": {
+                                "type": "string",
+                                "enum": [
+                                  "profile_erased",
+                                  "identity_conflict",
+                                  "segment_not_static"
+                                ],
+                                "description": "profile_erased: the email address was erased from Segmentflow and can't be added again. identity_conflict: the email and externalCustomerId belong to different Profiles. segment_not_static: the segment key names a rule-based Segment."
+                              },
+                              "message": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "index",
+                              "status",
+                              "code",
+                              "message"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "description": "One result per person, in request order."
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "upserted": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "rejected": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "upserted",
+                        "rejected"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "results",
+                    "summary"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
             "description": "Default Response",
             "content": {
               "application/json": {
@@ -52183,7 +54473,7 @@
         "tags": [
           "Webhook-Endpoints"
         ],
-        "description": "Lists the organization's webhook endpoints, oldest first. The signing secrets are never returned here.",
+        "description": "Lists the organization's webhook endpoints, oldest first, each with how many deliveries to it succeeded or failed in the last 24 hours. The signing secrets are never returned here.",
         "x-required-scopes": [
           "webhooks:read"
         ],
@@ -52198,7 +54488,7 @@
                     "data": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/WebhookEndpoint"
+                        "$ref": "#/components/schemas/WebhookEndpointListItem"
                       }
                     }
                   },
@@ -52888,6 +55178,154 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/WebhookEndpointSecretRotated"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/webhook-endpoints/{endpointId}/test": {
+      "post": {
+        "operationId": "Webhook-Endpoints_WebhookEndpoints_Test",
+        "summary": "Send a test event to a webhook endpoint",
+        "tags": [
+          "Webhook-Endpoints"
+        ],
+        "description": "Sends the endpoint one sample event of the given type at once, with fixed sample data and `test: true`, signed like any other event, and answers with what the endpoint answered: status, duration and up to 4 KB of the response. Any type in the catalog can be tested, whether or not the endpoint receives it, and so can a disabled endpoint. A test event is attempted once and never retried, never counts toward disabling a failing endpoint, and shows in the delivery log marked as a test. A failing endpoint is a result, not an error: the response is 200 with `status: failed`. Restricted to organization owners and admins.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "eventType": {
+                    "description": "The Webhook Event type to send a sample of. Any type in the catalog, whether or not the endpoint receives it.",
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/WebhookEventTypeInput"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "eventType"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "endpointId",
+            "required": true
+          }
+        ],
+        "x-required-scopes": [
+          "webhooks:write"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookTestEventResult"
                 }
               }
             }
