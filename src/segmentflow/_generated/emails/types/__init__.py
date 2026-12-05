@@ -58,6 +58,12 @@ if typing.TYPE_CHECKING:
     from .batch_send_emails_response_items_item_accepted_send_source_template import (
         BatchSendEmailsResponseItemsItemAcceptedSendSourceTemplate,
     )
+    from .batch_send_emails_response_items_item_accepted_send_source_template_uploaded_version import (
+        BatchSendEmailsResponseItemsItemAcceptedSendSourceTemplateUploadedVersion,
+    )
+    from .batch_send_emails_response_items_item_accepted_send_source_template_uploaded_version_renderer import (
+        BatchSendEmailsResponseItemsItemAcceptedSendSourceTemplateUploadedVersionRenderer,
+    )
     from .batch_send_emails_response_items_item_accepted_send_status import (
         BatchSendEmailsResponseItemsItemAcceptedSendStatus,
     )
@@ -78,6 +84,10 @@ if typing.TYPE_CHECKING:
     from .get_emails_response_source_rendered import GetEmailsResponseSourceRendered
     from .get_emails_response_source_rendered_renderer import GetEmailsResponseSourceRenderedRenderer
     from .get_emails_response_source_template import GetEmailsResponseSourceTemplate
+    from .get_emails_response_source_template_uploaded_version import GetEmailsResponseSourceTemplateUploadedVersion
+    from .get_emails_response_source_template_uploaded_version_renderer import (
+        GetEmailsResponseSourceTemplateUploadedVersionRenderer,
+    )
     from .get_emails_response_status import GetEmailsResponseStatus
     from .get_emails_response_to import GetEmailsResponseTo
     from .send_emails_request_bcc import SendEmailsRequestBcc
@@ -102,6 +112,10 @@ if typing.TYPE_CHECKING:
     from .send_emails_response_source_rendered import SendEmailsResponseSourceRendered
     from .send_emails_response_source_rendered_renderer import SendEmailsResponseSourceRenderedRenderer
     from .send_emails_response_source_template import SendEmailsResponseSourceTemplate
+    from .send_emails_response_source_template_uploaded_version import SendEmailsResponseSourceTemplateUploadedVersion
+    from .send_emails_response_source_template_uploaded_version_renderer import (
+        SendEmailsResponseSourceTemplateUploadedVersionRenderer,
+    )
     from .send_emails_response_status import SendEmailsResponseStatus
     from .send_emails_response_to import SendEmailsResponseTo
 _dynamic_imports: typing.Dict[str, str] = {
@@ -133,6 +147,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BatchSendEmailsResponseItemsItemAcceptedSendSourceRendered": ".batch_send_emails_response_items_item_accepted_send_source_rendered",
     "BatchSendEmailsResponseItemsItemAcceptedSendSourceRenderedRenderer": ".batch_send_emails_response_items_item_accepted_send_source_rendered_renderer",
     "BatchSendEmailsResponseItemsItemAcceptedSendSourceTemplate": ".batch_send_emails_response_items_item_accepted_send_source_template",
+    "BatchSendEmailsResponseItemsItemAcceptedSendSourceTemplateUploadedVersion": ".batch_send_emails_response_items_item_accepted_send_source_template_uploaded_version",
+    "BatchSendEmailsResponseItemsItemAcceptedSendSourceTemplateUploadedVersionRenderer": ".batch_send_emails_response_items_item_accepted_send_source_template_uploaded_version_renderer",
     "BatchSendEmailsResponseItemsItemAcceptedSendSource_Rendered": ".batch_send_emails_response_items_item_accepted_send_source",
     "BatchSendEmailsResponseItemsItemAcceptedSendSource_Template": ".batch_send_emails_response_items_item_accepted_send_source",
     "BatchSendEmailsResponseItemsItemAcceptedSendStatus": ".batch_send_emails_response_items_item_accepted_send_status",
@@ -151,6 +167,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetEmailsResponseSourceRendered": ".get_emails_response_source_rendered",
     "GetEmailsResponseSourceRenderedRenderer": ".get_emails_response_source_rendered_renderer",
     "GetEmailsResponseSourceTemplate": ".get_emails_response_source_template",
+    "GetEmailsResponseSourceTemplateUploadedVersion": ".get_emails_response_source_template_uploaded_version",
+    "GetEmailsResponseSourceTemplateUploadedVersionRenderer": ".get_emails_response_source_template_uploaded_version_renderer",
     "GetEmailsResponseSource_Rendered": ".get_emails_response_source",
     "GetEmailsResponseSource_Template": ".get_emails_response_source",
     "GetEmailsResponseStatus": ".get_emails_response_status",
@@ -173,6 +191,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SendEmailsResponseSourceRendered": ".send_emails_response_source_rendered",
     "SendEmailsResponseSourceRenderedRenderer": ".send_emails_response_source_rendered_renderer",
     "SendEmailsResponseSourceTemplate": ".send_emails_response_source_template",
+    "SendEmailsResponseSourceTemplateUploadedVersion": ".send_emails_response_source_template_uploaded_version",
+    "SendEmailsResponseSourceTemplateUploadedVersionRenderer": ".send_emails_response_source_template_uploaded_version_renderer",
     "SendEmailsResponseSource_Rendered": ".send_emails_response_source",
     "SendEmailsResponseSource_Template": ".send_emails_response_source",
     "SendEmailsResponseStatus": ".send_emails_response_status",
@@ -230,6 +250,8 @@ __all__ = [
     "BatchSendEmailsResponseItemsItemAcceptedSendSourceRendered",
     "BatchSendEmailsResponseItemsItemAcceptedSendSourceRenderedRenderer",
     "BatchSendEmailsResponseItemsItemAcceptedSendSourceTemplate",
+    "BatchSendEmailsResponseItemsItemAcceptedSendSourceTemplateUploadedVersion",
+    "BatchSendEmailsResponseItemsItemAcceptedSendSourceTemplateUploadedVersionRenderer",
     "BatchSendEmailsResponseItemsItemAcceptedSendSource_Rendered",
     "BatchSendEmailsResponseItemsItemAcceptedSendSource_Template",
     "BatchSendEmailsResponseItemsItemAcceptedSendStatus",
@@ -248,6 +270,8 @@ __all__ = [
     "GetEmailsResponseSourceRendered",
     "GetEmailsResponseSourceRenderedRenderer",
     "GetEmailsResponseSourceTemplate",
+    "GetEmailsResponseSourceTemplateUploadedVersion",
+    "GetEmailsResponseSourceTemplateUploadedVersionRenderer",
     "GetEmailsResponseSource_Rendered",
     "GetEmailsResponseSource_Template",
     "GetEmailsResponseStatus",
@@ -270,6 +294,8 @@ __all__ = [
     "SendEmailsResponseSourceRendered",
     "SendEmailsResponseSourceRenderedRenderer",
     "SendEmailsResponseSourceTemplate",
+    "SendEmailsResponseSourceTemplateUploadedVersion",
+    "SendEmailsResponseSourceTemplateUploadedVersionRenderer",
     "SendEmailsResponseSource_Rendered",
     "SendEmailsResponseSource_Template",
     "SendEmailsResponseStatus",

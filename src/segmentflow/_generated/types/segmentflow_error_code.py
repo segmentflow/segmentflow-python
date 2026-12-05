@@ -48,6 +48,7 @@ SegmentflowErrorCode = typing.Union[
         "TEMPLATE_KEY_IN_USE",
         "TEMPLATE_NAME_IN_USE",
         "UPLOADED_TEMPLATE_READ_ONLY",
+        "UPLOADED_TEMPLATE_DATA_INVALID",
         "TEMPLATE_GROUP_NOT_FOUND",
         "TEMPLATE_GROUP_IN_USE",
         "FORM_NOT_DEPLOYED",

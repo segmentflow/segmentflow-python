@@ -120,6 +120,16 @@ segmentflow.emails.send(
 )
 ```
 
+`purpose` is `"Transactional"`, `"Promotional"` or `"Newsletter"`. Sends of a
+Promotional or Newsletter Template need a `subscription_group_id` and get
+Segmentflow's unsubscribe footer.
+
+A send whose `data` can't fill the Template (a required variable is missing,
+a link variable gets a value that isn't an https, http, mailto or tel link, or
+a value is an object or a list) raises `UnprocessableEntityError` with the
+code `UPLOADED_TEMPLATE_DATA_INVALID`; `error.body.details` lists every
+problem under `problems`. Nothing is sent.
+
 Placeholders hold one value each: emails with lists or conditions that depend
 on the recipient are rendered per send with `send_html` instead.
 

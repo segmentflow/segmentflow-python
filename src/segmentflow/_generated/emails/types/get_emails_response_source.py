@@ -9,6 +9,7 @@ import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...core.serialization import FieldMetadata
 from .get_emails_response_source_rendered_renderer import GetEmailsResponseSourceRenderedRenderer
+from .get_emails_response_source_template_uploaded_version import GetEmailsResponseSourceTemplateUploadedVersion
 
 
 class GetEmailsResponseSource_Template(UniversalBaseModel):
@@ -18,6 +19,11 @@ class GetEmailsResponseSource_Template(UniversalBaseModel):
 
     type: typing.Literal["template"] = "template"
     template_id: typing_extensions.Annotated[str, FieldMetadata(alias="templateId"), pydantic.Field(alias="templateId")]
+    uploaded_version: typing_extensions.Annotated[
+        typing.Optional[GetEmailsResponseSourceTemplateUploadedVersion],
+        FieldMetadata(alias="uploadedVersion"),
+        pydantic.Field(alias="uploadedVersion"),
+    ] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

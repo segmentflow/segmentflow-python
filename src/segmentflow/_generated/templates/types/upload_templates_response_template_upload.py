@@ -8,6 +8,7 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...core.serialization import FieldMetadata
 from ...types.iso_date_time_string import IsoDateTimeString
 from .upload_templates_response_template_upload_source import UploadTemplatesResponseTemplateUploadSource
+from .upload_templates_response_template_upload_uploaded_by import UploadTemplatesResponseTemplateUploadUploadedBy
 from .upload_templates_response_template_upload_variables_item import UploadTemplatesResponseTemplateUploadVariablesItem
 
 
@@ -19,6 +20,11 @@ class UploadTemplatesResponseTemplateUpload(UniversalBaseModel):
     source: UploadTemplatesResponseTemplateUploadSource
     uploaded_at: typing_extensions.Annotated[
         IsoDateTimeString, FieldMetadata(alias="uploadedAt"), pydantic.Field(alias="uploadedAt")
+    ]
+    uploaded_by: typing_extensions.Annotated[
+        UploadTemplatesResponseTemplateUploadUploadedBy,
+        FieldMetadata(alias="uploadedBy"),
+        pydantic.Field(alias="uploadedBy"),
     ]
 
     if IS_PYDANTIC_V2:
