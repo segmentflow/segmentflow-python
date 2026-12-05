@@ -49,4 +49,4 @@ include = ["src/segmentflow", "README.md", "LICENSE"]
 testpaths = ["tests"]
 
 [tool.mypy]
-files = ["src/segmentflow/__init__.py", "src/segmentflow/_client.py", "src/segmentflow/_emails.py", "src/segmentflow/_forms.py", "src/segmentflow/_errors.py", "src/segmentflow/_webhooks.py", "tests/test_webhooks.py"]
+files = ["src/segmentflow/__init__.py", "src/segmentflow/_client.py", "src/segmentflow/_emails.py", "src/segmentflow/_forms.py", "src/segmentflow/_templates.py", "src/segmentflow/_errors.py", "src/segmentflow/_webhooks.py", "tests/test_webhooks.py", "tests/test_templates.py"]

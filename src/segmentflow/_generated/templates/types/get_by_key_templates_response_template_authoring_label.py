@@ -3,5 +3,5 @@
 import typing
 
 GetByKeyTemplatesResponseTemplateAuthoringLabel = typing.Union[
-    typing.Literal["Manual editor", "Autopilot design", "Unknown"], typing.Any
+    typing.Literal["Manual editor", "Autopilot design", "Uploaded", "Unknown"], typing.Any
 ]

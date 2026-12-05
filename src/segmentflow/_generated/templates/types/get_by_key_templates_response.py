@@ -13,6 +13,7 @@ from .get_by_key_templates_response_definition import GetByKeyTemplatesResponseD
 from .get_by_key_templates_response_definition_compatibility import GetByKeyTemplatesResponseDefinitionCompatibility
 from .get_by_key_templates_response_purpose import GetByKeyTemplatesResponsePurpose
 from .get_by_key_templates_response_template_authoring import GetByKeyTemplatesResponseTemplateAuthoring
+from .get_by_key_templates_response_upload import GetByKeyTemplatesResponseUpload
 
 
 class GetByKeyTemplatesResponse(UniversalBaseModel):
@@ -62,6 +63,7 @@ class GetByKeyTemplatesResponse(UniversalBaseModel):
     ] = None
     language: str
     discount: typing.Optional[TemplateDiscount] = None
+    upload: typing.Optional[GetByKeyTemplatesResponseUpload] = None
     created_at: typing_extensions.Annotated[
         IsoDateTimeString, FieldMetadata(alias="createdAt"), pydantic.Field(alias="createdAt")
     ]

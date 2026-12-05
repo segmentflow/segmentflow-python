@@ -28,6 +28,7 @@ GetTemplatesResponseTemplateAuthoringManualMessageDocumentReasonsItem = typing.U
         "brandkit_resolution_failed",
         "not_ready_to_send",
         "section_design",
+        "uploaded_template",
     ],
     typing.Any,
 ]

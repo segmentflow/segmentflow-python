@@ -3,5 +3,5 @@
 import typing
 
 BatchSendEmailsResponseItemsItemAcceptedSendSourceRenderedRenderer = typing.Union[
-    typing.Literal["jsx-email"], typing.Any
+    typing.Literal["jsx-email", "react-email"], typing.Any
 ]

@@ -3,5 +3,5 @@
 import typing
 
 GetByKeyTemplatesResponseTemplateAuthoringMode = typing.Union[
-    typing.Literal["manual_message_document", "automated_email_spec"], typing.Any
+    typing.Literal["manual_message_document", "automated_email_spec", "uploaded_html"], typing.Any
 ]

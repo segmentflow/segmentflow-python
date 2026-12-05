@@ -2,4 +2,4 @@
 
 import typing
 
-SendEmailsResponseSourceRenderedRenderer = typing.Union[typing.Literal["jsx-email"], typing.Any]
+SendEmailsResponseSourceRenderedRenderer = typing.Union[typing.Literal["jsx-email", "react-email"], typing.Any]

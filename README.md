@@ -19,8 +19,9 @@ email as your Organization, so it must never reach a browser or a mobile app.
    **Unified API** and store it as `SEGMENTFLOW_API_KEY`. Only Organization
    owners and admins can create keys. Give it the scopes for what you call:
    `emails:write` and `emails:read` for `emails.*`, `templates:read` for
-   `templates.*`, `forms:write` for `forms.submit`, `profiles:write` for
-   `profiles.upsert` and `profiles.batch_upsert`.
+   reading `templates.*`, `templates:write` for `templates.upload`,
+   `forms:write` for `forms.submit`, `profiles:write` for `profiles.upsert`
+   and `profiles.batch_upsert`.
 
 ```python
 from segmentflow import SegmentflowClient
@@ -71,6 +72,56 @@ segmentflow.emails.send_html(
 person expects. `"marketing"` and `"newsletter"` need a `subscription_group_id`,
 and Segmentflow adds the unsubscribe footer for you. `from_` must be a sender
 on a verified Sending Domain.
+
+## Upload your HTML as a Template
+
+Instead of sending the whole HTML every time, upload it once, for example on
+every deploy, and send it by its Template Key. Segmentflow saves it as an
+**Uploaded Template**: Members see it in the dashboard with an "Uploaded"
+label, can preview it and send themselves a test, but can't edit it.
+
+Mark each value a send fills in with a `{{data.<path>}}` placeholder, such as
+`{{data.orderNumber}}` or `{{data.order.total}}`. Each send replaces it with
+that value from `data`, HTML-escaped. `variables` gives a placeholder a
+`fallback` for sends that leave it out (without one, it is required), a
+`sample` for previews and test emails, and `sensitive` for values such as
+password-reset links that Segmentflow shouldn't keep.
+
+```python
+uploaded = segmentflow.templates.upload(
+    "order-shipped",
+    name="Order shipped",
+    purpose="Transactional",
+    subject="Order {{data.orderNumber}} is on its way",
+    html=render_to_string(
+        "emails/order_shipped.html",
+        {"first_name": "{{data.firstName}}", "order_number": "{{data.orderNumber}}"},
+    ),
+    variables={
+        "firstName": {"fallback": "there", "sample": "Ada"},
+        "orderNumber": {"sample": "1042"},
+    },
+    file_name="templates/emails/order_shipped.html",
+)
+print(uploaded.result)  # "created", "updated" or "unchanged"
+```
+
+Uploading the same key again adds a version, or changes nothing when the
+HTML is the same, so it is safe to run on every deploy. Leave `text` out and
+each send builds the plain text from the filled HTML. Then send it like any
+Template:
+
+```python
+segmentflow.emails.send(
+    template_key="order-shipped",
+    from_="Acme <orders@acme.com>",
+    to={"email": "ada@example.com"},
+    data={"firstName": "Ada", "orderNumber": "1042"},
+)
+```
+
+Placeholders hold one value each: emails with lists or conditions that depend
+on the recipient are rendered per send with `send_html` instead.
 
 ## Async
 

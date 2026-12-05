@@ -20,7 +20,7 @@ class BatchSendEmailsRequestItemsItemContent(UniversalBaseModel):
 
     renderer: BatchSendEmailsRequestItemsItemContentRenderer = pydantic.Field()
     """
-    Renderer identifier for HTML produced by the official TypeScript SDK JSX Email helper or compatible clients.
+    Who rendered the HTML: `jsx-email` for the official TypeScript SDK's jsx-email helper, `react-email` for its React Email helper. Both send the same way; clients that render HTML themselves may send either.
     """
 
     html: str = pydantic.Field()
