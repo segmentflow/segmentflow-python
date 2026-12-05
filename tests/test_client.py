@@ -17,6 +17,7 @@ from segmentflow import (
     SegmentflowError,
     TooManyRequestsError,
     UnauthorizedError,
+    UnprocessableEntityError,
     __version__,
 )
 
@@ -189,6 +190,62 @@ def test_templates_get_by_key_reads_the_template_path() -> None:
         pass
 
     assert str(recorder.requests[0].url) == "https://api.segmentflow.ai/api/v1/templates/key/order-receipt"
+
+
+def test_send_by_key_returns_the_uploaded_template_version_it_used() -> None:
+    body = {
+        **QUEUED,
+        "source": {
+            **QUEUED["source"],
+            "uploadedVersion": {"id": "018f7a35-6666-7666-8666-666666666666", "version": 3, "renderer": "html"},
+        },
+    }
+    recorder = Recorder(queued(202, body))
+
+    sent = client(recorder).emails.send(
+        template_key="order-shipped",
+        from_="Acme <orders@example.com>",
+        to={"email": "ada@example.com"},
+        data={"firstName": "Ada", "orderNumber": 1042},
+    )
+
+    assert recorder.body(0)["templateKey"] == "order-shipped"
+    assert recorder.body(0)["data"] == {"firstName": "Ada", "orderNumber": 1042}
+    assert sent.source.type == "template"
+    uploaded_version = getattr(sent.source, "uploaded_version")
+    assert uploaded_version is not None
+    assert uploaded_version.version == 3
+    assert uploaded_version.renderer == "html"
+
+
+def test_send_raises_unprocessable_entity_when_data_cant_fill_an_uploaded_template() -> None:
+    problem = {
+        "code": "missing_value",
+        "path": "data.orderNumber",
+        "variable": "orderNumber",
+        "message": '"orderNumber" is required: send data.orderNumber, or give it a fallback when uploading.',
+    }
+    recorder = Recorder(
+        queued(
+            422,
+            {
+                "errorCode": "UPLOADED_TEMPLATE_DATA_INVALID",
+                "message": "data can't fill the Uploaded Template.",
+                "details": {"problems": [problem]},
+            },
+        )
+    )
+
+    with pytest.raises(UnprocessableEntityError) as raised:
+        client(recorder).emails.send(
+            template_key="order-shipped", from_="Acme <orders@example.com>", to={"email": "ada@example.com"}
+        )
+
+    assert raised.value.status_code == 422
+    assert raised.value.body.error_code == "UPLOADED_TEMPLATE_DATA_INVALID"
+    assert raised.value.body.details is not None
+    assert raised.value.body.details.dict()["problems"] == [problem]
+    assert len(recorder.requests) == 1  # a refused send is not retried
 
 
 FORM_ID = "018f7a35-2222-7222-8222-222222222222"

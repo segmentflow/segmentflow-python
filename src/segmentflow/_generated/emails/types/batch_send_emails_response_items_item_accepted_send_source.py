@@ -11,6 +11,9 @@ from ...core.serialization import FieldMetadata
 from .batch_send_emails_response_items_item_accepted_send_source_rendered_renderer import (
     BatchSendEmailsResponseItemsItemAcceptedSendSourceRenderedRenderer,
 )
+from .batch_send_emails_response_items_item_accepted_send_source_template_uploaded_version import (
+    BatchSendEmailsResponseItemsItemAcceptedSendSourceTemplateUploadedVersion,
+)
 
 
 class BatchSendEmailsResponseItemsItemAcceptedSendSource_Template(UniversalBaseModel):
@@ -20,6 +23,11 @@ class BatchSendEmailsResponseItemsItemAcceptedSendSource_Template(UniversalBaseM
 
     type: typing.Literal["template"] = "template"
     template_id: typing_extensions.Annotated[str, FieldMetadata(alias="templateId"), pydantic.Field(alias="templateId")]
+    uploaded_version: typing_extensions.Annotated[
+        typing.Optional[BatchSendEmailsResponseItemsItemAcceptedSendSourceTemplateUploadedVersion],
+        FieldMetadata(alias="uploadedVersion"),
+        pydantic.Field(alias="uploadedVersion"),
+    ] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

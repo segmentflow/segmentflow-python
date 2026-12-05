@@ -6,10 +6,24 @@ import pydantic
 import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...core.serialization import FieldMetadata
+from .batch_send_emails_response_items_item_accepted_send_source_template_uploaded_version import (
+    BatchSendEmailsResponseItemsItemAcceptedSendSourceTemplateUploadedVersion,
+)
 
 
 class BatchSendEmailsResponseItemsItemAcceptedSendSourceTemplate(UniversalBaseModel):
     template_id: typing_extensions.Annotated[str, FieldMetadata(alias="templateId"), pydantic.Field(alias="templateId")]
+    uploaded_version: typing_extensions.Annotated[
+        typing.Optional[BatchSendEmailsResponseItemsItemAcceptedSendSourceTemplateUploadedVersion],
+        FieldMetadata(alias="uploadedVersion"),
+        pydantic.Field(
+            alias="uploadedVersion",
+            description="For an Uploaded Template: the version that was current when the send was accepted. Uploads after acceptance don't change the send.",
+        ),
+    ] = None
+    """
+    For an Uploaded Template: the version that was current when the send was accepted. Uploads after acceptance don't change the send.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

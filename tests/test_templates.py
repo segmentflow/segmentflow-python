@@ -219,6 +219,49 @@ def test_upload_raises_a_typed_error_listing_the_problems() -> None:
     assert "{{DATA.NAME}}" in json.dumps(raised.value.body, default=str)
 
 
+@pytest.mark.parametrize("purpose", ["Promotional", "Newsletter"])
+def test_upload_takes_a_marketing_purpose_and_sensitive_variables(purpose: str) -> None:
+    recorder = Recorder(uploaded(body={**UPLOADED, "template": {**UPLOADED["template"], "purpose": purpose}}))
+
+    result = client(recorder).templates.upload(
+        "order-shipped",
+        name="Spring sale",
+        purpose=purpose,
+        subject="Spring sale",
+        html='<a href="{{data.offerUrl}}">Shop</a>',
+        variables={"offerUrl": {"sensitive": True}},
+    )
+
+    assert result.template.purpose == purpose
+    assert recorder.body(0)["purpose"] == purpose
+    assert recorder.body(0)["variables"] == {"offerUrl": {"sensitive": True}}
+
+
+def test_get_by_key_reads_an_uploaded_templates_upload_block() -> None:
+    upload = {
+        "currentVersion": 2,
+        "variables": UPLOADED["variables"],
+        "source": {
+            "renderer": "html",
+            "rendererVersion": None,
+            "sdkName": "segmentflow-python",
+            "sdkVersion": __version__,
+            "fileName": "templates/order_shipped.html",
+        },
+        "uploadedAt": "2026-12-05T00:00:00.000Z",
+        "uploadedBy": {"apiKey": {"id": "018f7a35-9999-7999-8999-999999999999", "name": "Deploys"}, "member": None},
+    }
+    recorder = Recorder(httpx.Response(200, json={**UPLOADED["template"], "upload": upload}))
+
+    template = client(recorder).templates.get_by_key("order-shipped")
+
+    assert template.upload is not None
+    assert template.upload.current_version == 2
+    assert template.upload.uploaded_by.api_key is not None
+    assert template.upload.uploaded_by.api_key.name == "Deploys"
+    assert template.upload.uploaded_by.member is None
+
+
 def test_the_async_client_uploads_a_template() -> None:
     recorder = Recorder(uploaded())
 

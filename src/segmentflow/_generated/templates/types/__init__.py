@@ -155,6 +155,11 @@ if typing.TYPE_CHECKING:
     from .get_by_key_templates_response_upload import GetByKeyTemplatesResponseUpload
     from .get_by_key_templates_response_upload_source import GetByKeyTemplatesResponseUploadSource
     from .get_by_key_templates_response_upload_source_renderer import GetByKeyTemplatesResponseUploadSourceRenderer
+    from .get_by_key_templates_response_upload_uploaded_by import GetByKeyTemplatesResponseUploadUploadedBy
+    from .get_by_key_templates_response_upload_uploaded_by_api_key import (
+        GetByKeyTemplatesResponseUploadUploadedByApiKey,
+    )
+    from .get_by_key_templates_response_upload_uploaded_by_member import GetByKeyTemplatesResponseUploadUploadedByMember
     from .get_by_key_templates_response_upload_variables_item import GetByKeyTemplatesResponseUploadVariablesItem
     from .get_by_key_templates_response_upload_variables_item_kind import (
         GetByKeyTemplatesResponseUploadVariablesItemKind,
@@ -286,6 +291,9 @@ if typing.TYPE_CHECKING:
     from .get_templates_response_upload import GetTemplatesResponseUpload
     from .get_templates_response_upload_source import GetTemplatesResponseUploadSource
     from .get_templates_response_upload_source_renderer import GetTemplatesResponseUploadSourceRenderer
+    from .get_templates_response_upload_uploaded_by import GetTemplatesResponseUploadUploadedBy
+    from .get_templates_response_upload_uploaded_by_api_key import GetTemplatesResponseUploadUploadedByApiKey
+    from .get_templates_response_upload_uploaded_by_member import GetTemplatesResponseUploadUploadedByMember
     from .get_templates_response_upload_variables_item import GetTemplatesResponseUploadVariablesItem
     from .get_templates_response_upload_variables_item_kind import GetTemplatesResponseUploadVariablesItemKind
     from .list_templates_request_purpose import ListTemplatesRequestPurpose
@@ -517,6 +525,13 @@ if typing.TYPE_CHECKING:
     from .upload_templates_response_template_upload_source_renderer import (
         UploadTemplatesResponseTemplateUploadSourceRenderer,
     )
+    from .upload_templates_response_template_upload_uploaded_by import UploadTemplatesResponseTemplateUploadUploadedBy
+    from .upload_templates_response_template_upload_uploaded_by_api_key import (
+        UploadTemplatesResponseTemplateUploadUploadedByApiKey,
+    )
+    from .upload_templates_response_template_upload_uploaded_by_member import (
+        UploadTemplatesResponseTemplateUploadUploadedByMember,
+    )
     from .upload_templates_response_template_upload_variables_item import (
         UploadTemplatesResponseTemplateUploadVariablesItem,
     )
@@ -588,6 +603,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetByKeyTemplatesResponseUpload": ".get_by_key_templates_response_upload",
     "GetByKeyTemplatesResponseUploadSource": ".get_by_key_templates_response_upload_source",
     "GetByKeyTemplatesResponseUploadSourceRenderer": ".get_by_key_templates_response_upload_source_renderer",
+    "GetByKeyTemplatesResponseUploadUploadedBy": ".get_by_key_templates_response_upload_uploaded_by",
+    "GetByKeyTemplatesResponseUploadUploadedByApiKey": ".get_by_key_templates_response_upload_uploaded_by_api_key",
+    "GetByKeyTemplatesResponseUploadUploadedByMember": ".get_by_key_templates_response_upload_uploaded_by_member",
     "GetByKeyTemplatesResponseUploadVariablesItem": ".get_by_key_templates_response_upload_variables_item",
     "GetByKeyTemplatesResponseUploadVariablesItemKind": ".get_by_key_templates_response_upload_variables_item_kind",
     "GetTemplatesResponse": ".get_templates_response",
@@ -651,6 +669,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetTemplatesResponseUpload": ".get_templates_response_upload",
     "GetTemplatesResponseUploadSource": ".get_templates_response_upload_source",
     "GetTemplatesResponseUploadSourceRenderer": ".get_templates_response_upload_source_renderer",
+    "GetTemplatesResponseUploadUploadedBy": ".get_templates_response_upload_uploaded_by",
+    "GetTemplatesResponseUploadUploadedByApiKey": ".get_templates_response_upload_uploaded_by_api_key",
+    "GetTemplatesResponseUploadUploadedByMember": ".get_templates_response_upload_uploaded_by_member",
     "GetTemplatesResponseUploadVariablesItem": ".get_templates_response_upload_variables_item",
     "GetTemplatesResponseUploadVariablesItemKind": ".get_templates_response_upload_variables_item_kind",
     "ListTemplatesRequestPurpose": ".list_templates_request_purpose",
@@ -748,6 +769,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UploadTemplatesResponseTemplateUpload": ".upload_templates_response_template_upload",
     "UploadTemplatesResponseTemplateUploadSource": ".upload_templates_response_template_upload_source",
     "UploadTemplatesResponseTemplateUploadSourceRenderer": ".upload_templates_response_template_upload_source_renderer",
+    "UploadTemplatesResponseTemplateUploadUploadedBy": ".upload_templates_response_template_upload_uploaded_by",
+    "UploadTemplatesResponseTemplateUploadUploadedByApiKey": ".upload_templates_response_template_upload_uploaded_by_api_key",
+    "UploadTemplatesResponseTemplateUploadUploadedByMember": ".upload_templates_response_template_upload_uploaded_by_member",
     "UploadTemplatesResponseTemplateUploadVariablesItem": ".upload_templates_response_template_upload_variables_item",
     "UploadTemplatesResponseTemplateUploadVariablesItemKind": ".upload_templates_response_template_upload_variables_item_kind",
     "UploadTemplatesResponseVariablesItem": ".upload_templates_response_variables_item",
@@ -839,6 +863,9 @@ __all__ = [
     "GetByKeyTemplatesResponseUpload",
     "GetByKeyTemplatesResponseUploadSource",
     "GetByKeyTemplatesResponseUploadSourceRenderer",
+    "GetByKeyTemplatesResponseUploadUploadedBy",
+    "GetByKeyTemplatesResponseUploadUploadedByApiKey",
+    "GetByKeyTemplatesResponseUploadUploadedByMember",
     "GetByKeyTemplatesResponseUploadVariablesItem",
     "GetByKeyTemplatesResponseUploadVariablesItemKind",
     "GetTemplatesResponse",
@@ -902,6 +929,9 @@ __all__ = [
     "GetTemplatesResponseUpload",
     "GetTemplatesResponseUploadSource",
     "GetTemplatesResponseUploadSourceRenderer",
+    "GetTemplatesResponseUploadUploadedBy",
+    "GetTemplatesResponseUploadUploadedByApiKey",
+    "GetTemplatesResponseUploadUploadedByMember",
     "GetTemplatesResponseUploadVariablesItem",
     "GetTemplatesResponseUploadVariablesItemKind",
     "ListTemplatesRequestPurpose",
@@ -999,6 +1029,9 @@ __all__ = [
     "UploadTemplatesResponseTemplateUpload",
     "UploadTemplatesResponseTemplateUploadSource",
     "UploadTemplatesResponseTemplateUploadSourceRenderer",
+    "UploadTemplatesResponseTemplateUploadUploadedBy",
+    "UploadTemplatesResponseTemplateUploadUploadedByApiKey",
+    "UploadTemplatesResponseTemplateUploadUploadedByMember",
     "UploadTemplatesResponseTemplateUploadVariablesItem",
     "UploadTemplatesResponseTemplateUploadVariablesItemKind",
     "UploadTemplatesResponseVariablesItem",

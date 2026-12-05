@@ -2,4 +2,4 @@
 
 import typing
 
-UploadTemplatesRequestPurpose = typing.Union[typing.Literal["Transactional"], typing.Any]
+UploadTemplatesRequestPurpose = typing.Union[typing.Literal["Transactional", "Promotional", "Newsletter"], typing.Any]

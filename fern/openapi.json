@@ -4936,6 +4936,7 @@
           "TEMPLATE_KEY_IN_USE",
           "TEMPLATE_NAME_IN_USE",
           "UPLOADED_TEMPLATE_READ_ONLY",
+          "UPLOADED_TEMPLATE_DATA_INVALID",
           "TEMPLATE_GROUP_NOT_FOUND",
           "TEMPLATE_GROUP_IN_USE",
           "FORM_NOT_DEPLOYED",
@@ -31473,13 +31474,63 @@
                         },
                         "uploadedAt": {
                           "$ref": "#/components/schemas/IsoDateTimeString"
+                        },
+                        "uploadedBy": {
+                          "type": "object",
+                          "properties": {
+                            "apiKey": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "name": {
+                                  "nullable": true,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "member": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "apiKey",
+                            "member"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
                         "currentVersion",
                         "variables",
                         "source",
-                        "uploadedAt"
+                        "uploadedAt",
+                        "uploadedBy"
                       ],
                       "additionalProperties": false
                     },
@@ -33378,13 +33429,63 @@
                         },
                         "uploadedAt": {
                           "$ref": "#/components/schemas/IsoDateTimeString"
+                        },
+                        "uploadedBy": {
+                          "type": "object",
+                          "properties": {
+                            "apiKey": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "name": {
+                                  "nullable": true,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "member": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "apiKey",
+                            "member"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
                         "currentVersion",
                         "variables",
                         "source",
-                        "uploadedAt"
+                        "uploadedAt",
+                        "uploadedBy"
                       ],
                       "additionalProperties": false
                     },
@@ -33529,9 +33630,11 @@
                   "purpose": {
                     "type": "string",
                     "enum": [
-                      "Transactional"
+                      "Transactional",
+                      "Promotional",
+                      "Newsletter"
                     ],
-                    "description": "The Template's purpose. Uploaded Templates are `Transactional` for now."
+                    "description": "The Template's purpose. Sends of a `Promotional` or `Newsletter` Template need a `subscriptionGroupId` and get Segmentflow's unsubscribe footer and List-Unsubscribe header; `Transactional` sends get neither."
                   },
                   "subject": {
                     "type": "string",
@@ -34807,13 +34910,63 @@
                             },
                             "uploadedAt": {
                               "$ref": "#/components/schemas/IsoDateTimeString"
+                            },
+                            "uploadedBy": {
+                              "type": "object",
+                              "properties": {
+                                "apiKey": {
+                                  "nullable": true,
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid",
+                                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                    },
+                                    "name": {
+                                      "nullable": true,
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "member": {
+                                  "nullable": true,
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid",
+                                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "apiKey",
+                                "member"
+                              ],
+                              "additionalProperties": false
                             }
                           },
                           "required": [
                             "currentVersion",
                             "variables",
                             "source",
-                            "uploadedAt"
+                            "uploadedAt",
+                            "uploadedBy"
                           ],
                           "additionalProperties": false
                         },
@@ -36090,13 +36243,63 @@
                             },
                             "uploadedAt": {
                               "$ref": "#/components/schemas/IsoDateTimeString"
+                            },
+                            "uploadedBy": {
+                              "type": "object",
+                              "properties": {
+                                "apiKey": {
+                                  "nullable": true,
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid",
+                                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                    },
+                                    "name": {
+                                      "nullable": true,
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "member": {
+                                  "nullable": true,
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid",
+                                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "apiKey",
+                                "member"
+                              ],
+                              "additionalProperties": false
                             }
                           },
                           "required": [
                             "currentVersion",
                             "variables",
                             "source",
-                            "uploadedAt"
+                            "uploadedAt",
+                            "uploadedBy"
                           ],
                           "additionalProperties": false
                         },
@@ -37475,13 +37678,63 @@
                         },
                         "uploadedAt": {
                           "$ref": "#/components/schemas/IsoDateTimeString"
+                        },
+                        "uploadedBy": {
+                          "type": "object",
+                          "properties": {
+                            "apiKey": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "name": {
+                                  "nullable": true,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "member": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "apiKey",
+                            "member"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
                         "currentVersion",
                         "variables",
                         "source",
-                        "uploadedAt"
+                        "uploadedAt",
+                        "uploadedBy"
                       ],
                       "additionalProperties": false
                     },
@@ -52338,13 +52591,63 @@
                         },
                         "uploadedAt": {
                           "$ref": "#/components/schemas/IsoDateTimeString"
+                        },
+                        "uploadedBy": {
+                          "type": "object",
+                          "properties": {
+                            "apiKey": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "name": {
+                                  "nullable": true,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "member": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "apiKey",
+                            "member"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
                         "currentVersion",
                         "variables",
                         "source",
-                        "uploadedAt"
+                        "uploadedAt",
+                        "uploadedBy"
                       ],
                       "additionalProperties": false
                     },
@@ -53827,13 +54130,63 @@
                         },
                         "uploadedAt": {
                           "$ref": "#/components/schemas/IsoDateTimeString"
+                        },
+                        "uploadedBy": {
+                          "type": "object",
+                          "properties": {
+                            "apiKey": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "name": {
+                                  "nullable": true,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "member": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "apiKey",
+                            "member"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
                         "currentVersion",
                         "variables",
                         "source",
-                        "uploadedAt"
+                        "uploadedAt",
+                        "uploadedBy"
                       ],
                       "additionalProperties": false
                     },
@@ -55839,6 +56192,40 @@
                               "type": "string",
                               "format": "uuid",
                               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "uploadedVersion": {
+                              "description": "For an Uploaded Template: the version that was current when the send was accepted. Uploads after acceptance don't change the send.",
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                  "description": "Uploaded version id."
+                                },
+                                "version": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": true,
+                                  "maximum": 9007199254740991,
+                                  "description": "The version number: 1, 2, 3 and so on."
+                                },
+                                "renderer": {
+                                  "type": "string",
+                                  "enum": [
+                                    "jsx-email",
+                                    "react-email",
+                                    "html"
+                                  ],
+                                  "description": "How the HTML was made: `jsx-email` or `react-email` when an SDK rendered a component, `html` for ready-made HTML."
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "version",
+                                "renderer"
+                              ],
+                              "additionalProperties": false
                             }
                           },
                           "required": [
@@ -56111,6 +56498,21 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`UPLOADED_TEMPLATE_DATA_INVALID`: `data` can't fill the Uploaded Template. `details.problems` lists every missing required variable, link with a scheme other than https, http, mailto or tel, and object, list or null value. Nothing was sent.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "`UPLOADED_TEMPLATE_DATA_INVALID`: `data` can't fill the Uploaded Template. `details.problems` lists every missing required variable, link with a scheme other than https, http, mailto or tel, and object, list or null value. Nothing was sent.",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ]
                 }
               }
             }
@@ -56612,6 +57014,40 @@
                                             "type": "string",
                                             "format": "uuid",
                                             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                          },
+                                          "uploadedVersion": {
+                                            "description": "For an Uploaded Template: the version that was current when the send was accepted. Uploads after acceptance don't change the send.",
+                                            "type": "object",
+                                            "properties": {
+                                              "id": {
+                                                "type": "string",
+                                                "format": "uuid",
+                                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                                "description": "Uploaded version id."
+                                              },
+                                              "version": {
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "exclusiveMinimum": true,
+                                                "maximum": 9007199254740991,
+                                                "description": "The version number: 1, 2, 3 and so on."
+                                              },
+                                              "renderer": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "jsx-email",
+                                                  "react-email",
+                                                  "html"
+                                                ],
+                                                "description": "How the HTML was made: `jsx-email` or `react-email` when an SDK rendered a component, `html` for ready-made HTML."
+                                              }
+                                            },
+                                            "required": [
+                                              "id",
+                                              "version",
+                                              "renderer"
+                                            ],
+                                            "additionalProperties": false
                                           }
                                         },
                                         "required": [
@@ -57076,6 +57512,40 @@
                               "type": "string",
                               "format": "uuid",
                               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "uploadedVersion": {
+                              "description": "For an Uploaded Template: the version that was current when the send was accepted. Uploads after acceptance don't change the send.",
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                  "description": "Uploaded version id."
+                                },
+                                "version": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": true,
+                                  "maximum": 9007199254740991,
+                                  "description": "The version number: 1, 2, 3 and so on."
+                                },
+                                "renderer": {
+                                  "type": "string",
+                                  "enum": [
+                                    "jsx-email",
+                                    "react-email",
+                                    "html"
+                                  ],
+                                  "description": "How the HTML was made: `jsx-email` or `react-email` when an SDK rendered a component, `html` for ready-made HTML."
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "version",
+                                "renderer"
+                              ],
+                              "additionalProperties": false
                             }
                           },
                           "required": [
