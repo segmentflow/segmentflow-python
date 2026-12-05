@@ -2,4 +2,4 @@
 
 import typing
 
-BatchSendEmailsRequestDefaultsContentRenderer = typing.Union[typing.Literal["jsx-email"], typing.Any]
+BatchSendEmailsRequestDefaultsContentRenderer = typing.Union[typing.Literal["jsx-email", "react-email"], typing.Any]

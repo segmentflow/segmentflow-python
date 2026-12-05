@@ -8,6 +8,7 @@ from ._errors import SegmentflowError
 from ._forms import AsyncFormsClient, FormsClient
 from ._generated.client import AsyncSegmentflowClient as _GeneratedAsyncClient
 from ._generated.client import SegmentflowClient as _GeneratedClient
+from ._templates import AsyncTemplatesClient, TemplatesClient
 from ._version import __version__
 from ._webhooks import Webhooks, webhooks
 
@@ -43,6 +44,10 @@ class SegmentflowClient(_GeneratedClient):
         )
         segmentflow.forms.submit("<website form id>", email="ada@example.com")
         segmentflow.profiles.upsert(email="ada@example.com", first_name="Ada")
+        segmentflow.templates.upload(
+            "order-shipped", name="Order shipped", purpose="Transactional",
+            subject="Order {{data.orderNumber}}", html=html,
+        )
     """
 
     def __init__(
@@ -59,6 +64,7 @@ class SegmentflowClient(_GeneratedClient):
         )
         self._segmentflow_emails: typing.Optional[EmailsClient] = None
         self._segmentflow_forms: typing.Optional[FormsClient] = None
+        self._segmentflow_templates: typing.Optional[TemplatesClient] = None
 
     @property
     def emails(self) -> EmailsClient:
@@ -71,6 +77,12 @@ class SegmentflowClient(_GeneratedClient):
         if self._segmentflow_forms is None:
             self._segmentflow_forms = FormsClient(client_wrapper=self._client_wrapper)
         return self._segmentflow_forms
+
+    @property
+    def templates(self) -> TemplatesClient:
+        if self._segmentflow_templates is None:
+            self._segmentflow_templates = TemplatesClient(client_wrapper=self._client_wrapper)
+        return self._segmentflow_templates
 
     @property
     def webhooks(self) -> Webhooks:
@@ -95,6 +107,7 @@ class AsyncSegmentflowClient(_GeneratedAsyncClient):
         )
         self._segmentflow_emails: typing.Optional[AsyncEmailsClient] = None
         self._segmentflow_forms: typing.Optional[AsyncFormsClient] = None
+        self._segmentflow_templates: typing.Optional[AsyncTemplatesClient] = None
 
     @property
     def emails(self) -> AsyncEmailsClient:
@@ -107,6 +120,12 @@ class AsyncSegmentflowClient(_GeneratedAsyncClient):
         if self._segmentflow_forms is None:
             self._segmentflow_forms = AsyncFormsClient(client_wrapper=self._client_wrapper)
         return self._segmentflow_forms
+
+    @property
+    def templates(self) -> AsyncTemplatesClient:
+        if self._segmentflow_templates is None:
+            self._segmentflow_templates = AsyncTemplatesClient(client_wrapper=self._client_wrapper)
+        return self._segmentflow_templates
 
     @property
     def webhooks(self) -> Webhooks:

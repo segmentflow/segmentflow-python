@@ -10,7 +10,9 @@ from ..core.jsonable_encoder import encode_path_param
 from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
+from ..core.serialization import convert_and_respect_annotation_metadata
 from ..errors.bad_request_error import BadRequestError
+from ..errors.conflict_error import ConflictError
 from ..errors.forbidden_error import ForbiddenError
 from ..errors.internal_server_error import InternalServerError
 from ..errors.not_found_error import NotFoundError
@@ -24,7 +26,14 @@ from .types.get_templates_response import GetTemplatesResponse
 from .types.list_templates_request_purpose import ListTemplatesRequestPurpose
 from .types.list_templates_request_usable_as import ListTemplatesRequestUsableAs
 from .types.list_templates_response_item import ListTemplatesResponseItem
+from .types.upload_templates_request_purpose import UploadTemplatesRequestPurpose
+from .types.upload_templates_request_source import UploadTemplatesRequestSource
+from .types.upload_templates_request_variables_value import UploadTemplatesRequestVariablesValue
+from .types.upload_templates_response import UploadTemplatesResponse
 from pydantic import ValidationError
+
+# this is used as the default value for optional parameters
+OMIT = typing.cast(typing.Any, ...)
 
 
 class RawTemplatesClient:
@@ -202,6 +211,167 @@ class RawTemplatesClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def upload(
+        self,
+        template_key: str,
+        *,
+        name: str,
+        purpose: UploadTemplatesRequestPurpose,
+        subject: str,
+        html: str,
+        language: typing.Optional[str] = OMIT,
+        text: typing.Optional[str] = OMIT,
+        variables: typing.Optional[typing.Dict[str, UploadTemplatesRequestVariablesValue]] = OMIT,
+        source: typing.Optional[UploadTemplatesRequestSource] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[UploadTemplatesResponse]:
+        """
+        Save HTML you rendered in code (with jsx-email, React Email or any other tool) as an Uploaded Template under this key. Mark the values each send fills in with `{{data.<path>}}` placeholders; `emails.send({ templateKey, data })` fills them. Uploading again with the same key adds a version, or changes nothing when the content is the same, so you can upload on every deploy. Segmentflow never runs your code, and Uploaded Templates can't be edited in Segmentflow. A key that belongs to a template made in Segmentflow is refused with `409` `TEMPLATE_KEY_IN_USE`, a name another template uses in that language with `409` `TEMPLATE_NAME_IN_USE`, and an invalid upload with `400` listing every problem in `details.issues`.
+
+        Parameters
+        ----------
+        template_key : str
+            Stable developer key for the Template.
+
+        name : str
+
+        purpose : UploadTemplatesRequestPurpose
+            The Template's purpose. Uploaded Templates are `Transactional` for now.
+
+        subject : str
+            The subject line. It may use `{{data.<path>}}` placeholders.
+
+        html : str
+            The rendered HTML, with `{{data.<path>}}` placeholders for the values each send fills in. At most 1 MiB.
+
+        language : typing.Optional[str]
+
+        text : typing.Optional[str]
+            Optional plain text, with the same placeholders. When left out, each send builds it from the filled HTML. At most 256 KiB, and 1.25 MiB with the HTML.
+
+        variables : typing.Optional[typing.Dict[str, UploadTemplatesRequestVariablesValue]]
+            Fallbacks, samples and the sensitive mark for variables, keyed by placeholder path (`orderNumber` for `{{data.orderNumber}}`). Every key must appear in the subject, HTML or text.
+
+        source : typing.Optional[UploadTemplatesRequestSource]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[UploadTemplatesResponse]
+            Default Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/v1/templates/key/{encode_path_param(template_key)}/upload",
+            method="PUT",
+            json={
+                "name": name,
+                "purpose": purpose,
+                "subject": subject,
+                "language": language,
+                "html": html,
+                "text": text,
+                "variables": convert_and_respect_annotation_metadata(
+                    object_=variables,
+                    annotation=typing.Dict[str, UploadTemplatesRequestVariablesValue],
+                    direction="write",
+                ),
+                "source": convert_and_respect_annotation_metadata(
+                    object_=source, annotation=UploadTemplatesRequestSource, direction="write"
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    UploadTemplatesResponse,
+                    parse_obj_as(
+                        type_=UploadTemplatesResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ErrorResponse,
@@ -513,6 +683,167 @@ class AsyncRawTemplatesClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def upload(
+        self,
+        template_key: str,
+        *,
+        name: str,
+        purpose: UploadTemplatesRequestPurpose,
+        subject: str,
+        html: str,
+        language: typing.Optional[str] = OMIT,
+        text: typing.Optional[str] = OMIT,
+        variables: typing.Optional[typing.Dict[str, UploadTemplatesRequestVariablesValue]] = OMIT,
+        source: typing.Optional[UploadTemplatesRequestSource] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[UploadTemplatesResponse]:
+        """
+        Save HTML you rendered in code (with jsx-email, React Email or any other tool) as an Uploaded Template under this key. Mark the values each send fills in with `{{data.<path>}}` placeholders; `emails.send({ templateKey, data })` fills them. Uploading again with the same key adds a version, or changes nothing when the content is the same, so you can upload on every deploy. Segmentflow never runs your code, and Uploaded Templates can't be edited in Segmentflow. A key that belongs to a template made in Segmentflow is refused with `409` `TEMPLATE_KEY_IN_USE`, a name another template uses in that language with `409` `TEMPLATE_NAME_IN_USE`, and an invalid upload with `400` listing every problem in `details.issues`.
+
+        Parameters
+        ----------
+        template_key : str
+            Stable developer key for the Template.
+
+        name : str
+
+        purpose : UploadTemplatesRequestPurpose
+            The Template's purpose. Uploaded Templates are `Transactional` for now.
+
+        subject : str
+            The subject line. It may use `{{data.<path>}}` placeholders.
+
+        html : str
+            The rendered HTML, with `{{data.<path>}}` placeholders for the values each send fills in. At most 1 MiB.
+
+        language : typing.Optional[str]
+
+        text : typing.Optional[str]
+            Optional plain text, with the same placeholders. When left out, each send builds it from the filled HTML. At most 256 KiB, and 1.25 MiB with the HTML.
+
+        variables : typing.Optional[typing.Dict[str, UploadTemplatesRequestVariablesValue]]
+            Fallbacks, samples and the sensitive mark for variables, keyed by placeholder path (`orderNumber` for `{{data.orderNumber}}`). Every key must appear in the subject, HTML or text.
+
+        source : typing.Optional[UploadTemplatesRequestSource]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[UploadTemplatesResponse]
+            Default Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/v1/templates/key/{encode_path_param(template_key)}/upload",
+            method="PUT",
+            json={
+                "name": name,
+                "purpose": purpose,
+                "subject": subject,
+                "language": language,
+                "html": html,
+                "text": text,
+                "variables": convert_and_respect_annotation_metadata(
+                    object_=variables,
+                    annotation=typing.Dict[str, UploadTemplatesRequestVariablesValue],
+                    direction="write",
+                ),
+                "source": convert_and_respect_annotation_metadata(
+                    object_=source, annotation=UploadTemplatesRequestSource, direction="write"
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    UploadTemplatesResponse,
+                    parse_obj_as(
+                        type_=UploadTemplatesResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ErrorResponse,

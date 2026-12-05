@@ -1,4 +1,4 @@
-"""Send email, Form sign-ups and your app's users from your server with Segmentflow, and verify its webhooks."""
+"""Send email, Form sign-ups and your app's users from your server with Segmentflow, upload templates, and verify its webhooks."""
 
 from __future__ import annotations
 
@@ -31,6 +31,9 @@ from ._generated import (
     SubmitFormsResponse,
     TooManyRequestsError,
     UnauthorizedError,
+    UploadTemplatesRequestSource,
+    UploadTemplatesRequestVariablesValue,
+    UploadTemplatesResponse,
     UpsertProfilesResponse,
     WebhookEvent,
 )
@@ -56,6 +59,7 @@ from ._generated.types.webhook_event import (
     WebhookEvent_ProfileSuppressionReleased,
     WebhookEvent_ProfileUnsubscribed,
 )
+from ._templates import AsyncTemplatesClient, TemplatesClient
 from ._version import __version__
 from ._webhooks import (
     KNOWN_WEBHOOK_EVENT_TYPES,
@@ -74,6 +78,7 @@ __all__ = [
     "AsyncEmailsClient",
     "AsyncFormsClient",
     "AsyncSegmentflowClient",
+    "AsyncTemplatesClient",
     "BadRequestError",
     "BatchSendEmailsRequestDefaults",
     "BatchSendEmailsRequestItemsItem",
@@ -99,9 +104,13 @@ __all__ = [
     "SendEmailsResponse",
     "ServiceUnavailableError",
     "SubmitFormsResponse",
+    "TemplatesClient",
     "TooManyRequestsError",
     "UnauthorizedError",
     "UnknownWebhookEvent",
+    "UploadTemplatesRequestSource",
+    "UploadTemplatesRequestVariablesValue",
+    "UploadTemplatesResponse",
     "UpsertProfilesResponse",
     "WEBHOOK_SECRET_ENV",
     "WEBHOOK_TIMESTAMP_TOLERANCE_SECONDS",

@@ -12,6 +12,13 @@ from .types.get_templates_response import GetTemplatesResponse
 from .types.list_templates_request_purpose import ListTemplatesRequestPurpose
 from .types.list_templates_request_usable_as import ListTemplatesRequestUsableAs
 from .types.list_templates_response_item import ListTemplatesResponseItem
+from .types.upload_templates_request_purpose import UploadTemplatesRequestPurpose
+from .types.upload_templates_request_source import UploadTemplatesRequestSource
+from .types.upload_templates_request_variables_value import UploadTemplatesRequestVariablesValue
+from .types.upload_templates_response import UploadTemplatesResponse
+
+# this is used as the default value for optional parameters
+OMIT = typing.cast(typing.Any, ...)
 
 
 class TemplatesClient:
@@ -106,6 +113,86 @@ class TemplatesClient:
         )
         """
         _response = self._raw_client.get_by_key(template_key, request_options=request_options)
+        return _response.data
+
+    def upload(
+        self,
+        template_key: str,
+        *,
+        name: str,
+        purpose: UploadTemplatesRequestPurpose,
+        subject: str,
+        html: str,
+        language: typing.Optional[str] = OMIT,
+        text: typing.Optional[str] = OMIT,
+        variables: typing.Optional[typing.Dict[str, UploadTemplatesRequestVariablesValue]] = OMIT,
+        source: typing.Optional[UploadTemplatesRequestSource] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> UploadTemplatesResponse:
+        """
+        Save HTML you rendered in code (with jsx-email, React Email or any other tool) as an Uploaded Template under this key. Mark the values each send fills in with `{{data.<path>}}` placeholders; `emails.send({ templateKey, data })` fills them. Uploading again with the same key adds a version, or changes nothing when the content is the same, so you can upload on every deploy. Segmentflow never runs your code, and Uploaded Templates can't be edited in Segmentflow. A key that belongs to a template made in Segmentflow is refused with `409` `TEMPLATE_KEY_IN_USE`, a name another template uses in that language with `409` `TEMPLATE_NAME_IN_USE`, and an invalid upload with `400` listing every problem in `details.issues`.
+
+        Parameters
+        ----------
+        template_key : str
+            Stable developer key for the Template.
+
+        name : str
+
+        purpose : UploadTemplatesRequestPurpose
+            The Template's purpose. Uploaded Templates are `Transactional` for now.
+
+        subject : str
+            The subject line. It may use `{{data.<path>}}` placeholders.
+
+        html : str
+            The rendered HTML, with `{{data.<path>}}` placeholders for the values each send fills in. At most 1 MiB.
+
+        language : typing.Optional[str]
+
+        text : typing.Optional[str]
+            Optional plain text, with the same placeholders. When left out, each send builds it from the filled HTML. At most 256 KiB, and 1.25 MiB with the HTML.
+
+        variables : typing.Optional[typing.Dict[str, UploadTemplatesRequestVariablesValue]]
+            Fallbacks, samples and the sensitive mark for variables, keyed by placeholder path (`orderNumber` for `{{data.orderNumber}}`). Every key must appear in the subject, HTML or text.
+
+        source : typing.Optional[UploadTemplatesRequestSource]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UploadTemplatesResponse
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.templates.upload(
+            template_key="templateKey",
+            name="name",
+            purpose="Transactional",
+            subject="subject",
+            html="html",
+        )
+        """
+        _response = self._raw_client.upload(
+            template_key,
+            name=name,
+            purpose=purpose,
+            subject=subject,
+            html=html,
+            language=language,
+            text=text,
+            variables=variables,
+            source=source,
+            request_options=request_options,
+        )
         return _response.data
 
     def get(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> GetTemplatesResponse:
@@ -245,6 +332,94 @@ class AsyncTemplatesClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.get_by_key(template_key, request_options=request_options)
+        return _response.data
+
+    async def upload(
+        self,
+        template_key: str,
+        *,
+        name: str,
+        purpose: UploadTemplatesRequestPurpose,
+        subject: str,
+        html: str,
+        language: typing.Optional[str] = OMIT,
+        text: typing.Optional[str] = OMIT,
+        variables: typing.Optional[typing.Dict[str, UploadTemplatesRequestVariablesValue]] = OMIT,
+        source: typing.Optional[UploadTemplatesRequestSource] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> UploadTemplatesResponse:
+        """
+        Save HTML you rendered in code (with jsx-email, React Email or any other tool) as an Uploaded Template under this key. Mark the values each send fills in with `{{data.<path>}}` placeholders; `emails.send({ templateKey, data })` fills them. Uploading again with the same key adds a version, or changes nothing when the content is the same, so you can upload on every deploy. Segmentflow never runs your code, and Uploaded Templates can't be edited in Segmentflow. A key that belongs to a template made in Segmentflow is refused with `409` `TEMPLATE_KEY_IN_USE`, a name another template uses in that language with `409` `TEMPLATE_NAME_IN_USE`, and an invalid upload with `400` listing every problem in `details.issues`.
+
+        Parameters
+        ----------
+        template_key : str
+            Stable developer key for the Template.
+
+        name : str
+
+        purpose : UploadTemplatesRequestPurpose
+            The Template's purpose. Uploaded Templates are `Transactional` for now.
+
+        subject : str
+            The subject line. It may use `{{data.<path>}}` placeholders.
+
+        html : str
+            The rendered HTML, with `{{data.<path>}}` placeholders for the values each send fills in. At most 1 MiB.
+
+        language : typing.Optional[str]
+
+        text : typing.Optional[str]
+            Optional plain text, with the same placeholders. When left out, each send builds it from the filled HTML. At most 256 KiB, and 1.25 MiB with the HTML.
+
+        variables : typing.Optional[typing.Dict[str, UploadTemplatesRequestVariablesValue]]
+            Fallbacks, samples and the sensitive mark for variables, keyed by placeholder path (`orderNumber` for `{{data.orderNumber}}`). Every key must appear in the subject, HTML or text.
+
+        source : typing.Optional[UploadTemplatesRequestSource]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UploadTemplatesResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.templates.upload(
+                template_key="templateKey",
+                name="name",
+                purpose="Transactional",
+                subject="subject",
+                html="html",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.upload(
+            template_key,
+            name=name,
+            purpose=purpose,
+            subject=subject,
+            html=html,
+            language=language,
+            text=text,
+            variables=variables,
+            source=source,
+            request_options=request_options,
+        )
         return _response.data
 
     async def get(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> GetTemplatesResponse:

@@ -2,4 +2,4 @@
 
 import typing
 
-SendEmailsRequestContentRenderer = typing.Union[typing.Literal["jsx-email"], typing.Any]
+SendEmailsRequestContentRenderer = typing.Union[typing.Literal["jsx-email", "react-email"], typing.Any]

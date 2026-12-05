@@ -2,4 +2,4 @@
 
 import typing
 
-GetTemplatesResponseDefinitionBrandOverridesValue = typing.Union[str, float]
+GetTemplatesResponseDefinitionBrandOverridesValue = typing.Union[str, float, bool, typing.List[typing.Dict[str, str]]]
