@@ -463,3 +463,131 @@ def test_profiles_upsert_raises_a_typed_error_for_a_rule_based_segment() -> None
 
     with pytest.raises(BadRequestError):
         client(recorder, max_retries=0).profiles.upsert(email="ada@example.com", segment="big-spenders")
+
+
+RECEIVED_ID = "018f7a35-2222-7222-8222-222222222222"
+ATTACHMENT_ID = "018f7a35-3333-7333-8333-333333333333"
+# A ReceivedEmailSummary as the API returns it.
+RECEIVED_SUMMARY: typing.Dict[str, typing.Any] = {
+    "id": RECEIVED_ID,
+    "from": "ada@example.com",
+    "fromName": "Ada Lovelace",
+    "to": ["support@acme.example"],
+    "cc": [],
+    "receivedFor": ["support@acme.example"],
+    "subject": "Where is my order?",
+    "snippet": "Hi, order 1042 hasn't arrived yet.",
+    "attachmentCount": 1,
+    "receivedAt": "2026-12-06T10:00:00.000Z",
+    "spam": False,
+    "autoReply": False,
+    "profileId": None,
+}
+ATTACHMENT: typing.Dict[str, typing.Any] = {
+    "id": ATTACHMENT_ID,
+    "filename": "receipt.pdf",
+    "contentType": "application/pdf",
+    "contentDisposition": "attachment",
+    "contentId": None,
+    "size": 2048,
+    "downloadUrl": "https://files.example/receipt.pdf?signature=abc",
+    "expiresAt": "2026-12-06T10:15:00.000Z",
+}
+RECEIVED_EMAIL: typing.Dict[str, typing.Any] = {
+    **RECEIVED_SUMMARY,
+    "replyTo": [],
+    "sentAt": "2026-12-06T09:59:58.000Z",
+    "internetMessageId": "<abc@example.com>",
+    "text": "Hi, order 1042 hasn't arrived yet.",
+    "html": None,
+    "headers": [{"name": "Subject", "value": "Where is my order?"}],
+    "authentication": {"spf": "pass", "dkim": "pass", "dmarc": "pass"},
+    "spamVerdict": "pass",
+    "virusVerdict": "pass",
+    "repliesTo": None,
+    "attachments": [{k: v for k, v in ATTACHMENT.items() if k not in ("downloadUrl", "expiresAt")}],
+    "raw": {
+        "downloadUrl": "https://files.example/original.eml?signature=abc",
+        "expiresAt": "2026-12-06T10:15:00.000Z",
+    },
+    "replies": [],
+}
+
+
+def test_receiving_list_sends_filters_and_the_cursor() -> None:
+    recorder = Recorder(httpx.Response(200, json={"data": [RECEIVED_SUMMARY], "nextCursor": "next-page"}))
+
+    page = client(recorder).emails.receiving.list(to="support@acme.example", limit=10, cursor="this-page")
+
+    assert page.data[0].subject == "Where is my order?"
+    assert page.next_cursor == "next-page"
+    url = recorder.requests[0].url
+    assert url.path == "/api/v1/emails/receiving"
+    assert url.params["to"] == "support@acme.example"
+    assert url.params["limit"] == "10"
+    assert url.params["cursor"] == "this-page"
+    assert recorder.requests[0].headers["x-api-key"] == "sf_test_key"
+
+
+def test_receiving_get_reads_the_body_and_the_original_message_link() -> None:
+    recorder = Recorder(httpx.Response(200, json=RECEIVED_EMAIL))
+
+    email = client(recorder).emails.receiving.get(RECEIVED_ID, html_format="cid")
+
+    assert email.text == "Hi, order 1042 hasn't arrived yet."
+    assert email.authentication.dmarc == "pass"
+    assert "original.eml" in email.raw.download_url
+    url = recorder.requests[0].url
+    assert url.path == f"/api/v1/emails/receiving/{RECEIVED_ID}"
+    assert url.params["htmlFormat"] == "cid"
+
+
+def test_receiving_delete_deletes_the_email() -> None:
+    recorder = Recorder(httpx.Response(200, json={"id": RECEIVED_ID, "deleted": True}))
+
+    client(recorder).emails.receiving.delete(RECEIVED_ID)
+
+    assert recorder.requests[0].method == "DELETE"
+    assert str(recorder.requests[0].url) == f"https://api.segmentflow.ai/api/v1/emails/receiving/{RECEIVED_ID}"
+
+
+def test_receiving_attachments_come_with_short_lived_download_links() -> None:
+    recorder = Recorder(
+        httpx.Response(200, json={"data": [ATTACHMENT]}),
+        httpx.Response(200, json=ATTACHMENT),
+    )
+    segmentflow = client(recorder)
+
+    attachments = segmentflow.emails.receiving.attachments.list(RECEIVED_ID)
+    one = segmentflow.emails.receiving.attachments.get(RECEIVED_ID, ATTACHMENT_ID)
+
+    assert attachments.data[0].download_url == ATTACHMENT["downloadUrl"]
+    assert one.filename == "receipt.pdf"
+    base = f"https://api.segmentflow.ai/api/v1/emails/receiving/{RECEIVED_ID}/attachments"
+    assert str(recorder.requests[0].url) == base
+    assert str(recorder.requests[1].url) == f"{base}/{ATTACHMENT_ID}"
+
+
+def test_receiving_domains_lists_where_the_store_receives() -> None:
+    recorder = Recorder(
+        httpx.Response(200, json={"data": [{"domain": "acme.inbound.example", "kind": "hosted", "status": "verified"}]})
+    )
+
+    domains = client(recorder).emails.receiving.domains.list()
+
+    assert domains.data[0].kind == "hosted"
+    assert str(recorder.requests[0].url) == "https://api.segmentflow.ai/api/v1/emails/receiving/domains"
+
+
+def test_the_async_client_lists_received_emails() -> None:
+    recorder = Recorder(httpx.Response(200, json={"data": [RECEIVED_SUMMARY], "nextCursor": None}))
+
+    async def list_received() -> typing.Optional[str]:
+        segmentflow = AsyncSegmentflowClient(
+            api_key="sf_test_key",
+            httpx_client=httpx.AsyncClient(transport=httpx.MockTransport(recorder)),
+        )
+        page = await segmentflow.emails.receiving.list()
+        return page.data[0].from_
+
+    assert asyncio.run(list_received()) == "ada@example.com"

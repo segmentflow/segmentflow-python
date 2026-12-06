@@ -39,6 +39,12 @@ if typing.TYPE_CHECKING:
     from .email_failed_webhook_data_status import EmailFailedWebhookDataStatus
     from .email_failed_webhook_data_to import EmailFailedWebhookDataTo
     from .email_failed_webhook_event import EmailFailedWebhookEvent
+    from .email_received_webhook_data import EmailReceivedWebhookData
+    from .email_received_webhook_data_attachments_item import EmailReceivedWebhookDataAttachmentsItem
+    from .email_received_webhook_data_attachments_item_content_disposition import (
+        EmailReceivedWebhookDataAttachmentsItemContentDisposition,
+    )
+    from .email_received_webhook_event import EmailReceivedWebhookEvent
     from .email_sent_webhook_data import EmailSentWebhookData
     from .email_sent_webhook_data_from import EmailSentWebhookDataFrom
     from .email_sent_webhook_data_status import EmailSentWebhookDataStatus
@@ -114,6 +120,21 @@ if typing.TYPE_CHECKING:
     from .rate_limited_error_response import RateLimitedErrorResponse
     from .rate_limited_error_response_details import RateLimitedErrorResponseDetails
     from .rate_limited_error_response_error_code import RateLimitedErrorResponseErrorCode
+    from .received_email import ReceivedEmail
+    from .received_email_attachment import ReceivedEmailAttachment
+    from .received_email_attachment_content_disposition import ReceivedEmailAttachmentContentDisposition
+    from .received_email_authentication import ReceivedEmailAuthentication
+    from .received_email_header import ReceivedEmailHeader
+    from .received_email_list_response import ReceivedEmailListResponse
+    from .received_email_raw import ReceivedEmailRaw
+    from .received_email_replies_item import ReceivedEmailRepliesItem
+    from .received_email_replies_item_status import ReceivedEmailRepliesItemStatus
+    from .received_email_summary import ReceivedEmailSummary
+    from .receiving_domain import ReceivingDomain
+    from .receiving_domain_kind import ReceivingDomainKind
+    from .receiving_domain_list_response import ReceivingDomainListResponse
+    from .receiving_domain_status import ReceivingDomainStatus
+    from .receiving_verdict import ReceivingVerdict
     from .segmentflow_error_code import SegmentflowErrorCode
     from .template_discount import TemplateDiscount
     from .template_status import TemplateStatus
@@ -137,6 +158,7 @@ if typing.TYPE_CHECKING:
         WebhookEvent_EmailDeliveryDelayed,
         WebhookEvent_EmailDeliveryUnknown,
         WebhookEvent_EmailFailed,
+        WebhookEvent_EmailReceived,
         WebhookEvent_EmailSent,
         WebhookEvent_EmailSkipped,
         WebhookEvent_EmailSuppressed,
@@ -183,6 +205,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EmailFailedWebhookDataStatus": ".email_failed_webhook_data_status",
     "EmailFailedWebhookDataTo": ".email_failed_webhook_data_to",
     "EmailFailedWebhookEvent": ".email_failed_webhook_event",
+    "EmailReceivedWebhookData": ".email_received_webhook_data",
+    "EmailReceivedWebhookDataAttachmentsItem": ".email_received_webhook_data_attachments_item",
+    "EmailReceivedWebhookDataAttachmentsItemContentDisposition": ".email_received_webhook_data_attachments_item_content_disposition",
+    "EmailReceivedWebhookEvent": ".email_received_webhook_event",
     "EmailSentWebhookData": ".email_sent_webhook_data",
     "EmailSentWebhookDataFrom": ".email_sent_webhook_data_from",
     "EmailSentWebhookDataStatus": ".email_sent_webhook_data_status",
@@ -252,6 +278,21 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RateLimitedErrorResponse": ".rate_limited_error_response",
     "RateLimitedErrorResponseDetails": ".rate_limited_error_response_details",
     "RateLimitedErrorResponseErrorCode": ".rate_limited_error_response_error_code",
+    "ReceivedEmail": ".received_email",
+    "ReceivedEmailAttachment": ".received_email_attachment",
+    "ReceivedEmailAttachmentContentDisposition": ".received_email_attachment_content_disposition",
+    "ReceivedEmailAuthentication": ".received_email_authentication",
+    "ReceivedEmailHeader": ".received_email_header",
+    "ReceivedEmailListResponse": ".received_email_list_response",
+    "ReceivedEmailRaw": ".received_email_raw",
+    "ReceivedEmailRepliesItem": ".received_email_replies_item",
+    "ReceivedEmailRepliesItemStatus": ".received_email_replies_item_status",
+    "ReceivedEmailSummary": ".received_email_summary",
+    "ReceivingDomain": ".receiving_domain",
+    "ReceivingDomainKind": ".receiving_domain_kind",
+    "ReceivingDomainListResponse": ".receiving_domain_list_response",
+    "ReceivingDomainStatus": ".receiving_domain_status",
+    "ReceivingVerdict": ".receiving_verdict",
     "SegmentflowErrorCode": ".segmentflow_error_code",
     "TemplateDiscount": ".template_discount",
     "TemplateStatus": ".template_status",
@@ -272,6 +313,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WebhookEvent_EmailDeliveryDelayed": ".webhook_event",
     "WebhookEvent_EmailDeliveryUnknown": ".webhook_event",
     "WebhookEvent_EmailFailed": ".webhook_event",
+    "WebhookEvent_EmailReceived": ".webhook_event",
     "WebhookEvent_EmailSent": ".webhook_event",
     "WebhookEvent_EmailSkipped": ".webhook_event",
     "WebhookEvent_EmailSuppressed": ".webhook_event",
@@ -341,6 +383,10 @@ __all__ = [
     "EmailFailedWebhookDataStatus",
     "EmailFailedWebhookDataTo",
     "EmailFailedWebhookEvent",
+    "EmailReceivedWebhookData",
+    "EmailReceivedWebhookDataAttachmentsItem",
+    "EmailReceivedWebhookDataAttachmentsItemContentDisposition",
+    "EmailReceivedWebhookEvent",
     "EmailSentWebhookData",
     "EmailSentWebhookDataFrom",
     "EmailSentWebhookDataStatus",
@@ -410,6 +456,21 @@ __all__ = [
     "RateLimitedErrorResponse",
     "RateLimitedErrorResponseDetails",
     "RateLimitedErrorResponseErrorCode",
+    "ReceivedEmail",
+    "ReceivedEmailAttachment",
+    "ReceivedEmailAttachmentContentDisposition",
+    "ReceivedEmailAuthentication",
+    "ReceivedEmailHeader",
+    "ReceivedEmailListResponse",
+    "ReceivedEmailRaw",
+    "ReceivedEmailRepliesItem",
+    "ReceivedEmailRepliesItemStatus",
+    "ReceivedEmailSummary",
+    "ReceivingDomain",
+    "ReceivingDomainKind",
+    "ReceivingDomainListResponse",
+    "ReceivingDomainStatus",
+    "ReceivingVerdict",
     "SegmentflowErrorCode",
     "TemplateDiscount",
     "TemplateStatus",
@@ -430,6 +491,7 @@ __all__ = [
     "WebhookEvent_EmailDeliveryDelayed",
     "WebhookEvent_EmailDeliveryUnknown",
     "WebhookEvent_EmailFailed",
+    "WebhookEvent_EmailReceived",
     "WebhookEvent_EmailSent",
     "WebhookEvent_EmailSkipped",
     "WebhookEvent_EmailSuppressed",

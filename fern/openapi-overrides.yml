@@ -1,6 +1,6 @@
 # Fern overrides for docs/mintlify/api-reference/openapi.json.
 # The SDK keeps email sending, Template reads and uploads, Form sign-ups and
-# pushing an app's users: client.emails.*, client.templates.*, client.forms.submit and
+# pushing an app's users: client.emails.* (sending and receiving), client.templates.*, client.forms.submit and
 # client.profiles.upsert / batchUpsert. Every other operation is left out
 # with x-fern-ignore.
 # To add an operation, give it a group and method name here.
@@ -199,6 +199,29 @@ paths:
     get:
       x-fern-sdk-group-name: emails
       x-fern-sdk-method-name: get
+  "/api/v1/emails/receiving":
+    get:
+      x-fern-sdk-group-name: [emails, receiving]
+      x-fern-sdk-method-name: list
+  "/api/v1/emails/receiving/{id}":
+    get:
+      x-fern-sdk-group-name: [emails, receiving]
+      x-fern-sdk-method-name: get
+    delete:
+      x-fern-sdk-group-name: [emails, receiving]
+      x-fern-sdk-method-name: delete
+  "/api/v1/emails/receiving/{id}/attachments":
+    get:
+      x-fern-sdk-group-name: [emails, receiving, attachments]
+      x-fern-sdk-method-name: list
+  "/api/v1/emails/receiving/{id}/attachments/{attachmentId}":
+    get:
+      x-fern-sdk-group-name: [emails, receiving, attachments]
+      x-fern-sdk-method-name: get
+  "/api/v1/emails/receiving/domains":
+    get:
+      x-fern-sdk-group-name: [emails, receiving, domains]
+      x-fern-sdk-method-name: list
   "/api/v1/events":
     post:
       x-fern-ignore: true
@@ -271,6 +294,16 @@ paths:
           description: Any 2xx response acknowledges the event.
 components:
   schemas:
+    # The API declares repliesTo as `null` only (reply matching isn't built
+    # yet), which Fern's Python generator renders as invalid code. Type it as
+    # the nullable id it will become, as the email.received webhook does.
+    ReceivedEmail:
+      properties:
+        repliesTo:
+          type: string
+          format: uuid
+          nullable: true
+          enum: null
     WebhookEvent:
       discriminator:
         propertyName: type

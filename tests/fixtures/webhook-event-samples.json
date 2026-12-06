@@ -410,5 +410,39 @@
         "email": "jane.doe@example.com"
       }
     }
+  },
+  {
+    "id": "019ae0a0-0000-7000-8000-000000000020",
+    "version": 1,
+    "occurredAt": "2026-12-03T10:00:00.000Z",
+    "organizationId": "019ae0a0-0000-7000-8000-000000000002",
+    "test": true,
+    "type": "email.received",
+    "data": {
+      "receivedEmailId": "00000000-0000-4000-8000-000000000501",
+      "from": "jane.doe@example.com",
+      "to": [
+        "hello@example.com"
+      ],
+      "cc": [],
+      "receivedFor": [
+        "hello@example.com"
+      ],
+      "subject": "Question about my order (sample)",
+      "internetMessageId": "<sample-501@mail.example.com>",
+      "spam": false,
+      "autoReply": false,
+      "profileId": "00000000-0000-4000-8000-000000000001",
+      "repliesTo": null,
+      "attachments": [
+        {
+          "id": "00000000-0000-4000-8000-000000000502",
+          "filename": "receipt.pdf",
+          "contentType": "application/pdf",
+          "contentDisposition": "attachment",
+          "contentId": null
+        }
+      ]
+    }
   }
 ]

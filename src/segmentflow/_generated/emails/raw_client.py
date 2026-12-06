@@ -59,6 +59,7 @@ class RawEmailsClient:
         bcc: typing.Optional[SendEmailsRequestBcc] = OMIT,
         data: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         tracking: typing.Optional[SendEmailsRequestTracking] = OMIT,
+        in_reply_to: typing.Optional[str] = OMIT,
         idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[SendEmailsResponse]:
@@ -89,7 +90,7 @@ class RawEmailsClient:
             Optional sender override. Accepts a bare email or "Name <email@example.com>" and must match a verified SenderProfile email.
 
         reply_to : typing.Optional[str]
-            Optional reply-to override. Accepts a single bare email or "Name <email@example.com>" and must use a verified sender domain owned by the organization.
+            Optional reply-to override. Accepts a single bare email or "Name <email@example.com>" and must use a verified sender domain owned by the organization, or the organization's own hosted receiving address while receiving is on.
 
         subject : typing.Optional[str]
             Final subject for rendered sends, or an optional override for saved Template sends. When omitted for a saved Template send, the Template subject is frozen onto the EmailSend.
@@ -111,6 +112,9 @@ class RawEmailsClient:
 
         tracking : typing.Optional[SendEmailsRequestTracking]
             Per-send tracking preferences.
+
+        in_reply_to : typing.Optional[str]
+            Id of a Received Email of this organization that this email replies to. Sets In-Reply-To to its Message-ID and References to its References plus its Message-ID (the last 20). Recipients are not filled in: `to` is still required. An unknown or deleted id is refused with 422.
 
         idempotency_key : typing.Optional[str]
 
@@ -151,6 +155,7 @@ class RawEmailsClient:
                 "tracking": convert_and_respect_annotation_metadata(
                     object_=tracking, annotation=SendEmailsRequestTracking, direction="write"
                 ),
+                "inReplyTo": in_reply_to,
             },
             headers={
                 "content-type": "application/json",
@@ -504,6 +509,7 @@ class AsyncRawEmailsClient:
         bcc: typing.Optional[SendEmailsRequestBcc] = OMIT,
         data: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         tracking: typing.Optional[SendEmailsRequestTracking] = OMIT,
+        in_reply_to: typing.Optional[str] = OMIT,
         idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[SendEmailsResponse]:
@@ -534,7 +540,7 @@ class AsyncRawEmailsClient:
             Optional sender override. Accepts a bare email or "Name <email@example.com>" and must match a verified SenderProfile email.
 
         reply_to : typing.Optional[str]
-            Optional reply-to override. Accepts a single bare email or "Name <email@example.com>" and must use a verified sender domain owned by the organization.
+            Optional reply-to override. Accepts a single bare email or "Name <email@example.com>" and must use a verified sender domain owned by the organization, or the organization's own hosted receiving address while receiving is on.
 
         subject : typing.Optional[str]
             Final subject for rendered sends, or an optional override for saved Template sends. When omitted for a saved Template send, the Template subject is frozen onto the EmailSend.
@@ -556,6 +562,9 @@ class AsyncRawEmailsClient:
 
         tracking : typing.Optional[SendEmailsRequestTracking]
             Per-send tracking preferences.
+
+        in_reply_to : typing.Optional[str]
+            Id of a Received Email of this organization that this email replies to. Sets In-Reply-To to its Message-ID and References to its References plus its Message-ID (the last 20). Recipients are not filled in: `to` is still required. An unknown or deleted id is refused with 422.
 
         idempotency_key : typing.Optional[str]
 
@@ -596,6 +605,7 @@ class AsyncRawEmailsClient:
                 "tracking": convert_and_respect_annotation_metadata(
                     object_=tracking, annotation=SendEmailsRequestTracking, direction="write"
                 ),
+                "inReplyTo": in_reply_to,
             },
             headers={
                 "content-type": "application/json",

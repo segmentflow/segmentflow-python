@@ -298,6 +298,103 @@ FastAPI; pass `request.headers` in each. A client you already have works too:
   verifies, as an `UnknownWebhookEvent` with `type` and a `data` dict: ignore
   types you don't handle.
 
+## Read email you receive
+
+Email sent to your store's receiving addresses (your Hosted Receiving Domain,
+or a Sending Domain with receiving turned on) is kept for 30 days. Listen for
+the `email.received` webhook, or list what arrived:
+
+```python
+page = client.emails.receiving.list(to="support@your-store.example", limit=20)
+for email in page.data:
+    print(email.from_, email.subject, email.snippet)
+# Pass page.next_cursor as cursor= for the next page; None means no more.
+# Pass spam="exclude" to leave out spam, or spam="only" to see just spam.
+```
+
+Read one email with its text and HTML bodies, headers and authentication
+results. `event.data.received_email_id` in an `email.received` webhook is the
+id to pass:
+
+```python
+email = client.emails.receiving.get(event.data.received_email_id)
+print(email.text or email.html)
+# email.authentication.spf / dkim / dmarc: pass | fail | gray | ...
+# email.raw.download_url: the original message (.eml), for 15 minutes
+```
+
+Download attachments through short-lived links (15 minutes); ask again for a
+fresh link:
+
+```python
+import httpx
+
+for attachment in client.emails.receiving.attachments.list(email.id).data:
+    content = httpx.get(attachment.download_url).content
+    save_file(attachment.filename or attachment.id, content)
+```
+
+`client.emails.receiving.delete(id)` deletes an email and its files now, and
+`client.emails.receiving.domains.list()` shows the domains you receive at and
+whether each one is receiving. Received email is personal data: the API key
+needs the `received-emails:read` scope, and `received-emails:write` to delete.
+
+## Answer email you receive
+
+Pass `in_reply_to` with a received email's id to send your answer in the same
+thread: Segmentflow sets `In-Reply-To` and `References` from the email you're
+answering. You still choose the recipients. An unknown or deleted id raises
+`UnprocessableEntityError`.
+
+A FastAPI endpoint that answers each `email.received` webhook:
+
+```python
+from fastapi import FastAPI, Request, Response
+from segmentflow import SegmentflowClient, WebhookEvent_EmailReceived, verify_webhook
+
+app = FastAPI()
+client = SegmentflowClient()
+
+
+@app.post("/webhooks/segmentflow")
+async def segmentflow_webhook(request: Request) -> Response:
+    event = verify_webhook(await request.body(), request.headers)
+    if isinstance(event, WebhookEvent_EmailReceived) and not (event.data.spam or event.data.auto_reply):
+        email = client.emails.receiving.get(event.data.received_email_id)
+        client.emails.send(
+            template_key="support-reply",
+            to={"email": email.from_},
+            in_reply_to=email.id,
+            data={"question": email.text or ""},
+        )
+    return Response(status_code=204)
+```
+
+The same with Flask:
+
+```python
+from flask import Flask, request
+from segmentflow import SegmentflowClient, WebhookEvent_EmailReceived, verify_webhook
+
+app = Flask(__name__)
+client = SegmentflowClient()
+
+
+@app.post("/webhooks/segmentflow")
+def segmentflow_webhook():
+    event = verify_webhook(request.get_data(), request.headers)
+    if isinstance(event, WebhookEvent_EmailReceived) and not (event.data.spam or event.data.auto_reply):
+        email = client.emails.receiving.get(event.data.received_email_id)
+        client.emails.send(template_key="support-reply", to={"email": email.from_}, in_reply_to=email.id)
+    return "", 204
+```
+
+Catch `WebhookVerificationError` and answer `400`, as in
+[Receive webhooks](#receive-webhooks). In an `async` FastAPI app, use
+`AsyncSegmentflowClient` and `await` its calls. Skip spam and automatic
+replies, such as out-of-office messages, so two auto-responders don't answer
+each other.
+
 ## Errors
 
 Failed requests raise a typed error, such as `BadRequestError` or

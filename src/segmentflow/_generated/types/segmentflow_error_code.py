@@ -51,6 +51,8 @@ SegmentflowErrorCode = typing.Union[
         "UPLOADED_TEMPLATE_DATA_INVALID",
         "TEMPLATE_GROUP_NOT_FOUND",
         "TEMPLATE_GROUP_IN_USE",
+        "TEMPLATE_RESTYLE_NOT_LATEST",
+        "TEMPLATE_RESTYLE_TEMPLATES_CHANGED",
         "FORM_NOT_DEPLOYED",
         "FORM_NOT_PUBLISHED",
         "PROFILE_NOT_FOUND",
@@ -84,6 +86,7 @@ SegmentflowErrorCode = typing.Union[
         "WEBHOOK_ENDPOINT_NOT_ENABLED",
         "WEBHOOK_TEST_EVENT_NOT_RESENDABLE",
         "WEBHOOK_RESEND_SINCE_TOO_OLD",
+        "RECEIVING_NOT_AVAILABLE",
     ],
     typing.Any,
 ]
