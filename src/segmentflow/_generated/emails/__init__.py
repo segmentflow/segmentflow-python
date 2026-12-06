@@ -86,6 +86,8 @@ if typing.TYPE_CHECKING:
         SendEmailsResponseStatus,
         SendEmailsResponseTo,
     )
+    from . import receiving
+    from .receiving import DeleteReceivingResponse, GetReceivingRequestHtmlFormat, ListReceivingRequestSpam
 _dynamic_imports: typing.Dict[str, str] = {
     "BatchSendEmailsRequestDefaults": ".types",
     "BatchSendEmailsRequestDefaultsContent": ".types",
@@ -125,6 +127,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BatchSendEmailsResponseItemsItemRejectedError": ".types",
     "BatchSendEmailsResponseItemsItem_Accepted": ".types",
     "BatchSendEmailsResponseItemsItem_Rejected": ".types",
+    "DeleteReceivingResponse": ".receiving",
     "GetEmailsResponse": ".types",
     "GetEmailsResponseCcItem": ".types",
     "GetEmailsResponseFailureReason": ".types",
@@ -141,6 +144,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetEmailsResponseSource_Template": ".types",
     "GetEmailsResponseStatus": ".types",
     "GetEmailsResponseTo": ".types",
+    "GetReceivingRequestHtmlFormat": ".receiving",
+    "ListReceivingRequestSpam": ".receiving",
     "SendEmailsRequestBcc": ".types",
     "SendEmailsRequestCc": ".types",
     "SendEmailsRequestContent": ".types",
@@ -165,6 +170,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SendEmailsResponseSource_Template": ".types",
     "SendEmailsResponseStatus": ".types",
     "SendEmailsResponseTo": ".types",
+    "receiving": ".receiving",
 }
 
 
@@ -228,6 +234,7 @@ __all__ = [
     "BatchSendEmailsResponseItemsItemRejectedError",
     "BatchSendEmailsResponseItemsItem_Accepted",
     "BatchSendEmailsResponseItemsItem_Rejected",
+    "DeleteReceivingResponse",
     "GetEmailsResponse",
     "GetEmailsResponseCcItem",
     "GetEmailsResponseFailureReason",
@@ -244,6 +251,8 @@ __all__ = [
     "GetEmailsResponseSource_Template",
     "GetEmailsResponseStatus",
     "GetEmailsResponseTo",
+    "GetReceivingRequestHtmlFormat",
+    "ListReceivingRequestSpam",
     "SendEmailsRequestBcc",
     "SendEmailsRequestCc",
     "SendEmailsRequestContent",
@@ -268,4 +277,5 @@ __all__ = [
     "SendEmailsResponseSource_Template",
     "SendEmailsResponseStatus",
     "SendEmailsResponseTo",
+    "receiving",
 ]

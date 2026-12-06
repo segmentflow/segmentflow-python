@@ -91,11 +91,11 @@ class BatchSendEmailsRequestItemsItem(UniversalBaseModel):
         FieldMetadata(alias="replyTo"),
         pydantic.Field(
             alias="replyTo",
-            description='Optional reply-to override. Accepts a single bare email or "Name <email@example.com>" and must use a verified sender domain owned by the organization.',
+            description='Optional reply-to override. Accepts a single bare email or "Name <email@example.com>" and must use a verified sender domain owned by the organization, or the organization\'s own hosted receiving address while receiving is on.',
         ),
     ] = None
     """
-    Optional reply-to override. Accepts a single bare email or "Name <email@example.com>" and must use a verified sender domain owned by the organization.
+    Optional reply-to override. Accepts a single bare email or "Name <email@example.com>" and must use a verified sender domain owned by the organization, or the organization's own hosted receiving address while receiving is on.
     """
 
     subject: typing.Optional[str] = pydantic.Field(default=None)
@@ -138,6 +138,18 @@ class BatchSendEmailsRequestItemsItem(UniversalBaseModel):
     tracking: typing.Optional[BatchSendEmailsRequestItemsItemTracking] = pydantic.Field(default=None)
     """
     Per-send tracking preferences.
+    """
+
+    in_reply_to: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="inReplyTo"),
+        pydantic.Field(
+            alias="inReplyTo",
+            description="Id of a Received Email of this organization that this email replies to. Sets In-Reply-To to its Message-ID and References to its References plus its Message-ID (the last 20). Recipients are not filled in: `to` is still required. An unknown or deleted id is refused with 422.",
+        ),
+    ] = None
+    """
+    Id of a Received Email of this organization that this email replies to. Sets In-Reply-To to its Message-ID and References to its References plus its Message-ID (the last 20). Recipients are not filled in: `to` is still required. An unknown or deleted id is refused with 422.
     """
 
     idempotency_key: typing_extensions.Annotated[

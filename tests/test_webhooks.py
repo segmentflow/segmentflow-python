@@ -224,3 +224,66 @@ def test_is_a_method_on_both_clients(clock: typing.Callable[[int], None]) -> Non
             SIGNED["body"], headers_of(SIGNED["signature"]), secret=SIGNED["secret"]
         )
         assert event.type == "form.submitted"
+
+
+def test_answers_email_received_with_in_reply_to(clock: typing.Callable[[int], None]) -> None:
+    import httpx
+
+    from segmentflow import WebhookEvent_EmailReceived
+
+    sample = next(sample for sample in SAMPLES if sample["type"] == "email.received")
+    body = json.dumps(sample)
+    signature = sign(SIGNED["secret"], sample["id"], SIGNED["timestamp"], body)
+    event = verify_webhook(body, headers_of(signature, webhook_id=sample["id"]), secret=SIGNED["secret"])
+    assert isinstance(event, WebhookEvent_EmailReceived)
+    received_id = event.data.received_email_id
+
+    received = {
+        "id": received_id,
+        "from": event.data.from_,
+        "fromName": None,
+        "to": event.data.to,
+        "cc": [],
+        "receivedFor": event.data.received_for,
+        "subject": event.data.subject,
+        "snippet": "Where is my order?",
+        "attachmentCount": 0,
+        "receivedAt": "2026-12-06T10:00:00.000Z",
+        "spam": False,
+        "autoReply": False,
+        "profileId": None,
+        "replyTo": [],
+        "sentAt": None,
+        "internetMessageId": event.data.internet_message_id,
+        "text": "Where is my order?",
+        "html": None,
+        "headers": [],
+        "authentication": {"spf": "pass", "dkim": "pass", "dmarc": "pass"},
+        "spamVerdict": "pass",
+        "virusVerdict": "pass",
+        "repliesTo": None,
+        "attachments": [],
+        "raw": {"downloadUrl": "https://files.example/original.eml", "expiresAt": "2026-12-06T10:15:00.000Z"},
+        "replies": [],
+    }
+    requests: typing.List[httpx.Request] = []
+    responses = [
+        httpx.Response(200, json=received),
+        httpx.Response(202, json={"id": "018f7a35-1111-7111-8111-111111111111", "status": "Queued"}),
+    ]
+
+    def transport(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return responses.pop(0)
+
+    client = SegmentflowClient(api_key="sf_test_key", httpx_client=httpx.Client(transport=httpx.MockTransport(transport)))
+    email = client.emails.receiving.get(received_id)
+    try:
+        client.emails.send(template_key="support-reply", to={"email": email.from_}, in_reply_to=email.id)
+    except Exception:  # the canned 202 is not a full EmailSend
+        pass
+
+    assert str(requests[1].url) == "https://api.segmentflow.ai/api/v1/emails"
+    sent = json.loads(requests[1].content)
+    assert sent["inReplyTo"] == received_id
+    assert sent["to"] == {"email": event.data.from_}

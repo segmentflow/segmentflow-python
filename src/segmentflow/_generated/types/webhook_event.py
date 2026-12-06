@@ -17,6 +17,7 @@ from .email_delivered_webhook_data import EmailDeliveredWebhookData
 from .email_delivery_delayed_webhook_data import EmailDeliveryDelayedWebhookData
 from .email_delivery_unknown_webhook_data import EmailDeliveryUnknownWebhookData
 from .email_failed_webhook_data import EmailFailedWebhookData
+from .email_received_webhook_data import EmailReceivedWebhookData
 from .email_sent_webhook_data import EmailSentWebhookData
 from .email_skipped_webhook_data import EmailSkippedWebhookData
 from .email_suppressed_webhook_data import EmailSuppressedWebhookData
@@ -543,6 +544,33 @@ class WebhookEvent_EmailDelivered(UniversalBaseModel):
             extra = pydantic.Extra.allow
 
 
+class WebhookEvent_EmailReceived(UniversalBaseModel):
+    """
+    Every Webhook Event Segmentflow POSTs to a Webhook Endpoint, discriminated on `type`.
+    """
+
+    type: typing.Literal["email.received"] = "email.received"
+    id: str
+    version: float
+    occurred_at: typing_extensions.Annotated[
+        dt.datetime, FieldMetadata(alias="occurredAt"), pydantic.Field(alias="occurredAt")
+    ]
+    organization_id: typing_extensions.Annotated[
+        str, FieldMetadata(alias="organizationId"), pydantic.Field(alias="organizationId")
+    ]
+    test: bool
+    data: EmailReceivedWebhookData
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 WebhookEvent = typing_extensions.Annotated[
     typing.Union[
         WebhookEvent_FormSubmitted,
@@ -564,6 +592,7 @@ WebhookEvent = typing_extensions.Annotated[
         WebhookEvent_JourneyEnrollmentFailed,
         WebhookEvent_EmailSuppressed,
         WebhookEvent_EmailDelivered,
+        WebhookEvent_EmailReceived,
     ],
     pydantic.Field(discriminator="type"),
 ]

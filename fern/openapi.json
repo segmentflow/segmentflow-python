@@ -909,6 +909,29 @@
           "personality": {
             "$ref": "#/components/schemas/BrandPersonalityInput"
           },
+          "houseTerms": {
+            "nullable": true,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "use": {
+                  "type": "string"
+                },
+                "avoid": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "use",
+                "avoid"
+              ],
+              "additionalProperties": {
+                "description": "Any JSON value.",
+                "nullable": true
+              }
+            }
+          },
           "authors": {
             "nullable": true,
             "type": "array",
@@ -1431,6 +1454,29 @@
           },
           "personality": {
             "$ref": "#/components/schemas/BrandPersonality"
+          },
+          "houseTerms": {
+            "nullable": true,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "use": {
+                  "type": "string"
+                },
+                "avoid": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "use",
+                "avoid"
+              ],
+              "additionalProperties": {
+                "description": "Any JSON value.",
+                "nullable": true
+              }
+            }
           },
           "authors": {
             "nullable": true,
@@ -2187,7 +2233,8 @@
           "journey.enrollment.exited",
           "journey.enrollment.failed",
           "email.suppressed",
-          "email.delivered"
+          "email.delivered",
+          "email.received"
         ]
       },
       "WebhookEndpointCreated": {
@@ -2749,6 +2796,290 @@
         ],
         "additionalProperties": false
       },
+      "ReceivingDomainListResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceivingDomain"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "ReceivedEmailListResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceivedEmailSummary"
+            }
+          },
+          "nextCursor": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "nextCursor"
+        ],
+        "additionalProperties": false
+      },
+      "ReceivedEmail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The Received Email's id."
+          },
+          "from": {
+            "type": "string",
+            "description": "The sender's bare address."
+          },
+          "fromName": {
+            "nullable": true,
+            "description": "The sender's name.",
+            "type": "string"
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses in the To header."
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses in the Cc header."
+          },
+          "receivedFor": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "This organization's addresses the email was delivered to. A blind copy appears here and not in to or cc."
+          },
+          "subject": {
+            "nullable": true,
+            "type": "string"
+          },
+          "snippet": {
+            "type": "string",
+            "description": "The first 200 characters of the text body."
+          },
+          "attachmentCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "receivedAt": {
+            "description": "When Segmentflow received the email.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "spam": {
+            "type": "boolean",
+            "description": "SES judged it spam, or it failed DMARC under a reject or quarantine policy."
+          },
+          "autoReply": {
+            "type": "boolean",
+            "description": "An automatic reply, such as an out-of-office reply or a delivery report. Don't answer it."
+          },
+          "profileId": {
+            "nullable": true,
+            "description": "The sender's Profile, when their address is one.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "replyTo": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sentAt": {
+            "nullable": true,
+            "description": "The Date header, when it parses.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "internetMessageId": {
+            "nullable": true,
+            "description": "The Message-ID header.",
+            "type": "string"
+          },
+          "text": {
+            "nullable": true,
+            "description": "The plain text body.",
+            "type": "string"
+          },
+          "html": {
+            "nullable": true,
+            "description": "The HTML body, sanitized: no scripts, event handlers, forms, frames or plugins, and links open in a new tab. Remote images are kept; show it in a sandboxed frame and block them until the reader asks.",
+            "type": "string"
+          },
+          "headers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceivedEmailHeader"
+            },
+            "description": "The message's headers, in order."
+          },
+          "authentication": {
+            "type": "object",
+            "properties": {
+              "spf": {
+                "$ref": "#/components/schemas/ReceivingVerdict"
+              },
+              "dkim": {
+                "$ref": "#/components/schemas/ReceivingVerdict"
+              },
+              "dmarc": {
+                "$ref": "#/components/schemas/ReceivingVerdict"
+              }
+            },
+            "required": [
+              "spf",
+              "dkim",
+              "dmarc"
+            ],
+            "additionalProperties": false
+          },
+          "spamVerdict": {
+            "$ref": "#/components/schemas/ReceivingVerdict"
+          },
+          "virusVerdict": {
+            "$ref": "#/components/schemas/ReceivingVerdict"
+          },
+          "repliesTo": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              null
+            ],
+            "description": "The email this one answers, once reply matching ships."
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceivedEmailAttachment"
+            }
+          },
+          "raw": {
+            "type": "object",
+            "properties": {
+              "downloadUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "Downloads the file. Each request issues a new link; it stops working at `expiresAt`, within 15 minutes."
+              },
+              "expiresAt": {
+                "description": "When the link stops working.",
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+              }
+            },
+            "required": [
+              "downloadUrl",
+              "expiresAt"
+            ],
+            "additionalProperties": false,
+            "description": "The original message (.eml) as it arrived."
+          },
+          "replies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "description": "The EmailSend id."
+                },
+                "to": {
+                  "type": "string",
+                  "description": "The reply's recipient."
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "Queued",
+                    "Processing",
+                    "Sent",
+                    "Failed",
+                    "Skipped",
+                    "DeliveryUnknown"
+                  ],
+                  "description": "The EmailSend's status."
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                }
+              },
+              "required": [
+                "id",
+                "to",
+                "subject",
+                "status",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Emails sent with `inReplyTo` set to this one, oldest first (at most 50)."
+          }
+        },
+        "required": [
+          "id",
+          "from",
+          "fromName",
+          "to",
+          "cc",
+          "receivedFor",
+          "subject",
+          "snippet",
+          "attachmentCount",
+          "receivedAt",
+          "spam",
+          "autoReply",
+          "profileId",
+          "replyTo",
+          "sentAt",
+          "internetMessageId",
+          "text",
+          "html",
+          "headers",
+          "authentication",
+          "spamVerdict",
+          "virusVerdict",
+          "repliesTo",
+          "attachments",
+          "raw",
+          "replies"
+        ],
+        "additionalProperties": false,
+        "description": "One Received Email with its text, headers, authentication results and attachments."
+      },
       "WebhookEvent": {
         "oneOf": [
           {
@@ -2807,6 +3138,9 @@
           },
           {
             "$ref": "#/components/schemas/EmailDeliveredWebhookEvent"
+          },
+          {
+            "$ref": "#/components/schemas/EmailReceivedWebhookEvent"
           }
         ],
         "description": "Every Webhook Event Segmentflow POSTs to a Webhook Endpoint, discriminated on `type`."
@@ -4465,6 +4799,183 @@
         ],
         "additionalProperties": false
       },
+      "EmailReceivedWebhookEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Webhook Event's id. It is the same on every retry and resend, and is sent as the `webhook-id` header: use it to drop duplicates."
+          },
+          "version": {
+            "type": "number",
+            "enum": [
+              1
+            ],
+            "description": "The payload version. Within a version Segmentflow only adds fields."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$",
+            "description": "When the fact happened (RFC 3339, UTC). Events can arrive out of order: compare this to order them."
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Organization the event is about."
+          },
+          "test": {
+            "type": "boolean",
+            "description": "True only for a test event sent from the endpoint's page."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "email.received"
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/EmailReceivedWebhookData"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "occurredAt",
+          "organizationId",
+          "test",
+          "type",
+          "data"
+        ],
+        "additionalProperties": false,
+        "description": "`email.received`: an email arrived at one of this organization's receiving addresses and was stored. Metadata only: read the body and attachments through `GET /api/v1/emails/receiving/{id}`."
+      },
+      "EmailReceivedWebhookData": {
+        "type": "object",
+        "properties": {
+          "receivedEmailId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+            "description": "The Received Email's id, the one `GET /api/v1/emails/receiving/{id}` takes."
+          },
+          "from": {
+            "type": "string",
+            "description": "The sender's bare address."
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses in the To header."
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses in the Cc header."
+          },
+          "receivedFor": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "This organization's addresses the email was delivered to. A blind copy appears here and not in to or cc."
+          },
+          "subject": {
+            "nullable": true,
+            "type": "string"
+          },
+          "internetMessageId": {
+            "nullable": true,
+            "description": "The email's `Message-ID` header.",
+            "type": "string"
+          },
+          "spam": {
+            "type": "boolean",
+            "description": "SES judged it spam, or it failed DMARC under a reject or quarantine policy."
+          },
+          "autoReply": {
+            "type": "boolean",
+            "description": "An automatic reply, such as an out-of-office reply or a delivery report. Don't answer it."
+          },
+          "profileId": {
+            "nullable": true,
+            "description": "The sender's Profile, when their address is one.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "repliesTo": {
+            "nullable": true,
+            "description": "The Message this email answers, when Segmentflow can tell. Always null for now.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                  "description": "The attachment's id."
+                },
+                "filename": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "contentType": {
+                  "type": "string"
+                },
+                "contentDisposition": {
+                  "type": "string",
+                  "enum": [
+                    "attachment",
+                    "inline"
+                  ]
+                },
+                "contentId": {
+                  "nullable": true,
+                  "description": "The `Content-ID` an inline image is referenced by.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "filename",
+                "contentType",
+                "contentDisposition",
+                "contentId"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "receivedEmailId",
+          "from",
+          "to",
+          "cc",
+          "receivedFor",
+          "subject",
+          "internetMessageId",
+          "spam",
+          "autoReply",
+          "profileId",
+          "repliesTo",
+          "attachments"
+        ],
+        "additionalProperties": false
+      },
       "JourneyEnrollmentCompletedWebhookEvent": {
         "type": "object",
         "properties": {
@@ -4886,7 +5397,8 @@
           "journey.enrollment.exited",
           "journey.enrollment.failed",
           "email.suppressed",
-          "email.delivered"
+          "email.delivered",
+          "email.received"
         ]
       },
       "SegmentflowErrorCode": {
@@ -4939,6 +5451,8 @@
           "UPLOADED_TEMPLATE_DATA_INVALID",
           "TEMPLATE_GROUP_NOT_FOUND",
           "TEMPLATE_GROUP_IN_USE",
+          "TEMPLATE_RESTYLE_NOT_LATEST",
+          "TEMPLATE_RESTYLE_TEMPLATES_CHANGED",
           "FORM_NOT_DEPLOYED",
           "FORM_NOT_PUBLISHED",
           "PROFILE_NOT_FOUND",
@@ -4971,7 +5485,8 @@
           "WEBHOOK_ENDPOINT_LIMIT_REACHED",
           "WEBHOOK_ENDPOINT_NOT_ENABLED",
           "WEBHOOK_TEST_EVENT_NOT_RESENDABLE",
-          "WEBHOOK_RESEND_SINCE_TOO_OLD"
+          "WEBHOOK_RESEND_SINCE_TOO_OLD",
+          "RECEIVING_NOT_AVAILABLE"
         ],
         "description": "Stable machine-readable error code. SDK codegen maps these to typed exception classes."
       },
@@ -5613,6 +6128,13 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/EmailStyleGuideActionsInput"
+              }
+            ]
+          },
+          "opening": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EmailStyleGuideOpeningInput"
               }
             ]
           },
@@ -6336,6 +6858,13 @@
               }
             ]
           },
+          "opening": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EmailStyleGuideOpening"
+              }
+            ]
+          },
           "footer": {
             "allOf": [
               {
@@ -6579,6 +7108,202 @@
         ],
         "additionalProperties": false,
         "description": "One attempt to send a delivery: the headers sent and what the endpoint answered."
+      },
+      "ReceivingDomain": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "The domain, lowercase."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "hosted",
+              "custom"
+            ],
+            "description": "`hosted`: the Organization's Hosted Receiving Domain, which needs no DNS work. `custom`: a Sending Domain with receiving turned on."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "off",
+              "pending",
+              "verified",
+              "failed"
+            ],
+            "description": "Receiving at the domain: `off`, `pending` (waiting for the MX record), `verified` (receiving) or `failed` (see the error)."
+          }
+        },
+        "required": [
+          "domain",
+          "kind",
+          "status"
+        ],
+        "additionalProperties": false,
+        "description": "A domain the organization receives email at: its Hosted Receiving Domain or a Sending Domain with receiving turned on."
+      },
+      "ReceivedEmailSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The Received Email's id."
+          },
+          "from": {
+            "type": "string",
+            "description": "The sender's bare address."
+          },
+          "fromName": {
+            "nullable": true,
+            "description": "The sender's name.",
+            "type": "string"
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses in the To header."
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Addresses in the Cc header."
+          },
+          "receivedFor": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "This organization's addresses the email was delivered to. A blind copy appears here and not in to or cc."
+          },
+          "subject": {
+            "nullable": true,
+            "type": "string"
+          },
+          "snippet": {
+            "type": "string",
+            "description": "The first 200 characters of the text body."
+          },
+          "attachmentCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "receivedAt": {
+            "description": "When Segmentflow received the email.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "spam": {
+            "type": "boolean",
+            "description": "SES judged it spam, or it failed DMARC under a reject or quarantine policy."
+          },
+          "autoReply": {
+            "type": "boolean",
+            "description": "An automatic reply, such as an out-of-office reply or a delivery report. Don't answer it."
+          },
+          "profileId": {
+            "nullable": true,
+            "description": "The sender's Profile, when their address is one.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id",
+          "from",
+          "fromName",
+          "to",
+          "cc",
+          "receivedFor",
+          "subject",
+          "snippet",
+          "attachmentCount",
+          "receivedAt",
+          "spam",
+          "autoReply",
+          "profileId"
+        ],
+        "additionalProperties": false,
+        "description": "One Received Email in a list: who sent it, where it arrived, its subject and a snippet."
+      },
+      "ReceivedEmailHeader": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "ReceivingVerdict": {
+        "type": "string",
+        "enum": [
+          "pass",
+          "fail",
+          "gray",
+          "processing_failed",
+          "disabled"
+        ]
+      },
+      "ReceivedEmailAttachment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "filename": {
+            "nullable": true,
+            "type": "string"
+          },
+          "contentType": {
+            "type": "string"
+          },
+          "contentDisposition": {
+            "type": "string",
+            "enum": [
+              "attachment",
+              "inline"
+            ]
+          },
+          "contentId": {
+            "nullable": true,
+            "description": "The Content-ID an inline image is referenced by (cid:).",
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Bytes."
+          }
+        },
+        "required": [
+          "id",
+          "filename",
+          "contentType",
+          "contentDisposition",
+          "contentId",
+          "size"
+        ],
+        "additionalProperties": false
       },
       "ProfileSuppressedWebhookEvent": {
         "type": "object",
@@ -7168,6 +7893,27 @@
           }
         }
       },
+      "EmailStyleGuideOpeningInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EmailStyleGuideSourceInput"
+              }
+            ]
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "photo_first",
+              "headline_first",
+              "accent_panel",
+              "soft_panel"
+            ]
+          }
+        }
+      },
       "EmailStyleGuideFooterInput": {
         "type": "object",
         "properties": {
@@ -7629,6 +8375,28 @@
               "buttons",
               "links",
               "both"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "EmailStyleGuideOpening": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EmailStyleGuideSource"
+              }
+            ]
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "photo_first",
+              "headline_first",
+              "accent_panel",
+              "soft_panel"
             ]
           }
         },
@@ -56023,7 +56791,7 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 320,
-                    "description": "Optional reply-to override. Accepts a single bare email or \"Name <email@example.com>\" and must use a verified sender domain owned by the organization."
+                    "description": "Optional reply-to override. Accepts a single bare email or \"Name <email@example.com>\" and must use a verified sender domain owned by the organization, or the organization's own hosted receiving address while receiving is on."
                   },
                   "subject": {
                     "type": "string",
@@ -56116,6 +56884,12 @@
                       }
                     },
                     "additionalProperties": false
+                  },
+                  "inReplyTo": {
+                    "description": "Id of a Received Email of this organization that this email replies to. Sets In-Reply-To to its Message-ID and References to its References plus its Message-ID (the last 20). Recipients are not filled in: `to` is still required. An unknown or deleted id is refused with 422.",
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   }
                 },
                 "additionalProperties": false
@@ -56675,7 +57449,7 @@
                         "type": "string",
                         "minLength": 1,
                         "maxLength": 320,
-                        "description": "Optional reply-to override. Accepts a single bare email or \"Name <email@example.com>\" and must use a verified sender domain owned by the organization."
+                        "description": "Optional reply-to override. Accepts a single bare email or \"Name <email@example.com>\" and must use a verified sender domain owned by the organization, or the organization's own hosted receiving address while receiving is on."
                       },
                       "subject": {
                         "type": "string",
@@ -56800,7 +57574,7 @@
                           "type": "string",
                           "minLength": 1,
                           "maxLength": 320,
-                          "description": "Optional reply-to override. Accepts a single bare email or \"Name <email@example.com>\" and must use a verified sender domain owned by the organization."
+                          "description": "Optional reply-to override. Accepts a single bare email or \"Name <email@example.com>\" and must use a verified sender domain owned by the organization, or the organization's own hosted receiving address while receiving is on."
                         },
                         "subject": {
                           "type": "string",
@@ -56893,6 +57667,12 @@
                             }
                           },
                           "additionalProperties": false
+                        },
+                        "inReplyTo": {
+                          "description": "Id of a Received Email of this organization that this email replies to. Sets In-Reply-To to its Message-ID and References to its References plus its Message-ID (the last 20). Recipients are not filled in: `to` is still required. An unknown or deleted id is refused with 422.",
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                         },
                         "idempotencyKey": {
                           "type": "string",
@@ -61812,6 +62592,932 @@
             }
           },
           "422": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/emails/receiving/domains": {
+      "get": {
+        "operationId": "Emails_ReceivingDomains_List",
+        "summary": "List receiving domains",
+        "tags": [
+          "Emails"
+        ],
+        "description": "The domains the organization receives email at: its Hosted Receiving Domain, which needs no DNS work, and each Sending Domain with receiving turned on, with its status.",
+        "x-required-scopes": [
+          "received-emails:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceivingDomainListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/emails/receiving": {
+      "get": {
+        "operationId": "Emails_ReceivedEmails_List",
+        "summary": "List received emails",
+        "tags": [
+          "Emails"
+        ],
+        "description": "Lists the organization's received emails, newest first, with cursor paging. Filter by recipient, sender, subject, time or spam.",
+        "parameters": [
+          {
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "description": "The `nextCursor` of the previous page."
+          },
+          {
+            "schema": {
+              "default": "include",
+              "type": "string",
+              "enum": [
+                "include",
+                "exclude",
+                "only"
+              ]
+            },
+            "in": "query",
+            "name": "spam",
+            "required": false,
+            "description": "include (default): every email; exclude: no spam; only: spam only."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5000
+            },
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "description": "Comma-separated addresses, up to 20. Matches an email sent to any of them in To, Cc or as a blind copy. Case is ignored."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320
+            },
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "description": "The sender's address. Case is ignored."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "in": "query",
+            "name": "subject",
+            "required": false,
+            "description": "Text the subject contains. Case is ignored."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "profileId",
+            "required": false,
+            "description": "Only emails linked to this Profile (sent from its email)."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "in": "query",
+            "name": "receivedAfter",
+            "required": false,
+            "description": "Only emails received after this time (RFC 3339)."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "in": "query",
+            "name": "receivedBefore",
+            "required": false,
+            "description": "Only emails received before this time (RFC 3339)."
+          }
+        ],
+        "x-required-scopes": [
+          "received-emails:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceivedEmailListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/emails/receiving/{id}": {
+      "get": {
+        "operationId": "Emails_ReceivedEmails_Get",
+        "summary": "Get a received email",
+        "tags": [
+          "Emails"
+        ],
+        "description": "One received email with its text, sanitized HTML, headers, authentication results, attachments and a download link for the original message.",
+        "parameters": [
+          {
+            "schema": {
+              "default": "data_uri",
+              "type": "string",
+              "enum": [
+                "data_uri",
+                "cid"
+              ]
+            },
+            "in": "query",
+            "name": "htmlFormat",
+            "required": false,
+            "description": "How inline images appear in `html`: `data_uri` (the default) turns `cid:` references into data URIs from the email's own attachments; `cid` keeps the references."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "x-required-scopes": [
+          "received-emails:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceivedEmail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      },
+      "delete": {
+        "operationId": "Emails_ReceivedEmails_Delete",
+        "summary": "Delete a received email",
+        "tags": [
+          "Emails"
+        ],
+        "description": "Deletes the received email with its attachments and stored files. Its `email.received` webhook event stays until it expires. Restricted to organization owners and admins.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "x-required-scopes": [
+          "received-emails:write"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "description": "The deleted Received Email's id."
+                    },
+                    "deleted": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "deleted"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/emails/receiving/{id}/attachments": {
+      "get": {
+        "operationId": "Emails_ReceivedEmailAttachments_List",
+        "summary": "List a received email's attachments",
+        "tags": [
+          "Emails"
+        ],
+        "description": "The attachments, each with a download link that stops working within 15 minutes. Each request issues new links.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "x-required-scopes": [
+          "received-emails:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          },
+                          "filename": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "contentType": {
+                            "type": "string"
+                          },
+                          "contentDisposition": {
+                            "type": "string",
+                            "enum": [
+                              "attachment",
+                              "inline"
+                            ]
+                          },
+                          "contentId": {
+                            "nullable": true,
+                            "description": "The Content-ID an inline image is referenced by (cid:).",
+                            "type": "string"
+                          },
+                          "size": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991,
+                            "description": "Bytes."
+                          },
+                          "downloadUrl": {
+                            "type": "string",
+                            "format": "uri",
+                            "description": "Downloads the file. Each request issues a new link; it stops working at `expiresAt`, within 15 minutes."
+                          },
+                          "expiresAt": {
+                            "description": "When the link stops working.",
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "filename",
+                          "contentType",
+                          "contentDisposition",
+                          "contentId",
+                          "size",
+                          "downloadUrl",
+                          "expiresAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/emails/receiving/{id}/attachments/{attachmentId}": {
+      "get": {
+        "operationId": "Emails_ReceivedEmailAttachments_Get",
+        "summary": "Get a received email's attachment",
+        "tags": [
+          "Emails"
+        ],
+        "description": "One attachment with a download link that stops working within 15 minutes. The file always downloads; it never opens inline.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "attachmentId",
+            "required": true
+          }
+        ],
+        "x-required-scopes": [
+          "received-emails:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "filename": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "contentType": {
+                      "type": "string"
+                    },
+                    "contentDisposition": {
+                      "type": "string",
+                      "enum": [
+                        "attachment",
+                        "inline"
+                      ]
+                    },
+                    "contentId": {
+                      "nullable": true,
+                      "description": "The Content-ID an inline image is referenced by (cid:).",
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "description": "Bytes."
+                    },
+                    "downloadUrl": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "Downloads the file. Each request issues a new link; it stops working at `expiresAt`, within 15 minutes."
+                    },
+                    "expiresAt": {
+                      "description": "When the link stops working.",
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "filename",
+                    "contentType",
+                    "contentDisposition",
+                    "contentId",
+                    "size",
+                    "downloadUrl",
+                    "expiresAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
             "description": "Default Response",
             "content": {
               "application/json": {
