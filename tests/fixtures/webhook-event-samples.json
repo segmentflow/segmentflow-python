@@ -422,18 +422,29 @@
       "receivedEmailId": "00000000-0000-4000-8000-000000000501",
       "from": "jane.doe@example.com",
       "to": [
-        "hello@example.com"
+        "reply+order-1042@mail.example.com"
       ],
       "cc": [],
       "receivedFor": [
-        "hello@example.com"
+        "reply+order-1042@mail.example.com"
       ],
-      "subject": "Question about my order (sample)",
+      "subject": "Re: Your order has shipped (sample)",
       "internetMessageId": "<sample-501@mail.example.com>",
       "spam": false,
       "autoReply": false,
       "profileId": "00000000-0000-4000-8000-000000000001",
       "repliesTo": null,
+      "mailboxes": [
+        {
+          "mailbox": {
+            "id": "00000000-0000-4000-8000-000000000503",
+            "name": "reply",
+            "displayName": "Replies"
+          },
+          "address": "reply+order-1042@mail.example.com",
+          "tag": "order-1042"
+        }
+      ],
       "attachments": [
         {
           "id": "00000000-0000-4000-8000-000000000502",

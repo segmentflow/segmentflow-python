@@ -909,28 +909,21 @@
           "personality": {
             "$ref": "#/components/schemas/BrandPersonalityInput"
           },
-          "houseTerms": {
+          "brandVoice": {
             "nullable": true,
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "use": {
-                  "type": "string"
-                },
-                "avoid": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "use",
-                "avoid"
-              ],
-              "additionalProperties": {
-                "description": "Any JSON value.",
-                "nullable": true
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceInput"
               }
-            }
+            ]
+          },
+          "brandVoiceSuggestion": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSuggestionInput"
+              }
+            ]
           },
           "authors": {
             "nullable": true,
@@ -1455,28 +1448,21 @@
           "personality": {
             "$ref": "#/components/schemas/BrandPersonality"
           },
-          "houseTerms": {
+          "brandVoice": {
             "nullable": true,
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "use": {
-                  "type": "string"
-                },
-                "avoid": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "use",
-                "avoid"
-              ],
-              "additionalProperties": {
-                "description": "Any JSON value.",
-                "nullable": true
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoice"
               }
-            }
+            ]
+          },
+          "brandVoiceSuggestion": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSuggestion"
+              }
+            ]
           },
           "authors": {
             "nullable": true,
@@ -2174,6 +2160,13 @@
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
           },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Moves on with every change to the URL, description or event types. Send it back as `expectedRevision` to change the endpoint only if nobody else has since. Enabling and disabling don't move it.",
+            "example": 3
+          },
           "last24Hours": {
             "type": "object",
             "properties": {
@@ -2207,6 +2200,7 @@
           "disabledAt",
           "createdAt",
           "updatedAt",
+          "revision",
           "last24Hours"
         ],
         "additionalProperties": false,
@@ -2300,6 +2294,13 @@
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
           },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Moves on with every change to the URL, description or event types. Send it back as `expectedRevision` to change the endpoint only if nobody else has since. Enabling and disabling don't move it.",
+            "example": 3
+          },
           "secret": {
             "type": "string",
             "description": "The Webhook Signing Secret (`whsec_…`). Store it now: it is returned only here and when you rotate it. Verify each request's `webhook-signature` with it."
@@ -2316,6 +2317,7 @@
           "disabledAt",
           "createdAt",
           "updatedAt",
+          "revision",
           "secret"
         ],
         "additionalProperties": false,
@@ -2383,6 +2385,13 @@
             "type": "string",
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Moves on with every change to the URL, description or event types. Send it back as `expectedRevision` to change the endpoint only if nobody else has since. Enabling and disabling don't move it.",
+            "example": 3
           }
         },
         "required": [
@@ -2395,7 +2404,8 @@
           "failingSince",
           "disabledAt",
           "createdAt",
-          "updatedAt"
+          "updatedAt",
+          "revision"
         ],
         "additionalProperties": false,
         "description": "A URL the Organization registered to receive Webhook Events. The signing secret is never returned here."
@@ -2463,6 +2473,13 @@
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
           },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "Moves on with every change to the URL, description or event types. Send it back as `expectedRevision` to change the endpoint only if nobody else has since. Enabling and disabling don't move it.",
+            "example": 3
+          },
           "secret": {
             "type": "string",
             "description": "The new Webhook Signing Secret (`whsec_…`). Store it now: it is returned only here."
@@ -2485,6 +2502,7 @@
           "disabledAt",
           "createdAt",
           "updatedAt",
+          "revision",
           "secret",
           "previousSecretExpiresAt"
         ],
@@ -2796,6 +2814,447 @@
         ],
         "additionalProperties": false
       },
+      "SendingDomainListResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SendingDomain"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "SendingDomain": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "senderProfileId": {
+            "nullable": true,
+            "description": "The Email SenderProfile made for the domain, if any.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "fromEmail": {
+            "nullable": true,
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "fromName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "replyTo": {
+            "nullable": true,
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Pending",
+              "Verifying",
+              "Verified",
+              "Failed"
+            ],
+            "description": "`Pending` until the DNS records are added and checked, then `Verified`, or `Failed` with `verificationError`."
+          },
+          "dnsRecords": {
+            "nullable": true,
+            "description": "The DNS records to add at the domain's DNS provider, each with its status.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "MX",
+                    "TXT",
+                    "CNAME"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "priority": {
+                  "type": "number"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "verified",
+                    "failed"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "lastVerifiedAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "verificationError": {
+            "nullable": true,
+            "type": "string"
+          },
+          "isCustomDomain": {
+            "type": "boolean"
+          },
+          "isPrimary": {
+            "type": "boolean"
+          },
+          "purpose": {
+            "nullable": true,
+            "description": "The purpose label: `Marketing` or `Transactional` limits the domain to that kind of email. Null allows both.",
+            "type": "string",
+            "enum": [
+              "Marketing",
+              "Transactional"
+            ]
+          },
+          "warmingMode": {
+            "type": "string",
+            "enum": [
+              "enabled",
+              "disabled"
+            ],
+            "description": "`enabled`: sends grow day by day on the warming schedule. `disabled`: no daily limit."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "providerStatus": {
+            "type": "string"
+          },
+          "dkimStatus": {
+            "type": "string"
+          },
+          "mailFromDomain": {
+            "type": "string"
+          },
+          "mailFromStatus": {
+            "type": "string"
+          },
+          "dmarcReady": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "domain",
+          "senderProfileId",
+          "fromEmail",
+          "fromName",
+          "replyTo",
+          "status",
+          "dnsRecords",
+          "lastVerifiedAt",
+          "verificationError",
+          "isCustomDomain",
+          "isPrimary",
+          "purpose",
+          "warmingMode",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false,
+        "description": "A domain the organization sends email from, with the DNS records it needs and their status."
+      },
+      "SendingDomainReceiving": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "off",
+              "pending",
+              "verified",
+              "failed"
+            ],
+            "description": "Receiving at the domain: `off`, `pending` (waiting for the MX record), `verified` (receiving) or `failed` (see the error)."
+          },
+          "sendingDomainVerified": {
+            "type": "boolean",
+            "description": "Receiving can be turned on only for a Verified Sending Domain."
+          },
+          "mxRecord": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "MX"
+                ]
+              },
+              "host": {
+                "type": "string",
+                "description": "The record's name: the domain."
+              },
+              "value": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "type",
+              "host",
+              "value",
+              "priority"
+            ],
+            "additionalProperties": false
+          },
+          "otherMxHosts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "MX hosts the domain has now other than SES's; mail for them stops reaching them once SES has the lowest priority."
+          },
+          "requestedAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "checkedAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "error": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "domainId",
+          "domain",
+          "status",
+          "sendingDomainVerified",
+          "mxRecord",
+          "otherMxHosts",
+          "requestedAt",
+          "checkedAt",
+          "error"
+        ],
+        "additionalProperties": false,
+        "description": "Receiving at one Sending Domain: its status, the MX record it needs and the last check."
+      },
+      "SenderProfileListResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SenderProfile"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "SenderProfile": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "Email",
+              "Sms",
+              "Whatsapp"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "isDefault": {
+            "nullable": true,
+            "description": "True for the channel's default sender.",
+            "type": "boolean"
+          },
+          "purpose": {
+            "nullable": true,
+            "description": "The purpose label: `Marketing` or `Transactional` limits the sender to that kind of email. Null follows its Sending Domain's label.",
+            "type": "string",
+            "enum": [
+              "Marketing",
+              "Transactional"
+            ]
+          },
+          "domainId": {
+            "nullable": true,
+            "description": "The Sending Domain an Email sender sends from.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "fromEmail": {
+            "nullable": true,
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "fromName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "replyTo": {
+            "nullable": true,
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "senderId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "phoneNumber": {
+            "nullable": true,
+            "type": "string"
+          },
+          "wabaId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "phoneNumberId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "noreply-local-part",
+                    "missing-reply-to",
+                    "reply-to-domain-mismatch"
+                  ]
+                },
+                "message": {
+                  "type": "string"
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "warning"
+                  ]
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "severity"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Deliverability warnings, such as a no-reply address or a Reply-To on another domain. They never block a send."
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "The resource's editor revision. It starts at 1 and moves on with every change a Member could see in its editor, whoever makes it.",
+            "example": 3
+          },
+          "managedBy": {
+            "type": "string",
+            "enum": [
+              "Organization",
+              "Segmentflow"
+            ],
+            "description": "`Segmentflow` marks a read-only Segmentflow Test Sender, listed only with `includeSegmentflowTestSenders` and usable for Test Sends only."
+          }
+        },
+        "required": [
+          "id",
+          "channel",
+          "name",
+          "isDefault",
+          "purpose",
+          "domainId",
+          "fromEmail",
+          "fromName",
+          "replyTo",
+          "senderId",
+          "phoneNumber",
+          "wabaId",
+          "phoneNumberId",
+          "createdAt",
+          "updatedAt",
+          "warnings",
+          "revision",
+          "managedBy"
+        ],
+        "additionalProperties": false,
+        "description": "Who the organization's emails come from: a name, address and Sending Domain for Email."
+      },
       "ReceivingDomainListResponse": {
         "type": "object",
         "properties": {
@@ -2904,6 +3363,13 @@
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
           },
+          "arrivals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailboxArrival"
+            },
+            "description": "Each Mailbox the email reached, with the address it arrived at and the address's tag."
+          },
           "replyTo": {
             "type": "array",
             "items": {
@@ -2924,12 +3390,12 @@
           },
           "text": {
             "nullable": true,
-            "description": "The plain text body.",
+            "description": "The plain text body, cut at 256,000 characters. The original message has all of it.",
             "type": "string"
           },
           "html": {
             "nullable": true,
-            "description": "The HTML body, sanitized: no scripts, event handlers, forms, frames or plugins, and links open in a new tab. Remote images are kept; show it in a sandboxed frame and block them until the reader asks.",
+            "description": "The HTML body, sanitized: no scripts, event handlers, forms, frames or plugins, and links open in a new tab. Remote images are kept; show it in a sandboxed frame and block them until the reader asks. Null when the email has no HTML, or its HTML is larger than 1 MB; the original message has it then.",
             "type": "string"
           },
           "headers": {
@@ -2937,7 +3403,7 @@
             "items": {
               "$ref": "#/components/schemas/ReceivedEmailHeader"
             },
-            "description": "The message's headers, in order."
+            "description": "The headers that threading and filtering use, in order: Message-ID, In-Reply-To, References, Reply-To, Auto-Submitted, Precedence and List-Id. The original message has every header."
           },
           "authentication": {
             "type": "object",
@@ -3063,6 +3529,7 @@
           "spam",
           "autoReply",
           "profileId",
+          "arrivals",
           "replyTo",
           "sentAt",
           "internetMessageId",
@@ -3079,6 +3546,81 @@
         ],
         "additionalProperties": false,
         "description": "One Received Email with its text, headers, authentication results and attachments."
+      },
+      "MailboxListResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Mailbox"
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The most Mailboxes the organization may have."
+          }
+        },
+        "required": [
+          "data",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "Mailbox": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "displayName": {
+            "type": "string",
+            "description": "The name your team sees."
+          },
+          "name": {
+            "type": "string",
+            "description": "The part of the address before the @, lowercase."
+          },
+          "publicAddress": {
+            "nullable": true,
+            "description": "The address customers write to, when one is set.",
+            "type": "string"
+          },
+          "catchAll": {
+            "type": "boolean",
+            "description": "Receives email to any address at the organization's Receiving Domains that no other Mailbox has. At most one Mailbox is the catch-all."
+          },
+          "inbox": {
+            "type": "boolean",
+            "description": "Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          }
+        },
+        "required": [
+          "id",
+          "displayName",
+          "name",
+          "publicAddress",
+          "catchAll",
+          "inbox",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false,
+        "description": "An address the organization receives email at, on every one of its Receiving Domains. Only Mailboxes receive email."
       },
       "WebhookEvent": {
         "oneOf": [
@@ -4918,6 +5460,57 @@
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
           },
+          "mailboxes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "mailbox": {
+                  "nullable": true,
+                  "description": "The Mailbox it reached. Null only when the Mailbox was deleted while the email arrived.",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                      "description": "The Mailbox's id, the one `GET /api/v1/mailboxes/{id}` takes."
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "The part of its address before the @, such as `reply`."
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "description": "The name your team sees."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "displayName"
+                  ],
+                  "additionalProperties": false
+                },
+                "address": {
+                  "type": "string",
+                  "description": "The address it arrived at, lowercase, such as `reply+abc123@mail.store.com`."
+                },
+                "tag": {
+                  "nullable": true,
+                  "description": "What followed the + in the address, as the sender wrote it, such as `abc123` in `reply+abc123@`. Null without one. Put your own token there to match a reply to what it answers.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "mailbox",
+                "address",
+                "tag"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Each Mailbox the email reached, with the address it arrived at and the address's tag. A Mailbox with its inbox off is listed too."
+          },
           "attachments": {
             "type": "array",
             "items": {
@@ -4972,6 +5565,7 @@
           "autoReply",
           "profileId",
           "repliesTo",
+          "mailboxes",
           "attachments"
         ],
         "additionalProperties": false
@@ -5428,6 +6022,8 @@
           "JOURNEY_MISSING_RECIPIENT_EMAIL",
           "JOURNEY_MISSING_REQUIRED_VARIABLES",
           "JOURNEY_RECIPIENT_ERASED",
+          "SIGN_UP_JOURNEY_START_LOCKED",
+          "JOURNEY_TRANSACTIONAL_EMAIL_NOT_ALLOWED",
           "BROADCAST_NOT_FOUND",
           "BROADCAST_SCHEDULING_NOT_IMPLEMENTED",
           "BROADCAST_INVALID_STATE",
@@ -5440,6 +6036,7 @@
           "PREPARED_SEND_VALIDATION_FAILED",
           "SEGMENT_COUNT_CHANGED",
           "NAME_TAKEN",
+          "STALE_REVISION",
           "DRAFT_CHANGED",
           "DASHBOARD_EDITOR_REQUIRED",
           "TEMPLATE_NOT_FOUND",
@@ -5447,6 +6044,7 @@
           "TEMPLATE_KEY_EXISTS",
           "TEMPLATE_KEY_IN_USE",
           "TEMPLATE_NAME_IN_USE",
+          "TEMPLATE_IN_USE",
           "UPLOADED_TEMPLATE_READ_ONLY",
           "UPLOADED_TEMPLATE_DATA_INVALID",
           "TEMPLATE_GROUP_NOT_FOUND",
@@ -5477,16 +6075,25 @@
           "BILLING_NOT_CONFIGURED",
           "EMAIL_NOT_VERIFIED",
           "ORGANIZATION_SUSPENDED",
+          "STAFF_EMAIL_NOT_ALLOWED",
+          "STAFF_PASSKEY_REQUIRED",
+          "STAFF_SESSION_TOO_OLD",
+          "STAFF_STEP_UP_REQUIRED",
+          "IMPERSONATION_NOT_ALLOWED",
           "AI_ALLOWANCE_EXHAUSTED",
           "WARMING_REQUIRED",
           "WARMING_CAPACITY_EXHAUSTED",
           "WARMING_NOT_REQUIRED",
+          "MAILBOX_LIMIT_REACHED",
+          "MAILBOX_NAME_TAKEN",
+          "MAILBOX_CATCH_ALL_TAKEN",
+          "MAILBOX_NO_PUBLIC_ADDRESS",
+          "MAILBOX_NO_RECEIVING_DOMAIN",
           "WEBHOOK_ENDPOINT_URL_INVALID",
           "WEBHOOK_ENDPOINT_LIMIT_REACHED",
           "WEBHOOK_ENDPOINT_NOT_ENABLED",
           "WEBHOOK_TEST_EVENT_NOT_RESENDABLE",
-          "WEBHOOK_RESEND_SINCE_TOO_OLD",
-          "RECEIVING_NOT_AVAILABLE"
+          "WEBHOOK_RESEND_SINCE_TOO_OLD"
         ],
         "description": "Stable machine-readable error code. SDK codegen maps these to typed exception classes."
       },
@@ -6065,6 +6672,114 @@
           "nullable": true
         }
       },
+      "BrandVoiceInput": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSummaryInput"
+              }
+            ]
+          },
+          "tone": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceToneInput"
+              }
+            ]
+          },
+          "addressForms": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceAddressFormsInput"
+              }
+            ]
+          },
+          "habits": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceHabitsInput"
+              }
+            ]
+          },
+          "houseTerms": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceHouseTermsInput"
+              }
+            ]
+          },
+          "writingRules": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceWritingRulesInput"
+              }
+            ]
+          },
+          "samples": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSamplesInput"
+              }
+            ]
+          }
+        },
+        "title": "Brand Voice",
+        "description": "How the brand sounds: the one voice source every AI writer reads. Every part is optional; a missing part keeps the writers' defaults."
+      },
+      "BrandVoiceSuggestionInput": {
+        "type": "object",
+        "properties": {
+          "suggestedAt": {
+            "type": "string"
+          },
+          "summary": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSummaryInput"
+              }
+            ]
+          },
+          "tone": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceToneInput"
+              }
+            ]
+          },
+          "addressForms": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceAddressFormsInput"
+              }
+            ]
+          },
+          "habits": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceHabitsInput"
+              }
+            ]
+          },
+          "writingRules": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceWritingRulesInput"
+              }
+            ]
+          },
+          "samples": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSamplesInput"
+              }
+            ]
+          }
+        },
+        "title": "Brand Voice suggestion",
+        "description": "The last Brand Voice suggested from the website, kept so a part can be reset to it. Set by Brand Kit extraction only; a save keeps the stored one."
+      },
       "EmailStyleGuideInput": {
         "type": "object",
         "properties": {
@@ -6149,13 +6864,6 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/EmailStyleGuideAppearanceInput"
-              }
-            ]
-          },
-          "brandRules": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EmailStyleGuideBrandRulesInput"
               }
             ]
           }
@@ -6792,6 +7500,116 @@
           "nullable": true
         }
       },
+      "BrandVoice": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSummary"
+              }
+            ]
+          },
+          "tone": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceTone"
+              }
+            ]
+          },
+          "addressForms": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceAddressForms"
+              }
+            ]
+          },
+          "habits": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceHabits"
+              }
+            ]
+          },
+          "houseTerms": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceHouseTerms"
+              }
+            ]
+          },
+          "writingRules": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceWritingRules"
+              }
+            ]
+          },
+          "samples": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSamples"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "title": "Brand Voice",
+        "description": "How the brand sounds: the one voice source every AI writer reads. Every part is optional; a missing part keeps the writers' defaults."
+      },
+      "BrandVoiceSuggestion": {
+        "type": "object",
+        "properties": {
+          "suggestedAt": {
+            "type": "string"
+          },
+          "summary": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSummary"
+              }
+            ]
+          },
+          "tone": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceTone"
+              }
+            ]
+          },
+          "addressForms": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceAddressForms"
+              }
+            ]
+          },
+          "habits": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceHabits"
+              }
+            ]
+          },
+          "writingRules": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceWritingRules"
+              }
+            ]
+          },
+          "samples": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSamples"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "title": "Brand Voice suggestion",
+        "description": "The last Brand Voice suggested from the website, kept so a part can be reset to it. Set by Brand Kit extraction only; a save keeps the stored one."
+      },
       "EmailStyleGuide": {
         "type": "object",
         "properties": {
@@ -6876,13 +7694,6 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/EmailStyleGuideAppearance"
-              }
-            ]
-          },
-          "brandRules": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EmailStyleGuideBrandRules"
               }
             ]
           }
@@ -7114,15 +7925,7 @@
         "properties": {
           "domain": {
             "type": "string",
-            "description": "The domain, lowercase."
-          },
-          "kind": {
-            "type": "string",
-            "enum": [
-              "hosted",
-              "custom"
-            ],
-            "description": "`hosted`: the Organization's Hosted Receiving Domain, which needs no DNS work. `custom`: a Sending Domain with receiving turned on."
+            "description": "The Sending Domain with receiving turned on, lowercase."
           },
           "status": {
             "type": "string",
@@ -7137,11 +7940,10 @@
         },
         "required": [
           "domain",
-          "kind",
           "status"
         ],
         "additionalProperties": false,
-        "description": "A domain the organization receives email at: its Hosted Receiving Domain or a Sending Domain with receiving turned on."
+        "description": "A domain the organization receives email at: a Sending Domain with receiving turned on."
       },
       "ReceivedEmailSummary": {
         "type": "object",
@@ -7215,6 +8017,13 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "arrivals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailboxArrival"
+            },
+            "description": "Each Mailbox the email reached, with the address it arrived at and the address's tag."
           }
         },
         "required": [
@@ -7230,10 +8039,56 @@
           "receivedAt",
           "spam",
           "autoReply",
-          "profileId"
+          "profileId",
+          "arrivals"
         ],
         "additionalProperties": false,
         "description": "One Received Email in a list: who sent it, where it arrived, its subject and a snippet."
+      },
+      "MailboxArrival": {
+        "type": "object",
+        "properties": {
+          "mailbox": {
+            "nullable": true,
+            "description": "The Mailbox it reached. Null once the Mailbox is deleted.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "displayName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "displayName"
+            ],
+            "additionalProperties": false
+          },
+          "address": {
+            "type": "string",
+            "description": "The envelope recipient it arrived at, lowercase."
+          },
+          "tag": {
+            "nullable": true,
+            "description": "What followed the + in the address, as the sender wrote it, such as `abc` in `support+abc@`. Null without one.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mailbox",
+          "address",
+          "tag"
+        ],
+        "additionalProperties": false,
+        "description": "One Mailbox a received email reached, with the address it arrived at and its tag."
       },
       "ReceivedEmailHeader": {
         "type": "object",
@@ -7555,6 +8410,181 @@
           "soft_bounce_suppressed",
           "provider_suppression_list"
         ]
+      },
+      "BrandVoiceSummaryInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSourceInput"
+              }
+            ]
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "BrandVoiceToneInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSourceInput"
+              }
+            ]
+          },
+          "formalToCasual": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "seriousToPlayful": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "calmToEnthusiastic": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        }
+      },
+      "BrandVoiceAddressFormsInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSourceInput"
+              }
+            ]
+          },
+          "forms": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "formal",
+                "informal"
+              ]
+            }
+          }
+        }
+      },
+      "BrandVoiceHabitsInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSourceInput"
+              }
+            ]
+          },
+          "emoji": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceFrequencyInput"
+              }
+            ]
+          },
+          "exclamationMarks": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceFrequencyInput"
+              }
+            ]
+          },
+          "signOff": {
+            "type": "string"
+          }
+        }
+      },
+      "BrandVoiceHouseTermsInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSourceInput"
+              }
+            ]
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "use": {
+                  "type": "string"
+                },
+                "avoid": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "use",
+                "avoid"
+              ],
+              "additionalProperties": {
+                "description": "Any JSON value.",
+                "nullable": true
+              }
+            }
+          }
+        }
+      },
+      "BrandVoiceWritingRulesInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSourceInput"
+              }
+            ]
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "avoid": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "BrandVoiceSamplesInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSourceInput"
+              }
+            ]
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/BrandVoiceSampleInput"
+                }
+              ]
+            }
+          }
+        }
       },
       "EmailStyleGuideLayoutInput": {
         "type": "object",
@@ -7965,36 +8995,6 @@
           }
         }
       },
-      "EmailStyleGuideBrandRulesInput": {
-        "type": "object",
-        "properties": {
-          "source": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EmailStyleGuideSourceInput"
-              }
-            ]
-          },
-          "rules": {
-            "maxItems": 10,
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 140
-            }
-          },
-          "avoid": {
-            "maxItems": 10,
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 140
-            }
-          }
-        }
-      },
       "ComponentStyleInput": {
         "description": "Styling for a single UI element (button, input, link) extracted from brand website",
         "nullable": true,
@@ -8033,6 +9033,188 @@
           "description": "Any JSON value.",
           "nullable": true
         }
+      },
+      "BrandVoiceSummary": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSource"
+              }
+            ]
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BrandVoiceTone": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSource"
+              }
+            ]
+          },
+          "formalToCasual": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "seriousToPlayful": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "calmToEnthusiastic": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "additionalProperties": false
+      },
+      "BrandVoiceAddressForms": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSource"
+              }
+            ]
+          },
+          "forms": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "formal",
+                "informal"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "BrandVoiceHabits": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSource"
+              }
+            ]
+          },
+          "emoji": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceFrequency"
+              }
+            ]
+          },
+          "exclamationMarks": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceFrequency"
+              }
+            ]
+          },
+          "signOff": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BrandVoiceHouseTerms": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSource"
+              }
+            ]
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "use": {
+                  "type": "string"
+                },
+                "avoid": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "use",
+                "avoid"
+              ],
+              "additionalProperties": {
+                "description": "Any JSON value.",
+                "nullable": true
+              }
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "BrandVoiceWritingRules": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSource"
+              }
+            ]
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "avoid": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "BrandVoiceSamples": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSource"
+              }
+            ]
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/BrandVoiceSample"
+                }
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
       },
       "EmailStyleGuideLayout": {
         "type": "object",
@@ -8455,37 +9637,6 @@
         },
         "additionalProperties": false
       },
-      "EmailStyleGuideBrandRules": {
-        "type": "object",
-        "properties": {
-          "source": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EmailStyleGuideSource"
-              }
-            ]
-          },
-          "rules": {
-            "maxItems": 10,
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 140
-            }
-          },
-          "avoid": {
-            "maxItems": 10,
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 140
-            }
-          }
-        },
-        "additionalProperties": false
-      },
       "ComponentStyle": {
         "description": "Styling for a single UI element (button, input, link) extracted from brand website",
         "nullable": true,
@@ -8740,6 +9891,49 @@
         ],
         "additionalProperties": false
       },
+      "BrandVoiceSourceInput": {
+        "type": "string",
+        "enum": [
+          "suggested",
+          "imported",
+          "edited"
+        ],
+        "description": "Where a Brand Voice part came from: suggested (from the website), imported (from an email) or edited (by the Member)."
+      },
+      "BrandVoiceFrequencyInput": {
+        "type": "string",
+        "enum": [
+          "never",
+          "sometimes",
+          "often"
+        ],
+        "description": "How often the brand uses something: never, sometimes or often."
+      },
+      "BrandVoiceSampleInput": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "origin": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSampleOriginInput"
+              }
+            ]
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": {
+          "description": "Any JSON value.",
+          "nullable": true
+        }
+      },
       "EmailStyleGuideSourceInput": {
         "type": "string",
         "enum": [
@@ -8806,6 +10000,49 @@
           "label",
           "url"
         ]
+      },
+      "BrandVoiceSource": {
+        "type": "string",
+        "enum": [
+          "suggested",
+          "imported",
+          "edited"
+        ],
+        "description": "Where a Brand Voice part came from: suggested (from the website), imported (from an email) or edited (by the Member)."
+      },
+      "BrandVoiceFrequency": {
+        "type": "string",
+        "enum": [
+          "never",
+          "sometimes",
+          "often"
+        ],
+        "description": "How often the brand uses something: never, sometimes or often."
+      },
+      "BrandVoiceSample": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "origin": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandVoiceSampleOrigin"
+              }
+            ]
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": {
+          "description": "Any JSON value.",
+          "nullable": true
+        }
       },
       "EmailStyleGuideSource": {
         "type": "string",
@@ -8884,6 +10121,24 @@
           "complained",
           "soft_bounce_suppressed"
         ]
+      },
+      "BrandVoiceSampleOriginInput": {
+        "type": "string",
+        "enum": [
+          "website",
+          "email",
+          "member"
+        ],
+        "description": "Where an example of the brand's writing came from: its website, one of its emails, or the Member."
+      },
+      "BrandVoiceSampleOrigin": {
+        "type": "string",
+        "enum": [
+          "website",
+          "email",
+          "member"
+        ],
+        "description": "Where an example of the brand's writing came from: its website, one of its emails, or the Member."
       }
     }
   },
@@ -9004,7 +10259,7 @@
         "tags": [
           "Profiles"
         ],
-        "description": "Delete multiple Profiles and cascade to related tables.",
+        "description": "Delete multiple Profiles and cascade to related tables. By default (`mode: erase`) their email addresses are blocked from coming back; `mode: remove` blocks only those of people who unsubscribed.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -9019,6 +10274,15 @@
                       "type": "string",
                       "minLength": 1
                     }
+                  },
+                  "mode": {
+                    "default": "erase",
+                    "description": "`erase` (default) deletes the Profile and blocks its email address for good: sign-up forms, imports, syncs and this API never add it back. Use it when the person asked you to delete their data. `remove` deletes the Profile the same way but blocks the address only if the person unsubscribed, so anyone else can sign up, be imported or sync again. Someone who unsubscribed stays out of imports, syncs and this API, and their own form sign-up lets them back in.",
+                    "type": "string",
+                    "enum": [
+                      "erase",
+                      "remove"
+                    ]
                   }
                 },
                 "required": [
@@ -9951,8 +11215,22 @@
         "tags": [
           "Profiles"
         ],
-        "description": "Delete a single Profile and cascade to related tables.",
+        "description": "Delete a single Profile and cascade to related tables. By default (`mode=erase`) its email address is blocked from coming back; `mode=remove` blocks it only if the person unsubscribed.",
         "parameters": [
+          {
+            "schema": {
+              "default": "erase",
+              "type": "string",
+              "enum": [
+                "erase",
+                "remove"
+              ]
+            },
+            "in": "query",
+            "name": "mode",
+            "required": false,
+            "description": "`erase` (default) deletes the Profile and blocks its email address for good: sign-up forms, imports, syncs and this API never add it back. Use it when the person asked you to delete their data. `remove` deletes the Profile the same way but blocks the address only if the person unsubscribed, so anyone else can sign up, be imported or sync again. Someone who unsubscribed stays out of imports, syncs and this API, and their own form sign-up lets them back in."
+          },
           {
             "schema": {
               "type": "string",
@@ -13761,10 +15039,12 @@
                           "nullable": true,
                           "type": "boolean"
                         },
-                        "brandKitRevision": {
+                        "revision": {
                           "type": "integer",
-                          "minimum": 0,
-                          "maximum": 9007199254740991
+                          "minimum": 1,
+                          "maximum": 9007199254740991,
+                          "description": "The resource's editor revision. It starts at 1 and moves on with every change a Member could see in its editor, whoever makes it.",
+                          "example": 3
                         },
                         "brandKitHashVersion": {
                           "nullable": true,
@@ -13780,7 +15060,7 @@
                         "name",
                         "slug",
                         "isPrimary",
-                        "brandKitRevision",
+                        "revision",
                         "brandKitHashVersion",
                         "brandKitHash"
                       ],
@@ -13871,10 +15151,23 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "expectedBrandKitRevision": {
+                  "expectedRevision": {
                     "type": "integer",
-                    "minimum": 0,
-                    "maximum": 9007199254740991
+                    "minimum": 1,
+                    "maximum": 9007199254740991,
+                    "description": "The revision this save started from. When it is no longer current, nothing is saved and the answer is a 409 `STALE_REVISION`.",
+                    "example": 3
+                  },
+                  "saveId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                    "description": "A UUIDv7 made once per save and sent again by its retries. A retry told `STALE_REVISION` with its own save id already landed.",
+                    "example": "01936f4e-8c2a-7b3d-9e1f-2a3b4c5d6e7f"
+                  },
+                  "name": {
+                    "description": "A new name for the Brand Kit, saved with the kit as one revision. Leave it out to keep the name.",
+                    "type": "string"
                   },
                   "brandKit": {
                     "allOf": [
@@ -13885,7 +15178,8 @@
                   }
                 },
                 "required": [
-                  "expectedBrandKitRevision",
+                  "expectedRevision",
+                  "saveId",
                   "brandKit"
                 ]
               }
@@ -13928,10 +15222,12 @@
                           "format": "uuid",
                           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                         },
-                        "brandKitRevision": {
+                        "revision": {
                           "type": "integer",
-                          "minimum": 0,
-                          "maximum": 9007199254740991
+                          "minimum": 1,
+                          "maximum": 9007199254740991,
+                          "description": "The resource's editor revision. It starts at 1 and moves on with every change a Member could see in its editor, whoever makes it.",
+                          "example": 3
                         },
                         "brandKitHashVersion": {
                           "nullable": true,
@@ -13944,7 +15240,7 @@
                       },
                       "required": [
                         "id",
-                        "brandKitRevision",
+                        "revision",
                         "brandKitHashVersion",
                         "brandKitHash"
                       ],
@@ -14020,11 +15316,104 @@
             }
           },
           "409": {
-            "description": "Default Response",
+            "description": "`STALE_REVISION`: someone else saved since `expectedRevision`, and nothing was saved.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "STALE_REVISION"
+                          ],
+                          "description": "The save started from a revision that is no longer current. Nothing was saved.",
+                          "example": "STALE_REVISION"
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable error message. May change between releases; do not parse.",
+                          "example": "Someone else changed this since you opened it."
+                        },
+                        "details": {
+                          "type": "object",
+                          "properties": {
+                            "revision": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991,
+                              "description": "The revision that is current now.",
+                              "example": 3
+                            },
+                            "saveId": {
+                              "nullable": true,
+                              "description": "The save id of the save that made the current revision, when it had one.",
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "savedAt": {
+                              "nullable": true,
+                              "description": "When the current revision was made.",
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                            },
+                            "savedBy": {
+                              "nullable": true,
+                              "description": "Who made the current revision, when known.",
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "enum": [
+                                    "Member",
+                                    "EmailAi",
+                                    "GrowthCopilot",
+                                    "McpServer",
+                                    "ApiKey",
+                                    "SegmentFlow"
+                                  ],
+                                  "description": "Who made the revision: a Member, Email AI, Growth Copilot, the MCP Server, an API key or SegmentFlow.ai itself."
+                                },
+                                "name": {
+                                  "nullable": true,
+                                  "description": "The Member's name, when a Member made it.",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "revision",
+                            "saveId",
+                            "savedAt",
+                            "savedBy"
+                          ],
+                          "additionalProperties": false,
+                          "description": "The revision that is current instead."
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message",
+                        "details"
+                      ],
+                      "additionalProperties": false,
+                      "description": "A Stale Save: someone else saved since this save's `expectedRevision`, so nothing was saved."
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "description": "`STALE_REVISION`: someone else saved since `expectedRevision`, and nothing was saved."
                 }
               }
             }
@@ -32523,6 +33912,13 @@
                       "exclusiveMinimum": true,
                       "maximum": 9007199254740991
                     },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991,
+                      "description": "The group's editor revision (the same value as `mappingRevision`). Send it back as `expectedRevision` with the next change.",
+                      "example": 3
+                    },
                     "description": {
                       "nullable": true,
                       "type": "string"
@@ -32919,6 +34315,7 @@
                     "defaultLocale",
                     "fallbackMode",
                     "mappingRevision",
+                    "revision",
                     "description",
                     "source",
                     "generationConfigurationStatus",
@@ -38622,12 +40019,27 @@
         "tags": [
           "Templates"
         ],
+        "description": "Saves the template under the revision rule: send the `expectedRevision` the save started from and a `saveId`. Any change, a rename included, moves the revision; the answer carries the new `revision`. A save from an older revision writes nothing and is refused with 409 `STALE_REVISION`, naming the revision that is current, the save id that made it, when and who.",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
                 "properties": {
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991,
+                    "description": "The revision this save started from. When it is no longer current, nothing is saved and the answer is a 409 `STALE_REVISION`.",
+                    "example": 3
+                  },
+                  "saveId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                    "description": "A UUIDv7 made once per save and sent again by its retries. A retry told `STALE_REVISION` with its own save id already landed.",
+                    "example": "01936f4e-8c2a-7b3d-9e1f-2a3b4c5d6e7f"
+                  },
                   "generationInputs": {
                     "type": "object",
                     "properties": {
@@ -52179,17 +53591,16 @@
                     "type": "string",
                     "format": "uuid",
                     "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
-                  },
-                  "expectedContentRevision": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "exclusiveMinimum": true,
-                    "maximum": 9007199254740991
                   }
-                }
+                },
+                "required": [
+                  "expectedRevision",
+                  "saveId"
+                ]
               }
             }
-          }
+          },
+          "required": true
         },
         "parameters": [
           {
@@ -53424,6 +54835,13 @@
                     },
                     "updatedAt": {
                       "$ref": "#/components/schemas/IsoDateTimeString"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991,
+                      "description": "The template's revision after this save (the same value as `contentRevision`). Send it as `expectedRevision` with the next save.",
+                      "example": 3
                     }
                   },
                   "required": [
@@ -53443,7 +54861,8 @@
                     "source",
                     "language",
                     "createdAt",
-                    "updatedAt"
+                    "updatedAt",
+                    "revision"
                   ],
                   "additionalProperties": false
                 }
@@ -53491,11 +54910,104 @@
             }
           },
           "409": {
-            "description": "Default Response",
+            "description": "`STALE_REVISION`: someone else saved since `expectedRevision`, and nothing was saved. Other codes: the name or key is in use.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "errorCode": {
+                          "type": "string",
+                          "enum": [
+                            "STALE_REVISION"
+                          ],
+                          "description": "The save started from a revision that is no longer current. Nothing was saved.",
+                          "example": "STALE_REVISION"
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Human-readable error message. May change between releases; do not parse.",
+                          "example": "Someone else changed this since you opened it."
+                        },
+                        "details": {
+                          "type": "object",
+                          "properties": {
+                            "revision": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991,
+                              "description": "The revision that is current now.",
+                              "example": 3
+                            },
+                            "saveId": {
+                              "nullable": true,
+                              "description": "The save id of the save that made the current revision, when it had one.",
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "savedAt": {
+                              "nullable": true,
+                              "description": "When the current revision was made.",
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                            },
+                            "savedBy": {
+                              "nullable": true,
+                              "description": "Who made the current revision, when known.",
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "enum": [
+                                    "Member",
+                                    "EmailAi",
+                                    "GrowthCopilot",
+                                    "McpServer",
+                                    "ApiKey",
+                                    "SegmentFlow"
+                                  ],
+                                  "description": "Who made the revision: a Member, Email AI, Growth Copilot, the MCP Server, an API key or SegmentFlow.ai itself."
+                                },
+                                "name": {
+                                  "nullable": true,
+                                  "description": "The Member's name, when a Member made it.",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "revision",
+                            "saveId",
+                            "savedAt",
+                            "savedBy"
+                          ],
+                          "additionalProperties": false,
+                          "description": "The revision that is current instead."
+                        }
+                      },
+                      "required": [
+                        "errorCode",
+                        "message",
+                        "details"
+                      ],
+                      "additionalProperties": false,
+                      "description": "A Stale Save: someone else saved since this save's `expectedRevision`, so nothing was saved."
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "description": "`STALE_REVISION`: someone else saved since `expectedRevision`, and nothing was saved. Other codes: the name or key is in use."
                 }
               }
             }
@@ -53555,7 +55067,7 @@
         "tags": [
           "Templates"
         ],
-        "description": "Deletes the template. A template in a Template group leaves the group: when it is the group's fallback language, `nextFallbackLocale` or the first remaining language becomes the fallback, and when it is the group's last template the group is deleted too, unless a Journey, a Broadcast or sent emails use the group.",
+        "description": "Deletes the template. A template in a Template group leaves the group: when it is the group's fallback language, `nextFallbackLocale` or the first remaining language becomes the fallback, and when it is the group's last template the group is deleted too, unless a Journey, a Broadcast or sent emails use the group (409 `TEMPLATE_GROUP_IN_USE`). A template a Journey, Broadcast, Newsletter or campaign draft uses, the Calendar Template, or one emails were sent with is refused with 409 `TEMPLATE_IN_USE`; the message names what uses it. Archive it instead.",
         "parameters": [
           {
             "schema": {
@@ -56791,7 +58303,7 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 320,
-                    "description": "Optional reply-to override. Accepts a single bare email or \"Name <email@example.com>\" and must use a verified sender domain owned by the organization, or the organization's own hosted receiving address while receiving is on."
+                    "description": "Optional reply-to override. Accepts a single bare email or \"Name <email@example.com>\" and must use a verified sender domain owned by the organization."
                   },
                   "subject": {
                     "type": "string",
@@ -57449,7 +58961,7 @@
                         "type": "string",
                         "minLength": 1,
                         "maxLength": 320,
-                        "description": "Optional reply-to override. Accepts a single bare email or \"Name <email@example.com>\" and must use a verified sender domain owned by the organization, or the organization's own hosted receiving address while receiving is on."
+                        "description": "Optional reply-to override. Accepts a single bare email or \"Name <email@example.com>\" and must use a verified sender domain owned by the organization."
                       },
                       "subject": {
                         "type": "string",
@@ -57574,7 +59086,7 @@
                           "type": "string",
                           "minLength": 1,
                           "maxLength": 320,
-                          "description": "Optional reply-to override. Accepts a single bare email or \"Name <email@example.com>\" and must use a verified sender domain owned by the organization, or the organization's own hosted receiving address while receiving is on."
+                          "description": "Optional reply-to override. Accepts a single bare email or \"Name <email@example.com>\" and must use a verified sender domain owned by the organization."
                         },
                         "subject": {
                           "type": "string",
@@ -59964,7 +61476,7 @@
         "tags": [
           "Forms"
         ],
-        "description": "Sign a visitor up to a published Form from your server, as if they had filled in the Form on your site: Segmentflow creates or updates their Profile, records consent, adds them to the Form's Segment and starts its Journeys, such as the lead magnet delivery email.",
+        "description": "Sign a visitor up to a published Form from your server, as if they had filled in the Form on your site: Segmentflow creates or updates their Profile, records consent, adds them to the Form's Segment and starts its Journeys, such as its Sign-up email.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -59976,7 +61488,7 @@
                     "type": "string"
                   },
                   "fields": {
-                    "description": "The Form's other fields, keyed by each field's name in the Form editor. Required fields must be present. File fields can't be sent here.",
+                    "description": "The Form's other fields, keyed by each field's name in the Form editor. Required fields must be present. File fields can't be sent here. On a \"Your own form (API)\" Form, first_name and last_name fill the Profile's name, and any other text field fills the Profile property of the same name (org_name sets org_name), created if needed. A blank value, or a built-in, identity, language or country property, stays on the submission only.",
                     "type": "object",
                     "additionalProperties": {
                       "description": "Any JSON value.",
@@ -61439,7 +62951,7 @@
         "tags": [
           "Webhook-Endpoints"
         ],
-        "description": "Changes the endpoint's URL, description, event types or status; fields you leave out stay as they are. A new URL follows the same rules as on create. `disabled` stops new deliveries and ends pending ones as failed (`endpoint_disabled`). `enabled` turns the endpoint back on, including one Segmentflow disabled automatically; it then receives only events that happen from then on. Restricted to organization owners and admins.",
+        "description": "Changes the endpoint's URL, description, event types or status; fields you leave out stay as they are. Send the endpoint's `revision` as `expectedRevision` to change it only if nobody else has since; otherwise the answer is a 409 `STALE_REVISION` and nothing changes. A new URL follows the same rules as on create. `disabled` stops new deliveries and ends pending ones as failed (`endpoint_disabled`). `enabled` turns the endpoint back on, including one Segmentflow disabled automatically; it then receives only events that happen from then on. Restricted to organization owners and admins.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -61473,6 +62985,20 @@
                       "enabled",
                       "disabled"
                     ]
+                  },
+                  "expectedRevision": {
+                    "description": "The endpoint's `revision` this change started from. When someone changed the URL, description or event types since, nothing is saved and the answer is a 409 `STALE_REVISION`. Left out, the change always lands.",
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991,
+                    "example": 3
+                  },
+                  "saveId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                    "description": "A UUIDv7 made once per save and sent again by its retries. A retry told `STALE_REVISION` with its own save id already landed.",
+                    "example": "01936f4e-8c2a-7b3d-9e1f-2a3b4c5d6e7f"
                   }
                 },
                 "additionalProperties": false
@@ -61542,6 +63068,101 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A Stale Save: someone else saved since this save's `expectedRevision`, so nothing was saved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "STALE_REVISION"
+                      ],
+                      "description": "The save started from a revision that is no longer current. Nothing was saved.",
+                      "example": "STALE_REVISION"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Human-readable error message. May change between releases; do not parse.",
+                      "example": "Someone else changed this since you opened it."
+                    },
+                    "details": {
+                      "type": "object",
+                      "properties": {
+                        "revision": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991,
+                          "description": "The revision that is current now.",
+                          "example": 3
+                        },
+                        "saveId": {
+                          "nullable": true,
+                          "description": "The save id of the save that made the current revision, when it had one.",
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "savedAt": {
+                          "nullable": true,
+                          "description": "When the current revision was made.",
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                        },
+                        "savedBy": {
+                          "nullable": true,
+                          "description": "Who made the current revision, when known.",
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "Member",
+                                "EmailAi",
+                                "GrowthCopilot",
+                                "McpServer",
+                                "ApiKey",
+                                "SegmentFlow"
+                              ],
+                              "description": "Who made the revision: a Member, Email AI, Growth Copilot, the MCP Server, an API key or SegmentFlow.ai itself."
+                            },
+                            "name": {
+                              "nullable": true,
+                              "description": "The Member's name, when a Member made it.",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "revision",
+                        "saveId",
+                        "savedAt",
+                        "savedBy"
+                      ],
+                      "additionalProperties": false,
+                      "description": "The revision that is current instead."
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message",
+                    "details"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A Stale Save: someone else saved since this save's `expectedRevision`, so nothing was saved."
                 }
               }
             }
@@ -62651,6 +64272,1967 @@
         "x-segmentflow-exposure": "external"
       }
     },
+    "/api/v1/domains": {
+      "get": {
+        "operationId": "Domains_Domains_List",
+        "summary": "List sending domains",
+        "tags": [
+          "Domains"
+        ],
+        "description": "The organization's Sending Domains, each with its DNS records and verification status.",
+        "x-required-scopes": [
+          "domains:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendingDomainListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      },
+      "post": {
+        "operationId": "Domains_Domains_Create",
+        "summary": "Add a sending domain",
+        "tags": [
+          "Domains"
+        ],
+        "description": "Adds a Sending Domain and answers it with the DNS records to add at your DNS provider. With `fromEmail` it also creates the domain's Email SenderProfile. `warmingMode` is required: `enabled` grows sends day by day once the domain is verified. An organization that must warm can't choose `disabled` or the `aggressive` preset (403 `WARMING_REQUIRED`). Adding a domain the organization already has answers 409.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "domain": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fromEmail": {
+                    "type": "string",
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$"
+                  },
+                  "fromName": {
+                    "type": "string"
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "enum": [
+                      "Marketing",
+                      "Transactional"
+                    ]
+                  },
+                  "warmingMode": {
+                    "type": "string",
+                    "enum": [
+                      "enabled",
+                      "disabled"
+                    ]
+                  },
+                  "warmingPreset": {
+                    "type": "string",
+                    "enum": [
+                      "conservative",
+                      "standard",
+                      "aggressive"
+                    ]
+                  }
+                },
+                "required": [
+                  "domain",
+                  "warmingMode"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "x-required-scopes": [
+          "domains:write"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendingDomain"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/domains/{id}": {
+      "get": {
+        "operationId": "Domains_Domains_Get",
+        "summary": "Get a sending domain",
+        "tags": [
+          "Domains"
+        ],
+        "description": "One Sending Domain with its DNS records, verification status and DKIM and MAIL FROM status.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "The Sending Domain's id."
+          }
+        ],
+        "x-required-scopes": [
+          "domains:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendingDomain"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      },
+      "delete": {
+        "operationId": "Domains_Domains_Delete",
+        "summary": "Delete a sending domain",
+        "tags": [
+          "Domains"
+        ],
+        "description": "Deletes the Sending Domain and removes it from the email provider.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "The Sending Domain's id."
+          }
+        ],
+        "x-required-scopes": [
+          "domains:write"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "deleted": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "deleted"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/domains/{id}/verify": {
+      "post": {
+        "operationId": "Domains_Domains_Verify",
+        "summary": "Verify a sending domain",
+        "tags": [
+          "Domains"
+        ],
+        "description": "Checks the domain's DNS records now and answers the domain with each record's status. A domain stays `Pending` until its records are found; DNS changes can take a while to show.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "The Sending Domain's id."
+          }
+        ],
+        "x-required-scopes": [
+          "domains:write"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendingDomain"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/domains/{id}/receiving": {
+      "get": {
+        "operationId": "Domains_DomainReceiving_Get",
+        "summary": "Get receiving at a sending domain",
+        "tags": [
+          "Domains"
+        ],
+        "description": "Whether the domain receives email, the one MX record it needs, and the MX hosts it has now.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "The Sending Domain's id."
+          }
+        ],
+        "x-required-scopes": [
+          "domains:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendingDomainReceiving"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      },
+      "put": {
+        "operationId": "Domains_DomainReceiving_Update",
+        "summary": "Turn receiving on or off at a sending domain",
+        "tags": [
+          "Domains"
+        ],
+        "description": "Turns receiving on or off. Receiving can be turned on only for a Verified Sending Domain that no other organization receives at (409); then add the MX record from the answer. Restricted to organization owners and admins: an API key needs a creator who is one.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "The Sending Domain's id."
+          }
+        ],
+        "x-required-scopes": [
+          "domains:write"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendingDomainReceiving"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/domains/{id}/receiving/verify": {
+      "post": {
+        "operationId": "Domains_DomainReceiving_Verify",
+        "summary": "Check a sending domain's receiving MX record",
+        "tags": [
+          "Domains"
+        ],
+        "description": "Looks up the domain's MX record now and answers receiving with its new status. Restricted to organization owners and admins: an API key needs a creator who is one.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "The Sending Domain's id."
+          }
+        ],
+        "x-required-scopes": [
+          "domains:write"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendingDomainReceiving"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/sender-profiles": {
+      "get": {
+        "operationId": "Sender-Profiles_SenderProfiles_List",
+        "summary": "List sender profiles",
+        "tags": [
+          "Sender-Profiles"
+        ],
+        "description": "The organization's SenderProfiles: who its emails come from. Filter by `channel`. With `includeSegmentflowTestSenders`, the read-only Segmentflow Test Senders, usable for test sends only, come last.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Email",
+                "Sms",
+                "Whatsapp"
+              ]
+            },
+            "in": "query",
+            "name": "channel",
+            "required": false
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "in": "query",
+            "name": "includeSegmentflowTestSenders",
+            "required": false
+          }
+        ],
+        "x-required-scopes": [
+          "sender-profiles:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SenderProfileListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      },
+      "post": {
+        "operationId": "Sender-Profiles_SenderProfiles_Create",
+        "summary": "Create a sender profile",
+        "tags": [
+          "Sender-Profiles"
+        ],
+        "description": "Creates a SenderProfile. An Email sender needs `domainId` and a `fromEmail` on that Sending Domain, and its `purpose` must fit the domain's purpose label. `isDefault` makes it the channel's default sender.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "channel": {
+                    "type": "string",
+                    "enum": [
+                      "Email",
+                      "Sms",
+                      "Whatsapp"
+                    ]
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "isDefault": {
+                    "type": "boolean"
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "enum": [
+                      "Marketing",
+                      "Transactional"
+                    ]
+                  },
+                  "domainId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "fromEmail": {
+                    "type": "string",
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$"
+                  },
+                  "fromName": {
+                    "type": "string"
+                  },
+                  "replyTo": {
+                    "type": "string",
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$"
+                  },
+                  "senderId": {
+                    "type": "string"
+                  },
+                  "phoneNumber": {
+                    "type": "string"
+                  },
+                  "wabaId": {
+                    "type": "string"
+                  },
+                  "phoneNumberId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "channel",
+                  "name"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "x-required-scopes": [
+          "sender-profiles:write"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SenderProfile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/sender-profiles/{id}": {
+      "get": {
+        "operationId": "Sender-Profiles_SenderProfiles_Get",
+        "summary": "Get a sender profile",
+        "tags": [
+          "Sender-Profiles"
+        ],
+        "description": "One SenderProfile with its deliverability warnings.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "The SenderProfile's id."
+          }
+        ],
+        "x-required-scopes": [
+          "sender-profiles:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SenderProfile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      },
+      "patch": {
+        "operationId": "Sender-Profiles_SenderProfiles_Update",
+        "summary": "Update a sender profile",
+        "tags": [
+          "Sender-Profiles"
+        ],
+        "description": "Changes the fields you send; the others stay as they are. Send the sender's `revision` as `expectedRevision` and a new UUIDv7 as `saveId`: when someone changed it since, the answer is a 409 `STALE_REVISION` and nothing changes. The same Sending Domain and purpose-label rules as on create apply. A Segmentflow Test Sender can't be changed.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991,
+                    "description": "The revision this save started from. When it is no longer current, nothing is saved and the answer is a 409 `STALE_REVISION`.",
+                    "example": 3
+                  },
+                  "saveId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                    "description": "A UUIDv7 made once per save and sent again by its retries. A retry told `STALE_REVISION` with its own save id already landed.",
+                    "example": "01936f4e-8c2a-7b3d-9e1f-2a3b4c5d6e7f"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "isDefault": {
+                    "type": "boolean"
+                  },
+                  "purpose": {
+                    "nullable": true,
+                    "type": "string",
+                    "enum": [
+                      "Marketing",
+                      "Transactional"
+                    ]
+                  },
+                  "domainId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "fromEmail": {
+                    "type": "string",
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$"
+                  },
+                  "fromName": {
+                    "type": "string"
+                  },
+                  "replyTo": {
+                    "type": "string",
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$"
+                  },
+                  "senderId": {
+                    "type": "string"
+                  },
+                  "phoneNumber": {
+                    "type": "string"
+                  },
+                  "wabaId": {
+                    "type": "string"
+                  },
+                  "phoneNumberId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "expectedRevision",
+                  "saveId"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "The SenderProfile's id."
+          }
+        ],
+        "x-required-scopes": [
+          "sender-profiles:write"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SenderProfile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A Stale Save: someone else saved since this save's `expectedRevision`, so nothing was saved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "STALE_REVISION"
+                      ],
+                      "description": "The save started from a revision that is no longer current. Nothing was saved.",
+                      "example": "STALE_REVISION"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Human-readable error message. May change between releases; do not parse.",
+                      "example": "Someone else changed this since you opened it."
+                    },
+                    "details": {
+                      "type": "object",
+                      "properties": {
+                        "revision": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991,
+                          "description": "The revision that is current now.",
+                          "example": 3
+                        },
+                        "saveId": {
+                          "nullable": true,
+                          "description": "The save id of the save that made the current revision, when it had one.",
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "savedAt": {
+                          "nullable": true,
+                          "description": "When the current revision was made.",
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                        },
+                        "savedBy": {
+                          "nullable": true,
+                          "description": "Who made the current revision, when known.",
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "Member",
+                                "EmailAi",
+                                "GrowthCopilot",
+                                "McpServer",
+                                "ApiKey",
+                                "SegmentFlow"
+                              ],
+                              "description": "Who made the revision: a Member, Email AI, Growth Copilot, the MCP Server, an API key or SegmentFlow.ai itself."
+                            },
+                            "name": {
+                              "nullable": true,
+                              "description": "The Member's name, when a Member made it.",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "revision",
+                        "saveId",
+                        "savedAt",
+                        "savedBy"
+                      ],
+                      "additionalProperties": false,
+                      "description": "The revision that is current instead."
+                    }
+                  },
+                  "required": [
+                    "errorCode",
+                    "message",
+                    "details"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A Stale Save: someone else saved since this save's `expectedRevision`, so nothing was saved."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      },
+      "delete": {
+        "operationId": "Sender-Profiles_SenderProfiles_Delete",
+        "summary": "Delete a sender profile",
+        "tags": [
+          "Sender-Profiles"
+        ],
+        "description": "Deletes the SenderProfile. A sender that Broadcasts, Newsletters, Journeys or the Campaigns defaults still use is refused with 409, naming them.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "The SenderProfile's id."
+          }
+        ],
+        "x-required-scopes": [
+          "sender-profiles:write"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "deleted": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "deleted"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
     "/api/v1/emails/receiving/domains": {
       "get": {
         "operationId": "Emails_ReceivingDomains_List",
@@ -62658,7 +66240,7 @@
         "tags": [
           "Emails"
         ],
-        "description": "The domains the organization receives email at: its Hosted Receiving Domain, which needs no DNS work, and each Sending Domain with receiving turned on, with its status.",
+        "description": "The domains the organization receives email at: each Sending Domain with receiving turned on, with its status. A Sending Domain receives once it is verified, receiving is turned on and its one MX record points at SES.",
         "x-required-scopes": [
           "received-emails:read"
         ],
@@ -62750,7 +66332,7 @@
         "tags": [
           "Emails"
         ],
-        "description": "Lists the organization's received emails, newest first, with cursor paging. Filter by recipient, sender, subject, time or spam.",
+        "description": "Lists the organization's received emails, newest first, with cursor paging. Filter by Mailbox, recipient, sender, subject, time or spam. Each email lists the Mailboxes it reached.",
         "parameters": [
           {
             "schema": {
@@ -62832,6 +66414,17 @@
             "name": "profileId",
             "required": false,
             "description": "Only emails linked to this Profile (sent from its email)."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "mailboxId",
+            "required": false,
+            "description": "Only emails that reached this Mailbox."
           },
           {
             "schema": {
@@ -63576,6 +67169,690 @@
         },
         "x-segmentflow-exposure": "external"
       }
+    },
+    "/api/v1/mailboxes": {
+      "get": {
+        "operationId": "Emails_Mailboxes_List",
+        "summary": "List mailboxes",
+        "tags": [
+          "Emails"
+        ],
+        "description": "The organization's Mailboxes, by name, and the most it may have. Only Mailboxes receive email. Mailboxes with their inbox off are listed too.",
+        "x-required-scopes": [
+          "mailboxes:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailboxListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      },
+      "post": {
+        "operationId": "Emails_Mailboxes_Create",
+        "summary": "Create a mailbox",
+        "tags": [
+          "Emails"
+        ],
+        "description": "Creates a Mailbox. Email to its name at any of the organization's Receiving Domains, or to `name+tag`, reaches it from then on, with the tag in the `email.received` Webhook Event. Set `inbox` to false for a Mailbox only your app reads. Restricted to organization owners and admins: an API key needs a creator who is one.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "displayName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "The name your team sees, such as Support."
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[a-z0-9][a-z0-9_-]*(?:\\.[a-z0-9_-]+)*$",
+                    "description": "The part of the address before the @, such as `support`: lower case letters, digits, dots, hyphens and underscores, starting with a letter or digit, with no dot at the end or two in a row. Unique in the organization. Email to `name+tag@` reaches it too, with the tag kept."
+                  },
+                  "publicAddress": {
+                    "nullable": true,
+                    "description": "The address customers write to, such as support@store.com, when it isn't the Mailbox's own address at a Receiving Domain.",
+                    "type": "string",
+                    "maxLength": 320,
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                  },
+                  "catchAll": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "inbox": {
+                    "default": true,
+                    "type": "boolean",
+                    "description": "Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out."
+                  }
+                },
+                "required": [
+                  "displayName",
+                  "name"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "x-required-scopes": [
+          "mailboxes:write"
+        ],
+        "responses": {
+          "201": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mailbox"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/mailboxes/{id}": {
+      "get": {
+        "operationId": "Emails_Mailboxes_Get",
+        "summary": "Get a mailbox",
+        "tags": [
+          "Emails"
+        ],
+        "description": "One Mailbox.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "x-required-scopes": [
+          "mailboxes:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mailbox"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      },
+      "patch": {
+        "operationId": "Emails_Mailboxes_Update",
+        "summary": "Update a mailbox",
+        "tags": [
+          "Emails"
+        ],
+        "description": "Renames a Mailbox, or changes its name, public address, catch-all mark or inbox switch. Fields left out stay as they are. Restricted to organization owners and admins: an API key needs a creator who is one.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "displayName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "The name your team sees, such as Support."
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[a-z0-9][a-z0-9_-]*(?:\\.[a-z0-9_-]+)*$",
+                    "description": "The part of the address before the @, such as `support`: lower case letters, digits, dots, hyphens and underscores, starting with a letter or digit, with no dot at the end or two in a row. Unique in the organization. Email to `name+tag@` reaches it too, with the tag kept."
+                  },
+                  "publicAddress": {
+                    "nullable": true,
+                    "description": "The address customers write to, such as support@store.com, when it isn't the Mailbox's own address at a Receiving Domain.",
+                    "type": "string",
+                    "maxLength": 320,
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                  },
+                  "catchAll": {
+                    "type": "boolean"
+                  },
+                  "inbox": {
+                    "type": "boolean",
+                    "description": "Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "x-required-scopes": [
+          "mailboxes:write"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mailbox"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      },
+      "delete": {
+        "operationId": "Emails_Mailboxes_Delete",
+        "summary": "Delete a mailbox",
+        "tags": [
+          "Emails"
+        ],
+        "description": "Deletes a Mailbox. Email to its address is dropped from then on. The email it already received stays. Restricted to organization owners and admins: an API key needs a creator who is one.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "x-required-scopes": [
+          "mailboxes:write"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "description": "The deleted Mailbox's id."
+                    },
+                    "deleted": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "deleted"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
     }
   },
   "servers": [
@@ -63644,6 +67921,14 @@
     {
       "name": "Webhook-Endpoints",
       "description": "Webhook endpoints (outbound Webhook Events)"
+    },
+    {
+      "name": "Domains",
+      "description": "Sending Domains, their DNS records and receiving"
+    },
+    {
+      "name": "Sender-Profiles",
+      "description": "SenderProfiles: who emails come from"
     },
     {
       "name": "Journeys",

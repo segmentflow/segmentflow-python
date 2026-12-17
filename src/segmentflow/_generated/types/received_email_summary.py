@@ -7,6 +7,7 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .mailbox_arrival import MailboxArrival
 
 
 class ReceivedEmailSummary(UniversalBaseModel):
@@ -99,6 +100,11 @@ class ReceivedEmailSummary(UniversalBaseModel):
     ] = None
     """
     The sender's Profile, when their address is one.
+    """
+
+    arrivals: typing.List[MailboxArrival] = pydantic.Field()
+    """
+    Each Mailbox the email reached, with the address it arrived at and the address's tag.
     """
 
     if IS_PYDANTIC_V2:

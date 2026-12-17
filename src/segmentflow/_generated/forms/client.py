@@ -41,7 +41,7 @@ class FormsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SubmitFormsResponse:
         """
-        Sign a visitor up to a published Form from your server, as if they had filled in the Form on your site: Segmentflow creates or updates their Profile, records consent, adds them to the Form's Segment and starts its Journeys, such as the lead magnet delivery email.
+        Sign a visitor up to a published Form from your server, as if they had filled in the Form on your site: Segmentflow creates or updates their Profile, records consent, adds them to the Form's Segment and starts its Journeys, such as its Sign-up email.
 
         Parameters
         ----------
@@ -52,7 +52,7 @@ class FormsClient:
             The visitor's email address.
 
         fields : typing.Optional[typing.Dict[str, typing.Any]]
-            The Form's other fields, keyed by each field's name in the Form editor. Required fields must be present. File fields can't be sent here.
+            The Form's other fields, keyed by each field's name in the Form editor. Required fields must be present. File fields can't be sent here. On a "Your own form (API)" Form, first_name and last_name fill the Profile's name, and any other text field fills the Profile property of the same name (org_name sets org_name), created if needed. A blank value, or a built-in, identity, language or country property, stays on the submission only.
 
         consent_given : typing.Optional[bool]
             Whether the visitor ticked the Form's consent checkbox. Recorded with the submission.
@@ -136,7 +136,7 @@ class AsyncFormsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SubmitFormsResponse:
         """
-        Sign a visitor up to a published Form from your server, as if they had filled in the Form on your site: Segmentflow creates or updates their Profile, records consent, adds them to the Form's Segment and starts its Journeys, such as the lead magnet delivery email.
+        Sign a visitor up to a published Form from your server, as if they had filled in the Form on your site: Segmentflow creates or updates their Profile, records consent, adds them to the Form's Segment and starts its Journeys, such as its Sign-up email.
 
         Parameters
         ----------
@@ -147,7 +147,7 @@ class AsyncFormsClient:
             The visitor's email address.
 
         fields : typing.Optional[typing.Dict[str, typing.Any]]
-            The Form's other fields, keyed by each field's name in the Form editor. Required fields must be present. File fields can't be sent here.
+            The Form's other fields, keyed by each field's name in the Form editor. Required fields must be present. File fields can't be sent here. On a "Your own form (API)" Form, first_name and last_name fill the Profile's name, and any other text field fills the Profile property of the same name (org_name sets org_name), created if needed. A blank value, or a built-in, identity, language or country property, stays on the submission only.
 
         consent_given : typing.Optional[bool]
             Whether the visitor ticked the Form's consent checkbox. Recorded with the submission.

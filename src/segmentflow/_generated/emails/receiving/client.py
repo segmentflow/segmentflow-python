@@ -47,12 +47,13 @@ class ReceivingClient:
         from_: typing.Optional[str] = None,
         subject: typing.Optional[str] = None,
         profile_id: typing.Optional[str] = None,
+        mailbox_id: typing.Optional[str] = None,
         received_after: typing.Optional[dt.datetime] = None,
         received_before: typing.Optional[dt.datetime] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ReceivedEmailListResponse:
         """
-        Lists the organization's received emails, newest first, with cursor paging. Filter by recipient, sender, subject, time or spam.
+        Lists the organization's received emails, newest first, with cursor paging. Filter by Mailbox, recipient, sender, subject, time or spam. Each email lists the Mailboxes it reached.
 
         Parameters
         ----------
@@ -75,6 +76,9 @@ class ReceivingClient:
 
         profile_id : typing.Optional[str]
             Only emails linked to this Profile (sent from its email).
+
+        mailbox_id : typing.Optional[str]
+            Only emails that reached this Mailbox.
 
         received_after : typing.Optional[dt.datetime]
             Only emails received after this time (RFC 3339).
@@ -107,6 +111,7 @@ class ReceivingClient:
             from_=from_,
             subject=subject,
             profile_id=profile_id,
+            mailbox_id=mailbox_id,
             received_after=received_after,
             received_before=received_before,
             request_options=request_options,
@@ -227,12 +232,13 @@ class AsyncReceivingClient:
         from_: typing.Optional[str] = None,
         subject: typing.Optional[str] = None,
         profile_id: typing.Optional[str] = None,
+        mailbox_id: typing.Optional[str] = None,
         received_after: typing.Optional[dt.datetime] = None,
         received_before: typing.Optional[dt.datetime] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ReceivedEmailListResponse:
         """
-        Lists the organization's received emails, newest first, with cursor paging. Filter by recipient, sender, subject, time or spam.
+        Lists the organization's received emails, newest first, with cursor paging. Filter by Mailbox, recipient, sender, subject, time or spam. Each email lists the Mailboxes it reached.
 
         Parameters
         ----------
@@ -255,6 +261,9 @@ class AsyncReceivingClient:
 
         profile_id : typing.Optional[str]
             Only emails linked to this Profile (sent from its email).
+
+        mailbox_id : typing.Optional[str]
+            Only emails that reached this Mailbox.
 
         received_after : typing.Optional[dt.datetime]
             Only emails received after this time (RFC 3339).
@@ -295,6 +304,7 @@ class AsyncReceivingClient:
             from_=from_,
             subject=subject,
             profile_id=profile_id,
+            mailbox_id=mailbox_id,
             received_after=received_after,
             received_before=received_before,
             request_options=request_options,

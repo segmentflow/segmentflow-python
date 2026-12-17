@@ -7,6 +7,7 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .mailbox_arrival import MailboxArrival
 from .received_email_attachment import ReceivedEmailAttachment
 from .received_email_authentication import ReceivedEmailAuthentication
 from .received_email_header import ReceivedEmailHeader
@@ -107,6 +108,11 @@ class ReceivedEmail(UniversalBaseModel):
     The sender's Profile, when their address is one.
     """
 
+    arrivals: typing.List[MailboxArrival] = pydantic.Field()
+    """
+    Each Mailbox the email reached, with the address it arrived at and the address's tag.
+    """
+
     reply_to: typing_extensions.Annotated[
         typing.List[str], FieldMetadata(alias="replyTo"), pydantic.Field(alias="replyTo")
     ]
@@ -130,17 +136,17 @@ class ReceivedEmail(UniversalBaseModel):
 
     text: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The plain text body.
+    The plain text body, cut at 256,000 characters. The original message has all of it.
     """
 
     html: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The HTML body, sanitized: no scripts, event handlers, forms, frames or plugins, and links open in a new tab. Remote images are kept; show it in a sandboxed frame and block them until the reader asks.
+    The HTML body, sanitized: no scripts, event handlers, forms, frames or plugins, and links open in a new tab. Remote images are kept; show it in a sandboxed frame and block them until the reader asks. Null when the email has no HTML, or its HTML is larger than 1 MB; the original message has it then.
     """
 
     headers: typing.List[ReceivedEmailHeader] = pydantic.Field()
     """
-    The message's headers, in order.
+    The headers that threading and filtering use, in order: Message-ID, In-Reply-To, References, Reply-To, Auto-Submitted, Precedence and List-Id. The original message has every header.
     """
 
     authentication: ReceivedEmailAuthentication

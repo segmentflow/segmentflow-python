@@ -4,23 +4,17 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .receiving_domain_kind import ReceivingDomainKind
 from .receiving_domain_status import ReceivingDomainStatus
 
 
 class ReceivingDomain(UniversalBaseModel):
     """
-    A domain the organization receives email at: its Hosted Receiving Domain or a Sending Domain with receiving turned on.
+    A domain the organization receives email at: a Sending Domain with receiving turned on.
     """
 
     domain: str = pydantic.Field()
     """
-    The domain, lowercase.
-    """
-
-    kind: ReceivingDomainKind = pydantic.Field()
-    """
-    `hosted`: the Organization's Hosted Receiving Domain, which needs no DNS work. `custom`: a Sending Domain with receiving turned on.
+    The Sending Domain with receiving turned on, lowercase.
     """
 
     status: ReceivingDomainStatus = pydantic.Field()

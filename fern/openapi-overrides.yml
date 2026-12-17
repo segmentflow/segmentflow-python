@@ -10,6 +10,69 @@
 # doesn't serve) makes Fern generate it, and the discriminator turns it into a
 # union keyed on `type`. The SDK's webhooks.verify returns it.
 paths:
+  "/api/v1/domains":
+    get:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: list
+    post:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: create
+  "/api/v1/domains/{id}":
+    get:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: get
+    delete:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: delete
+  "/api/v1/domains/{id}/verify":
+    post:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: verify
+  "/api/v1/domains/{id}/receiving":
+    get:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: getReceiving
+    put:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: setReceiving
+  "/api/v1/domains/{id}/receiving/verify":
+    post:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: verifyReceiving
+  "/api/v1/sender-profiles":
+    get:
+      x-fern-sdk-group-name: senderProfiles
+      x-fern-sdk-method-name: list
+    post:
+      x-fern-sdk-group-name: senderProfiles
+      x-fern-sdk-method-name: create
+  "/api/v1/sender-profiles/{id}":
+    get:
+      x-fern-sdk-group-name: senderProfiles
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: senderProfiles
+      x-fern-sdk-method-name: update
+    delete:
+      x-fern-sdk-group-name: senderProfiles
+      x-fern-sdk-method-name: delete
+  "/api/v1/mailboxes":
+    get:
+      x-fern-sdk-group-name: mailboxes
+      x-fern-sdk-method-name: list
+    post:
+      x-fern-sdk-group-name: mailboxes
+      x-fern-sdk-method-name: create
+  "/api/v1/mailboxes/{id}":
+    get:
+      x-fern-sdk-group-name: mailboxes
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: mailboxes
+      x-fern-sdk-method-name: update
+    delete:
+      x-fern-sdk-group-name: mailboxes
+      x-fern-sdk-method-name: delete
   "/api/v1/profiles/upsert":
     post:
       x-fern-sdk-group-name: profiles

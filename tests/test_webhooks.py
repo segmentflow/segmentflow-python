@@ -236,6 +236,7 @@ def test_answers_email_received_with_in_reply_to(clock: typing.Callable[[int], N
     signature = sign(SIGNED["secret"], sample["id"], SIGNED["timestamp"], body)
     event = verify_webhook(body, headers_of(signature, webhook_id=sample["id"]), secret=SIGNED["secret"])
     assert isinstance(event, WebhookEvent_EmailReceived)
+    assert event.data.mailboxes[0].tag == "order-1042"
     received_id = event.data.received_email_id
 
     received = {
@@ -245,6 +246,7 @@ def test_answers_email_received_with_in_reply_to(clock: typing.Callable[[int], N
         "to": event.data.to,
         "cc": [],
         "receivedFor": event.data.received_for,
+        "arrivals": sample["data"]["mailboxes"],
         "subject": event.data.subject,
         "snippet": "Where is my order?",
         "attachmentCount": 0,

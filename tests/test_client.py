@@ -467,9 +467,11 @@ def test_profiles_upsert_raises_a_typed_error_for_a_rule_based_segment() -> None
 
 RECEIVED_ID = "018f7a35-2222-7222-8222-222222222222"
 ATTACHMENT_ID = "018f7a35-3333-7333-8333-333333333333"
+MAILBOX = {"id": "018f7a35-4444-7444-8444-444444444444", "name": "support", "displayName": "Support"}
 # A ReceivedEmailSummary as the API returns it.
 RECEIVED_SUMMARY: typing.Dict[str, typing.Any] = {
     "id": RECEIVED_ID,
+    "arrivals": [{"mailbox": MAILBOX, "address": "support@acme.example", "tag": None}],
     "from": "ada@example.com",
     "fromName": "Ada Lovelace",
     "to": ["support@acme.example"],
@@ -517,12 +519,15 @@ RECEIVED_EMAIL: typing.Dict[str, typing.Any] = {
 def test_receiving_list_sends_filters_and_the_cursor() -> None:
     recorder = Recorder(httpx.Response(200, json={"data": [RECEIVED_SUMMARY], "nextCursor": "next-page"}))
 
-    page = client(recorder).emails.receiving.list(to="support@acme.example", limit=10, cursor="this-page")
+    page = client(recorder).emails.receiving.list(mailbox_id=MAILBOX["id"], to="support@acme.example", limit=10, cursor="this-page")
 
     assert page.data[0].subject == "Where is my order?"
     assert page.next_cursor == "next-page"
     url = recorder.requests[0].url
     assert url.path == "/api/v1/emails/receiving"
+    assert url.params["mailboxId"] == MAILBOX["id"]
+    assert page.data[0].arrivals[0].mailbox is not None
+    assert page.data[0].arrivals[0].mailbox.name == "support"
     assert url.params["to"] == "support@acme.example"
     assert url.params["limit"] == "10"
     assert url.params["cursor"] == "this-page"
@@ -570,12 +575,12 @@ def test_receiving_attachments_come_with_short_lived_download_links() -> None:
 
 def test_receiving_domains_lists_where_the_store_receives() -> None:
     recorder = Recorder(
-        httpx.Response(200, json={"data": [{"domain": "acme.inbound.example", "kind": "hosted", "status": "verified"}]})
+        httpx.Response(200, json={"data": [{"domain": "acme.inbound.example", "status": "verified"}]})
     )
 
     domains = client(recorder).emails.receiving.domains.list()
 
-    assert domains.data[0].kind == "hosted"
+    assert domains.data[0].domain == "acme.inbound.example"
     assert str(recorder.requests[0].url) == "https://api.segmentflow.ai/api/v1/emails/receiving/domains"
 
 
@@ -591,3 +596,14 @@ def test_the_async_client_lists_received_emails() -> None:
         return page.data[0].from_
 
     assert asyncio.run(list_received()) == "ada@example.com"
+
+
+def test_creates_an_api_only_mailbox() -> None:
+    now = "2026-12-06T10:00:00.000Z"
+    response = {**MAILBOX, "inbox": False, "publicAddress": None, "catchAll": False, "createdAt": now, "updatedAt": now}
+    recorder = Recorder(httpx.Response(201, json=response))
+    result = client(recorder).mailboxes.create(name="support", display_name="Support", inbox=False)
+    assert result.inbox is False
+    assert recorder.requests[0].method == "POST"
+    assert recorder.requests[0].url.path == "/api/v1/mailboxes"
+    assert recorder.body(0) == {"name": "support", "displayName": "Support", "inbox": False}

@@ -26,7 +26,7 @@ class RawDomainsClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[ReceivingDomainListResponse]:
         """
-        The domains the organization receives email at: its Hosted Receiving Domain, which needs no DNS work, and each Sending Domain with receiving turned on, with its status.
+        The domains the organization receives email at: each Sending Domain with receiving turned on, with its status. A Sending Domain receives once it is verified, receiving is turned on and its one MX record points at SES.
 
         Parameters
         ----------
@@ -115,7 +115,7 @@ class AsyncRawDomainsClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[ReceivingDomainListResponse]:
         """
-        The domains the organization receives email at: its Hosted Receiving Domain, which needs no DNS work, and each Sending Domain with receiving turned on, with its status.
+        The domains the organization receives email at: each Sending Domain with receiving turned on, with its status. A Sending Domain receives once it is verified, receiving is turned on and its one MX record points at SES.
 
         Parameters
         ----------

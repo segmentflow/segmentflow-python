@@ -10,9 +10,12 @@ from .core.logging import LogConfig, Logger
 from .environment import SegmentflowClientEnvironment
 
 if typing.TYPE_CHECKING:
+    from .domains.client import AsyncDomainsClient, DomainsClient
     from .emails.client import AsyncEmailsClient, EmailsClient
     from .forms.client import AsyncFormsClient, FormsClient
+    from .mailboxes.client import AsyncMailboxesClient, MailboxesClient
     from .profiles.client import AsyncProfilesClient, ProfilesClient
+    from .sender_profiles.client import AsyncSenderProfilesClient, SenderProfilesClient
     from .templates.client import AsyncTemplatesClient, TemplatesClient
 
 
@@ -104,6 +107,9 @@ class SegmentflowClient:
         self._templates: typing.Optional[TemplatesClient] = None
         self._emails: typing.Optional[EmailsClient] = None
         self._forms: typing.Optional[FormsClient] = None
+        self._domains: typing.Optional[DomainsClient] = None
+        self._sender_profiles: typing.Optional[SenderProfilesClient] = None
+        self._mailboxes: typing.Optional[MailboxesClient] = None
 
     @property
     def profiles(self):
@@ -136,6 +142,30 @@ class SegmentflowClient:
 
             self._forms = FormsClient(client_wrapper=self._client_wrapper)
         return self._forms
+
+    @property
+    def domains(self):
+        if self._domains is None:
+            from .domains.client import DomainsClient  # noqa: E402
+
+            self._domains = DomainsClient(client_wrapper=self._client_wrapper)
+        return self._domains
+
+    @property
+    def sender_profiles(self):
+        if self._sender_profiles is None:
+            from .sender_profiles.client import SenderProfilesClient  # noqa: E402
+
+            self._sender_profiles = SenderProfilesClient(client_wrapper=self._client_wrapper)
+        return self._sender_profiles
+
+    @property
+    def mailboxes(self):
+        if self._mailboxes is None:
+            from .mailboxes.client import MailboxesClient  # noqa: E402
+
+            self._mailboxes = MailboxesClient(client_wrapper=self._client_wrapper)
+        return self._mailboxes
 
 
 def _make_default_async_client(
@@ -242,6 +272,9 @@ class AsyncSegmentflowClient:
         self._templates: typing.Optional[AsyncTemplatesClient] = None
         self._emails: typing.Optional[AsyncEmailsClient] = None
         self._forms: typing.Optional[AsyncFormsClient] = None
+        self._domains: typing.Optional[AsyncDomainsClient] = None
+        self._sender_profiles: typing.Optional[AsyncSenderProfilesClient] = None
+        self._mailboxes: typing.Optional[AsyncMailboxesClient] = None
 
     @property
     def profiles(self):
@@ -274,6 +307,30 @@ class AsyncSegmentflowClient:
 
             self._forms = AsyncFormsClient(client_wrapper=self._client_wrapper)
         return self._forms
+
+    @property
+    def domains(self):
+        if self._domains is None:
+            from .domains.client import AsyncDomainsClient  # noqa: E402
+
+            self._domains = AsyncDomainsClient(client_wrapper=self._client_wrapper)
+        return self._domains
+
+    @property
+    def sender_profiles(self):
+        if self._sender_profiles is None:
+            from .sender_profiles.client import AsyncSenderProfilesClient  # noqa: E402
+
+            self._sender_profiles = AsyncSenderProfilesClient(client_wrapper=self._client_wrapper)
+        return self._sender_profiles
+
+    @property
+    def mailboxes(self):
+        if self._mailboxes is None:
+            from .mailboxes.client import AsyncMailboxesClient  # noqa: E402
+
+            self._mailboxes = AsyncMailboxesClient(client_wrapper=self._client_wrapper)
+        return self._mailboxes
 
 
 def _get_base_url(*, base_url: typing.Optional[str] = None, environment: SegmentflowClientEnvironment) -> str:

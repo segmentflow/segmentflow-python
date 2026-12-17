@@ -7,6 +7,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .email_received_webhook_data_attachments_item import EmailReceivedWebhookDataAttachmentsItem
+from .email_received_webhook_data_mailboxes_item import EmailReceivedWebhookDataMailboxesItem
 
 
 class EmailReceivedWebhookData(UniversalBaseModel):
@@ -97,6 +98,11 @@ class EmailReceivedWebhookData(UniversalBaseModel):
     ] = None
     """
     The Message this email answers, when Segmentflow can tell. Always null for now.
+    """
+
+    mailboxes: typing.List[EmailReceivedWebhookDataMailboxesItem] = pydantic.Field()
+    """
+    Each Mailbox the email reached, with the address it arrived at and the address's tag. A Mailbox with its inbox off is listed too.
     """
 
     attachments: typing.List[EmailReceivedWebhookDataAttachmentsItem]
