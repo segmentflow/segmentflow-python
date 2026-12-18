@@ -3431,13 +3431,21 @@
           "virusVerdict": {
             "$ref": "#/components/schemas/ReceivingVerdict"
           },
-          "repliesTo": {
-            "type": "string",
+          "answeredMessageId": {
             "nullable": true,
-            "enum": [
-              null
-            ],
-            "description": "The email this one answers, once reply matching ships."
+            "description": "The Message ID of the Broadcast, Newsletter issue or Journey email this email answers, if any.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "repliesTo": {
+            "nullable": true,
+            "description": "The Broadcast, Newsletter issue or Journey email this one answers. Null when it answers none, or answers another email SegmentFlow.ai sent, such as a reply sent from a Mailbox.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReceivedEmailRepliesTo"
+              }
+            ]
           },
           "attachments": {
             "type": "array",
@@ -3539,6 +3547,7 @@
           "authentication",
           "spamVerdict",
           "virusVerdict",
+          "answeredMessageId",
           "repliesTo",
           "attachments",
           "raw",
@@ -5455,7 +5464,7 @@
           },
           "repliesTo": {
             "nullable": true,
-            "description": "The Message this email answers, when Segmentflow can tell. Always null for now.",
+            "description": "The Message this email answers: a Broadcast, Newsletter issue or Journey email SegmentFlow.ai sent, named by its In-Reply-To or References. Null otherwise.",
             "type": "string",
             "format": "uuid",
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
@@ -8116,6 +8125,32 @@
           "disabled"
         ]
       },
+      "ReceivedEmailRepliesTo": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The Message: one email SegmentFlow.ai sent to one Profile."
+          },
+          "source": {
+            "nullable": true,
+            "description": "The Broadcast, Newsletter issue or Journey that sent it; null once it is deleted.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AnsweredMessageSource"
+              }
+            ]
+          }
+        },
+        "required": [
+          "messageId",
+          "source"
+        ],
+        "additionalProperties": false,
+        "description": "The Broadcast, Newsletter issue or Journey email a received email answers."
+      },
       "ReceivedEmailAttachment": {
         "type": "object",
         "properties": {
@@ -9675,6 +9710,44 @@
           "description": "Any JSON value.",
           "nullable": true
         }
+      },
+      "AnsweredMessageSource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "broadcast",
+              "newsletter_issue",
+              "journey"
+            ],
+            "description": "What sent the email: `broadcast`, `newsletter_issue` or `journey`."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "The Broadcast, Newsletter issue or Journey id."
+          },
+          "newsletterId": {
+            "nullable": true,
+            "description": "The Newsletter of a `newsletter_issue`; null otherwise.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "name": {
+            "type": "string",
+            "description": "The Broadcast's or Journey's name, or the Newsletter's name with the issue's label or number."
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "newsletterId",
+          "name"
+        ],
+        "additionalProperties": false
       },
       "ProfileSuppressedWebhookData": {
         "type": "object",

@@ -6,6 +6,8 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .answered_message_source import AnsweredMessageSource
+    from .answered_message_source_type import AnsweredMessageSourceType
     from .broadcast_failed_webhook_event import BroadcastFailedWebhookEvent
     from .broadcast_failed_webhook_event_data import BroadcastFailedWebhookEventData
     from .broadcast_failed_webhook_event_data_broadcast import BroadcastFailedWebhookEventDataBroadcast
@@ -143,6 +145,7 @@ if typing.TYPE_CHECKING:
     from .received_email_raw import ReceivedEmailRaw
     from .received_email_replies_item import ReceivedEmailRepliesItem
     from .received_email_replies_item_status import ReceivedEmailRepliesItemStatus
+    from .received_email_replies_to import ReceivedEmailRepliesTo
     from .received_email_summary import ReceivedEmailSummary
     from .receiving_domain import ReceivingDomain
     from .receiving_domain_list_response import ReceivingDomainListResponse
@@ -205,6 +208,8 @@ if typing.TYPE_CHECKING:
         WebhookEvent_ProfileUnsubscribed,
     )
 _dynamic_imports: typing.Dict[str, str] = {
+    "AnsweredMessageSource": ".answered_message_source",
+    "AnsweredMessageSourceType": ".answered_message_source_type",
     "BroadcastFailedWebhookEvent": ".broadcast_failed_webhook_event",
     "BroadcastFailedWebhookEventData": ".broadcast_failed_webhook_event_data",
     "BroadcastFailedWebhookEventDataBroadcast": ".broadcast_failed_webhook_event_data_broadcast",
@@ -332,6 +337,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReceivedEmailRaw": ".received_email_raw",
     "ReceivedEmailRepliesItem": ".received_email_replies_item",
     "ReceivedEmailRepliesItemStatus": ".received_email_replies_item_status",
+    "ReceivedEmailRepliesTo": ".received_email_replies_to",
     "ReceivedEmailSummary": ".received_email_summary",
     "ReceivingDomain": ".receiving_domain",
     "ReceivingDomainListResponse": ".receiving_domain_list_response",
@@ -414,6 +420,8 @@ def __dir__():
 
 
 __all__ = [
+    "AnsweredMessageSource",
+    "AnsweredMessageSourceType",
     "BroadcastFailedWebhookEvent",
     "BroadcastFailedWebhookEventData",
     "BroadcastFailedWebhookEventDataBroadcast",
@@ -541,6 +549,7 @@ __all__ = [
     "ReceivedEmailRaw",
     "ReceivedEmailRepliesItem",
     "ReceivedEmailRepliesItemStatus",
+    "ReceivedEmailRepliesTo",
     "ReceivedEmailSummary",
     "ReceivingDomain",
     "ReceivingDomainListResponse",

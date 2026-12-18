@@ -93,11 +93,11 @@ class EmailReceivedWebhookData(UniversalBaseModel):
         FieldMetadata(alias="repliesTo"),
         pydantic.Field(
             alias="repliesTo",
-            description="The Message this email answers, when Segmentflow can tell. Always null for now.",
+            description="The Message this email answers: a Broadcast, Newsletter issue or Journey email SegmentFlow.ai sent, named by its In-Reply-To or References. Null otherwise.",
         ),
     ] = None
     """
-    The Message this email answers, when Segmentflow can tell. Always null for now.
+    The Message this email answers: a Broadcast, Newsletter issue or Journey email SegmentFlow.ai sent, named by its In-Reply-To or References. Null otherwise.
     """
 
     mailboxes: typing.List[EmailReceivedWebhookDataMailboxesItem] = pydantic.Field()

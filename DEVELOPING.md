@@ -76,8 +76,9 @@ DOCKER_CONFIG=/tmp/fern-docker docker pull fernapi/fern-python-sdk:5.42.4
 ```
 
 Fern's Python generator turns a property typed only as `null` into invalid
-code. `fern/openapi-overrides.yml` retypes such properties (see
-`ReceivedEmail.repliesTo`); give a new one the same treatment.
+code. If the API adds one, give it a nullable type in
+`fern/openapi-overrides.yml` in both SDKs. Remove the override once the API
+specifies a concrete type.
 
 ## Try a real send
 

@@ -13,6 +13,7 @@ from .received_email_authentication import ReceivedEmailAuthentication
 from .received_email_header import ReceivedEmailHeader
 from .received_email_raw import ReceivedEmailRaw
 from .received_email_replies_item import ReceivedEmailRepliesItem
+from .received_email_replies_to import ReceivedEmailRepliesTo
 from .receiving_verdict import ReceivingVerdict
 
 
@@ -156,13 +157,28 @@ class ReceivedEmail(UniversalBaseModel):
     virus_verdict: typing_extensions.Annotated[
         ReceivingVerdict, FieldMetadata(alias="virusVerdict"), pydantic.Field(alias="virusVerdict")
     ]
-    replies_to: typing_extensions.Annotated[
+    answered_message_id: typing_extensions.Annotated[
         typing.Optional[str],
-        FieldMetadata(alias="repliesTo"),
-        pydantic.Field(alias="repliesTo", description="The email this one answers, once reply matching ships."),
+        FieldMetadata(alias="answeredMessageId"),
+        pydantic.Field(
+            alias="answeredMessageId",
+            description="The Message ID of the Broadcast, Newsletter issue or Journey email this email answers, if any.",
+        ),
     ] = None
     """
-    The email this one answers, once reply matching ships.
+    The Message ID of the Broadcast, Newsletter issue or Journey email this email answers, if any.
+    """
+
+    replies_to: typing_extensions.Annotated[
+        typing.Optional[ReceivedEmailRepliesTo],
+        FieldMetadata(alias="repliesTo"),
+        pydantic.Field(
+            alias="repliesTo",
+            description="The Broadcast, Newsletter issue or Journey email this one answers. Null when it answers none, or answers another email SegmentFlow.ai sent, such as a reply sent from a Mailbox.",
+        ),
+    ] = None
+    """
+    The Broadcast, Newsletter issue or Journey email this one answers. Null when it answers none, or answers another email SegmentFlow.ai sent, such as a reply sent from a Mailbox.
     """
 
     attachments: typing.List[ReceivedEmailAttachment]

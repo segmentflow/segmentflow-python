@@ -7,6 +7,8 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
+        AnsweredMessageSource,
+        AnsweredMessageSourceType,
         BroadcastFailedWebhookEvent,
         BroadcastFailedWebhookEventData,
         BroadcastFailedWebhookEventDataBroadcast,
@@ -134,6 +136,7 @@ if typing.TYPE_CHECKING:
         ReceivedEmailRaw,
         ReceivedEmailRepliesItem,
         ReceivedEmailRepliesItemStatus,
+        ReceivedEmailRepliesTo,
         ReceivedEmailSummary,
         ReceivingDomain,
         ReceivingDomainListResponse,
@@ -556,6 +559,8 @@ if typing.TYPE_CHECKING:
         UploadTemplatesResponseVersion,
     )
 _dynamic_imports: typing.Dict[str, str] = {
+    "AnsweredMessageSource": ".types",
+    "AnsweredMessageSourceType": ".types",
     "AsyncSegmentflowClient": ".client",
     "BadRequestError": ".errors",
     "BatchSendEmailsRequestDefaults": ".emails",
@@ -925,6 +930,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReceivedEmailRaw": ".types",
     "ReceivedEmailRepliesItem": ".types",
     "ReceivedEmailRepliesItemStatus": ".types",
+    "ReceivedEmailRepliesTo": ".types",
     "ReceivedEmailSummary": ".types",
     "ReceivingDomain": ".types",
     "ReceivingDomainListResponse": ".types",
@@ -1125,6 +1131,8 @@ def __dir__():
 
 
 __all__ = [
+    "AnsweredMessageSource",
+    "AnsweredMessageSourceType",
     "AsyncSegmentflowClient",
     "BadRequestError",
     "BatchSendEmailsRequestDefaults",
@@ -1494,6 +1502,7 @@ __all__ = [
     "ReceivedEmailRaw",
     "ReceivedEmailRepliesItem",
     "ReceivedEmailRepliesItemStatus",
+    "ReceivedEmailRepliesTo",
     "ReceivedEmailSummary",
     "ReceivingDomain",
     "ReceivingDomainListResponse",
