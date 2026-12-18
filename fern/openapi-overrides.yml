@@ -1,8 +1,7 @@
 # Fern overrides for docs/mintlify/api-reference/openapi.json.
-# The SDK keeps email sending, Template reads and uploads, Form sign-ups and
-# pushing an app's users: client.emails.* (sending and receiving), client.templates.*, client.forms.submit and
-# client.profiles.upsert / batchUpsert. Every other operation is left out
-# with x-fern-ignore.
+# The SDK covers sending and receiving email, domains, sender profiles,
+# mailboxes, templates, form sign-ups and profile upserts.
+# Every other operation is left out with x-fern-ignore.
 # To add an operation, give it a group and method name here.
 #
 # The Webhook Event types come from the spec's WebhookEvent component. No
@@ -10,6 +9,69 @@
 # doesn't serve) makes Fern generate it, and the discriminator turns it into a
 # union keyed on `type`. The SDK's webhooks.verify returns it.
 paths:
+  "/api/v1/domains":
+    get:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: list
+    post:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: create
+  "/api/v1/domains/{id}":
+    get:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: get
+    delete:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: delete
+  "/api/v1/domains/{id}/verify":
+    post:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: verify
+  "/api/v1/domains/{id}/receiving":
+    get:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: getReceiving
+    put:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: setReceiving
+  "/api/v1/domains/{id}/receiving/verify":
+    post:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: verifyReceiving
+  "/api/v1/sender-profiles":
+    get:
+      x-fern-sdk-group-name: senderProfiles
+      x-fern-sdk-method-name: list
+    post:
+      x-fern-sdk-group-name: senderProfiles
+      x-fern-sdk-method-name: create
+  "/api/v1/sender-profiles/{id}":
+    get:
+      x-fern-sdk-group-name: senderProfiles
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: senderProfiles
+      x-fern-sdk-method-name: update
+    delete:
+      x-fern-sdk-group-name: senderProfiles
+      x-fern-sdk-method-name: delete
+  "/api/v1/mailboxes":
+    get:
+      x-fern-sdk-group-name: mailboxes
+      x-fern-sdk-method-name: list
+    post:
+      x-fern-sdk-group-name: mailboxes
+      x-fern-sdk-method-name: create
+  "/api/v1/mailboxes/{id}":
+    get:
+      x-fern-sdk-group-name: mailboxes
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: mailboxes
+      x-fern-sdk-method-name: update
+    delete:
+      x-fern-sdk-group-name: mailboxes
+      x-fern-sdk-method-name: delete
   "/api/v1/profiles/upsert":
     post:
       x-fern-sdk-group-name: profiles
@@ -294,16 +356,6 @@ paths:
           description: Any 2xx response acknowledges the event.
 components:
   schemas:
-    # The API declares repliesTo as `null` only (reply matching isn't built
-    # yet), which Fern's Python generator renders as invalid code. Type it as
-    # the nullable id it will become, as the email.received webhook does.
-    ReceivedEmail:
-      properties:
-        repliesTo:
-          type: string
-          format: uuid
-          nullable: true
-          enum: null
     WebhookEvent:
       discriminator:
         propertyName: type

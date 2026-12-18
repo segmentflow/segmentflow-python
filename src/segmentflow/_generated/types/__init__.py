@@ -6,6 +6,8 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .answered_message_source import AnsweredMessageSource
+    from .answered_message_source_type import AnsweredMessageSourceType
     from .broadcast_failed_webhook_event import BroadcastFailedWebhookEvent
     from .broadcast_failed_webhook_event_data import BroadcastFailedWebhookEventData
     from .broadcast_failed_webhook_event_data_broadcast import BroadcastFailedWebhookEventDataBroadcast
@@ -14,6 +16,11 @@ if typing.TYPE_CHECKING:
     from .broadcast_sent_webhook_event_data import BroadcastSentWebhookEventData
     from .broadcast_sent_webhook_event_data_broadcast import BroadcastSentWebhookEventDataBroadcast
     from .broadcast_sent_webhook_event_data_status import BroadcastSentWebhookEventDataStatus
+    from .conflict_error_body import ConflictErrorBody
+    from .conflict_error_body_details import ConflictErrorBodyDetails
+    from .conflict_error_body_details_saved_by import ConflictErrorBodyDetailsSavedBy
+    from .conflict_error_body_details_saved_by_kind import ConflictErrorBodyDetailsSavedByKind
+    from .conflict_error_body_error_code import ConflictErrorBodyErrorCode
     from .discount_kind import DiscountKind
     from .email_bounced_webhook_data import EmailBouncedWebhookData
     from .email_bounced_webhook_data_bounce_type import EmailBouncedWebhookDataBounceType
@@ -44,6 +51,8 @@ if typing.TYPE_CHECKING:
     from .email_received_webhook_data_attachments_item_content_disposition import (
         EmailReceivedWebhookDataAttachmentsItemContentDisposition,
     )
+    from .email_received_webhook_data_mailboxes_item import EmailReceivedWebhookDataMailboxesItem
+    from .email_received_webhook_data_mailboxes_item_mailbox import EmailReceivedWebhookDataMailboxesItemMailbox
     from .email_received_webhook_event import EmailReceivedWebhookEvent
     from .email_sent_webhook_data import EmailSentWebhookData
     from .email_sent_webhook_data_from import EmailSentWebhookDataFrom
@@ -97,7 +106,14 @@ if typing.TYPE_CHECKING:
     from .journey_enrollment_failed_webhook_data_reason import JourneyEnrollmentFailedWebhookDataReason
     from .journey_enrollment_failed_webhook_data_trigger_source import JourneyEnrollmentFailedWebhookDataTriggerSource
     from .journey_enrollment_failed_webhook_event import JourneyEnrollmentFailedWebhookEvent
+    from .list_sender_profiles_request_include_segmentflow_test_senders import (
+        ListSenderProfilesRequestIncludeSegmentflowTestSenders,
+    )
     from .list_templates_request_default_design_eligible import ListTemplatesRequestDefaultDesignEligible
+    from .mailbox import Mailbox
+    from .mailbox_arrival import MailboxArrival
+    from .mailbox_arrival_mailbox import MailboxArrivalMailbox
+    from .mailbox_list_response import MailboxListResponse
     from .profile_subscribed_webhook_data import ProfileSubscribedWebhookData
     from .profile_subscribed_webhook_data_profile import ProfileSubscribedWebhookDataProfile
     from .profile_subscribed_webhook_data_scope import ProfileSubscribedWebhookDataScope
@@ -129,13 +145,33 @@ if typing.TYPE_CHECKING:
     from .received_email_raw import ReceivedEmailRaw
     from .received_email_replies_item import ReceivedEmailRepliesItem
     from .received_email_replies_item_status import ReceivedEmailRepliesItemStatus
+    from .received_email_replies_to import ReceivedEmailRepliesTo
     from .received_email_summary import ReceivedEmailSummary
     from .receiving_domain import ReceivingDomain
-    from .receiving_domain_kind import ReceivingDomainKind
     from .receiving_domain_list_response import ReceivingDomainListResponse
     from .receiving_domain_status import ReceivingDomainStatus
     from .receiving_verdict import ReceivingVerdict
     from .segmentflow_error_code import SegmentflowErrorCode
+    from .sender_profile import SenderProfile
+    from .sender_profile_channel import SenderProfileChannel
+    from .sender_profile_list_response import SenderProfileListResponse
+    from .sender_profile_managed_by import SenderProfileManagedBy
+    from .sender_profile_purpose import SenderProfilePurpose
+    from .sender_profile_warnings_item import SenderProfileWarningsItem
+    from .sender_profile_warnings_item_code import SenderProfileWarningsItemCode
+    from .sender_profile_warnings_item_severity import SenderProfileWarningsItemSeverity
+    from .sending_domain import SendingDomain
+    from .sending_domain_dns_records_item import SendingDomainDnsRecordsItem
+    from .sending_domain_dns_records_item_status import SendingDomainDnsRecordsItemStatus
+    from .sending_domain_dns_records_item_type import SendingDomainDnsRecordsItemType
+    from .sending_domain_list_response import SendingDomainListResponse
+    from .sending_domain_purpose import SendingDomainPurpose
+    from .sending_domain_receiving import SendingDomainReceiving
+    from .sending_domain_receiving_mx_record import SendingDomainReceivingMxRecord
+    from .sending_domain_receiving_mx_record_type import SendingDomainReceivingMxRecordType
+    from .sending_domain_receiving_status import SendingDomainReceivingStatus
+    from .sending_domain_status import SendingDomainStatus
+    from .sending_domain_warming_mode import SendingDomainWarmingMode
     from .template_discount import TemplateDiscount
     from .template_status import TemplateStatus
     from .template_status_input import TemplateStatusInput
@@ -172,6 +208,8 @@ if typing.TYPE_CHECKING:
         WebhookEvent_ProfileUnsubscribed,
     )
 _dynamic_imports: typing.Dict[str, str] = {
+    "AnsweredMessageSource": ".answered_message_source",
+    "AnsweredMessageSourceType": ".answered_message_source_type",
     "BroadcastFailedWebhookEvent": ".broadcast_failed_webhook_event",
     "BroadcastFailedWebhookEventData": ".broadcast_failed_webhook_event_data",
     "BroadcastFailedWebhookEventDataBroadcast": ".broadcast_failed_webhook_event_data_broadcast",
@@ -180,6 +218,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BroadcastSentWebhookEventData": ".broadcast_sent_webhook_event_data",
     "BroadcastSentWebhookEventDataBroadcast": ".broadcast_sent_webhook_event_data_broadcast",
     "BroadcastSentWebhookEventDataStatus": ".broadcast_sent_webhook_event_data_status",
+    "ConflictErrorBody": ".conflict_error_body",
+    "ConflictErrorBodyDetails": ".conflict_error_body_details",
+    "ConflictErrorBodyDetailsSavedBy": ".conflict_error_body_details_saved_by",
+    "ConflictErrorBodyDetailsSavedByKind": ".conflict_error_body_details_saved_by_kind",
+    "ConflictErrorBodyErrorCode": ".conflict_error_body_error_code",
     "DiscountKind": ".discount_kind",
     "EmailBouncedWebhookData": ".email_bounced_webhook_data",
     "EmailBouncedWebhookDataBounceType": ".email_bounced_webhook_data_bounce_type",
@@ -208,6 +251,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EmailReceivedWebhookData": ".email_received_webhook_data",
     "EmailReceivedWebhookDataAttachmentsItem": ".email_received_webhook_data_attachments_item",
     "EmailReceivedWebhookDataAttachmentsItemContentDisposition": ".email_received_webhook_data_attachments_item_content_disposition",
+    "EmailReceivedWebhookDataMailboxesItem": ".email_received_webhook_data_mailboxes_item",
+    "EmailReceivedWebhookDataMailboxesItemMailbox": ".email_received_webhook_data_mailboxes_item_mailbox",
     "EmailReceivedWebhookEvent": ".email_received_webhook_event",
     "EmailSentWebhookData": ".email_sent_webhook_data",
     "EmailSentWebhookDataFrom": ".email_sent_webhook_data_from",
@@ -255,7 +300,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "JourneyEnrollmentFailedWebhookDataReason": ".journey_enrollment_failed_webhook_data_reason",
     "JourneyEnrollmentFailedWebhookDataTriggerSource": ".journey_enrollment_failed_webhook_data_trigger_source",
     "JourneyEnrollmentFailedWebhookEvent": ".journey_enrollment_failed_webhook_event",
+    "ListSenderProfilesRequestIncludeSegmentflowTestSenders": ".list_sender_profiles_request_include_segmentflow_test_senders",
     "ListTemplatesRequestDefaultDesignEligible": ".list_templates_request_default_design_eligible",
+    "Mailbox": ".mailbox",
+    "MailboxArrival": ".mailbox_arrival",
+    "MailboxArrivalMailbox": ".mailbox_arrival_mailbox",
+    "MailboxListResponse": ".mailbox_list_response",
     "ProfileSubscribedWebhookData": ".profile_subscribed_webhook_data",
     "ProfileSubscribedWebhookDataProfile": ".profile_subscribed_webhook_data_profile",
     "ProfileSubscribedWebhookDataScope": ".profile_subscribed_webhook_data_scope",
@@ -287,13 +337,33 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReceivedEmailRaw": ".received_email_raw",
     "ReceivedEmailRepliesItem": ".received_email_replies_item",
     "ReceivedEmailRepliesItemStatus": ".received_email_replies_item_status",
+    "ReceivedEmailRepliesTo": ".received_email_replies_to",
     "ReceivedEmailSummary": ".received_email_summary",
     "ReceivingDomain": ".receiving_domain",
-    "ReceivingDomainKind": ".receiving_domain_kind",
     "ReceivingDomainListResponse": ".receiving_domain_list_response",
     "ReceivingDomainStatus": ".receiving_domain_status",
     "ReceivingVerdict": ".receiving_verdict",
     "SegmentflowErrorCode": ".segmentflow_error_code",
+    "SenderProfile": ".sender_profile",
+    "SenderProfileChannel": ".sender_profile_channel",
+    "SenderProfileListResponse": ".sender_profile_list_response",
+    "SenderProfileManagedBy": ".sender_profile_managed_by",
+    "SenderProfilePurpose": ".sender_profile_purpose",
+    "SenderProfileWarningsItem": ".sender_profile_warnings_item",
+    "SenderProfileWarningsItemCode": ".sender_profile_warnings_item_code",
+    "SenderProfileWarningsItemSeverity": ".sender_profile_warnings_item_severity",
+    "SendingDomain": ".sending_domain",
+    "SendingDomainDnsRecordsItem": ".sending_domain_dns_records_item",
+    "SendingDomainDnsRecordsItemStatus": ".sending_domain_dns_records_item_status",
+    "SendingDomainDnsRecordsItemType": ".sending_domain_dns_records_item_type",
+    "SendingDomainListResponse": ".sending_domain_list_response",
+    "SendingDomainPurpose": ".sending_domain_purpose",
+    "SendingDomainReceiving": ".sending_domain_receiving",
+    "SendingDomainReceivingMxRecord": ".sending_domain_receiving_mx_record",
+    "SendingDomainReceivingMxRecordType": ".sending_domain_receiving_mx_record_type",
+    "SendingDomainReceivingStatus": ".sending_domain_receiving_status",
+    "SendingDomainStatus": ".sending_domain_status",
+    "SendingDomainWarmingMode": ".sending_domain_warming_mode",
     "TemplateDiscount": ".template_discount",
     "TemplateStatus": ".template_status",
     "TemplateStatusInput": ".template_status_input",
@@ -350,6 +420,8 @@ def __dir__():
 
 
 __all__ = [
+    "AnsweredMessageSource",
+    "AnsweredMessageSourceType",
     "BroadcastFailedWebhookEvent",
     "BroadcastFailedWebhookEventData",
     "BroadcastFailedWebhookEventDataBroadcast",
@@ -358,6 +430,11 @@ __all__ = [
     "BroadcastSentWebhookEventData",
     "BroadcastSentWebhookEventDataBroadcast",
     "BroadcastSentWebhookEventDataStatus",
+    "ConflictErrorBody",
+    "ConflictErrorBodyDetails",
+    "ConflictErrorBodyDetailsSavedBy",
+    "ConflictErrorBodyDetailsSavedByKind",
+    "ConflictErrorBodyErrorCode",
     "DiscountKind",
     "EmailBouncedWebhookData",
     "EmailBouncedWebhookDataBounceType",
@@ -386,6 +463,8 @@ __all__ = [
     "EmailReceivedWebhookData",
     "EmailReceivedWebhookDataAttachmentsItem",
     "EmailReceivedWebhookDataAttachmentsItemContentDisposition",
+    "EmailReceivedWebhookDataMailboxesItem",
+    "EmailReceivedWebhookDataMailboxesItemMailbox",
     "EmailReceivedWebhookEvent",
     "EmailSentWebhookData",
     "EmailSentWebhookDataFrom",
@@ -433,7 +512,12 @@ __all__ = [
     "JourneyEnrollmentFailedWebhookDataReason",
     "JourneyEnrollmentFailedWebhookDataTriggerSource",
     "JourneyEnrollmentFailedWebhookEvent",
+    "ListSenderProfilesRequestIncludeSegmentflowTestSenders",
     "ListTemplatesRequestDefaultDesignEligible",
+    "Mailbox",
+    "MailboxArrival",
+    "MailboxArrivalMailbox",
+    "MailboxListResponse",
     "ProfileSubscribedWebhookData",
     "ProfileSubscribedWebhookDataProfile",
     "ProfileSubscribedWebhookDataScope",
@@ -465,13 +549,33 @@ __all__ = [
     "ReceivedEmailRaw",
     "ReceivedEmailRepliesItem",
     "ReceivedEmailRepliesItemStatus",
+    "ReceivedEmailRepliesTo",
     "ReceivedEmailSummary",
     "ReceivingDomain",
-    "ReceivingDomainKind",
     "ReceivingDomainListResponse",
     "ReceivingDomainStatus",
     "ReceivingVerdict",
     "SegmentflowErrorCode",
+    "SenderProfile",
+    "SenderProfileChannel",
+    "SenderProfileListResponse",
+    "SenderProfileManagedBy",
+    "SenderProfilePurpose",
+    "SenderProfileWarningsItem",
+    "SenderProfileWarningsItemCode",
+    "SenderProfileWarningsItemSeverity",
+    "SendingDomain",
+    "SendingDomainDnsRecordsItem",
+    "SendingDomainDnsRecordsItemStatus",
+    "SendingDomainDnsRecordsItemType",
+    "SendingDomainListResponse",
+    "SendingDomainPurpose",
+    "SendingDomainReceiving",
+    "SendingDomainReceivingMxRecord",
+    "SendingDomainReceivingMxRecordType",
+    "SendingDomainReceivingStatus",
+    "SendingDomainStatus",
+    "SendingDomainWarmingMode",
     "TemplateDiscount",
     "TemplateStatus",
     "TemplateStatusInput",

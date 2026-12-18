@@ -236,6 +236,9 @@ def test_answers_email_received_with_in_reply_to(clock: typing.Callable[[int], N
     signature = sign(SIGNED["secret"], sample["id"], SIGNED["timestamp"], body)
     event = verify_webhook(body, headers_of(signature, webhook_id=sample["id"]), secret=SIGNED["secret"])
     assert isinstance(event, WebhookEvent_EmailReceived)
+    assert event.data.mailboxes[0].tag == "order-1042"
+    assert event.data.mailboxes[0].mailbox is not None
+    assert event.data.mailboxes[0].mailbox.name == "reply"
     received_id = event.data.received_email_id
 
     received = {
@@ -245,6 +248,7 @@ def test_answers_email_received_with_in_reply_to(clock: typing.Callable[[int], N
         "to": event.data.to,
         "cc": [],
         "receivedFor": event.data.received_for,
+        "arrivals": sample["data"]["mailboxes"],
         "subject": event.data.subject,
         "snippet": "Where is my order?",
         "attachmentCount": 0,
@@ -261,6 +265,7 @@ def test_answers_email_received_with_in_reply_to(clock: typing.Callable[[int], N
         "authentication": {"spf": "pass", "dkim": "pass", "dmarc": "pass"},
         "spamVerdict": "pass",
         "virusVerdict": "pass",
+        "answeredMessageId": None,
         "repliesTo": None,
         "attachments": [],
         "raw": {"downloadUrl": "https://files.example/original.eml", "expiresAt": "2026-12-06T10:15:00.000Z"},
@@ -278,6 +283,7 @@ def test_answers_email_received_with_in_reply_to(clock: typing.Callable[[int], N
 
     client = SegmentflowClient(api_key="sf_test_key", httpx_client=httpx.Client(transport=httpx.MockTransport(transport)))
     email = client.emails.receiving.get(received_id)
+    assert email.arrivals[0].tag == "order-1042"
     try:
         client.emails.send(template_key="support-reply", to={"email": email.from_}, in_reply_to=email.id)
     except Exception:  # the canned 202 is not a full EmailSend

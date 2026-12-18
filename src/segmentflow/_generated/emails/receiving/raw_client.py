@@ -41,12 +41,13 @@ class RawReceivingClient:
         from_: typing.Optional[str] = None,
         subject: typing.Optional[str] = None,
         profile_id: typing.Optional[str] = None,
+        mailbox_id: typing.Optional[str] = None,
         received_after: typing.Optional[dt.datetime] = None,
         received_before: typing.Optional[dt.datetime] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ReceivedEmailListResponse]:
         """
-        Lists the organization's received emails, newest first, with cursor paging. Filter by recipient, sender, subject, time or spam.
+        Lists the organization's received emails, newest first, with cursor paging. Filter by Mailbox, recipient, sender, subject, time or spam. Each email lists the Mailboxes it reached.
 
         Parameters
         ----------
@@ -69,6 +70,9 @@ class RawReceivingClient:
 
         profile_id : typing.Optional[str]
             Only emails linked to this Profile (sent from its email).
+
+        mailbox_id : typing.Optional[str]
+            Only emails that reached this Mailbox.
 
         received_after : typing.Optional[dt.datetime]
             Only emails received after this time (RFC 3339).
@@ -95,6 +99,7 @@ class RawReceivingClient:
                 "from": from_,
                 "subject": subject,
                 "profileId": profile_id,
+                "mailboxId": mailbox_id,
                 "receivedAfter": serialize_datetime(received_after) if received_after is not None else None,
                 "receivedBefore": serialize_datetime(received_before) if received_before is not None else None,
             },
@@ -404,12 +409,13 @@ class AsyncRawReceivingClient:
         from_: typing.Optional[str] = None,
         subject: typing.Optional[str] = None,
         profile_id: typing.Optional[str] = None,
+        mailbox_id: typing.Optional[str] = None,
         received_after: typing.Optional[dt.datetime] = None,
         received_before: typing.Optional[dt.datetime] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ReceivedEmailListResponse]:
         """
-        Lists the organization's received emails, newest first, with cursor paging. Filter by recipient, sender, subject, time or spam.
+        Lists the organization's received emails, newest first, with cursor paging. Filter by Mailbox, recipient, sender, subject, time or spam. Each email lists the Mailboxes it reached.
 
         Parameters
         ----------
@@ -432,6 +438,9 @@ class AsyncRawReceivingClient:
 
         profile_id : typing.Optional[str]
             Only emails linked to this Profile (sent from its email).
+
+        mailbox_id : typing.Optional[str]
+            Only emails that reached this Mailbox.
 
         received_after : typing.Optional[dt.datetime]
             Only emails received after this time (RFC 3339).
@@ -458,6 +467,7 @@ class AsyncRawReceivingClient:
                 "from": from_,
                 "subject": subject,
                 "profileId": profile_id,
+                "mailboxId": mailbox_id,
                 "receivedAfter": serialize_datetime(received_after) if received_after is not None else None,
                 "receivedBefore": serialize_datetime(received_before) if received_before is not None else None,
             },

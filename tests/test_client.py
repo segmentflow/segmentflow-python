@@ -12,6 +12,8 @@ from segmentflow import (
     AsyncSegmentflowClient,
     BadRequestError,
     ConflictError,
+    Mailbox,
+    MailboxArrival,
     NotFoundError,
     SegmentflowClient,
     SegmentflowError,
@@ -467,9 +469,11 @@ def test_profiles_upsert_raises_a_typed_error_for_a_rule_based_segment() -> None
 
 RECEIVED_ID = "018f7a35-2222-7222-8222-222222222222"
 ATTACHMENT_ID = "018f7a35-3333-7333-8333-333333333333"
+MAILBOX = {"id": "018f7a35-4444-7444-8444-444444444444", "name": "support", "displayName": "Support"}
 # A ReceivedEmailSummary as the API returns it.
 RECEIVED_SUMMARY: typing.Dict[str, typing.Any] = {
     "id": RECEIVED_ID,
+    "arrivals": [{"mailbox": MAILBOX, "address": "support@acme.example", "tag": None}],
     "from": "ada@example.com",
     "fromName": "Ada Lovelace",
     "to": ["support@acme.example"],
@@ -504,7 +508,16 @@ RECEIVED_EMAIL: typing.Dict[str, typing.Any] = {
     "authentication": {"spf": "pass", "dkim": "pass", "dmarc": "pass"},
     "spamVerdict": "pass",
     "virusVerdict": "pass",
-    "repliesTo": None,
+    "answeredMessageId": QUEUED["id"],
+    "repliesTo": {
+        "messageId": QUEUED["id"],
+        "source": {
+            "type": "journey",
+            "id": "018f7a35-5555-7555-8555-555555555555",
+            "newsletterId": None,
+            "name": "Order follow-up",
+        },
+    },
     "attachments": [{k: v for k, v in ATTACHMENT.items() if k not in ("downloadUrl", "expiresAt")}],
     "raw": {
         "downloadUrl": "https://files.example/original.eml?signature=abc",
@@ -517,12 +530,18 @@ RECEIVED_EMAIL: typing.Dict[str, typing.Any] = {
 def test_receiving_list_sends_filters_and_the_cursor() -> None:
     recorder = Recorder(httpx.Response(200, json={"data": [RECEIVED_SUMMARY], "nextCursor": "next-page"}))
 
-    page = client(recorder).emails.receiving.list(to="support@acme.example", limit=10, cursor="this-page")
+    page = client(recorder).emails.receiving.list(
+        mailbox_id=MAILBOX["id"], to="support@acme.example", limit=10, cursor="this-page"
+    )
 
     assert page.data[0].subject == "Where is my order?"
     assert page.next_cursor == "next-page"
     url = recorder.requests[0].url
     assert url.path == "/api/v1/emails/receiving"
+    assert url.params["mailboxId"] == MAILBOX["id"]
+    assert isinstance(page.data[0].arrivals[0], MailboxArrival)
+    assert page.data[0].arrivals[0].mailbox is not None
+    assert page.data[0].arrivals[0].mailbox.name == "support"
     assert url.params["to"] == "support@acme.example"
     assert url.params["limit"] == "10"
     assert url.params["cursor"] == "this-page"
@@ -535,6 +554,11 @@ def test_receiving_get_reads_the_body_and_the_original_message_link() -> None:
     email = client(recorder).emails.receiving.get(RECEIVED_ID, html_format="cid")
 
     assert email.text == "Hi, order 1042 hasn't arrived yet."
+    assert email.answered_message_id == QUEUED["id"]
+    assert email.replies_to is not None
+    assert email.replies_to.message_id == email.answered_message_id
+    assert email.replies_to.source is not None
+    assert email.replies_to.source.type == "journey"
     assert email.authentication.dmarc == "pass"
     assert "original.eml" in email.raw.download_url
     url = recorder.requests[0].url
@@ -570,12 +594,12 @@ def test_receiving_attachments_come_with_short_lived_download_links() -> None:
 
 def test_receiving_domains_lists_where_the_store_receives() -> None:
     recorder = Recorder(
-        httpx.Response(200, json={"data": [{"domain": "acme.inbound.example", "kind": "hosted", "status": "verified"}]})
+        httpx.Response(200, json={"data": [{"domain": "acme.inbound.example", "status": "verified"}]})
     )
 
     domains = client(recorder).emails.receiving.domains.list()
 
-    assert domains.data[0].kind == "hosted"
+    assert domains.data[0].domain == "acme.inbound.example"
     assert str(recorder.requests[0].url) == "https://api.segmentflow.ai/api/v1/emails/receiving/domains"
 
 
@@ -591,3 +615,87 @@ def test_the_async_client_lists_received_emails() -> None:
         return page.data[0].from_
 
     assert asyncio.run(list_received()) == "ada@example.com"
+
+
+SAVED_MAILBOX = {
+    **MAILBOX,
+    "inbox": False,
+    "publicAddress": "support@example.com",
+    "catchAll": False,
+    "createdAt": "2026-12-06T10:00:00.000Z",
+    "updatedAt": "2026-12-06T10:00:00.000Z",
+}
+
+
+def test_creates_an_api_only_mailbox_and_reads_it_back() -> None:
+    recorder = Recorder(
+        httpx.Response(201, json=SAVED_MAILBOX),
+        httpx.Response(200, json={"data": [SAVED_MAILBOX], "limit": 10}),
+        httpx.Response(200, json=SAVED_MAILBOX),
+    )
+    mailboxes = client(recorder).mailboxes
+    created = mailboxes.create(
+        name="support", display_name="Support", public_address="support@example.com", inbox=False
+    )
+    page = mailboxes.list()
+    detail = mailboxes.get(created.id)
+    assert isinstance(detail, Mailbox)
+    assert page.data == [detail]
+    assert detail.inbox is False
+    assert recorder.requests[0].headers["x-api-key"] == "sf_test_key"
+    assert recorder.body(0) == {
+        "name": "support", "displayName": "Support", "publicAddress": "support@example.com", "inbox": False
+    }
+    assert [(r.method, r.url.path) for r in recorder.requests] == [
+        ("POST", "/api/v1/mailboxes"),
+        ("GET", "/api/v1/mailboxes"),
+        ("GET", f"/api/v1/mailboxes/{MAILBOX['id']}"),
+    ]
+
+
+def test_async_mailbox_update_clears_the_address_and_delete_uses_the_id() -> None:
+    mailbox_id = MAILBOX["id"]
+    patch = {"publicAddress": None, "inbox": True}
+    recorder = Recorder(
+        httpx.Response(200, json={**SAVED_MAILBOX, **patch}),
+        httpx.Response(200, json={"id": mailbox_id, "deleted": True}),
+    )
+
+    async def update_and_delete() -> None:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(recorder)) as http:
+            mailboxes = AsyncSegmentflowClient(api_key="sf_test_key", httpx_client=http).mailboxes
+            updated = await mailboxes.update(mailbox_id, public_address=None, inbox=True)
+            assert updated.public_address is None
+            assert updated.inbox is True
+            assert (await mailboxes.delete(mailbox_id)).deleted is True
+
+    asyncio.run(update_and_delete())
+    path = f"/api/v1/mailboxes/{mailbox_id}"
+    assert recorder.body(0) == patch
+    assert [(r.method, r.url.path) for r in recorder.requests] == [("PATCH", path), ("DELETE", path)]
+
+
+def test_enables_receiving_and_lists_email_sender_profiles() -> None:
+    domain_id = "018f7a35-6666-7666-8666-666666666666"
+    domain = "mail.example.com"
+    response = {
+        "domainId": domain_id,
+        "domain": domain,
+        "status": "pending",
+        "sendingDomainVerified": True,
+        "mxRecord": {"type": "MX", "host": domain, "value": "mx.example.com", "priority": 10},
+        "otherMxHosts": [],
+        "requestedAt": "2026-12-06T10:00:00.000Z",
+        "checkedAt": None,
+        "error": None,
+    }
+    recorder = Recorder(httpx.Response(200, json=response), httpx.Response(200, json={"data": []}))
+    segmentflow = client(recorder)
+    receiving = segmentflow.domains.set_receiving(domain_id, enabled=True)
+    assert receiving.mx_record.host == domain
+    assert recorder.requests[0].method == "PUT"
+    assert recorder.requests[0].url.path == f"/api/v1/domains/{domain_id}/receiving"
+    assert recorder.body(0) == {"enabled": True}
+    segmentflow.sender_profiles.list(channel="Email")
+    assert recorder.requests[1].url.path == "/api/v1/sender-profiles"
+    assert recorder.requests[1].url.params["channel"] == "Email"

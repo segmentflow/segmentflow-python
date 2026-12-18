@@ -90,7 +90,7 @@ class RawEmailsClient:
             Optional sender override. Accepts a bare email or "Name <email@example.com>" and must match a verified SenderProfile email.
 
         reply_to : typing.Optional[str]
-            Optional reply-to override. Accepts a single bare email or "Name <email@example.com>" and must use a verified sender domain owned by the organization, or the organization's own hosted receiving address while receiving is on.
+            Optional reply-to override. Accepts a single bare email or "Name <email@example.com>" and must use a verified sender domain owned by the organization.
 
         subject : typing.Optional[str]
             Final subject for rendered sends, or an optional override for saved Template sends. When omitted for a saved Template send, the Template subject is frozen onto the EmailSend.
@@ -222,9 +222,9 @@ class RawEmailsClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorResponse,
+                        typing.Any,
                         parse_obj_as(
-                            type_=ErrorResponse,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -540,7 +540,7 @@ class AsyncRawEmailsClient:
             Optional sender override. Accepts a bare email or "Name <email@example.com>" and must match a verified SenderProfile email.
 
         reply_to : typing.Optional[str]
-            Optional reply-to override. Accepts a single bare email or "Name <email@example.com>" and must use a verified sender domain owned by the organization, or the organization's own hosted receiving address while receiving is on.
+            Optional reply-to override. Accepts a single bare email or "Name <email@example.com>" and must use a verified sender domain owned by the organization.
 
         subject : typing.Optional[str]
             Final subject for rendered sends, or an optional override for saved Template sends. When omitted for a saved Template send, the Template subject is frozen onto the EmailSend.
@@ -672,9 +672,9 @@ class AsyncRawEmailsClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorResponse,
+                        typing.Any,
                         parse_obj_as(
-                            type_=ErrorResponse,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

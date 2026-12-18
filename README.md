@@ -298,16 +298,50 @@ FastAPI; pass `request.headers` in each. A client you already have works too:
   verifies, as an `UnknownWebhookEvent` with `type` and a `data` dict: ignore
   types you don't handle.
 
-## Read email you receive
+## Set up Mailboxes
 
-Email sent to your store's receiving addresses (your Hosted Receiving Domain,
-or a Sending Domain with receiving turned on) is kept for 30 days. Listen for
-the `email.received` webhook, or list what arrived:
+The Mailboxes methods below are on the main branch and will ship in the next
+SDK release after 0.7.0.
+
+Use a verified Sending Domain you own. On a domain dedicated to receiving
+email, call `domains.set_receiving(id, enabled=True)`
+and add the returned `mx_record` in DNS. Then call
+`domains.verify_receiving(id)` to check it. Changing MX records can
+redirect all mail for a domain. If you already use a mail provider, see the
+[forwarding guide](https://segmentflow.ai/docs/receiving#forward-an-address-you-already-have).
+
+Create a mailbox once. It works on every receiving domain in your organization.
+Only addresses that match a mailbox receive mail. Set `inbox=False` for a
+mailbox your app reads through the API and webhooks. It stays out of the
+dashboard inbox.
 
 ```python
-page = client.emails.receiving.list(to="support@your-store.example", limit=20)
+mailbox = client.mailboxes.create(
+    name="reply", display_name="Order replies", inbox=False
+)
+```
+
+Use `mailboxes.list` and `mailboxes.get` to read mailboxes, `mailboxes.update`
+to change one, and `mailboxes.delete` to remove one while keeping saved mail.
+Use `domains` to manage sending domains and `sender_profiles` for sender
+profiles. API keys need the matching read or write scope for each resource
+(`mailboxes`, `domains`, or `sender-profiles`). For example, creating a mailbox
+requires `mailboxes:write` and a key created by an owner or admin.
+
+## Read email you receive
+
+Saved mail has no automatic expiry. Listen for the `email.received` webhook or
+filter incoming mail by mailbox ID. For mail sent to `reply+Order42@mail.example.com`,
+the tag is `Order42`. The webhook includes each arrival in `event.data.mailboxes`.
+The API returns the same details in `arrivals`. An arrival's `mailbox` can be
+`None` after deletion.
+
+```python
+page = client.emails.receiving.list(mailbox_id=mailbox.id, limit=20)
 for email in page.data:
-    print(email.from_, email.subject, email.snippet)
+    for arrival in email.arrivals:
+        if arrival.mailbox and arrival.mailbox.id == mailbox.id:
+            print(email.id, arrival.address, arrival.tag)
 # Pass page.next_cursor as cursor= for the next page; None means no more.
 # Pass spam="exclude" to leave out spam, or spam="only" to see just spam.
 ```
@@ -323,6 +357,13 @@ print(email.text or email.html)
 # email.raw.download_url: the original message (.eml), for 15 minutes
 ```
 
+When upgrading from 0.7.0, use `email.answered_message_id` for the ID of the
+message this email answers. `email.replies_to` now returns a structured match or
+`None`. Its optional `source` identifies the broadcast, newsletter issue, or
+journey. On the webhook, `event.data.replies_to` remains an optional message ID.
+Receiving domains no longer have a `kind` field. Use `domain` and `status`.
+The API also retired the `RECEIVING_NOT_AVAILABLE` error code.
+
 Download attachments through short-lived links (15 minutes); ask again for a
 fresh link:
 
@@ -334,7 +375,7 @@ for attachment in client.emails.receiving.attachments.list(email.id).data:
     save_file(attachment.filename or attachment.id, content)
 ```
 
-`client.emails.receiving.delete(id)` deletes an email and its files now, and
+`client.emails.receiving.delete(id)` deletes a received email and its files, and
 `client.emails.receiving.domains.list()` shows the domains you receive at and
 whether each one is receiving. Received email is personal data: the API key
 needs the `received-emails:read` scope, and `received-emails:write` to delete.

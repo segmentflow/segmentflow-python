@@ -7,11 +7,13 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .mailbox_arrival import MailboxArrival
 from .received_email_attachment import ReceivedEmailAttachment
 from .received_email_authentication import ReceivedEmailAuthentication
 from .received_email_header import ReceivedEmailHeader
 from .received_email_raw import ReceivedEmailRaw
 from .received_email_replies_item import ReceivedEmailRepliesItem
+from .received_email_replies_to import ReceivedEmailRepliesTo
 from .receiving_verdict import ReceivingVerdict
 
 
@@ -107,6 +109,11 @@ class ReceivedEmail(UniversalBaseModel):
     The sender's Profile, when their address is one.
     """
 
+    arrivals: typing.List[MailboxArrival] = pydantic.Field()
+    """
+    Each Mailbox the email reached, with the address it arrived at and the address's tag.
+    """
+
     reply_to: typing_extensions.Annotated[
         typing.List[str], FieldMetadata(alias="replyTo"), pydantic.Field(alias="replyTo")
     ]
@@ -130,17 +137,17 @@ class ReceivedEmail(UniversalBaseModel):
 
     text: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The plain text body.
+    The plain text body, cut at 256,000 characters. The original message has all of it.
     """
 
     html: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The HTML body, sanitized: no scripts, event handlers, forms, frames or plugins, and links open in a new tab. Remote images are kept; show it in a sandboxed frame and block them until the reader asks.
+    The HTML body, sanitized: no scripts, event handlers, forms, frames or plugins, and links open in a new tab. Remote images are kept; show it in a sandboxed frame and block them until the reader asks. Null when the email has no HTML, or its HTML is larger than 1 MB; the original message has it then.
     """
 
     headers: typing.List[ReceivedEmailHeader] = pydantic.Field()
     """
-    The message's headers, in order.
+    The headers that threading and filtering use, in order: Message-ID, In-Reply-To, References, Reply-To, Auto-Submitted, Precedence and List-Id. The original message has every header.
     """
 
     authentication: ReceivedEmailAuthentication
@@ -150,13 +157,28 @@ class ReceivedEmail(UniversalBaseModel):
     virus_verdict: typing_extensions.Annotated[
         ReceivingVerdict, FieldMetadata(alias="virusVerdict"), pydantic.Field(alias="virusVerdict")
     ]
-    replies_to: typing_extensions.Annotated[
+    answered_message_id: typing_extensions.Annotated[
         typing.Optional[str],
-        FieldMetadata(alias="repliesTo"),
-        pydantic.Field(alias="repliesTo", description="The email this one answers, once reply matching ships."),
+        FieldMetadata(alias="answeredMessageId"),
+        pydantic.Field(
+            alias="answeredMessageId",
+            description="The Message ID of the Broadcast, Newsletter issue or Journey email this email answers, if any.",
+        ),
     ] = None
     """
-    The email this one answers, once reply matching ships.
+    The Message ID of the Broadcast, Newsletter issue or Journey email this email answers, if any.
+    """
+
+    replies_to: typing_extensions.Annotated[
+        typing.Optional[ReceivedEmailRepliesTo],
+        FieldMetadata(alias="repliesTo"),
+        pydantic.Field(
+            alias="repliesTo",
+            description="The Broadcast, Newsletter issue or Journey email this one answers. Null when it answers none, or answers another email SegmentFlow.ai sent, such as a reply sent from a Mailbox.",
+        ),
+    ] = None
+    """
+    The Broadcast, Newsletter issue or Journey email this one answers. Null when it answers none, or answers another email SegmentFlow.ai sent, such as a reply sent from a Mailbox.
     """
 
     attachments: typing.List[ReceivedEmailAttachment]

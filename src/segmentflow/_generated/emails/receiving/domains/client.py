@@ -25,7 +25,7 @@ class DomainsClient:
 
     def list(self, *, request_options: typing.Optional[RequestOptions] = None) -> ReceivingDomainListResponse:
         """
-        The domains the organization receives email at: its Hosted Receiving Domain, which needs no DNS work, and each Sending Domain with receiving turned on, with its status.
+        The domains the organization receives email at: each Sending Domain with receiving turned on, with its status. A Sending Domain receives once it is verified, receiving is turned on and its one MX record points at SES.
 
         Parameters
         ----------
@@ -67,7 +67,7 @@ class AsyncDomainsClient:
 
     async def list(self, *, request_options: typing.Optional[RequestOptions] = None) -> ReceivingDomainListResponse:
         """
-        The domains the organization receives email at: its Hosted Receiving Domain, which needs no DNS work, and each Sending Domain with receiving turned on, with its status.
+        The domains the organization receives email at: each Sending Domain with receiving turned on, with its status. A Sending Domain receives once it is verified, receiving is turned on and its one MX record points at SES.
 
         Parameters
         ----------

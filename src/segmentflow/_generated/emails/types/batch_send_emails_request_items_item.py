@@ -91,11 +91,11 @@ class BatchSendEmailsRequestItemsItem(UniversalBaseModel):
         FieldMetadata(alias="replyTo"),
         pydantic.Field(
             alias="replyTo",
-            description='Optional reply-to override. Accepts a single bare email or "Name <email@example.com>" and must use a verified sender domain owned by the organization, or the organization\'s own hosted receiving address while receiving is on.',
+            description='Optional reply-to override. Accepts a single bare email or "Name <email@example.com>" and must use a verified sender domain owned by the organization.',
         ),
     ] = None
     """
-    Optional reply-to override. Accepts a single bare email or "Name <email@example.com>" and must use a verified sender domain owned by the organization, or the organization's own hosted receiving address while receiving is on.
+    Optional reply-to override. Accepts a single bare email or "Name <email@example.com>" and must use a verified sender domain owned by the organization.
     """
 
     subject: typing.Optional[str] = pydantic.Field(default=None)
