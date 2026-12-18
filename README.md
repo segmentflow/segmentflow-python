@@ -300,8 +300,7 @@ FastAPI; pass `request.headers` in each. A client you already have works too:
 
 ## Set up Mailboxes
 
-The Mailboxes methods below are on the main branch and will ship in the next
-SDK release after 0.7.0.
+Mailboxes and receiving email require SDK version 0.8.0 or later.
 
 Use a verified Sending Domain you own. On a domain dedicated to receiving
 email, call `domains.set_receiving(id, enabled=True)`
@@ -357,7 +356,7 @@ print(email.text or email.html)
 # email.raw.download_url: the original message (.eml), for 15 minutes
 ```
 
-When upgrading from 0.7.0, use `email.answered_message_id` for the ID of the
+Use `email.answered_message_id` for the ID of the
 message this email answers. `email.replies_to` now returns a structured match or
 `None`. Its optional `source` identifies the broadcast, newsletter issue, or
 journey. On the webhook, `event.data.replies_to` remains an optional message ID.
