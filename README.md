@@ -327,6 +327,15 @@ profiles. API keys need the matching read or write scope for each resource
 (`mailboxes`, `domains`, or `sender-profiles`). For example, creating a mailbox
 requires `mailboxes:write` and a key created by an owner or admin.
 
+Replies a Member writes in the dashboard go out plain, like a mail app's, until
+you give the mailbox a Reply Design: set `reply_template_id` to one of your Support
+Reply Templates. Set it to `None` to go back to plain. An archived template
+sends plain.
+
+```python
+client.mailboxes.update(mailbox.id, reply_template_id="<template id>")
+```
+
 ## Read email you receive
 
 Saved mail has no automatic expiry. Listen for the `email.received` webhook or

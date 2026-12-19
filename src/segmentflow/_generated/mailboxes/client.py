@@ -182,10 +182,11 @@ class MailboxesClient:
         public_address: typing.Optional[str] = OMIT,
         catch_all: typing.Optional[bool] = OMIT,
         inbox: typing.Optional[bool] = OMIT,
+        reply_template_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Mailbox:
         """
-        Renames a Mailbox, or changes its name, public address, catch-all mark or inbox switch. Fields left out stay as they are. Restricted to organization owners and admins: an API key needs a creator who is one.
+        Renames a Mailbox, or changes its name, public address, catch-all mark, inbox switch or Reply Design (`replyTemplateId`: an active Support Reply Template of the organization, or null for Plain). Fields left out stay as they are. Restricted to organization owners and admins: an API key needs a creator who is one.
 
         Parameters
         ----------
@@ -204,6 +205,9 @@ class MailboxesClient:
 
         inbox : typing.Optional[bool]
             Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out.
+
+        reply_template_id : typing.Optional[str]
+            The Reply Design: the id of the Support Reply Template replies from this Mailbox go out in, with the reply and the customer's quoted email in its Reply Slot. Null is Plain, a reply written like a mail app's, which new Mailboxes start on. Only an active Support Reply Template of the organization can be chosen. Replies go out Plain while the chosen Template is archived; deleting it sets this back to null.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -231,6 +235,7 @@ class MailboxesClient:
             public_address=public_address,
             catch_all=catch_all,
             inbox=inbox,
+            reply_template_id=reply_template_id,
             request_options=request_options,
         )
         return _response.data
@@ -439,10 +444,11 @@ class AsyncMailboxesClient:
         public_address: typing.Optional[str] = OMIT,
         catch_all: typing.Optional[bool] = OMIT,
         inbox: typing.Optional[bool] = OMIT,
+        reply_template_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Mailbox:
         """
-        Renames a Mailbox, or changes its name, public address, catch-all mark or inbox switch. Fields left out stay as they are. Restricted to organization owners and admins: an API key needs a creator who is one.
+        Renames a Mailbox, or changes its name, public address, catch-all mark, inbox switch or Reply Design (`replyTemplateId`: an active Support Reply Template of the organization, or null for Plain). Fields left out stay as they are. Restricted to organization owners and admins: an API key needs a creator who is one.
 
         Parameters
         ----------
@@ -461,6 +467,9 @@ class AsyncMailboxesClient:
 
         inbox : typing.Optional[bool]
             Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out.
+
+        reply_template_id : typing.Optional[str]
+            The Reply Design: the id of the Support Reply Template replies from this Mailbox go out in, with the reply and the customer's quoted email in its Reply Slot. Null is Plain, a reply written like a mail app's, which new Mailboxes start on. Only an active Support Reply Template of the organization can be chosen. Replies go out Plain while the chosen Template is archived; deleting it sets this back to null.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -496,6 +505,7 @@ class AsyncMailboxesClient:
             public_address=public_address,
             catch_all=catch_all,
             inbox=inbox,
+            reply_template_id=reply_template_id,
             request_options=request_options,
         )
         return _response.data
