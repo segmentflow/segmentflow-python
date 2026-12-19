@@ -18,7 +18,7 @@ groups:
   python:
     generators:
       - name: fernapi/fern-python-sdk
-        version: 5.42.4
+        version: 5.44.0
         output:
           location: local-file-system
           path: ../src/segmentflow/_generated

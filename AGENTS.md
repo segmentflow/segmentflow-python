@@ -15,7 +15,7 @@ checkout), whose `segmentflow-sdks` skill covers the full workflow.
   `./scripts/update-spec.sh ~/git-projects/segmentflow-ai`. Regenerating on a
   clean tree must produce no diff.
 - **Generate locally only.** Fern's open-source generator in Docker, pinned in
-  `fern/generators.yml` (CLI `5.230.4`, generator `5.42.4`). No Fern account,
+  `fern/generators.yml` (CLI `5.254.0`, generator `5.44.0`). No Fern account,
   no hosted generation or dashboard, no `sdk-config.yml` migration.
 - **Keep the TypeScript SDK in step.** `fern/openapi-overrides.yml` and
   `fern/openapi-overlay.yml` are identical in both repositories; change them
