@@ -3607,6 +3607,13 @@
             "type": "boolean",
             "description": "Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out."
           },
+          "replyTemplateId": {
+            "nullable": true,
+            "description": "The Reply Design: the id of the Support Reply Template replies from this Mailbox go out in, with the reply and the customer's quoted email in its Reply Slot. Null is Plain, a reply written like a mail app's, which new Mailboxes start on. Only an active Support Reply Template of the organization can be chosen. Replies go out Plain while the chosen Template is archived; deleting it sets this back to null.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time",
@@ -3625,6 +3632,7 @@
           "publicAddress",
           "catchAll",
           "inbox",
+          "replyTemplateId",
           "createdAt",
           "updatedAt"
         ],
@@ -6096,6 +6104,7 @@
           "MAILBOX_LIMIT_REACHED",
           "MAILBOX_NAME_TAKEN",
           "MAILBOX_CATCH_ALL_TAKEN",
+          "MAILBOX_REPLY_TEMPLATE_INVALID",
           "MAILBOX_NO_PUBLIC_ADDRESS",
           "MAILBOX_NO_RECEIVING_DOMAIN",
           "WEBHOOK_ENDPOINT_URL_INVALID",
@@ -18272,7 +18281,8 @@
                 "Newsletter",
                 "Promotional",
                 "Transactional",
-                "LeadMagnetDelivery"
+                "LeadMagnetDelivery",
+                "SupportReply"
               ]
             },
             "in": "query",
@@ -18370,7 +18380,8 @@
                           "Newsletter",
                           "Promotional",
                           "Transactional",
-                          "LeadMagnetDelivery"
+                          "LeadMagnetDelivery",
+                          "SupportReply"
                         ]
                       },
                       "brandKitId": {
@@ -31851,7 +31862,8 @@
                           "Newsletter",
                           "Promotional",
                           "Transactional",
-                          "LeadMagnetDelivery"
+                          "LeadMagnetDelivery",
+                          "SupportReply"
                         ]
                       },
                       "subType": {
@@ -32456,7 +32468,8 @@
                       "Newsletter",
                       "Promotional",
                       "Transactional",
-                      "LeadMagnetDelivery"
+                      "LeadMagnetDelivery",
+                      "SupportReply"
                     ]
                   },
                   "subType": {
@@ -32610,7 +32623,8 @@
                         "Newsletter",
                         "Promotional",
                         "Transactional",
-                        "LeadMagnetDelivery"
+                        "LeadMagnetDelivery",
+                        "SupportReply"
                       ]
                     },
                     "defaultSegmentId": {
@@ -32647,7 +32661,8 @@
                             "Newsletter",
                             "Promotional",
                             "Transactional",
-                            "LeadMagnetDelivery"
+                            "LeadMagnetDelivery",
+                            "SupportReply"
                           ]
                         },
                         "subType": {
@@ -34015,7 +34030,8 @@
                         "Newsletter",
                         "Promotional",
                         "Transactional",
-                        "LeadMagnetDelivery"
+                        "LeadMagnetDelivery",
+                        "SupportReply"
                       ]
                     },
                     "mappings": {
@@ -34065,7 +34081,8 @@
                               "Newsletter",
                               "Promotional",
                               "Transactional",
-                              "LeadMagnetDelivery"
+                              "LeadMagnetDelivery",
+                              "SupportReply"
                             ]
                           },
                           "templateStatus": {
@@ -34573,7 +34590,8 @@
                         "Newsletter",
                         "Promotional",
                         "Transactional",
-                        "LeadMagnetDelivery"
+                        "LeadMagnetDelivery",
+                        "SupportReply"
                       ]
                     },
                     "defaultSegmentId": {
@@ -34610,7 +34628,8 @@
                             "Newsletter",
                             "Promotional",
                             "Transactional",
-                            "LeadMagnetDelivery"
+                            "LeadMagnetDelivery",
+                            "SupportReply"
                           ]
                         },
                         "subType": {
@@ -36054,7 +36073,8 @@
                             "Newsletter",
                             "Promotional",
                             "Transactional",
-                            "LeadMagnetDelivery"
+                            "LeadMagnetDelivery",
+                            "SupportReply"
                           ]
                         },
                         "defaultSegmentId": {
@@ -36091,7 +36111,8 @@
                                 "Newsletter",
                                 "Promotional",
                                 "Transactional",
-                                "LeadMagnetDelivery"
+                                "LeadMagnetDelivery",
+                                "SupportReply"
                               ]
                             },
                             "subType": {
@@ -37387,7 +37408,8 @@
                             "Newsletter",
                             "Promotional",
                             "Transactional",
-                            "LeadMagnetDelivery"
+                            "LeadMagnetDelivery",
+                            "SupportReply"
                           ]
                         },
                         "defaultSegmentId": {
@@ -37424,7 +37446,8 @@
                                 "Newsletter",
                                 "Promotional",
                                 "Transactional",
-                                "LeadMagnetDelivery"
+                                "LeadMagnetDelivery",
+                                "SupportReply"
                               ]
                             },
                             "subType": {
@@ -38822,7 +38845,8 @@
                         "Newsletter",
                         "Promotional",
                         "Transactional",
-                        "LeadMagnetDelivery"
+                        "LeadMagnetDelivery",
+                        "SupportReply"
                       ]
                     },
                     "defaultSegmentId": {
@@ -38859,7 +38883,8 @@
                             "Newsletter",
                             "Promotional",
                             "Transactional",
-                            "LeadMagnetDelivery"
+                            "LeadMagnetDelivery",
+                            "SupportReply"
                           ]
                         },
                         "subType": {
@@ -53036,7 +53061,8 @@
                           "Newsletter",
                           "Promotional",
                           "Transactional",
-                          "LeadMagnetDelivery"
+                          "LeadMagnetDelivery",
+                          "SupportReply"
                         ]
                       },
                       "subType": {
@@ -53641,7 +53667,8 @@
                       "Newsletter",
                       "Promotional",
                       "Transactional",
-                      "LeadMagnetDelivery"
+                      "LeadMagnetDelivery",
+                      "SupportReply"
                     ]
                   },
                   "subType": {
@@ -53749,7 +53776,8 @@
                         "Newsletter",
                         "Promotional",
                         "Transactional",
-                        "LeadMagnetDelivery"
+                        "LeadMagnetDelivery",
+                        "SupportReply"
                       ]
                     },
                     "defaultSegmentId": {
@@ -53786,7 +53814,8 @@
                             "Newsletter",
                             "Promotional",
                             "Transactional",
-                            "LeadMagnetDelivery"
+                            "LeadMagnetDelivery",
+                            "SupportReply"
                           ]
                         },
                         "subType": {
@@ -55307,7 +55336,8 @@
                       "Newsletter",
                       "Promotional",
                       "Transactional",
-                      "LeadMagnetDelivery"
+                      "LeadMagnetDelivery",
+                      "SupportReply"
                     ]
                   }
                 }
@@ -55389,7 +55419,8 @@
                         "Newsletter",
                         "Promotional",
                         "Transactional",
-                        "LeadMagnetDelivery"
+                        "LeadMagnetDelivery",
+                        "SupportReply"
                       ]
                     },
                     "defaultSegmentId": {
@@ -55426,7 +55457,8 @@
                             "Newsletter",
                             "Promotional",
                             "Transactional",
-                            "LeadMagnetDelivery"
+                            "LeadMagnetDelivery",
+                            "SupportReply"
                           ]
                         },
                         "subType": {
@@ -67620,7 +67652,7 @@
         "tags": [
           "Emails"
         ],
-        "description": "Renames a Mailbox, or changes its name, public address, catch-all mark or inbox switch. Fields left out stay as they are. Restricted to organization owners and admins: an API key needs a creator who is one.",
+        "description": "Renames a Mailbox, or changes its name, public address, catch-all mark, inbox switch or Reply Design (`replyTemplateId`: an active Support Reply Template of the organization, or null for Plain). Fields left out stay as they are. Restricted to organization owners and admins: an API key needs a creator who is one.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -67654,6 +67686,13 @@
                   "inbox": {
                     "type": "boolean",
                     "description": "Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out."
+                  },
+                  "replyTemplateId": {
+                    "nullable": true,
+                    "description": "The Reply Design: the id of the Support Reply Template replies from this Mailbox go out in, with the reply and the customer's quoted email in its Reply Slot. Null is Plain, a reply written like a mail app's, which new Mailboxes start on. Only an active Support Reply Template of the organization can be chosen. Replies go out Plain while the chosen Template is archived; deleting it sets this back to null.",
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   }
                 }
               }
@@ -67727,6 +67766,16 @@
             }
           },
           "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
             "description": "Default Response",
             "content": {
               "application/json": {

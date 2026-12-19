@@ -17,6 +17,7 @@ from ..errors.internal_server_error import InternalServerError
 from ..errors.not_found_error import NotFoundError
 from ..errors.too_many_requests_error import TooManyRequestsError
 from ..errors.unauthorized_error import UnauthorizedError
+from ..errors.unprocessable_entity_error import UnprocessableEntityError
 from ..types.error_response import ErrorResponse
 from ..types.mailbox import Mailbox
 from ..types.mailbox_list_response import MailboxListResponse
@@ -474,10 +475,11 @@ class RawMailboxesClient:
         public_address: typing.Optional[str] = OMIT,
         catch_all: typing.Optional[bool] = OMIT,
         inbox: typing.Optional[bool] = OMIT,
+        reply_template_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[Mailbox]:
         """
-        Renames a Mailbox, or changes its name, public address, catch-all mark or inbox switch. Fields left out stay as they are. Restricted to organization owners and admins: an API key needs a creator who is one.
+        Renames a Mailbox, or changes its name, public address, catch-all mark, inbox switch or Reply Design (`replyTemplateId`: an active Support Reply Template of the organization, or null for Plain). Fields left out stay as they are. Restricted to organization owners and admins: an API key needs a creator who is one.
 
         Parameters
         ----------
@@ -497,6 +499,9 @@ class RawMailboxesClient:
         inbox : typing.Optional[bool]
             Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out.
 
+        reply_template_id : typing.Optional[str]
+            The Reply Design: the id of the Support Reply Template replies from this Mailbox go out in, with the reply and the customer's quoted email in its Reply Slot. Null is Plain, a reply written like a mail app's, which new Mailboxes start on. Only an active Support Reply Template of the organization can be chosen. Replies go out Plain while the chosen Template is archived; deleting it sets this back to null.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -514,6 +519,7 @@ class RawMailboxesClient:
                 "publicAddress": public_address,
                 "catchAll": catch_all,
                 "inbox": inbox,
+                "replyTemplateId": reply_template_id,
             },
             headers={
                 "content-type": "application/json",
@@ -582,6 +588,17 @@ class RawMailboxesClient:
                         typing.Any,
                         parse_obj_as(
                             type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1069,10 +1086,11 @@ class AsyncRawMailboxesClient:
         public_address: typing.Optional[str] = OMIT,
         catch_all: typing.Optional[bool] = OMIT,
         inbox: typing.Optional[bool] = OMIT,
+        reply_template_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[Mailbox]:
         """
-        Renames a Mailbox, or changes its name, public address, catch-all mark or inbox switch. Fields left out stay as they are. Restricted to organization owners and admins: an API key needs a creator who is one.
+        Renames a Mailbox, or changes its name, public address, catch-all mark, inbox switch or Reply Design (`replyTemplateId`: an active Support Reply Template of the organization, or null for Plain). Fields left out stay as they are. Restricted to organization owners and admins: an API key needs a creator who is one.
 
         Parameters
         ----------
@@ -1092,6 +1110,9 @@ class AsyncRawMailboxesClient:
         inbox : typing.Optional[bool]
             Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out.
 
+        reply_template_id : typing.Optional[str]
+            The Reply Design: the id of the Support Reply Template replies from this Mailbox go out in, with the reply and the customer's quoted email in its Reply Slot. Null is Plain, a reply written like a mail app's, which new Mailboxes start on. Only an active Support Reply Template of the organization can be chosen. Replies go out Plain while the chosen Template is archived; deleting it sets this back to null.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1109,6 +1130,7 @@ class AsyncRawMailboxesClient:
                 "publicAddress": public_address,
                 "catchAll": catch_all,
                 "inbox": inbox,
+                "replyTemplateId": reply_template_id,
             },
             headers={
                 "content-type": "application/json",
@@ -1177,6 +1199,17 @@ class AsyncRawMailboxesClient:
                         typing.Any,
                         parse_obj_as(
                             type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

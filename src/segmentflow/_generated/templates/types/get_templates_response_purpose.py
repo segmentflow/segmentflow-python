@@ -3,5 +3,6 @@
 import typing
 
 GetTemplatesResponsePurpose = typing.Union[
-    typing.Literal["General", "Newsletter", "Promotional", "Transactional", "LeadMagnetDelivery"], typing.Any
+    typing.Literal["General", "Newsletter", "Promotional", "Transactional", "LeadMagnetDelivery", "SupportReply"],
+    typing.Any,
 ]

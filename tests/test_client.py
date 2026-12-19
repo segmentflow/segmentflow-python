@@ -622,6 +622,7 @@ SAVED_MAILBOX = {
     "inbox": False,
     "publicAddress": "support@example.com",
     "catchAll": False,
+    "replyTemplateId": None,
     "createdAt": "2026-12-06T10:00:00.000Z",
     "updatedAt": "2026-12-06T10:00:00.000Z",
 }
@@ -673,6 +674,20 @@ def test_async_mailbox_update_clears_the_address_and_delete_uses_the_id() -> Non
     path = f"/api/v1/mailboxes/{mailbox_id}"
     assert recorder.body(0) == patch
     assert [(r.method, r.url.path) for r in recorder.requests] == [("PATCH", path), ("DELETE", path)]
+
+
+def test_sets_a_reply_design_and_goes_back_to_plain() -> None:
+    mailbox_id = MAILBOX["id"]
+    reply_template_id = "018f7a35-7777-7777-8777-777777777777"
+    recorder = Recorder(
+        httpx.Response(200, json={**SAVED_MAILBOX, "replyTemplateId": reply_template_id}),
+        httpx.Response(200, json=SAVED_MAILBOX),
+    )
+    mailboxes = client(recorder).mailboxes
+    assert mailboxes.update(mailbox_id, reply_template_id=reply_template_id).reply_template_id == reply_template_id
+    assert mailboxes.update(mailbox_id, reply_template_id=None).reply_template_id is None
+    assert recorder.body(0) == {"replyTemplateId": reply_template_id}
+    assert recorder.body(1) == {"replyTemplateId": None}
 
 
 def test_enables_receiving_and_lists_email_sender_profiles() -> None:
