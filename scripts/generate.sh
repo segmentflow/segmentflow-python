@@ -8,7 +8,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 generated_dir="$repo_root/src/segmentflow/_generated"
 
 cd "$repo_root"
-FERN_DISABLE_TELEMETRY=true pnpm dlx fern-api@5.230.4 generate \
+FERN_DISABLE_TELEMETRY=true pnpm dlx fern-api@5.254.0 generate \
   --local --group python --no-prompt --force
 
 # Fern writes docs and tests for its own layout; README.md covers usage and
