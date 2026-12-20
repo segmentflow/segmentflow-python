@@ -51,10 +51,12 @@ class EmailsClient:
         profile_id: str,
         context: str,
         mode: typing.Optional[GenerateEmailsRequestMode] = OMIT,
+        action_url: typing.Optional[str] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> GenerateEmailsResponse:
         """
-        Select a Template from this Brand Kit using a short description of the situation. Render it with the saved Profile without rewriting or sending an email.
+        Select a saved Template for free (default), or explicitly create one email for one AI Credit with email-generation:write and an Idempotency-Key. Both modes preview with the saved Profile. Neither sends email. Keep personal details out of context.
 
         Parameters
         ----------
@@ -65,6 +67,11 @@ class EmailsClient:
         context : str
 
         mode : typing.Optional[GenerateEmailsRequestMode]
+
+        action_url : typing.Optional[str]
+            Optional HTTPS link for the call to action in create mode.
+
+        idempotency_key : typing.Optional[str]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -92,6 +99,8 @@ class EmailsClient:
             profile_id=profile_id,
             context=context,
             mode=mode,
+            action_url=action_url,
+            idempotency_key=idempotency_key,
             request_options=request_options,
         )
         return _response.data
@@ -321,10 +330,12 @@ class AsyncEmailsClient:
         profile_id: str,
         context: str,
         mode: typing.Optional[GenerateEmailsRequestMode] = OMIT,
+        action_url: typing.Optional[str] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> GenerateEmailsResponse:
         """
-        Select a Template from this Brand Kit using a short description of the situation. Render it with the saved Profile without rewriting or sending an email.
+        Select a saved Template for free (default), or explicitly create one email for one AI Credit with email-generation:write and an Idempotency-Key. Both modes preview with the saved Profile. Neither sends email. Keep personal details out of context.
 
         Parameters
         ----------
@@ -335,6 +346,11 @@ class AsyncEmailsClient:
         context : str
 
         mode : typing.Optional[GenerateEmailsRequestMode]
+
+        action_url : typing.Optional[str]
+            Optional HTTPS link for the call to action in create mode.
+
+        idempotency_key : typing.Optional[str]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -370,6 +386,8 @@ class AsyncEmailsClient:
             profile_id=profile_id,
             context=context,
             mode=mode,
+            action_url=action_url,
+            idempotency_key=idempotency_key,
             request_options=request_options,
         )
         return _response.data

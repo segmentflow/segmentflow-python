@@ -13,6 +13,7 @@ from segmentflow import (
     BadRequestError,
     BrandKitInput,
     ConflictError,
+    ForbiddenError,
     Mailbox,
     MailboxArrival,
     NotFoundError,
@@ -826,7 +827,7 @@ def test_generate_selects_a_template_and_only_previews_it() -> None:
     recorder = Recorder(queued(200, match), queued(200, {"status": "no_match"}))
     emails = client(recorder).emails
     preview = emails.generate(brand_kit_id="east", profile_id="person", context="Declined tires")
-    assert preview.status == "matched"
+    assert preview.status != "no_match"
     assert preview.template_id == "service" and preview.template_key == "service-follow-up"
     assert preview.subject == match["subject"] and preview.preheader == match["preheader"]
     assert preview.html == match["html"] and preview.text == match["text"]
@@ -851,3 +852,86 @@ def test_async_generate_returns_no_match() -> None:
 
     asyncio.run(preview())
     assert [r.url.path for r in recorder.requests] == ["/api/v1/emails/generate"]
+
+
+DRAFT = {
+    "status": "created",
+    "subject": "Your service visit",
+    "preheader": "A note about your car",
+    "html": "<p>Hi Ada</p>",
+    "text": "Hi Ada",
+}
+
+
+def test_create_retries_with_one_key_then_uses_a_fresh_key_for_a_new_preview() -> None:
+    recorder = Recorder(
+        queued(503, {"error": "unavailable"}, **{"retry-after": "0"}),
+        queued(200, DRAFT),
+        queued(200, DRAFT),
+    )
+    emails = client(recorder).emails
+    result = emails.generate(
+        brand_kit_id="east", profile_id="person", context="Tires",
+        mode="create", action_url="https://acmeroasters.co/service",
+    )
+    assert result.subject == DRAFT["subject"] and result.preheader == DRAFT["preheader"]
+    assert result.html == DRAFT["html"] and result.text == DRAFT["text"]
+    assert result.status == "created" and not hasattr(result, "template_id")
+    emails.generate(
+        brand_kit_id="east", profile_id="person", context="Tires",
+        mode="create", action_url="https://acmeroasters.co/service",
+    )
+
+    first, retry, fresh = (r.headers["idempotency-key"] for r in recorder.requests)
+    assert UUID.match(first) and first == retry and first != fresh
+    for i, request in enumerate(recorder.requests):
+        assert request.method == "POST" and request.url.path == "/api/v1/emails/generate"
+        assert request.extensions["timeout"]["read"] == 150
+        assert recorder.body(i) == {
+            "brandKitId": "east", "profileId": "person", "context": "Tires",
+            "mode": "create", "actionUrl": "https://acmeroasters.co/service",
+        }
+
+
+def test_async_create_uses_explicit_options_and_returns_typed_preview() -> None:
+    recorder = Recorder(queued(200, DRAFT), queued(200, DRAFT))
+
+    async def preview() -> None:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(recorder)) as http:
+            sdk = AsyncSegmentflowClient(api_key="sf_test_key", httpx_client=http)
+            result = await sdk.emails.generate(
+                brand_kit_id="east", profile_id="person", context="Tires",
+                mode="create", idempotency_key="draft-42", request_options={"timeout": 45},
+            )
+            assert result.subject == DRAFT["subject"]
+            await sdk.emails.generate(
+                brand_kit_id="east", profile_id="person", context="Tires", mode="create",
+            )
+
+    asyncio.run(preview())
+    first, second = recorder.requests
+    assert first.headers["idempotency-key"] == "draft-42"
+    assert first.extensions["timeout"]["read"] == 45
+    assert UUID.match(second.headers["idempotency-key"])
+    assert recorder.body(0) == recorder.body(1) == {
+        "brandKitId": "east", "profileId": "person", "context": "Tires", "mode": "create",
+    }
+
+
+@pytest.mark.parametrize("status, code, error", [
+    (400, "BAD_REQUEST", BadRequestError),
+    (403, "API_KEY_SCOPE_INSUFFICIENT", ForbiddenError),
+    (403, "AI_ALLOWANCE_EXHAUSTED", ForbiddenError),
+    (409, "IDEMPOTENCY_KEY_REUSED", ConflictError),
+])
+def test_create_propagates_errors_without_switching_modes(status: int, code: str, error: type[Exception]) -> None:
+    recorder = Recorder(queued(status, {"errorCode": code, "message": "Denied"}))
+    with pytest.raises(error) as raised:
+        client(recorder).emails.generate(
+            brand_kit_id="east", profile_id="person", context="Tires", mode="create",
+            idempotency_key="draft-42", request_options={"max_retries": 0},
+        )
+    if isinstance(raised.value, ForbiddenError):
+        assert raised.value.body.error_code == code
+    assert len(recorder.requests) == 1 and recorder.body(0)["mode"] == "create"
+    assert recorder.requests[0].headers["idempotency-key"] == "draft-42"

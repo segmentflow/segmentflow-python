@@ -127,9 +127,9 @@ else:
     print("No matching Template")
 ```
 
-`emails.generate` uses AI only to select a saved Template for this Brand
-Kit. It renders that Template with the Profile and returns HTML and plain
-text for review. It never sends an email. It requires `brand-kit:read`,
+By default, `emails.generate` selects a saved Template for free. It renders
+the Template with the Profile and returns HTML and plain text for review.
+It never sends an email. It requires `brand-kit:read`,
 `templates:read` and `profiles:read`. Use `emails.send` separately to send
 the selected Template.
 
@@ -138,6 +138,53 @@ For a person's language or country, use `profiles.update`. To delete a Profile,
 choose the mode carefully. `mode="remove"` lets people sign up again and
 preserves unsubscribes. The default `mode="erase"` permanently blocks the
 email address.
+
+## Create and review a new email
+
+Explicit `create` mode works without a saved Template. Add
+`email-generation:write` to the read permissions above. Each successful
+creation costs one AI Credit. Keep personal details out of the brief.
+Segmentflow fills in Profile values when rendering the preview. The optional
+booking link must be a real public HTTPS URL without credentials.
+
+```python
+draft = segmentflow.emails.generate(
+    brand_kit_id=kit.brand_id,
+    profile_id=profile.id,
+    context="Invite the customer to book tire replacement.",
+    mode="create",
+    action_url=booking_url,
+    idempotency_key="visit-42-preview-1",
+)
+print(draft.subject, draft.preheader, draft.text)
+```
+
+A `created` result has no Template ID. Generation never saves a Template or
+sends email. The SDK creates a key automatically for each call and reuses it
+on retries. To retry across calls, pass the same key with identical input.
+Use a fresh key for a new draft. A reused key with different input returns
+a conflict. A 403 response can mean a missing permission
+(`API_KEY_SCOPE_INSUFFICIENT`) or insufficient credits
+(`AI_ALLOWANCE_EXHAUSTED`). Errors never switch modes.
+
+After approval, send the reviewed content separately with `emails:write`,
+a verified sender, a marketing Subscription Group and a distinct send key.
+
+```python
+from segmentflow import SendEmailsRequestContent
+
+segmentflow.emails.send(
+    profile_id=profile.id,
+    sender_profile_id=sender_profile_id,
+    subscription_group_id=subscription_group_id,
+    purpose="marketing",
+    subject=draft.subject,
+    content=SendEmailsRequestContent(
+        type="rendered", renderer="jsx-email", html=draft.html, text=draft.text,
+    ),
+    idempotency_key="visit-42-send",
+)
+```
 
 ## Send your own HTML
 
