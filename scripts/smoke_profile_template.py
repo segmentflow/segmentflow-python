@@ -45,9 +45,9 @@ def main() -> None:
                 SetProfileProperty(property_name="vehicleModel", value=vehicle, create_property=True),
                 SetProfileProperty(property_name="recommendedService", value=service, create_property=True),
             ])
-        props = client.profiles.get(profile_id).properties
-        saved = props.get("recommendedService")
-        if props["vehicleModel"].value != vehicle or (saved.value if saved else None) != service:
+        profile = client.profiles.get(profile_id)
+        props = {entry.name: entry.value for entry in profile.properties.values()}
+        if props.get("vehicleModel") != vehicle or props.get("recommendedService") != service:
             raise SystemExit("Profile property readback failed.")
         sent = client.emails.send(
             template_key=key, profile_id=profile_id, sender_profile_id=sender, subscription_group_id=group
