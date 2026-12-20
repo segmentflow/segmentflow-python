@@ -70,6 +70,14 @@ if typing.TYPE_CHECKING:
     from .batch_send_emails_response_items_item_accepted_send_to import BatchSendEmailsResponseItemsItemAcceptedSendTo
     from .batch_send_emails_response_items_item_rejected import BatchSendEmailsResponseItemsItemRejected
     from .batch_send_emails_response_items_item_rejected_error import BatchSendEmailsResponseItemsItemRejectedError
+    from .generate_emails_request_mode import GenerateEmailsRequestMode
+    from .generate_emails_response import (
+        GenerateEmailsResponse,
+        GenerateEmailsResponse_Matched,
+        GenerateEmailsResponse_NoMatch,
+    )
+    from .generate_emails_response_matched import GenerateEmailsResponseMatched
+    from .generate_emails_response_no_match import GenerateEmailsResponseNoMatch
     from .get_emails_response import GetEmailsResponse
     from .get_emails_response_cc_item import GetEmailsResponseCcItem
     from .get_emails_response_failure_reason import GetEmailsResponseFailureReason
@@ -157,6 +165,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BatchSendEmailsResponseItemsItemRejectedError": ".batch_send_emails_response_items_item_rejected_error",
     "BatchSendEmailsResponseItemsItem_Accepted": ".batch_send_emails_response_items_item",
     "BatchSendEmailsResponseItemsItem_Rejected": ".batch_send_emails_response_items_item",
+    "GenerateEmailsRequestMode": ".generate_emails_request_mode",
+    "GenerateEmailsResponse": ".generate_emails_response",
+    "GenerateEmailsResponseMatched": ".generate_emails_response_matched",
+    "GenerateEmailsResponseNoMatch": ".generate_emails_response_no_match",
+    "GenerateEmailsResponse_Matched": ".generate_emails_response",
+    "GenerateEmailsResponse_NoMatch": ".generate_emails_response",
     "GetEmailsResponse": ".get_emails_response",
     "GetEmailsResponseCcItem": ".get_emails_response_cc_item",
     "GetEmailsResponseFailureReason": ".get_emails_response_failure_reason",
@@ -260,6 +274,12 @@ __all__ = [
     "BatchSendEmailsResponseItemsItemRejectedError",
     "BatchSendEmailsResponseItemsItem_Accepted",
     "BatchSendEmailsResponseItemsItem_Rejected",
+    "GenerateEmailsRequestMode",
+    "GenerateEmailsResponse",
+    "GenerateEmailsResponseMatched",
+    "GenerateEmailsResponseNoMatch",
+    "GenerateEmailsResponse_Matched",
+    "GenerateEmailsResponse_NoMatch",
     "GetEmailsResponse",
     "GetEmailsResponseCcItem",
     "GetEmailsResponseFailureReason",

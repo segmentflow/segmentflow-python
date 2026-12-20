@@ -10,6 +10,8 @@ from .raw_client import AsyncRawEmailsClient, RawEmailsClient
 from .types.batch_send_emails_request_defaults import BatchSendEmailsRequestDefaults
 from .types.batch_send_emails_request_items_item import BatchSendEmailsRequestItemsItem
 from .types.batch_send_emails_response import BatchSendEmailsResponse
+from .types.generate_emails_request_mode import GenerateEmailsRequestMode
+from .types.generate_emails_response import GenerateEmailsResponse
 from .types.get_emails_response import GetEmailsResponse
 from .types.send_emails_request_bcc import SendEmailsRequestBcc
 from .types.send_emails_request_cc import SendEmailsRequestCc
@@ -41,6 +43,58 @@ class EmailsClient:
         RawEmailsClient
         """
         return self._raw_client
+
+    def generate(
+        self,
+        *,
+        brand_kit_id: str,
+        profile_id: str,
+        context: str,
+        mode: typing.Optional[GenerateEmailsRequestMode] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> GenerateEmailsResponse:
+        """
+        Select a Template from this Brand Kit using a short description of the situation. Render it with the saved Profile without rewriting or sending an email.
+
+        Parameters
+        ----------
+        brand_kit_id : str
+
+        profile_id : str
+
+        context : str
+
+        mode : typing.Optional[GenerateEmailsRequestMode]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GenerateEmailsResponse
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.emails.generate(
+            brand_kit_id="brandKitId",
+            profile_id="profileId",
+            context="context",
+        )
+        """
+        _response = self._raw_client.generate(
+            brand_kit_id=brand_kit_id,
+            profile_id=profile_id,
+            context=context,
+            mode=mode,
+            request_options=request_options,
+        )
+        return _response.data
 
     def send(
         self,
@@ -259,6 +313,66 @@ class AsyncEmailsClient:
         AsyncRawEmailsClient
         """
         return self._raw_client
+
+    async def generate(
+        self,
+        *,
+        brand_kit_id: str,
+        profile_id: str,
+        context: str,
+        mode: typing.Optional[GenerateEmailsRequestMode] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> GenerateEmailsResponse:
+        """
+        Select a Template from this Brand Kit using a short description of the situation. Render it with the saved Profile without rewriting or sending an email.
+
+        Parameters
+        ----------
+        brand_kit_id : str
+
+        profile_id : str
+
+        context : str
+
+        mode : typing.Optional[GenerateEmailsRequestMode]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GenerateEmailsResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.emails.generate(
+                brand_kit_id="brandKitId",
+                profile_id="profileId",
+                context="context",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.generate(
+            brand_kit_id=brand_kit_id,
+            profile_id=profile_id,
+            context=context,
+            mode=mode,
+            request_options=request_options,
+        )
+        return _response.data
 
     async def send(
         self,

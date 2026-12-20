@@ -4,9 +4,25 @@ import typing
 
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
+from ..types.profile import Profile
+from ..types.profile_list_response import ProfileListResponse
 from .raw_client import AsyncRawProfilesClient, RawProfilesClient
 from .types.batch_upsert_profiles_request_profiles_item import BatchUpsertProfilesRequestProfilesItem
 from .types.batch_upsert_profiles_response import BatchUpsertProfilesResponse
+from .types.delete_profiles_request_mode import DeleteProfilesRequestMode
+from .types.delete_profiles_response import DeleteProfilesResponse
+from .types.edit_properties_profiles_request_changes_item import EditPropertiesProfilesRequestChangesItem
+from .types.profile_list_request_input_delivery_suppression_reason_filter_item import (
+    ProfileListRequestInputDeliverySuppressionReasonFilterItem,
+)
+from .types.profile_list_request_input_delivery_suppression_status import (
+    ProfileListRequestInputDeliverySuppressionStatus,
+)
+from .types.profile_list_request_input_direction import ProfileListRequestInputDirection
+from .types.profile_list_request_input_profile_property_filter_item import (
+    ProfileListRequestInputProfilePropertyFilterItem,
+)
+from .types.profile_list_request_input_source_filter_item import ProfileListRequestInputSourceFilterItem
 from .types.upsert_profiles_response import UpsertProfilesResponse
 
 # this is used as the default value for optional parameters
@@ -27,6 +43,92 @@ class ProfilesClient:
         RawProfilesClient
         """
         return self._raw_client
+
+    def list(
+        self,
+        *,
+        search: typing.Optional[str] = OMIT,
+        segment_filter: typing.Optional[typing.Sequence[str]] = OMIT,
+        profile_property_filter: typing.Optional[
+            typing.Sequence[ProfileListRequestInputProfilePropertyFilterItem]
+        ] = OMIT,
+        source_filter: typing.Optional[typing.Sequence[ProfileListRequestInputSourceFilterItem]] = OMIT,
+        delivery_suppression_status: typing.Optional[ProfileListRequestInputDeliverySuppressionStatus] = OMIT,
+        delivery_suppression_reason_filter: typing.Optional[
+            typing.Sequence[ProfileListRequestInputDeliverySuppressionReasonFilterItem]
+        ] = OMIT,
+        cursor: typing.Optional[str] = OMIT,
+        direction: typing.Optional[ProfileListRequestInputDirection] = OMIT,
+        limit: typing.Optional[int] = OMIT,
+        profile_ids: typing.Optional[typing.Sequence[str]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ProfileListResponse:
+        """
+        Get paginated list of Profiles with optional filtering
+
+        Parameters
+        ----------
+        search : typing.Optional[str]
+            Search Profiles by email, phone, or external ID (case-insensitive partial match)
+
+        segment_filter : typing.Optional[typing.Sequence[str]]
+            Filter by Segment IDs
+
+        profile_property_filter : typing.Optional[typing.Sequence[ProfileListRequestInputProfilePropertyFilterItem]]
+            Filter by profile properties
+
+        source_filter : typing.Optional[typing.Sequence[ProfileListRequestInputSourceFilterItem]]
+            Filter by ingestion source. Values are the same as the dashboard's Source column.
+
+        delivery_suppression_status : typing.Optional[ProfileListRequestInputDeliverySuppressionStatus]
+            Filter by current Delivery Suppression status.
+
+        delivery_suppression_reason_filter : typing.Optional[typing.Sequence[ProfileListRequestInputDeliverySuppressionReasonFilterItem]]
+            Filter by current Delivery Suppression reason. Any reason filter implies suppressed Profiles.
+
+        cursor : typing.Optional[str]
+            Pagination cursor from previous response
+
+        direction : typing.Optional[ProfileListRequestInputDirection]
+            Pagination direction (defaults to "after")
+
+        limit : typing.Optional[int]
+            Number of Profiles to return (defaults to 10)
+
+        profile_ids : typing.Optional[typing.Sequence[str]]
+            Filter by specific Profile IDs
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ProfileListResponse
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.profiles.list()
+        """
+        _response = self._raw_client.list(
+            search=search,
+            segment_filter=segment_filter,
+            profile_property_filter=profile_property_filter,
+            source_filter=source_filter,
+            delivery_suppression_status=delivery_suppression_status,
+            delivery_suppression_reason_filter=delivery_suppression_reason_filter,
+            cursor=cursor,
+            direction=direction,
+            limit=limit,
+            profile_ids=profile_ids,
+            request_options=request_options,
+        )
+        return _response.data
 
     def upsert(
         self,
@@ -138,6 +240,165 @@ class ProfilesClient:
         _response = self._raw_client.batch_upsert(profiles=profiles, request_options=request_options)
         return _response.data
 
+    def get(self, profile_id: str, *, request_options: typing.Optional[RequestOptions] = None) -> Profile:
+        """
+        Get a single Profile by ID
+
+        Parameters
+        ----------
+        profile_id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Profile
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.profiles.get(
+            profile_id="profileId",
+        )
+        """
+        _response = self._raw_client.get(profile_id, request_options=request_options)
+        return _response.data
+
+    def delete(
+        self,
+        profile_id: str,
+        *,
+        mode: typing.Optional[DeleteProfilesRequestMode] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.Optional[DeleteProfilesResponse]:
+        """
+        Delete a single Profile and cascade to related tables. By default (`mode=erase`) its email address is blocked from coming back; `mode=remove` blocks it only if the person unsubscribed.
+
+        Parameters
+        ----------
+        profile_id : str
+
+        mode : typing.Optional[DeleteProfilesRequestMode]
+            `erase` (default) deletes the Profile and blocks its email address for good: sign-up forms, imports, syncs and this API never add it back. Use it when the person asked you to delete their data. `remove` deletes the Profile the same way but blocks the address only if the person unsubscribed, so anyone else can sign up, be imported or sync again. Someone who unsubscribed stays out of imports, syncs and this API, and their own form sign-up lets them back in.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.Optional[DeleteProfilesResponse]
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.profiles.delete(
+            profile_id="profileId",
+        )
+        """
+        _response = self._raw_client.delete(profile_id, mode=mode, request_options=request_options)
+        return _response.data
+
+    def update(
+        self,
+        profile_id: str,
+        *,
+        language: typing.Optional[str] = OMIT,
+        country: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Profile:
+        """
+        Set a Profile's language (BCP-47) and/or country (ISO 3166-1 alpha-2). Each value is saved as a manual edit, which later imports and integration syncs don't overwrite, and updates the Profile's `language` / `country`. Values can be changed but not cleared. Returns the updated Profile.
+
+        Parameters
+        ----------
+        profile_id : str
+
+        language : typing.Optional[str]
+            BCP-47 language tag (en, et-EE). Stored normalized: a bare language gets its default region (en becomes en-US).
+
+        country : typing.Optional[str]
+            ISO 3166-1 alpha-2 country code (EE). Stored upper case.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Profile
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.profiles.update(
+            profile_id="profileId",
+        )
+        """
+        _response = self._raw_client.update(
+            profile_id, language=language, country=country, request_options=request_options
+        )
+        return _response.data
+
+    def edit_properties(
+        self,
+        profile_id: str,
+        *,
+        changes: typing.Sequence[EditPropertiesProfilesRequestChangesItem],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Profile:
+        """
+        Set or remove one Profile's own properties. Each value is saved as a manual edit, which later imports and integration syncs don't overwrite; a removed value is deleted. The same rules as a bulk edit apply: system, computed, identity and order properties can't be edited, language and country are changed with `PATCH /profiles/{profileId}`, and a new property is created only when a change sets `createProperty`. All changes apply together, or none do. The edit is applied at once and can't be undone. Returns the updated Profile.
+
+        Parameters
+        ----------
+        profile_id : str
+
+        changes : typing.Sequence[EditPropertiesProfilesRequestChangesItem]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Profile
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+        from segmentflow.profiles import EditPropertiesProfilesRequestChangesItem_Set
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.profiles.edit_properties(
+            profile_id="profileId",
+            changes=[
+                EditPropertiesProfilesRequestChangesItem_Set(
+                    property_name="propertyName",
+                    value="value",
+                )
+            ],
+        )
+        """
+        _response = self._raw_client.edit_properties(profile_id, changes=changes, request_options=request_options)
+        return _response.data
+
 
 class AsyncProfilesClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -153,6 +414,100 @@ class AsyncProfilesClient:
         AsyncRawProfilesClient
         """
         return self._raw_client
+
+    async def list(
+        self,
+        *,
+        search: typing.Optional[str] = OMIT,
+        segment_filter: typing.Optional[typing.Sequence[str]] = OMIT,
+        profile_property_filter: typing.Optional[
+            typing.Sequence[ProfileListRequestInputProfilePropertyFilterItem]
+        ] = OMIT,
+        source_filter: typing.Optional[typing.Sequence[ProfileListRequestInputSourceFilterItem]] = OMIT,
+        delivery_suppression_status: typing.Optional[ProfileListRequestInputDeliverySuppressionStatus] = OMIT,
+        delivery_suppression_reason_filter: typing.Optional[
+            typing.Sequence[ProfileListRequestInputDeliverySuppressionReasonFilterItem]
+        ] = OMIT,
+        cursor: typing.Optional[str] = OMIT,
+        direction: typing.Optional[ProfileListRequestInputDirection] = OMIT,
+        limit: typing.Optional[int] = OMIT,
+        profile_ids: typing.Optional[typing.Sequence[str]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ProfileListResponse:
+        """
+        Get paginated list of Profiles with optional filtering
+
+        Parameters
+        ----------
+        search : typing.Optional[str]
+            Search Profiles by email, phone, or external ID (case-insensitive partial match)
+
+        segment_filter : typing.Optional[typing.Sequence[str]]
+            Filter by Segment IDs
+
+        profile_property_filter : typing.Optional[typing.Sequence[ProfileListRequestInputProfilePropertyFilterItem]]
+            Filter by profile properties
+
+        source_filter : typing.Optional[typing.Sequence[ProfileListRequestInputSourceFilterItem]]
+            Filter by ingestion source. Values are the same as the dashboard's Source column.
+
+        delivery_suppression_status : typing.Optional[ProfileListRequestInputDeliverySuppressionStatus]
+            Filter by current Delivery Suppression status.
+
+        delivery_suppression_reason_filter : typing.Optional[typing.Sequence[ProfileListRequestInputDeliverySuppressionReasonFilterItem]]
+            Filter by current Delivery Suppression reason. Any reason filter implies suppressed Profiles.
+
+        cursor : typing.Optional[str]
+            Pagination cursor from previous response
+
+        direction : typing.Optional[ProfileListRequestInputDirection]
+            Pagination direction (defaults to "after")
+
+        limit : typing.Optional[int]
+            Number of Profiles to return (defaults to 10)
+
+        profile_ids : typing.Optional[typing.Sequence[str]]
+            Filter by specific Profile IDs
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ProfileListResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.profiles.list()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.list(
+            search=search,
+            segment_filter=segment_filter,
+            profile_property_filter=profile_property_filter,
+            source_filter=source_filter,
+            delivery_suppression_status=delivery_suppression_status,
+            delivery_suppression_reason_filter=delivery_suppression_reason_filter,
+            cursor=cursor,
+            direction=direction,
+            limit=limit,
+            profile_ids=profile_ids,
+            request_options=request_options,
+        )
+        return _response.data
 
     async def upsert(
         self,
@@ -278,4 +633,195 @@ class AsyncProfilesClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.batch_upsert(profiles=profiles, request_options=request_options)
+        return _response.data
+
+    async def get(self, profile_id: str, *, request_options: typing.Optional[RequestOptions] = None) -> Profile:
+        """
+        Get a single Profile by ID
+
+        Parameters
+        ----------
+        profile_id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Profile
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.profiles.get(
+                profile_id="profileId",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get(profile_id, request_options=request_options)
+        return _response.data
+
+    async def delete(
+        self,
+        profile_id: str,
+        *,
+        mode: typing.Optional[DeleteProfilesRequestMode] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.Optional[DeleteProfilesResponse]:
+        """
+        Delete a single Profile and cascade to related tables. By default (`mode=erase`) its email address is blocked from coming back; `mode=remove` blocks it only if the person unsubscribed.
+
+        Parameters
+        ----------
+        profile_id : str
+
+        mode : typing.Optional[DeleteProfilesRequestMode]
+            `erase` (default) deletes the Profile and blocks its email address for good: sign-up forms, imports, syncs and this API never add it back. Use it when the person asked you to delete their data. `remove` deletes the Profile the same way but blocks the address only if the person unsubscribed, so anyone else can sign up, be imported or sync again. Someone who unsubscribed stays out of imports, syncs and this API, and their own form sign-up lets them back in.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.Optional[DeleteProfilesResponse]
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.profiles.delete(
+                profile_id="profileId",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete(profile_id, mode=mode, request_options=request_options)
+        return _response.data
+
+    async def update(
+        self,
+        profile_id: str,
+        *,
+        language: typing.Optional[str] = OMIT,
+        country: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Profile:
+        """
+        Set a Profile's language (BCP-47) and/or country (ISO 3166-1 alpha-2). Each value is saved as a manual edit, which later imports and integration syncs don't overwrite, and updates the Profile's `language` / `country`. Values can be changed but not cleared. Returns the updated Profile.
+
+        Parameters
+        ----------
+        profile_id : str
+
+        language : typing.Optional[str]
+            BCP-47 language tag (en, et-EE). Stored normalized: a bare language gets its default region (en becomes en-US).
+
+        country : typing.Optional[str]
+            ISO 3166-1 alpha-2 country code (EE). Stored upper case.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Profile
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.profiles.update(
+                profile_id="profileId",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update(
+            profile_id, language=language, country=country, request_options=request_options
+        )
+        return _response.data
+
+    async def edit_properties(
+        self,
+        profile_id: str,
+        *,
+        changes: typing.Sequence[EditPropertiesProfilesRequestChangesItem],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Profile:
+        """
+        Set or remove one Profile's own properties. Each value is saved as a manual edit, which later imports and integration syncs don't overwrite; a removed value is deleted. The same rules as a bulk edit apply: system, computed, identity and order properties can't be edited, language and country are changed with `PATCH /profiles/{profileId}`, and a new property is created only when a change sets `createProperty`. All changes apply together, or none do. The edit is applied at once and can't be undone. Returns the updated Profile.
+
+        Parameters
+        ----------
+        profile_id : str
+
+        changes : typing.Sequence[EditPropertiesProfilesRequestChangesItem]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Profile
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+        from segmentflow.profiles import EditPropertiesProfilesRequestChangesItem_Set
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.profiles.edit_properties(
+                profile_id="profileId",
+                changes=[
+                    EditPropertiesProfilesRequestChangesItem_Set(
+                        property_name="propertyName",
+                        value="value",
+                    )
+                ],
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.edit_properties(profile_id, changes=changes, request_options=request_options)
         return _response.data

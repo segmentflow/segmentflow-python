@@ -21,11 +21,21 @@ from ..errors.unauthorized_error import UnauthorizedError
 from ..types.error_response import ErrorResponse
 from ..types.list_templates_request_default_design_eligible import ListTemplatesRequestDefaultDesignEligible
 from ..types.template_status_input import TemplateStatusInput
+from .types.create_templates_request_definition import CreateTemplatesRequestDefinition
+from .types.create_templates_request_generation_inputs import CreateTemplatesRequestGenerationInputs
+from .types.create_templates_request_purpose import CreateTemplatesRequestPurpose
+from .types.create_templates_request_template_group import CreateTemplatesRequestTemplateGroup
+from .types.create_templates_response import CreateTemplatesResponse
+from .types.delete_templates_response import DeleteTemplatesResponse
 from .types.get_by_key_templates_response import GetByKeyTemplatesResponse
 from .types.get_templates_response import GetTemplatesResponse
 from .types.list_templates_request_purpose import ListTemplatesRequestPurpose
 from .types.list_templates_request_usable_as import ListTemplatesRequestUsableAs
 from .types.list_templates_response_item import ListTemplatesResponseItem
+from .types.update_templates_request_definition import UpdateTemplatesRequestDefinition
+from .types.update_templates_request_generation_inputs import UpdateTemplatesRequestGenerationInputs
+from .types.update_templates_request_purpose import UpdateTemplatesRequestPurpose
+from .types.update_templates_response import UpdateTemplatesResponse
 from .types.upload_templates_request_purpose import UploadTemplatesRequestPurpose
 from .types.upload_templates_request_source import UploadTemplatesRequestSource
 from .types.upload_templates_request_variables_value import UploadTemplatesRequestVariablesValue
@@ -109,6 +119,180 @@ class RawTemplatesClient:
                         ErrorResponse,
                         parse_obj_as(
                             type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def create(
+        self,
+        *,
+        name: str,
+        type: str,
+        generation_inputs: typing.Optional[CreateTemplatesRequestGenerationInputs] = OMIT,
+        id: typing.Optional[str] = OMIT,
+        key: typing.Optional[str] = OMIT,
+        definition: typing.Optional[CreateTemplatesRequestDefinition] = OMIT,
+        sender_profile_id: typing.Optional[str] = OMIT,
+        brand_kit_id: typing.Optional[str] = OMIT,
+        purpose: typing.Optional[CreateTemplatesRequestPurpose] = OMIT,
+        sub_type: typing.Optional[str] = OMIT,
+        default_segment_id: typing.Optional[str] = OMIT,
+        language: typing.Optional[str] = OMIT,
+        discount_id: typing.Optional[str] = OMIT,
+        template_group: typing.Optional[CreateTemplatesRequestTemplateGroup] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[CreateTemplatesResponse]:
+        """
+        Parameters
+        ----------
+        name : str
+
+        type : str
+
+        generation_inputs : typing.Optional[CreateTemplatesRequestGenerationInputs]
+
+        id : typing.Optional[str]
+
+        key : typing.Optional[str]
+
+        definition : typing.Optional[CreateTemplatesRequestDefinition]
+
+        sender_profile_id : typing.Optional[str]
+
+        brand_kit_id : typing.Optional[str]
+
+        purpose : typing.Optional[CreateTemplatesRequestPurpose]
+
+        sub_type : typing.Optional[str]
+
+        default_segment_id : typing.Optional[str]
+
+        language : typing.Optional[str]
+
+        discount_id : typing.Optional[str]
+
+        template_group : typing.Optional[CreateTemplatesRequestTemplateGroup]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[CreateTemplatesResponse]
+            Default Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "api/v1/templates",
+            method="POST",
+            json={
+                "generationInputs": convert_and_respect_annotation_metadata(
+                    object_=generation_inputs, annotation=CreateTemplatesRequestGenerationInputs, direction="write"
+                ),
+                "id": id,
+                "name": name,
+                "key": key,
+                "type": type,
+                "definition": convert_and_respect_annotation_metadata(
+                    object_=definition, annotation=CreateTemplatesRequestDefinition, direction="write"
+                ),
+                "senderProfileId": sender_profile_id,
+                "brandKitId": brand_kit_id,
+                "purpose": purpose,
+                "subType": sub_type,
+                "defaultSegmentId": default_segment_id,
+                "language": language,
+                "discountId": discount_id,
+                "templateGroup": convert_and_respect_annotation_metadata(
+                    object_=template_group, annotation=CreateTemplatesRequestTemplateGroup, direction="write"
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CreateTemplatesResponse,
+                    parse_obj_as(
+                        type_=CreateTemplatesResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -507,6 +691,323 @@ class RawTemplatesClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def update(
+        self,
+        id: str,
+        *,
+        expected_revision: int,
+        save_id: str,
+        generation_inputs: typing.Optional[UpdateTemplatesRequestGenerationInputs] = OMIT,
+        name: typing.Optional[str] = OMIT,
+        key: typing.Optional[str] = OMIT,
+        definition: typing.Optional[UpdateTemplatesRequestDefinition] = OMIT,
+        sender_profile_id: typing.Optional[str] = OMIT,
+        brand_kit_id: typing.Optional[str] = OMIT,
+        purpose: typing.Optional[UpdateTemplatesRequestPurpose] = OMIT,
+        sub_type: typing.Optional[str] = OMIT,
+        default_segment_id: typing.Optional[str] = OMIT,
+        language: typing.Optional[str] = OMIT,
+        discount_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[UpdateTemplatesResponse]:
+        """
+        Saves the template under the revision rule: send the `expectedRevision` the save started from and a `saveId`. Any change, a rename included, moves the revision; the answer carries the new `revision`. A save from an older revision writes nothing and is refused with 409 `STALE_REVISION`, naming the revision that is current, the save id that made it, when and who.
+
+        Parameters
+        ----------
+        id : str
+
+        expected_revision : int
+            The revision this save started from. When it is no longer current, nothing is saved and the answer is a 409 `STALE_REVISION`.
+
+        save_id : str
+            A UUIDv7 made once per save and sent again by its retries. A retry told `STALE_REVISION` with its own save id already landed.
+
+        generation_inputs : typing.Optional[UpdateTemplatesRequestGenerationInputs]
+
+        name : typing.Optional[str]
+
+        key : typing.Optional[str]
+
+        definition : typing.Optional[UpdateTemplatesRequestDefinition]
+
+        sender_profile_id : typing.Optional[str]
+
+        brand_kit_id : typing.Optional[str]
+
+        purpose : typing.Optional[UpdateTemplatesRequestPurpose]
+
+        sub_type : typing.Optional[str]
+
+        default_segment_id : typing.Optional[str]
+
+        language : typing.Optional[str]
+
+        discount_id : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[UpdateTemplatesResponse]
+            Default Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/v1/templates/{encode_path_param(id)}",
+            method="PUT",
+            json={
+                "expectedRevision": expected_revision,
+                "saveId": save_id,
+                "generationInputs": convert_and_respect_annotation_metadata(
+                    object_=generation_inputs, annotation=UpdateTemplatesRequestGenerationInputs, direction="write"
+                ),
+                "name": name,
+                "key": key,
+                "definition": convert_and_respect_annotation_metadata(
+                    object_=definition, annotation=UpdateTemplatesRequestDefinition, direction="write"
+                ),
+                "senderProfileId": sender_profile_id,
+                "brandKitId": brand_kit_id,
+                "purpose": purpose,
+                "subType": sub_type,
+                "defaultSegmentId": default_segment_id,
+                "language": language,
+                "discountId": discount_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    UpdateTemplatesResponse,
+                    parse_obj_as(
+                        type_=UpdateTemplatesResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def delete(
+        self,
+        id: str,
+        *,
+        next_fallback_locale: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[typing.Optional[DeleteTemplatesResponse]]:
+        """
+        Deletes the template. A template in a Template group leaves the group: when it is the group's fallback language, `nextFallbackLocale` or the first remaining language becomes the fallback, and when it is the group's last template the group is deleted too, unless a Journey, a Broadcast or sent emails use the group (409 `TEMPLATE_GROUP_IN_USE`). A template a Journey, Broadcast, Newsletter or campaign draft uses, the Calendar Template, or one emails were sent with is refused with 409 `TEMPLATE_IN_USE`; the message names what uses it. Archive it instead.
+
+        Parameters
+        ----------
+        id : str
+
+        next_fallback_locale : typing.Optional[str]
+            When the template is its Template group's fallback language, the group's remaining language to make the new fallback. Ignored for other templates. Without it, the first remaining language by locale becomes the fallback.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[typing.Optional[DeleteTemplatesResponse]]
+            Default Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/v1/templates/{encode_path_param(id)}",
+            method="DELETE",
+            params={
+                "nextFallbackLocale": next_fallback_locale,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                if _response is None or not _response.text.strip():
+                    return HttpResponse(response=_response, data=None)
+                _data = typing.cast(
+                    typing.Optional[DeleteTemplatesResponse],
+                    parse_obj_as(
+                        type_=typing.Optional[DeleteTemplatesResponse],  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
 
 class AsyncRawTemplatesClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -581,6 +1082,180 @@ class AsyncRawTemplatesClient:
                         ErrorResponse,
                         parse_obj_as(
                             type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def create(
+        self,
+        *,
+        name: str,
+        type: str,
+        generation_inputs: typing.Optional[CreateTemplatesRequestGenerationInputs] = OMIT,
+        id: typing.Optional[str] = OMIT,
+        key: typing.Optional[str] = OMIT,
+        definition: typing.Optional[CreateTemplatesRequestDefinition] = OMIT,
+        sender_profile_id: typing.Optional[str] = OMIT,
+        brand_kit_id: typing.Optional[str] = OMIT,
+        purpose: typing.Optional[CreateTemplatesRequestPurpose] = OMIT,
+        sub_type: typing.Optional[str] = OMIT,
+        default_segment_id: typing.Optional[str] = OMIT,
+        language: typing.Optional[str] = OMIT,
+        discount_id: typing.Optional[str] = OMIT,
+        template_group: typing.Optional[CreateTemplatesRequestTemplateGroup] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[CreateTemplatesResponse]:
+        """
+        Parameters
+        ----------
+        name : str
+
+        type : str
+
+        generation_inputs : typing.Optional[CreateTemplatesRequestGenerationInputs]
+
+        id : typing.Optional[str]
+
+        key : typing.Optional[str]
+
+        definition : typing.Optional[CreateTemplatesRequestDefinition]
+
+        sender_profile_id : typing.Optional[str]
+
+        brand_kit_id : typing.Optional[str]
+
+        purpose : typing.Optional[CreateTemplatesRequestPurpose]
+
+        sub_type : typing.Optional[str]
+
+        default_segment_id : typing.Optional[str]
+
+        language : typing.Optional[str]
+
+        discount_id : typing.Optional[str]
+
+        template_group : typing.Optional[CreateTemplatesRequestTemplateGroup]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[CreateTemplatesResponse]
+            Default Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "api/v1/templates",
+            method="POST",
+            json={
+                "generationInputs": convert_and_respect_annotation_metadata(
+                    object_=generation_inputs, annotation=CreateTemplatesRequestGenerationInputs, direction="write"
+                ),
+                "id": id,
+                "name": name,
+                "key": key,
+                "type": type,
+                "definition": convert_and_respect_annotation_metadata(
+                    object_=definition, annotation=CreateTemplatesRequestDefinition, direction="write"
+                ),
+                "senderProfileId": sender_profile_id,
+                "brandKitId": brand_kit_id,
+                "purpose": purpose,
+                "subType": sub_type,
+                "defaultSegmentId": default_segment_id,
+                "language": language,
+                "discountId": discount_id,
+                "templateGroup": convert_and_respect_annotation_metadata(
+                    object_=template_group, annotation=CreateTemplatesRequestTemplateGroup, direction="write"
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CreateTemplatesResponse,
+                    parse_obj_as(
+                        type_=CreateTemplatesResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -944,6 +1619,323 @@ class AsyncRawTemplatesClient:
                         ErrorResponse,
                         parse_obj_as(
                             type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def update(
+        self,
+        id: str,
+        *,
+        expected_revision: int,
+        save_id: str,
+        generation_inputs: typing.Optional[UpdateTemplatesRequestGenerationInputs] = OMIT,
+        name: typing.Optional[str] = OMIT,
+        key: typing.Optional[str] = OMIT,
+        definition: typing.Optional[UpdateTemplatesRequestDefinition] = OMIT,
+        sender_profile_id: typing.Optional[str] = OMIT,
+        brand_kit_id: typing.Optional[str] = OMIT,
+        purpose: typing.Optional[UpdateTemplatesRequestPurpose] = OMIT,
+        sub_type: typing.Optional[str] = OMIT,
+        default_segment_id: typing.Optional[str] = OMIT,
+        language: typing.Optional[str] = OMIT,
+        discount_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[UpdateTemplatesResponse]:
+        """
+        Saves the template under the revision rule: send the `expectedRevision` the save started from and a `saveId`. Any change, a rename included, moves the revision; the answer carries the new `revision`. A save from an older revision writes nothing and is refused with 409 `STALE_REVISION`, naming the revision that is current, the save id that made it, when and who.
+
+        Parameters
+        ----------
+        id : str
+
+        expected_revision : int
+            The revision this save started from. When it is no longer current, nothing is saved and the answer is a 409 `STALE_REVISION`.
+
+        save_id : str
+            A UUIDv7 made once per save and sent again by its retries. A retry told `STALE_REVISION` with its own save id already landed.
+
+        generation_inputs : typing.Optional[UpdateTemplatesRequestGenerationInputs]
+
+        name : typing.Optional[str]
+
+        key : typing.Optional[str]
+
+        definition : typing.Optional[UpdateTemplatesRequestDefinition]
+
+        sender_profile_id : typing.Optional[str]
+
+        brand_kit_id : typing.Optional[str]
+
+        purpose : typing.Optional[UpdateTemplatesRequestPurpose]
+
+        sub_type : typing.Optional[str]
+
+        default_segment_id : typing.Optional[str]
+
+        language : typing.Optional[str]
+
+        discount_id : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[UpdateTemplatesResponse]
+            Default Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/v1/templates/{encode_path_param(id)}",
+            method="PUT",
+            json={
+                "expectedRevision": expected_revision,
+                "saveId": save_id,
+                "generationInputs": convert_and_respect_annotation_metadata(
+                    object_=generation_inputs, annotation=UpdateTemplatesRequestGenerationInputs, direction="write"
+                ),
+                "name": name,
+                "key": key,
+                "definition": convert_and_respect_annotation_metadata(
+                    object_=definition, annotation=UpdateTemplatesRequestDefinition, direction="write"
+                ),
+                "senderProfileId": sender_profile_id,
+                "brandKitId": brand_kit_id,
+                "purpose": purpose,
+                "subType": sub_type,
+                "defaultSegmentId": default_segment_id,
+                "language": language,
+                "discountId": discount_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    UpdateTemplatesResponse,
+                    parse_obj_as(
+                        type_=UpdateTemplatesResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def delete(
+        self,
+        id: str,
+        *,
+        next_fallback_locale: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[typing.Optional[DeleteTemplatesResponse]]:
+        """
+        Deletes the template. A template in a Template group leaves the group: when it is the group's fallback language, `nextFallbackLocale` or the first remaining language becomes the fallback, and when it is the group's last template the group is deleted too, unless a Journey, a Broadcast or sent emails use the group (409 `TEMPLATE_GROUP_IN_USE`). A template a Journey, Broadcast, Newsletter or campaign draft uses, the Calendar Template, or one emails were sent with is refused with 409 `TEMPLATE_IN_USE`; the message names what uses it. Archive it instead.
+
+        Parameters
+        ----------
+        id : str
+
+        next_fallback_locale : typing.Optional[str]
+            When the template is its Template group's fallback language, the group's remaining language to make the new fallback. Ignored for other templates. Without it, the first remaining language by locale becomes the fallback.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[typing.Optional[DeleteTemplatesResponse]]
+            Default Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/v1/templates/{encode_path_param(id)}",
+            method="DELETE",
+            params={
+                "nextFallbackLocale": next_fallback_locale,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                if _response is None or not _response.text.strip():
+                    return AsyncHttpResponse(response=_response, data=None)
+                _data = typing.cast(
+                    typing.Optional[DeleteTemplatesResponse],
+                    parse_obj_as(
+                        type_=typing.Optional[DeleteTemplatesResponse],  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

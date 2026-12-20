@@ -86,6 +86,17 @@ specifies a concrete type.
 `Sent`. Its environment variables are in the docstring at the top of the
 script. Set `SEGMENTFLOW_BASE_URL` to try a local or staging API.
 
+## Verify Profile personalization locally
+
+Use two disposable test Profiles in a local Organization with mail capture
+enabled. The Template should show the Profile Properties `vehicleModel` and
+`recommendedService` with fallback text. Set `SEGMENTFLOW_BASE_URL` to
+the local API, `SEGMENTFLOW_API_KEY` to a local key with `profiles:read`,
+`profiles:write`, `emails:read` and `emails:write`, and supply `TEMPLATE_KEY`,
+`SENDER_PROFILE_ID`, `SUBSCRIPTION_GROUP_ID`, `PROFILE_A_ID` and `PROFILE_B_ID`.
+Run `uv run python scripts/smoke_profile_template.py`. Compare the three
+captured emails with the expected values printed by the script.
+
 ## Release
 
 1. Set `__version__` in `src/segmentflow/_version.py` (the package version is

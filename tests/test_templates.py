@@ -11,6 +11,7 @@ from segmentflow import (
     AsyncSegmentflowClient,
     BadRequestError,
     ConflictError,
+    CreateTemplatesRequestDefinition,
     SegmentflowClient,
     UploadTemplatesRequestSource,
     __version__,
@@ -290,3 +291,67 @@ def test_the_async_client_uploads_a_template() -> None:
         "fileName": "templates/order_shipped.html",
     }
     assert recorder.body(0)["variables"] == {"orderNumber": {"sample": "1042"}}
+
+
+def test_editable_template_crud_preserves_brand_and_personalization() -> None:
+    definition: typing.Dict[str, typing.Any] = {
+        "type": "Email", "emailContentsType": "Code", "codeFormat": "json",
+        "purpose": "Promotional", "authoringMode": "manual_message_document",
+        "subject": "Your service", "from": "service@example.com",
+        "body": {"specVersion": "email-spec.v4", "root": "root", "elements": {
+            "root": {"type": "editor_body", "props": {"document": {"$state": "/message/document"}}},
+        }},
+        "defaultBody": {"type": "doc", "content": [{"type": "paragraph", "content": [{
+            "type": "personalization", "attrs": {"usage": {"$personalization": {
+                "source": "profile", "ref": "/profile/properties/vehicleModel",
+                "valueType": "string", "label": "Vehicle model", "fallback": "your vehicle",
+            }}},
+        }]}]},
+    }
+    selectable = {"selectable": True, "reasons": []}
+    template = {
+        **UPLOADED["template"], "name": "Service", "key": "service", "brandKitId": "east",
+        "purpose": "Promotional", "definition": definition,
+        "templateAuthoring": {
+            **UPLOADED["template"]["templateAuthoring"], "mode": "manual_message_document",
+            "label": "Manual editor", "manualMessageDocument": {"compatible": True, "reasons": []},
+            "manualBroadcast": selectable, "manualNewsletter": selectable,
+        },
+    }
+    revised = {**template, "revision": 2, "contentRevision": 2, "name": "Follow up"}
+    recorder = Recorder(
+        uploaded(200, template), uploaded(200, template), uploaded(200, revised), uploaded(200, revised),
+        uploaded(409, {"errorCode": "STALE_REVISION", "message": "Reload"}),
+        uploaded(409, {"errorCode": "TEMPLATE_IN_USE", "message": "In use"}),
+        httpx.Response(204),
+    )
+    templates = client(recorder, max_retries=0).templates
+    created = templates.create(
+        name="Service", key="service", brand_kit_id="east", type="Email", purpose="Promotional",
+        definition=CreateTemplatesRequestDefinition(**definition),
+    )
+    saved = templates.get_by_key("service")
+    assert created.id == saved.id
+    updated = templates.update(saved.id, name="Follow up", expected_revision=saved.content_revision, save_id="a")
+    assert updated.revision == 2
+    current = templates.get(saved.id)
+    assert current.brand_kit_id == "east" and current.name == "Follow up"
+    assert current.definition and current.definition.default_body
+    assert current.definition.default_body.content == definition["defaultBody"]["content"]
+    with pytest.raises(ConflictError) as stale:
+        templates.update(saved.id, expected_revision=1, save_id="b", name="Stale")
+    assert stale.value.body["errorCode"] == "STALE_REVISION"
+    with pytest.raises(ConflictError) as in_use:
+        templates.delete(saved.id)
+    assert in_use.value.body["errorCode"] == "TEMPLATE_IN_USE"
+    templates.delete("unused")
+    path = f"/api/v1/templates/{saved.id}"
+    assert [f"{r.method} {r.url.path}" for r in recorder.requests] == [
+        "POST /api/v1/templates", "GET /api/v1/templates/key/service",
+        f"PUT {path}", f"GET {path}", f"PUT {path}", f"DELETE {path}", "DELETE /api/v1/templates/unused",
+    ]
+    assert recorder.body(0) == {
+        "name": "Service", "key": "service", "brandKitId": "east", "type": "Email",
+        "purpose": "Promotional", "definition": definition,
+    }
+    assert recorder.body(2) == {"expectedRevision": 1, "saveId": "a", "name": "Follow up"}

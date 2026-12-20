@@ -8,6 +8,120 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .answered_message_source import AnsweredMessageSource
     from .answered_message_source_type import AnsweredMessageSourceType
+    from .brand_colors import BrandColors
+    from .brand_colors_input import BrandColorsInput
+    from .brand_components import BrandComponents
+    from .brand_components_input import BrandComponentsInput
+    from .brand_icons import BrandIcons
+    from .brand_icons_input import BrandIconsInput
+    from .brand_images import BrandImages
+    from .brand_images_favicon_rejection import BrandImagesFaviconRejection
+    from .brand_images_favicon_rejection_measured import BrandImagesFaviconRejectionMeasured
+    from .brand_images_favicon_rejection_reason import BrandImagesFaviconRejectionReason
+    from .brand_images_favicon_rejection_required import BrandImagesFaviconRejectionRequired
+    from .brand_images_input import BrandImagesInput
+    from .brand_images_input_favicon_rejection import BrandImagesInputFaviconRejection
+    from .brand_images_input_favicon_rejection_measured import BrandImagesInputFaviconRejectionMeasured
+    from .brand_images_input_favicon_rejection_reason import BrandImagesInputFaviconRejectionReason
+    from .brand_images_input_favicon_rejection_required import BrandImagesInputFaviconRejectionRequired
+    from .brand_images_input_logo_dimensions import BrandImagesInputLogoDimensions
+    from .brand_images_input_logo_rejection import BrandImagesInputLogoRejection
+    from .brand_images_input_logo_rejection_measured import BrandImagesInputLogoRejectionMeasured
+    from .brand_images_input_logo_rejection_reason import BrandImagesInputLogoRejectionReason
+    from .brand_images_input_logo_rejection_required import BrandImagesInputLogoRejectionRequired
+    from .brand_images_input_logo_tone import BrandImagesInputLogoTone
+    from .brand_images_input_og_image_rejection import BrandImagesInputOgImageRejection
+    from .brand_images_input_og_image_rejection_measured import BrandImagesInputOgImageRejectionMeasured
+    from .brand_images_input_og_image_rejection_reason import BrandImagesInputOgImageRejectionReason
+    from .brand_images_input_og_image_rejection_required import BrandImagesInputOgImageRejectionRequired
+    from .brand_images_input_second_logo_dimensions import BrandImagesInputSecondLogoDimensions
+    from .brand_images_input_second_logo_tone import BrandImagesInputSecondLogoTone
+    from .brand_images_logo_dimensions import BrandImagesLogoDimensions
+    from .brand_images_logo_rejection import BrandImagesLogoRejection
+    from .brand_images_logo_rejection_measured import BrandImagesLogoRejectionMeasured
+    from .brand_images_logo_rejection_reason import BrandImagesLogoRejectionReason
+    from .brand_images_logo_rejection_required import BrandImagesLogoRejectionRequired
+    from .brand_images_logo_tone import BrandImagesLogoTone
+    from .brand_images_og_image_rejection import BrandImagesOgImageRejection
+    from .brand_images_og_image_rejection_measured import BrandImagesOgImageRejectionMeasured
+    from .brand_images_og_image_rejection_reason import BrandImagesOgImageRejectionReason
+    from .brand_images_og_image_rejection_required import BrandImagesOgImageRejectionRequired
+    from .brand_images_second_logo_dimensions import BrandImagesSecondLogoDimensions
+    from .brand_images_second_logo_tone import BrandImagesSecondLogoTone
+    from .brand_kit import BrandKit
+    from .brand_kit_authors_item import BrandKitAuthorsItem
+    from .brand_kit_authors_item_badges_item import BrandKitAuthorsItemBadgesItem
+    from .brand_kit_email_fonts import BrandKitEmailFonts
+    from .brand_kit_email_fonts_code import BrandKitEmailFontsCode
+    from .brand_kit_email_fonts_code_classification import BrandKitEmailFontsCodeClassification
+    from .brand_kit_email_fonts_heading import BrandKitEmailFontsHeading
+    from .brand_kit_email_fonts_heading_classification import BrandKitEmailFontsHeadingClassification
+    from .brand_kit_email_fonts_primary import BrandKitEmailFontsPrimary
+    from .brand_kit_email_fonts_primary_classification import BrandKitEmailFontsPrimaryClassification
+    from .brand_kit_image_guidelines import BrandKitImageGuidelines
+    from .brand_kit_image_guidelines_logo_alignment import BrandKitImageGuidelinesLogoAlignment
+    from .brand_kit_input import BrandKitInput
+    from .brand_kit_input_authors_item import BrandKitInputAuthorsItem
+    from .brand_kit_input_authors_item_badges_item import BrandKitInputAuthorsItemBadgesItem
+    from .brand_kit_input_email_fonts import BrandKitInputEmailFonts
+    from .brand_kit_input_email_fonts_code import BrandKitInputEmailFontsCode
+    from .brand_kit_input_email_fonts_code_classification import BrandKitInputEmailFontsCodeClassification
+    from .brand_kit_input_email_fonts_heading import BrandKitInputEmailFontsHeading
+    from .brand_kit_input_email_fonts_heading_classification import BrandKitInputEmailFontsHeadingClassification
+    from .brand_kit_input_email_fonts_primary import BrandKitInputEmailFontsPrimary
+    from .brand_kit_input_email_fonts_primary_classification import BrandKitInputEmailFontsPrimaryClassification
+    from .brand_kit_input_image_guidelines import BrandKitInputImageGuidelines
+    from .brand_kit_input_image_guidelines_logo_alignment import BrandKitInputImageGuidelinesLogoAlignment
+    from .brand_kit_input_metadata import BrandKitInputMetadata
+    from .brand_kit_input_metadata_source import BrandKitInputMetadataSource
+    from .brand_kit_input_theme_mode import BrandKitInputThemeMode
+    from .brand_kit_metadata import BrandKitMetadata
+    from .brand_kit_metadata_source import BrandKitMetadataSource
+    from .brand_kit_summary import BrandKitSummary
+    from .brand_kit_summary_extraction_status import BrandKitSummaryExtractionStatus
+    from .brand_kit_theme_mode import BrandKitThemeMode
+    from .brand_personality import BrandPersonality
+    from .brand_personality_input import BrandPersonalityInput
+    from .brand_socials import BrandSocials
+    from .brand_socials_input import BrandSocialsInput
+    from .brand_typography import BrandTypography
+    from .brand_typography_font_weights_value import BrandTypographyFontWeightsValue
+    from .brand_typography_input import BrandTypographyInput
+    from .brand_typography_input_font_weights_value import BrandTypographyInputFontWeightsValue
+    from .brand_typography_input_line_heights_value import BrandTypographyInputLineHeightsValue
+    from .brand_typography_input_spacing import BrandTypographyInputSpacing
+    from .brand_typography_line_heights_value import BrandTypographyLineHeightsValue
+    from .brand_typography_spacing import BrandTypographySpacing
+    from .brand_voice import BrandVoice
+    from .brand_voice_address_forms import BrandVoiceAddressForms
+    from .brand_voice_address_forms_forms_value import BrandVoiceAddressFormsFormsValue
+    from .brand_voice_address_forms_input import BrandVoiceAddressFormsInput
+    from .brand_voice_address_forms_input_forms_value import BrandVoiceAddressFormsInputFormsValue
+    from .brand_voice_frequency import BrandVoiceFrequency
+    from .brand_voice_frequency_input import BrandVoiceFrequencyInput
+    from .brand_voice_habits import BrandVoiceHabits
+    from .brand_voice_habits_input import BrandVoiceHabitsInput
+    from .brand_voice_house_terms import BrandVoiceHouseTerms
+    from .brand_voice_house_terms_input import BrandVoiceHouseTermsInput
+    from .brand_voice_house_terms_input_terms_item import BrandVoiceHouseTermsInputTermsItem
+    from .brand_voice_house_terms_terms_item import BrandVoiceHouseTermsTermsItem
+    from .brand_voice_input import BrandVoiceInput
+    from .brand_voice_sample import BrandVoiceSample
+    from .brand_voice_sample_input import BrandVoiceSampleInput
+    from .brand_voice_sample_origin import BrandVoiceSampleOrigin
+    from .brand_voice_sample_origin_input import BrandVoiceSampleOriginInput
+    from .brand_voice_samples import BrandVoiceSamples
+    from .brand_voice_samples_input import BrandVoiceSamplesInput
+    from .brand_voice_source import BrandVoiceSource
+    from .brand_voice_source_input import BrandVoiceSourceInput
+    from .brand_voice_suggestion import BrandVoiceSuggestion
+    from .brand_voice_suggestion_input import BrandVoiceSuggestionInput
+    from .brand_voice_summary import BrandVoiceSummary
+    from .brand_voice_summary_input import BrandVoiceSummaryInput
+    from .brand_voice_tone import BrandVoiceTone
+    from .brand_voice_tone_input import BrandVoiceToneInput
+    from .brand_voice_writing_rules import BrandVoiceWritingRules
+    from .brand_voice_writing_rules_input import BrandVoiceWritingRulesInput
     from .broadcast_failed_webhook_event import BroadcastFailedWebhookEvent
     from .broadcast_failed_webhook_event_data import BroadcastFailedWebhookEventData
     from .broadcast_failed_webhook_event_data_broadcast import BroadcastFailedWebhookEventDataBroadcast
@@ -16,12 +130,19 @@ if typing.TYPE_CHECKING:
     from .broadcast_sent_webhook_event_data import BroadcastSentWebhookEventData
     from .broadcast_sent_webhook_event_data_broadcast import BroadcastSentWebhookEventDataBroadcast
     from .broadcast_sent_webhook_event_data_status import BroadcastSentWebhookEventDataStatus
+    from .component_style import ComponentStyle
+    from .component_style_input import ComponentStyleInput
     from .conflict_error_body import ConflictErrorBody
     from .conflict_error_body_details import ConflictErrorBodyDetails
+    from .conflict_error_body_details_details import ConflictErrorBodyDetailsDetails
+    from .conflict_error_body_details_details_saved_by import ConflictErrorBodyDetailsDetailsSavedBy
+    from .conflict_error_body_details_details_saved_by_kind import ConflictErrorBodyDetailsDetailsSavedByKind
+    from .conflict_error_body_details_error_code import ConflictErrorBodyDetailsErrorCode
     from .conflict_error_body_details_saved_by import ConflictErrorBodyDetailsSavedBy
     from .conflict_error_body_details_saved_by_kind import ConflictErrorBodyDetailsSavedByKind
     from .conflict_error_body_error_code import ConflictErrorBodyErrorCode
     from .discount_kind import DiscountKind
+    from .discount_kind_input import DiscountKindInput
     from .email_bounced_webhook_data import EmailBouncedWebhookData
     from .email_bounced_webhook_data_bounce_type import EmailBouncedWebhookDataBounceType
     from .email_bounced_webhook_data_profile import EmailBouncedWebhookDataProfile
@@ -65,6 +186,54 @@ if typing.TYPE_CHECKING:
     from .email_skipped_webhook_data_status import EmailSkippedWebhookDataStatus
     from .email_skipped_webhook_data_to import EmailSkippedWebhookDataTo
     from .email_skipped_webhook_event import EmailSkippedWebhookEvent
+    from .email_style_guide import EmailStyleGuide
+    from .email_style_guide_actions import EmailStyleGuideActions
+    from .email_style_guide_actions_input import EmailStyleGuideActionsInput
+    from .email_style_guide_actions_input_style import EmailStyleGuideActionsInputStyle
+    from .email_style_guide_actions_style import EmailStyleGuideActionsStyle
+    from .email_style_guide_appearance import EmailStyleGuideAppearance
+    from .email_style_guide_appearance_input import EmailStyleGuideAppearanceInput
+    from .email_style_guide_colors import EmailStyleGuideColors
+    from .email_style_guide_colors_input import EmailStyleGuideColorsInput
+    from .email_style_guide_footer import EmailStyleGuideFooter
+    from .email_style_guide_footer_input import EmailStyleGuideFooterInput
+    from .email_style_guide_footer_input_social_icon_shape import EmailStyleGuideFooterInputSocialIconShape
+    from .email_style_guide_footer_link import EmailStyleGuideFooterLink
+    from .email_style_guide_footer_link_input import EmailStyleGuideFooterLinkInput
+    from .email_style_guide_footer_social_icon_shape import EmailStyleGuideFooterSocialIconShape
+    from .email_style_guide_header import EmailStyleGuideHeader
+    from .email_style_guide_header_input import EmailStyleGuideHeaderInput
+    from .email_style_guide_header_input_layout import EmailStyleGuideHeaderInputLayout
+    from .email_style_guide_header_layout import EmailStyleGuideHeaderLayout
+    from .email_style_guide_images import EmailStyleGuideImages
+    from .email_style_guide_images_input import EmailStyleGuideImagesInput
+    from .email_style_guide_images_input_treatment import EmailStyleGuideImagesInputTreatment
+    from .email_style_guide_images_treatment import EmailStyleGuideImagesTreatment
+    from .email_style_guide_input import EmailStyleGuideInput
+    from .email_style_guide_label import EmailStyleGuideLabel
+    from .email_style_guide_label_input import EmailStyleGuideLabelInput
+    from .email_style_guide_layout import EmailStyleGuideLayout
+    from .email_style_guide_layout_frame import EmailStyleGuideLayoutFrame
+    from .email_style_guide_layout_input import EmailStyleGuideLayoutInput
+    from .email_style_guide_layout_input_frame import EmailStyleGuideLayoutInputFrame
+    from .email_style_guide_opening import EmailStyleGuideOpening
+    from .email_style_guide_opening_input import EmailStyleGuideOpeningInput
+    from .email_style_guide_opening_input_layout import EmailStyleGuideOpeningInputLayout
+    from .email_style_guide_opening_layout import EmailStyleGuideOpeningLayout
+    from .email_style_guide_section_color import EmailStyleGuideSectionColor
+    from .email_style_guide_section_color_input import EmailStyleGuideSectionColorInput
+    from .email_style_guide_section_colors import EmailStyleGuideSectionColors
+    from .email_style_guide_section_colors_input import EmailStyleGuideSectionColorsInput
+    from .email_style_guide_shapes import EmailStyleGuideShapes
+    from .email_style_guide_shapes_input import EmailStyleGuideShapesInput
+    from .email_style_guide_shapes_input_tag_shape import EmailStyleGuideShapesInputTagShape
+    from .email_style_guide_shapes_tag_shape import EmailStyleGuideShapesTagShape
+    from .email_style_guide_source import EmailStyleGuideSource
+    from .email_style_guide_source_input import EmailStyleGuideSourceInput
+    from .email_style_guide_type import EmailStyleGuideType
+    from .email_style_guide_type_input import EmailStyleGuideTypeInput
+    from .email_style_guide_type_size import EmailStyleGuideTypeSize
+    from .email_style_guide_type_size_input import EmailStyleGuideTypeSizeInput
     from .email_suppressed_webhook_data import EmailSuppressedWebhookData
     from .email_suppressed_webhook_data_profile import EmailSuppressedWebhookDataProfile
     from .email_suppressed_webhook_event import EmailSuppressedWebhookEvent
@@ -114,6 +283,16 @@ if typing.TYPE_CHECKING:
     from .mailbox_arrival import MailboxArrival
     from .mailbox_arrival_mailbox import MailboxArrivalMailbox
     from .mailbox_list_response import MailboxListResponse
+    from .profile import Profile
+    from .profile_delivery_suppression import ProfileDeliverySuppression
+    from .profile_delivery_suppression_reason import ProfileDeliverySuppressionReason
+    from .profile_list_response import ProfileListResponse
+    from .profile_locale_evidence_signal import ProfileLocaleEvidenceSignal
+    from .profile_properties_value import ProfilePropertiesValue
+    from .profile_properties_value_inferred import ProfilePropertiesValueInferred
+    from .profile_properties_value_source import ProfilePropertiesValueSource
+    from .profile_property_inference_signal import ProfilePropertyInferenceSignal
+    from .profile_segments_item import ProfileSegmentsItem
     from .profile_subscribed_webhook_data import ProfileSubscribedWebhookData
     from .profile_subscribed_webhook_data_profile import ProfileSubscribedWebhookDataProfile
     from .profile_subscribed_webhook_data_scope import ProfileSubscribedWebhookDataScope
@@ -172,6 +351,10 @@ if typing.TYPE_CHECKING:
     from .sending_domain_receiving_status import SendingDomainReceivingStatus
     from .sending_domain_status import SendingDomainStatus
     from .sending_domain_warming_mode import SendingDomainWarmingMode
+    from .social_size import SocialSize
+    from .social_size_input import SocialSizeInput
+    from .social_style import SocialStyle
+    from .social_style_input import SocialStyleInput
     from .template_discount import TemplateDiscount
     from .template_status import TemplateStatus
     from .template_status_input import TemplateStatusInput
@@ -210,6 +393,120 @@ if typing.TYPE_CHECKING:
 _dynamic_imports: typing.Dict[str, str] = {
     "AnsweredMessageSource": ".answered_message_source",
     "AnsweredMessageSourceType": ".answered_message_source_type",
+    "BrandColors": ".brand_colors",
+    "BrandColorsInput": ".brand_colors_input",
+    "BrandComponents": ".brand_components",
+    "BrandComponentsInput": ".brand_components_input",
+    "BrandIcons": ".brand_icons",
+    "BrandIconsInput": ".brand_icons_input",
+    "BrandImages": ".brand_images",
+    "BrandImagesFaviconRejection": ".brand_images_favicon_rejection",
+    "BrandImagesFaviconRejectionMeasured": ".brand_images_favicon_rejection_measured",
+    "BrandImagesFaviconRejectionReason": ".brand_images_favicon_rejection_reason",
+    "BrandImagesFaviconRejectionRequired": ".brand_images_favicon_rejection_required",
+    "BrandImagesInput": ".brand_images_input",
+    "BrandImagesInputFaviconRejection": ".brand_images_input_favicon_rejection",
+    "BrandImagesInputFaviconRejectionMeasured": ".brand_images_input_favicon_rejection_measured",
+    "BrandImagesInputFaviconRejectionReason": ".brand_images_input_favicon_rejection_reason",
+    "BrandImagesInputFaviconRejectionRequired": ".brand_images_input_favicon_rejection_required",
+    "BrandImagesInputLogoDimensions": ".brand_images_input_logo_dimensions",
+    "BrandImagesInputLogoRejection": ".brand_images_input_logo_rejection",
+    "BrandImagesInputLogoRejectionMeasured": ".brand_images_input_logo_rejection_measured",
+    "BrandImagesInputLogoRejectionReason": ".brand_images_input_logo_rejection_reason",
+    "BrandImagesInputLogoRejectionRequired": ".brand_images_input_logo_rejection_required",
+    "BrandImagesInputLogoTone": ".brand_images_input_logo_tone",
+    "BrandImagesInputOgImageRejection": ".brand_images_input_og_image_rejection",
+    "BrandImagesInputOgImageRejectionMeasured": ".brand_images_input_og_image_rejection_measured",
+    "BrandImagesInputOgImageRejectionReason": ".brand_images_input_og_image_rejection_reason",
+    "BrandImagesInputOgImageRejectionRequired": ".brand_images_input_og_image_rejection_required",
+    "BrandImagesInputSecondLogoDimensions": ".brand_images_input_second_logo_dimensions",
+    "BrandImagesInputSecondLogoTone": ".brand_images_input_second_logo_tone",
+    "BrandImagesLogoDimensions": ".brand_images_logo_dimensions",
+    "BrandImagesLogoRejection": ".brand_images_logo_rejection",
+    "BrandImagesLogoRejectionMeasured": ".brand_images_logo_rejection_measured",
+    "BrandImagesLogoRejectionReason": ".brand_images_logo_rejection_reason",
+    "BrandImagesLogoRejectionRequired": ".brand_images_logo_rejection_required",
+    "BrandImagesLogoTone": ".brand_images_logo_tone",
+    "BrandImagesOgImageRejection": ".brand_images_og_image_rejection",
+    "BrandImagesOgImageRejectionMeasured": ".brand_images_og_image_rejection_measured",
+    "BrandImagesOgImageRejectionReason": ".brand_images_og_image_rejection_reason",
+    "BrandImagesOgImageRejectionRequired": ".brand_images_og_image_rejection_required",
+    "BrandImagesSecondLogoDimensions": ".brand_images_second_logo_dimensions",
+    "BrandImagesSecondLogoTone": ".brand_images_second_logo_tone",
+    "BrandKit": ".brand_kit",
+    "BrandKitAuthorsItem": ".brand_kit_authors_item",
+    "BrandKitAuthorsItemBadgesItem": ".brand_kit_authors_item_badges_item",
+    "BrandKitEmailFonts": ".brand_kit_email_fonts",
+    "BrandKitEmailFontsCode": ".brand_kit_email_fonts_code",
+    "BrandKitEmailFontsCodeClassification": ".brand_kit_email_fonts_code_classification",
+    "BrandKitEmailFontsHeading": ".brand_kit_email_fonts_heading",
+    "BrandKitEmailFontsHeadingClassification": ".brand_kit_email_fonts_heading_classification",
+    "BrandKitEmailFontsPrimary": ".brand_kit_email_fonts_primary",
+    "BrandKitEmailFontsPrimaryClassification": ".brand_kit_email_fonts_primary_classification",
+    "BrandKitImageGuidelines": ".brand_kit_image_guidelines",
+    "BrandKitImageGuidelinesLogoAlignment": ".brand_kit_image_guidelines_logo_alignment",
+    "BrandKitInput": ".brand_kit_input",
+    "BrandKitInputAuthorsItem": ".brand_kit_input_authors_item",
+    "BrandKitInputAuthorsItemBadgesItem": ".brand_kit_input_authors_item_badges_item",
+    "BrandKitInputEmailFonts": ".brand_kit_input_email_fonts",
+    "BrandKitInputEmailFontsCode": ".brand_kit_input_email_fonts_code",
+    "BrandKitInputEmailFontsCodeClassification": ".brand_kit_input_email_fonts_code_classification",
+    "BrandKitInputEmailFontsHeading": ".brand_kit_input_email_fonts_heading",
+    "BrandKitInputEmailFontsHeadingClassification": ".brand_kit_input_email_fonts_heading_classification",
+    "BrandKitInputEmailFontsPrimary": ".brand_kit_input_email_fonts_primary",
+    "BrandKitInputEmailFontsPrimaryClassification": ".brand_kit_input_email_fonts_primary_classification",
+    "BrandKitInputImageGuidelines": ".brand_kit_input_image_guidelines",
+    "BrandKitInputImageGuidelinesLogoAlignment": ".brand_kit_input_image_guidelines_logo_alignment",
+    "BrandKitInputMetadata": ".brand_kit_input_metadata",
+    "BrandKitInputMetadataSource": ".brand_kit_input_metadata_source",
+    "BrandKitInputThemeMode": ".brand_kit_input_theme_mode",
+    "BrandKitMetadata": ".brand_kit_metadata",
+    "BrandKitMetadataSource": ".brand_kit_metadata_source",
+    "BrandKitSummary": ".brand_kit_summary",
+    "BrandKitSummaryExtractionStatus": ".brand_kit_summary_extraction_status",
+    "BrandKitThemeMode": ".brand_kit_theme_mode",
+    "BrandPersonality": ".brand_personality",
+    "BrandPersonalityInput": ".brand_personality_input",
+    "BrandSocials": ".brand_socials",
+    "BrandSocialsInput": ".brand_socials_input",
+    "BrandTypography": ".brand_typography",
+    "BrandTypographyFontWeightsValue": ".brand_typography_font_weights_value",
+    "BrandTypographyInput": ".brand_typography_input",
+    "BrandTypographyInputFontWeightsValue": ".brand_typography_input_font_weights_value",
+    "BrandTypographyInputLineHeightsValue": ".brand_typography_input_line_heights_value",
+    "BrandTypographyInputSpacing": ".brand_typography_input_spacing",
+    "BrandTypographyLineHeightsValue": ".brand_typography_line_heights_value",
+    "BrandTypographySpacing": ".brand_typography_spacing",
+    "BrandVoice": ".brand_voice",
+    "BrandVoiceAddressForms": ".brand_voice_address_forms",
+    "BrandVoiceAddressFormsFormsValue": ".brand_voice_address_forms_forms_value",
+    "BrandVoiceAddressFormsInput": ".brand_voice_address_forms_input",
+    "BrandVoiceAddressFormsInputFormsValue": ".brand_voice_address_forms_input_forms_value",
+    "BrandVoiceFrequency": ".brand_voice_frequency",
+    "BrandVoiceFrequencyInput": ".brand_voice_frequency_input",
+    "BrandVoiceHabits": ".brand_voice_habits",
+    "BrandVoiceHabitsInput": ".brand_voice_habits_input",
+    "BrandVoiceHouseTerms": ".brand_voice_house_terms",
+    "BrandVoiceHouseTermsInput": ".brand_voice_house_terms_input",
+    "BrandVoiceHouseTermsInputTermsItem": ".brand_voice_house_terms_input_terms_item",
+    "BrandVoiceHouseTermsTermsItem": ".brand_voice_house_terms_terms_item",
+    "BrandVoiceInput": ".brand_voice_input",
+    "BrandVoiceSample": ".brand_voice_sample",
+    "BrandVoiceSampleInput": ".brand_voice_sample_input",
+    "BrandVoiceSampleOrigin": ".brand_voice_sample_origin",
+    "BrandVoiceSampleOriginInput": ".brand_voice_sample_origin_input",
+    "BrandVoiceSamples": ".brand_voice_samples",
+    "BrandVoiceSamplesInput": ".brand_voice_samples_input",
+    "BrandVoiceSource": ".brand_voice_source",
+    "BrandVoiceSourceInput": ".brand_voice_source_input",
+    "BrandVoiceSuggestion": ".brand_voice_suggestion",
+    "BrandVoiceSuggestionInput": ".brand_voice_suggestion_input",
+    "BrandVoiceSummary": ".brand_voice_summary",
+    "BrandVoiceSummaryInput": ".brand_voice_summary_input",
+    "BrandVoiceTone": ".brand_voice_tone",
+    "BrandVoiceToneInput": ".brand_voice_tone_input",
+    "BrandVoiceWritingRules": ".brand_voice_writing_rules",
+    "BrandVoiceWritingRulesInput": ".brand_voice_writing_rules_input",
     "BroadcastFailedWebhookEvent": ".broadcast_failed_webhook_event",
     "BroadcastFailedWebhookEventData": ".broadcast_failed_webhook_event_data",
     "BroadcastFailedWebhookEventDataBroadcast": ".broadcast_failed_webhook_event_data_broadcast",
@@ -218,12 +515,19 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BroadcastSentWebhookEventData": ".broadcast_sent_webhook_event_data",
     "BroadcastSentWebhookEventDataBroadcast": ".broadcast_sent_webhook_event_data_broadcast",
     "BroadcastSentWebhookEventDataStatus": ".broadcast_sent_webhook_event_data_status",
+    "ComponentStyle": ".component_style",
+    "ComponentStyleInput": ".component_style_input",
     "ConflictErrorBody": ".conflict_error_body",
     "ConflictErrorBodyDetails": ".conflict_error_body_details",
+    "ConflictErrorBodyDetailsDetails": ".conflict_error_body_details_details",
+    "ConflictErrorBodyDetailsDetailsSavedBy": ".conflict_error_body_details_details_saved_by",
+    "ConflictErrorBodyDetailsDetailsSavedByKind": ".conflict_error_body_details_details_saved_by_kind",
+    "ConflictErrorBodyDetailsErrorCode": ".conflict_error_body_details_error_code",
     "ConflictErrorBodyDetailsSavedBy": ".conflict_error_body_details_saved_by",
     "ConflictErrorBodyDetailsSavedByKind": ".conflict_error_body_details_saved_by_kind",
     "ConflictErrorBodyErrorCode": ".conflict_error_body_error_code",
     "DiscountKind": ".discount_kind",
+    "DiscountKindInput": ".discount_kind_input",
     "EmailBouncedWebhookData": ".email_bounced_webhook_data",
     "EmailBouncedWebhookDataBounceType": ".email_bounced_webhook_data_bounce_type",
     "EmailBouncedWebhookDataProfile": ".email_bounced_webhook_data_profile",
@@ -265,6 +569,54 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EmailSkippedWebhookDataStatus": ".email_skipped_webhook_data_status",
     "EmailSkippedWebhookDataTo": ".email_skipped_webhook_data_to",
     "EmailSkippedWebhookEvent": ".email_skipped_webhook_event",
+    "EmailStyleGuide": ".email_style_guide",
+    "EmailStyleGuideActions": ".email_style_guide_actions",
+    "EmailStyleGuideActionsInput": ".email_style_guide_actions_input",
+    "EmailStyleGuideActionsInputStyle": ".email_style_guide_actions_input_style",
+    "EmailStyleGuideActionsStyle": ".email_style_guide_actions_style",
+    "EmailStyleGuideAppearance": ".email_style_guide_appearance",
+    "EmailStyleGuideAppearanceInput": ".email_style_guide_appearance_input",
+    "EmailStyleGuideColors": ".email_style_guide_colors",
+    "EmailStyleGuideColorsInput": ".email_style_guide_colors_input",
+    "EmailStyleGuideFooter": ".email_style_guide_footer",
+    "EmailStyleGuideFooterInput": ".email_style_guide_footer_input",
+    "EmailStyleGuideFooterInputSocialIconShape": ".email_style_guide_footer_input_social_icon_shape",
+    "EmailStyleGuideFooterLink": ".email_style_guide_footer_link",
+    "EmailStyleGuideFooterLinkInput": ".email_style_guide_footer_link_input",
+    "EmailStyleGuideFooterSocialIconShape": ".email_style_guide_footer_social_icon_shape",
+    "EmailStyleGuideHeader": ".email_style_guide_header",
+    "EmailStyleGuideHeaderInput": ".email_style_guide_header_input",
+    "EmailStyleGuideHeaderInputLayout": ".email_style_guide_header_input_layout",
+    "EmailStyleGuideHeaderLayout": ".email_style_guide_header_layout",
+    "EmailStyleGuideImages": ".email_style_guide_images",
+    "EmailStyleGuideImagesInput": ".email_style_guide_images_input",
+    "EmailStyleGuideImagesInputTreatment": ".email_style_guide_images_input_treatment",
+    "EmailStyleGuideImagesTreatment": ".email_style_guide_images_treatment",
+    "EmailStyleGuideInput": ".email_style_guide_input",
+    "EmailStyleGuideLabel": ".email_style_guide_label",
+    "EmailStyleGuideLabelInput": ".email_style_guide_label_input",
+    "EmailStyleGuideLayout": ".email_style_guide_layout",
+    "EmailStyleGuideLayoutFrame": ".email_style_guide_layout_frame",
+    "EmailStyleGuideLayoutInput": ".email_style_guide_layout_input",
+    "EmailStyleGuideLayoutInputFrame": ".email_style_guide_layout_input_frame",
+    "EmailStyleGuideOpening": ".email_style_guide_opening",
+    "EmailStyleGuideOpeningInput": ".email_style_guide_opening_input",
+    "EmailStyleGuideOpeningInputLayout": ".email_style_guide_opening_input_layout",
+    "EmailStyleGuideOpeningLayout": ".email_style_guide_opening_layout",
+    "EmailStyleGuideSectionColor": ".email_style_guide_section_color",
+    "EmailStyleGuideSectionColorInput": ".email_style_guide_section_color_input",
+    "EmailStyleGuideSectionColors": ".email_style_guide_section_colors",
+    "EmailStyleGuideSectionColorsInput": ".email_style_guide_section_colors_input",
+    "EmailStyleGuideShapes": ".email_style_guide_shapes",
+    "EmailStyleGuideShapesInput": ".email_style_guide_shapes_input",
+    "EmailStyleGuideShapesInputTagShape": ".email_style_guide_shapes_input_tag_shape",
+    "EmailStyleGuideShapesTagShape": ".email_style_guide_shapes_tag_shape",
+    "EmailStyleGuideSource": ".email_style_guide_source",
+    "EmailStyleGuideSourceInput": ".email_style_guide_source_input",
+    "EmailStyleGuideType": ".email_style_guide_type",
+    "EmailStyleGuideTypeInput": ".email_style_guide_type_input",
+    "EmailStyleGuideTypeSize": ".email_style_guide_type_size",
+    "EmailStyleGuideTypeSizeInput": ".email_style_guide_type_size_input",
     "EmailSuppressedWebhookData": ".email_suppressed_webhook_data",
     "EmailSuppressedWebhookDataProfile": ".email_suppressed_webhook_data_profile",
     "EmailSuppressedWebhookEvent": ".email_suppressed_webhook_event",
@@ -306,6 +658,16 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MailboxArrival": ".mailbox_arrival",
     "MailboxArrivalMailbox": ".mailbox_arrival_mailbox",
     "MailboxListResponse": ".mailbox_list_response",
+    "Profile": ".profile",
+    "ProfileDeliverySuppression": ".profile_delivery_suppression",
+    "ProfileDeliverySuppressionReason": ".profile_delivery_suppression_reason",
+    "ProfileListResponse": ".profile_list_response",
+    "ProfileLocaleEvidenceSignal": ".profile_locale_evidence_signal",
+    "ProfilePropertiesValue": ".profile_properties_value",
+    "ProfilePropertiesValueInferred": ".profile_properties_value_inferred",
+    "ProfilePropertiesValueSource": ".profile_properties_value_source",
+    "ProfilePropertyInferenceSignal": ".profile_property_inference_signal",
+    "ProfileSegmentsItem": ".profile_segments_item",
     "ProfileSubscribedWebhookData": ".profile_subscribed_webhook_data",
     "ProfileSubscribedWebhookDataProfile": ".profile_subscribed_webhook_data_profile",
     "ProfileSubscribedWebhookDataScope": ".profile_subscribed_webhook_data_scope",
@@ -364,6 +726,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SendingDomainReceivingStatus": ".sending_domain_receiving_status",
     "SendingDomainStatus": ".sending_domain_status",
     "SendingDomainWarmingMode": ".sending_domain_warming_mode",
+    "SocialSize": ".social_size",
+    "SocialSizeInput": ".social_size_input",
+    "SocialStyle": ".social_style",
+    "SocialStyleInput": ".social_style_input",
     "TemplateDiscount": ".template_discount",
     "TemplateStatus": ".template_status",
     "TemplateStatusInput": ".template_status_input",
@@ -422,6 +788,120 @@ def __dir__():
 __all__ = [
     "AnsweredMessageSource",
     "AnsweredMessageSourceType",
+    "BrandColors",
+    "BrandColorsInput",
+    "BrandComponents",
+    "BrandComponentsInput",
+    "BrandIcons",
+    "BrandIconsInput",
+    "BrandImages",
+    "BrandImagesFaviconRejection",
+    "BrandImagesFaviconRejectionMeasured",
+    "BrandImagesFaviconRejectionReason",
+    "BrandImagesFaviconRejectionRequired",
+    "BrandImagesInput",
+    "BrandImagesInputFaviconRejection",
+    "BrandImagesInputFaviconRejectionMeasured",
+    "BrandImagesInputFaviconRejectionReason",
+    "BrandImagesInputFaviconRejectionRequired",
+    "BrandImagesInputLogoDimensions",
+    "BrandImagesInputLogoRejection",
+    "BrandImagesInputLogoRejectionMeasured",
+    "BrandImagesInputLogoRejectionReason",
+    "BrandImagesInputLogoRejectionRequired",
+    "BrandImagesInputLogoTone",
+    "BrandImagesInputOgImageRejection",
+    "BrandImagesInputOgImageRejectionMeasured",
+    "BrandImagesInputOgImageRejectionReason",
+    "BrandImagesInputOgImageRejectionRequired",
+    "BrandImagesInputSecondLogoDimensions",
+    "BrandImagesInputSecondLogoTone",
+    "BrandImagesLogoDimensions",
+    "BrandImagesLogoRejection",
+    "BrandImagesLogoRejectionMeasured",
+    "BrandImagesLogoRejectionReason",
+    "BrandImagesLogoRejectionRequired",
+    "BrandImagesLogoTone",
+    "BrandImagesOgImageRejection",
+    "BrandImagesOgImageRejectionMeasured",
+    "BrandImagesOgImageRejectionReason",
+    "BrandImagesOgImageRejectionRequired",
+    "BrandImagesSecondLogoDimensions",
+    "BrandImagesSecondLogoTone",
+    "BrandKit",
+    "BrandKitAuthorsItem",
+    "BrandKitAuthorsItemBadgesItem",
+    "BrandKitEmailFonts",
+    "BrandKitEmailFontsCode",
+    "BrandKitEmailFontsCodeClassification",
+    "BrandKitEmailFontsHeading",
+    "BrandKitEmailFontsHeadingClassification",
+    "BrandKitEmailFontsPrimary",
+    "BrandKitEmailFontsPrimaryClassification",
+    "BrandKitImageGuidelines",
+    "BrandKitImageGuidelinesLogoAlignment",
+    "BrandKitInput",
+    "BrandKitInputAuthorsItem",
+    "BrandKitInputAuthorsItemBadgesItem",
+    "BrandKitInputEmailFonts",
+    "BrandKitInputEmailFontsCode",
+    "BrandKitInputEmailFontsCodeClassification",
+    "BrandKitInputEmailFontsHeading",
+    "BrandKitInputEmailFontsHeadingClassification",
+    "BrandKitInputEmailFontsPrimary",
+    "BrandKitInputEmailFontsPrimaryClassification",
+    "BrandKitInputImageGuidelines",
+    "BrandKitInputImageGuidelinesLogoAlignment",
+    "BrandKitInputMetadata",
+    "BrandKitInputMetadataSource",
+    "BrandKitInputThemeMode",
+    "BrandKitMetadata",
+    "BrandKitMetadataSource",
+    "BrandKitSummary",
+    "BrandKitSummaryExtractionStatus",
+    "BrandKitThemeMode",
+    "BrandPersonality",
+    "BrandPersonalityInput",
+    "BrandSocials",
+    "BrandSocialsInput",
+    "BrandTypography",
+    "BrandTypographyFontWeightsValue",
+    "BrandTypographyInput",
+    "BrandTypographyInputFontWeightsValue",
+    "BrandTypographyInputLineHeightsValue",
+    "BrandTypographyInputSpacing",
+    "BrandTypographyLineHeightsValue",
+    "BrandTypographySpacing",
+    "BrandVoice",
+    "BrandVoiceAddressForms",
+    "BrandVoiceAddressFormsFormsValue",
+    "BrandVoiceAddressFormsInput",
+    "BrandVoiceAddressFormsInputFormsValue",
+    "BrandVoiceFrequency",
+    "BrandVoiceFrequencyInput",
+    "BrandVoiceHabits",
+    "BrandVoiceHabitsInput",
+    "BrandVoiceHouseTerms",
+    "BrandVoiceHouseTermsInput",
+    "BrandVoiceHouseTermsInputTermsItem",
+    "BrandVoiceHouseTermsTermsItem",
+    "BrandVoiceInput",
+    "BrandVoiceSample",
+    "BrandVoiceSampleInput",
+    "BrandVoiceSampleOrigin",
+    "BrandVoiceSampleOriginInput",
+    "BrandVoiceSamples",
+    "BrandVoiceSamplesInput",
+    "BrandVoiceSource",
+    "BrandVoiceSourceInput",
+    "BrandVoiceSuggestion",
+    "BrandVoiceSuggestionInput",
+    "BrandVoiceSummary",
+    "BrandVoiceSummaryInput",
+    "BrandVoiceTone",
+    "BrandVoiceToneInput",
+    "BrandVoiceWritingRules",
+    "BrandVoiceWritingRulesInput",
     "BroadcastFailedWebhookEvent",
     "BroadcastFailedWebhookEventData",
     "BroadcastFailedWebhookEventDataBroadcast",
@@ -430,12 +910,19 @@ __all__ = [
     "BroadcastSentWebhookEventData",
     "BroadcastSentWebhookEventDataBroadcast",
     "BroadcastSentWebhookEventDataStatus",
+    "ComponentStyle",
+    "ComponentStyleInput",
     "ConflictErrorBody",
     "ConflictErrorBodyDetails",
+    "ConflictErrorBodyDetailsDetails",
+    "ConflictErrorBodyDetailsDetailsSavedBy",
+    "ConflictErrorBodyDetailsDetailsSavedByKind",
+    "ConflictErrorBodyDetailsErrorCode",
     "ConflictErrorBodyDetailsSavedBy",
     "ConflictErrorBodyDetailsSavedByKind",
     "ConflictErrorBodyErrorCode",
     "DiscountKind",
+    "DiscountKindInput",
     "EmailBouncedWebhookData",
     "EmailBouncedWebhookDataBounceType",
     "EmailBouncedWebhookDataProfile",
@@ -477,6 +964,54 @@ __all__ = [
     "EmailSkippedWebhookDataStatus",
     "EmailSkippedWebhookDataTo",
     "EmailSkippedWebhookEvent",
+    "EmailStyleGuide",
+    "EmailStyleGuideActions",
+    "EmailStyleGuideActionsInput",
+    "EmailStyleGuideActionsInputStyle",
+    "EmailStyleGuideActionsStyle",
+    "EmailStyleGuideAppearance",
+    "EmailStyleGuideAppearanceInput",
+    "EmailStyleGuideColors",
+    "EmailStyleGuideColorsInput",
+    "EmailStyleGuideFooter",
+    "EmailStyleGuideFooterInput",
+    "EmailStyleGuideFooterInputSocialIconShape",
+    "EmailStyleGuideFooterLink",
+    "EmailStyleGuideFooterLinkInput",
+    "EmailStyleGuideFooterSocialIconShape",
+    "EmailStyleGuideHeader",
+    "EmailStyleGuideHeaderInput",
+    "EmailStyleGuideHeaderInputLayout",
+    "EmailStyleGuideHeaderLayout",
+    "EmailStyleGuideImages",
+    "EmailStyleGuideImagesInput",
+    "EmailStyleGuideImagesInputTreatment",
+    "EmailStyleGuideImagesTreatment",
+    "EmailStyleGuideInput",
+    "EmailStyleGuideLabel",
+    "EmailStyleGuideLabelInput",
+    "EmailStyleGuideLayout",
+    "EmailStyleGuideLayoutFrame",
+    "EmailStyleGuideLayoutInput",
+    "EmailStyleGuideLayoutInputFrame",
+    "EmailStyleGuideOpening",
+    "EmailStyleGuideOpeningInput",
+    "EmailStyleGuideOpeningInputLayout",
+    "EmailStyleGuideOpeningLayout",
+    "EmailStyleGuideSectionColor",
+    "EmailStyleGuideSectionColorInput",
+    "EmailStyleGuideSectionColors",
+    "EmailStyleGuideSectionColorsInput",
+    "EmailStyleGuideShapes",
+    "EmailStyleGuideShapesInput",
+    "EmailStyleGuideShapesInputTagShape",
+    "EmailStyleGuideShapesTagShape",
+    "EmailStyleGuideSource",
+    "EmailStyleGuideSourceInput",
+    "EmailStyleGuideType",
+    "EmailStyleGuideTypeInput",
+    "EmailStyleGuideTypeSize",
+    "EmailStyleGuideTypeSizeInput",
     "EmailSuppressedWebhookData",
     "EmailSuppressedWebhookDataProfile",
     "EmailSuppressedWebhookEvent",
@@ -518,6 +1053,16 @@ __all__ = [
     "MailboxArrival",
     "MailboxArrivalMailbox",
     "MailboxListResponse",
+    "Profile",
+    "ProfileDeliverySuppression",
+    "ProfileDeliverySuppressionReason",
+    "ProfileListResponse",
+    "ProfileLocaleEvidenceSignal",
+    "ProfilePropertiesValue",
+    "ProfilePropertiesValueInferred",
+    "ProfilePropertiesValueSource",
+    "ProfilePropertyInferenceSignal",
+    "ProfileSegmentsItem",
     "ProfileSubscribedWebhookData",
     "ProfileSubscribedWebhookDataProfile",
     "ProfileSubscribedWebhookDataScope",
@@ -576,6 +1121,10 @@ __all__ = [
     "SendingDomainReceivingStatus",
     "SendingDomainStatus",
     "SendingDomainWarmingMode",
+    "SocialSize",
+    "SocialSizeInput",
+    "SocialStyle",
+    "SocialStyleInput",
     "TemplateDiscount",
     "TemplateStatus",
     "TemplateStatusInput",

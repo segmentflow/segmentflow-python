@@ -7,11 +7,21 @@ from ..core.request_options import RequestOptions
 from ..types.list_templates_request_default_design_eligible import ListTemplatesRequestDefaultDesignEligible
 from ..types.template_status_input import TemplateStatusInput
 from .raw_client import AsyncRawTemplatesClient, RawTemplatesClient
+from .types.create_templates_request_definition import CreateTemplatesRequestDefinition
+from .types.create_templates_request_generation_inputs import CreateTemplatesRequestGenerationInputs
+from .types.create_templates_request_purpose import CreateTemplatesRequestPurpose
+from .types.create_templates_request_template_group import CreateTemplatesRequestTemplateGroup
+from .types.create_templates_response import CreateTemplatesResponse
+from .types.delete_templates_response import DeleteTemplatesResponse
 from .types.get_by_key_templates_response import GetByKeyTemplatesResponse
 from .types.get_templates_response import GetTemplatesResponse
 from .types.list_templates_request_purpose import ListTemplatesRequestPurpose
 from .types.list_templates_request_usable_as import ListTemplatesRequestUsableAs
 from .types.list_templates_response_item import ListTemplatesResponseItem
+from .types.update_templates_request_definition import UpdateTemplatesRequestDefinition
+from .types.update_templates_request_generation_inputs import UpdateTemplatesRequestGenerationInputs
+from .types.update_templates_request_purpose import UpdateTemplatesRequestPurpose
+from .types.update_templates_response import UpdateTemplatesResponse
 from .types.upload_templates_request_purpose import UploadTemplatesRequestPurpose
 from .types.upload_templates_request_source import UploadTemplatesRequestSource
 from .types.upload_templates_request_variables_value import UploadTemplatesRequestVariablesValue
@@ -80,6 +90,95 @@ class TemplatesClient:
             purpose=purpose,
             default_design_eligible=default_design_eligible,
             usable_as=usable_as,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def create(
+        self,
+        *,
+        name: str,
+        type: str,
+        generation_inputs: typing.Optional[CreateTemplatesRequestGenerationInputs] = OMIT,
+        id: typing.Optional[str] = OMIT,
+        key: typing.Optional[str] = OMIT,
+        definition: typing.Optional[CreateTemplatesRequestDefinition] = OMIT,
+        sender_profile_id: typing.Optional[str] = OMIT,
+        brand_kit_id: typing.Optional[str] = OMIT,
+        purpose: typing.Optional[CreateTemplatesRequestPurpose] = OMIT,
+        sub_type: typing.Optional[str] = OMIT,
+        default_segment_id: typing.Optional[str] = OMIT,
+        language: typing.Optional[str] = OMIT,
+        discount_id: typing.Optional[str] = OMIT,
+        template_group: typing.Optional[CreateTemplatesRequestTemplateGroup] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CreateTemplatesResponse:
+        """
+        Parameters
+        ----------
+        name : str
+
+        type : str
+
+        generation_inputs : typing.Optional[CreateTemplatesRequestGenerationInputs]
+
+        id : typing.Optional[str]
+
+        key : typing.Optional[str]
+
+        definition : typing.Optional[CreateTemplatesRequestDefinition]
+
+        sender_profile_id : typing.Optional[str]
+
+        brand_kit_id : typing.Optional[str]
+
+        purpose : typing.Optional[CreateTemplatesRequestPurpose]
+
+        sub_type : typing.Optional[str]
+
+        default_segment_id : typing.Optional[str]
+
+        language : typing.Optional[str]
+
+        discount_id : typing.Optional[str]
+
+        template_group : typing.Optional[CreateTemplatesRequestTemplateGroup]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateTemplatesResponse
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.templates.create(
+            name="name",
+            type="type",
+        )
+        """
+        _response = self._raw_client.create(
+            name=name,
+            type=type,
+            generation_inputs=generation_inputs,
+            id=id,
+            key=key,
+            definition=definition,
+            sender_profile_id=sender_profile_id,
+            brand_kit_id=brand_kit_id,
+            purpose=purpose,
+            sub_type=sub_type,
+            default_segment_id=default_segment_id,
+            language=language,
+            discount_id=discount_id,
+            template_group=template_group,
             request_options=request_options,
         )
         return _response.data
@@ -223,6 +322,141 @@ class TemplatesClient:
         _response = self._raw_client.get(id, request_options=request_options)
         return _response.data
 
+    def update(
+        self,
+        id: str,
+        *,
+        expected_revision: int,
+        save_id: str,
+        generation_inputs: typing.Optional[UpdateTemplatesRequestGenerationInputs] = OMIT,
+        name: typing.Optional[str] = OMIT,
+        key: typing.Optional[str] = OMIT,
+        definition: typing.Optional[UpdateTemplatesRequestDefinition] = OMIT,
+        sender_profile_id: typing.Optional[str] = OMIT,
+        brand_kit_id: typing.Optional[str] = OMIT,
+        purpose: typing.Optional[UpdateTemplatesRequestPurpose] = OMIT,
+        sub_type: typing.Optional[str] = OMIT,
+        default_segment_id: typing.Optional[str] = OMIT,
+        language: typing.Optional[str] = OMIT,
+        discount_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> UpdateTemplatesResponse:
+        """
+        Saves the template under the revision rule: send the `expectedRevision` the save started from and a `saveId`. Any change, a rename included, moves the revision; the answer carries the new `revision`. A save from an older revision writes nothing and is refused with 409 `STALE_REVISION`, naming the revision that is current, the save id that made it, when and who.
+
+        Parameters
+        ----------
+        id : str
+
+        expected_revision : int
+            The revision this save started from. When it is no longer current, nothing is saved and the answer is a 409 `STALE_REVISION`.
+
+        save_id : str
+            A UUIDv7 made once per save and sent again by its retries. A retry told `STALE_REVISION` with its own save id already landed.
+
+        generation_inputs : typing.Optional[UpdateTemplatesRequestGenerationInputs]
+
+        name : typing.Optional[str]
+
+        key : typing.Optional[str]
+
+        definition : typing.Optional[UpdateTemplatesRequestDefinition]
+
+        sender_profile_id : typing.Optional[str]
+
+        brand_kit_id : typing.Optional[str]
+
+        purpose : typing.Optional[UpdateTemplatesRequestPurpose]
+
+        sub_type : typing.Optional[str]
+
+        default_segment_id : typing.Optional[str]
+
+        language : typing.Optional[str]
+
+        discount_id : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UpdateTemplatesResponse
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.templates.update(
+            id="id",
+            expected_revision=3,
+            save_id="01936f4e-8c2a-7b3d-9e1f-2a3b4c5d6e7f",
+        )
+        """
+        _response = self._raw_client.update(
+            id,
+            expected_revision=expected_revision,
+            save_id=save_id,
+            generation_inputs=generation_inputs,
+            name=name,
+            key=key,
+            definition=definition,
+            sender_profile_id=sender_profile_id,
+            brand_kit_id=brand_kit_id,
+            purpose=purpose,
+            sub_type=sub_type,
+            default_segment_id=default_segment_id,
+            language=language,
+            discount_id=discount_id,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def delete(
+        self,
+        id: str,
+        *,
+        next_fallback_locale: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.Optional[DeleteTemplatesResponse]:
+        """
+        Deletes the template. A template in a Template group leaves the group: when it is the group's fallback language, `nextFallbackLocale` or the first remaining language becomes the fallback, and when it is the group's last template the group is deleted too, unless a Journey, a Broadcast or sent emails use the group (409 `TEMPLATE_GROUP_IN_USE`). A template a Journey, Broadcast, Newsletter or campaign draft uses, the Calendar Template, or one emails were sent with is refused with 409 `TEMPLATE_IN_USE`; the message names what uses it. Archive it instead.
+
+        Parameters
+        ----------
+        id : str
+
+        next_fallback_locale : typing.Optional[str]
+            When the template is its Template group's fallback language, the group's remaining language to make the new fallback. Ignored for other templates. Without it, the first remaining language by locale becomes the fallback.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.Optional[DeleteTemplatesResponse]
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.templates.delete(
+            id="id",
+        )
+        """
+        _response = self._raw_client.delete(
+            id, next_fallback_locale=next_fallback_locale, request_options=request_options
+        )
+        return _response.data
+
 
 class AsyncTemplatesClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -291,6 +525,103 @@ class AsyncTemplatesClient:
             purpose=purpose,
             default_design_eligible=default_design_eligible,
             usable_as=usable_as,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def create(
+        self,
+        *,
+        name: str,
+        type: str,
+        generation_inputs: typing.Optional[CreateTemplatesRequestGenerationInputs] = OMIT,
+        id: typing.Optional[str] = OMIT,
+        key: typing.Optional[str] = OMIT,
+        definition: typing.Optional[CreateTemplatesRequestDefinition] = OMIT,
+        sender_profile_id: typing.Optional[str] = OMIT,
+        brand_kit_id: typing.Optional[str] = OMIT,
+        purpose: typing.Optional[CreateTemplatesRequestPurpose] = OMIT,
+        sub_type: typing.Optional[str] = OMIT,
+        default_segment_id: typing.Optional[str] = OMIT,
+        language: typing.Optional[str] = OMIT,
+        discount_id: typing.Optional[str] = OMIT,
+        template_group: typing.Optional[CreateTemplatesRequestTemplateGroup] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CreateTemplatesResponse:
+        """
+        Parameters
+        ----------
+        name : str
+
+        type : str
+
+        generation_inputs : typing.Optional[CreateTemplatesRequestGenerationInputs]
+
+        id : typing.Optional[str]
+
+        key : typing.Optional[str]
+
+        definition : typing.Optional[CreateTemplatesRequestDefinition]
+
+        sender_profile_id : typing.Optional[str]
+
+        brand_kit_id : typing.Optional[str]
+
+        purpose : typing.Optional[CreateTemplatesRequestPurpose]
+
+        sub_type : typing.Optional[str]
+
+        default_segment_id : typing.Optional[str]
+
+        language : typing.Optional[str]
+
+        discount_id : typing.Optional[str]
+
+        template_group : typing.Optional[CreateTemplatesRequestTemplateGroup]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateTemplatesResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.templates.create(
+                name="name",
+                type="type",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create(
+            name=name,
+            type=type,
+            generation_inputs=generation_inputs,
+            id=id,
+            key=key,
+            definition=definition,
+            sender_profile_id=sender_profile_id,
+            brand_kit_id=brand_kit_id,
+            purpose=purpose,
+            sub_type=sub_type,
+            default_segment_id=default_segment_id,
+            language=language,
+            discount_id=discount_id,
+            template_group=template_group,
             request_options=request_options,
         )
         return _response.data
@@ -456,4 +787,155 @@ class AsyncTemplatesClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.get(id, request_options=request_options)
+        return _response.data
+
+    async def update(
+        self,
+        id: str,
+        *,
+        expected_revision: int,
+        save_id: str,
+        generation_inputs: typing.Optional[UpdateTemplatesRequestGenerationInputs] = OMIT,
+        name: typing.Optional[str] = OMIT,
+        key: typing.Optional[str] = OMIT,
+        definition: typing.Optional[UpdateTemplatesRequestDefinition] = OMIT,
+        sender_profile_id: typing.Optional[str] = OMIT,
+        brand_kit_id: typing.Optional[str] = OMIT,
+        purpose: typing.Optional[UpdateTemplatesRequestPurpose] = OMIT,
+        sub_type: typing.Optional[str] = OMIT,
+        default_segment_id: typing.Optional[str] = OMIT,
+        language: typing.Optional[str] = OMIT,
+        discount_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> UpdateTemplatesResponse:
+        """
+        Saves the template under the revision rule: send the `expectedRevision` the save started from and a `saveId`. Any change, a rename included, moves the revision; the answer carries the new `revision`. A save from an older revision writes nothing and is refused with 409 `STALE_REVISION`, naming the revision that is current, the save id that made it, when and who.
+
+        Parameters
+        ----------
+        id : str
+
+        expected_revision : int
+            The revision this save started from. When it is no longer current, nothing is saved and the answer is a 409 `STALE_REVISION`.
+
+        save_id : str
+            A UUIDv7 made once per save and sent again by its retries. A retry told `STALE_REVISION` with its own save id already landed.
+
+        generation_inputs : typing.Optional[UpdateTemplatesRequestGenerationInputs]
+
+        name : typing.Optional[str]
+
+        key : typing.Optional[str]
+
+        definition : typing.Optional[UpdateTemplatesRequestDefinition]
+
+        sender_profile_id : typing.Optional[str]
+
+        brand_kit_id : typing.Optional[str]
+
+        purpose : typing.Optional[UpdateTemplatesRequestPurpose]
+
+        sub_type : typing.Optional[str]
+
+        default_segment_id : typing.Optional[str]
+
+        language : typing.Optional[str]
+
+        discount_id : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UpdateTemplatesResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.templates.update(
+                id="id",
+                expected_revision=3,
+                save_id="01936f4e-8c2a-7b3d-9e1f-2a3b4c5d6e7f",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update(
+            id,
+            expected_revision=expected_revision,
+            save_id=save_id,
+            generation_inputs=generation_inputs,
+            name=name,
+            key=key,
+            definition=definition,
+            sender_profile_id=sender_profile_id,
+            brand_kit_id=brand_kit_id,
+            purpose=purpose,
+            sub_type=sub_type,
+            default_segment_id=default_segment_id,
+            language=language,
+            discount_id=discount_id,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def delete(
+        self,
+        id: str,
+        *,
+        next_fallback_locale: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.Optional[DeleteTemplatesResponse]:
+        """
+        Deletes the template. A template in a Template group leaves the group: when it is the group's fallback language, `nextFallbackLocale` or the first remaining language becomes the fallback, and when it is the group's last template the group is deleted too, unless a Journey, a Broadcast or sent emails use the group (409 `TEMPLATE_GROUP_IN_USE`). A template a Journey, Broadcast, Newsletter or campaign draft uses, the Calendar Template, or one emails were sent with is refused with 409 `TEMPLATE_IN_USE`; the message names what uses it. Archive it instead.
+
+        Parameters
+        ----------
+        id : str
+
+        next_fallback_locale : typing.Optional[str]
+            When the template is its Template group's fallback language, the group's remaining language to make the new fallback. Ignored for other templates. Without it, the first remaining language by locale becomes the fallback.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.Optional[DeleteTemplatesResponse]
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.templates.delete(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete(
+            id, next_fallback_locale=next_fallback_locale, request_options=request_options
+        )
         return _response.data

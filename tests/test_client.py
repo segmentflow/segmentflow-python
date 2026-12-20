@@ -11,12 +11,15 @@ import pytest
 from segmentflow import (
     AsyncSegmentflowClient,
     BadRequestError,
+    BrandKitInput,
     ConflictError,
     Mailbox,
     MailboxArrival,
     NotFoundError,
+    RemoveProfileProperty,
     SegmentflowClient,
     SegmentflowError,
+    SetProfileProperty,
     TooManyRequestsError,
     UnauthorizedError,
     UnprocessableEntityError,
@@ -181,17 +184,6 @@ def test_get_reads_an_email_send_by_id() -> None:
 
     assert email.status == "Sent"
     assert str(recorder.requests[0].url) == f"https://api.segmentflow.ai/api/v1/emails/{QUEUED['id']}"
-
-
-def test_templates_get_by_key_reads_the_template_path() -> None:
-    recorder = Recorder(queued(200, {"id": "t1", "templateKey": "order-receipt"}))
-
-    try:
-        client(recorder).templates.get_by_key("order-receipt")
-    except Exception:  # the canned body is not a full Template
-        pass
-
-    assert str(recorder.requests[0].url) == "https://api.segmentflow.ai/api/v1/templates/key/order-receipt"
 
 
 def test_send_by_key_returns_the_uploaded_template_version_it_used() -> None:
@@ -714,3 +706,137 @@ def test_enables_receiving_and_lists_email_sender_profiles() -> None:
     segmentflow.sender_profiles.list(channel="Email")
     assert recorder.requests[1].url.path == "/api/v1/sender-profiles"
     assert recorder.requests[1].url.params["channel"] == "Email"
+
+
+def test_brand_kit_crud_and_extraction_use_the_selected_kit() -> None:
+    meta = {"id": "east", "name": "East", "slug": "east", "revision": 2, "isPrimary": False}
+    summary = {
+        "brandKitRevision": 2, "colorCount": 0, "hasLogo": False, "previewColors": [],
+        "createdAt": QUEUED["createdAt"], "updatedAt": QUEUED["updatedAt"],
+    }
+    ok = {"success": True, "message": "OK"}
+    kits = [{**summary, "id": "west", "slug": "west", "name": "West", "isPrimary": True}, {**summary, **meta}]
+    recorder = Recorder(
+        queued(201, {**ok, "brandId": "east", "slug": "east"}),
+        queued(200, {**ok, "count": 2, "brandKits": kits}),
+        queued(202, {**ok, "workflowId": "extract-east"}),
+        queued(200, {"currentStep": "read", "completedSteps": 1, "totalSteps": 3,
+                     "isComplete": False, "isFailed": True, "error": "Website unavailable"}),
+        queued(200, {**ok, "brandMeta": meta, "brandKit": {"name": "East"}}),
+        queued(200, {**ok, "brandMeta": {"id": "east", "revision": 3}}),
+        queued(409, {"errorCode": "STALE_REVISION", "message": "Reload"}),
+        queued(200, {**ok, "name": "East Store", "slug": "east-store"}),
+        queued(200, ok),
+    )
+    brands = client(recorder, max_retries=0).brand_kits
+    brand_id = brands.create(name="East").brand_id
+    assert brand_id == "east"
+    assert [kit.id for kit in brands.list().brand_kits] == ["west", brand_id]
+    assert brands.extract(brand_id, website_url="https://east.example").workflow_id == "extract-east"
+    progress = brands.extraction_progress(brand_id)
+    assert progress.is_failed and progress.error == "Website unavailable"
+    kit = brands.get(brand_id)
+    assert kit.brand_meta and kit.brand_meta.revision == 2
+    changes = BrandKitInput(company_name="East Co")
+    updated = brands.update(brand_id, expected_revision=kit.brand_meta.revision, save_id="a", brand_kit=changes)
+    assert updated.brand_meta and updated.brand_meta.revision == 3
+    with pytest.raises(ConflictError):
+        brands.update(brand_id, expected_revision=2, save_id="b", brand_kit=changes)
+    assert brands.rename(brand_id, name="East Store").slug == "east-store"
+    assert brands.delete(brand_id).success
+    assert [f"{r.method} {r.url.path}" for r in recorder.requests] == [
+        "POST /api/v1/brand-kit", "GET /api/v1/brand-kit",
+        "POST /api/v1/brand-kit/east/extract", "GET /api/v1/brand-kit/east/extraction-progress",
+        "GET /api/v1/brand-kit/east", "PUT /api/v1/brand-kit/east", "PUT /api/v1/brand-kit/east",
+        "PATCH /api/v1/brand-kit/east", "DELETE /api/v1/brand-kit/east",
+    ]
+    assert recorder.body(0) == {"name": "East"}
+    assert recorder.body(2) == {"websiteUrl": "https://east.example"}
+    assert recorder.body(5) == {"expectedRevision": 2, "saveId": "a", "brandKit": {"companyName": "East Co"}}
+
+
+def test_edit_and_read_stored_profile_properties() -> None:
+    def profile(**values: str) -> dict[str, typing.Any]:
+        return {
+            "id": "person", "email": "sample@example.com", "sources": [], "segments": [],
+            "deliverySuppression": {"suppressed": False, "email": "sample@example.com"},
+            "createdAt": QUEUED["createdAt"], "updatedAt": QUEUED["updatedAt"],
+            "properties": {k: {"name": k, "value": v, "source": "manual_edit"} for k, v in values.items()},
+        }
+
+    initial = profile(vehicleModel="RAV4", recommendedService="Tires")
+    recorder = Recorder(
+        queued(200, {"profileCount": 1, "profiles": [profile()]}),
+        queued(200, {**profile(), "country": "US"}),
+        queued(200, initial), queued(200, initial),
+        queued(200, profile(vehicleModel="Camry")),
+        queued(400, {"errorCode": "PROFILE_PROPERTY_NOT_EDITABLE", "message": "Protected"}),
+        httpx.Response(204),
+    )
+    profiles = client(recorder).profiles
+    profile_id = profiles.list(profile_ids=["person"]).profiles[0].id
+    assert profiles.update(profile_id, country="US").country == "US"
+    profiles.edit_properties(profile_id, changes=[
+        SetProfileProperty(property_name="vehicleModel", value="RAV4", create_property=True),
+        SetProfileProperty(property_name="recommendedService", value="Tires"),
+    ])
+    stored = profiles.get(profile_id)
+    assert stored.properties["recommendedService"].value == "Tires"
+    edited = profiles.edit_properties(profile_id, changes=[
+        SetProfileProperty(property_name="vehicleModel", value="Camry"),
+        RemoveProfileProperty(property_name="recommendedService"),
+    ])
+    assert edited.properties["vehicleModel"].value == "Camry"
+    assert "recommendedService" not in edited.properties
+    with pytest.raises(BadRequestError):
+        profiles.edit_properties(profile_id, changes=[RemoveProfileProperty(property_name="email")])
+    profiles.delete(profile_id, mode="remove")
+    assert [f"{r.method} {r.url.path}" for r in recorder.requests] == [
+        "POST /api/v1/profiles", "PATCH /api/v1/profiles/person", "PATCH /api/v1/profiles/person/properties",
+        "GET /api/v1/profiles/person", "PATCH /api/v1/profiles/person/properties",
+        "PATCH /api/v1/profiles/person/properties", "DELETE /api/v1/profiles/person",
+    ]
+    assert recorder.body(0) == {"profileIds": ["person"]}
+    assert recorder.body(1) == {"country": "US"}
+    assert recorder.body(2) == {"changes": [
+        {"type": "set", "propertyName": "vehicleModel", "value": "RAV4", "createProperty": True},
+        {"type": "set", "propertyName": "recommendedService", "value": "Tires"},
+    ]}
+    assert recorder.body(4)["changes"][1] == {"type": "remove", "propertyName": "recommendedService"}
+    assert recorder.requests[-1].url.params["mode"] == "remove"
+
+
+def test_generate_selects_a_template_and_only_previews_it() -> None:
+    match = {
+        "status": "matched", "templateId": "service", "templateKey": "service-follow-up",
+        "subject": "Your service", "preheader": "Following up",
+        "html": "<p>Your RAV4</p>", "text": "Your RAV4",
+    }
+    recorder = Recorder(queued(200, match), queued(200, {"status": "no_match"}))
+    emails = client(recorder).emails
+    preview = emails.generate(brand_kit_id="east", profile_id="person", context="Declined tires")
+    assert preview.status == "matched"
+    assert preview.template_id == "service" and preview.template_key == "service-follow-up"
+    assert preview.subject == match["subject"] and preview.preheader == match["preheader"]
+    assert preview.html == match["html"] and preview.text == match["text"]
+    declined = emails.generate(brand_kit_id="east", profile_id="person", context="Unrelated", mode="select")
+    assert declined.status == "no_match"
+    assert len(recorder.requests) == 2
+    for request in recorder.requests:
+        assert request.method == "POST" and request.url.path == "/api/v1/emails/generate"
+        assert "idempotency-key" not in request.headers
+    assert recorder.body(0) == {"brandKitId": "east", "profileId": "person", "context": "Declined tires"}
+    assert recorder.body(1) == {"brandKitId": "east", "profileId": "person", "context": "Unrelated", "mode": "select"}
+
+
+def test_async_generate_returns_no_match() -> None:
+    recorder = Recorder(queued(200, {"status": "no_match"}))
+
+    async def preview() -> None:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(recorder)) as http:
+            sdk = AsyncSegmentflowClient(api_key="sf_test_key", httpx_client=http)
+            result = await sdk.emails.generate(brand_kit_id="east", profile_id="person", context="Other")
+            assert result.status == "no_match"
+
+    asyncio.run(preview())
+    assert [r.url.path for r in recorder.requests] == ["/api/v1/emails/generate"]

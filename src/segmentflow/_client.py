@@ -12,6 +12,10 @@ from ._templates import AsyncTemplatesClient, TemplatesClient
 from ._version import __version__
 from ._webhooks import Webhooks, webhooks
 
+if typing.TYPE_CHECKING:
+    from ._generated.brand_kits.client import AsyncBrandKitsClient, BrandKitsClient
+    from ._generated.profiles.client import AsyncProfilesClient, ProfilesClient
+
 API_KEY_ENV = "SEGMENTFLOW_API_KEY"
 
 __all__ = ["AsyncSegmentflowClient", "SegmentflowClient", "SegmentflowError"]
@@ -67,6 +71,14 @@ class SegmentflowClient(_GeneratedClient):
         self._segmentflow_templates: typing.Optional[TemplatesClient] = None
 
     @property
+    def brand_kits(self) -> BrandKitsClient:
+        return super().brand_kits
+
+    @property
+    def profiles(self) -> ProfilesClient:
+        return super().profiles
+
+    @property
     def emails(self) -> EmailsClient:
         if self._segmentflow_emails is None:
             self._segmentflow_emails = EmailsClient(client_wrapper=self._client_wrapper)
@@ -108,6 +120,14 @@ class AsyncSegmentflowClient(_GeneratedAsyncClient):
         self._segmentflow_emails: typing.Optional[AsyncEmailsClient] = None
         self._segmentflow_forms: typing.Optional[AsyncFormsClient] = None
         self._segmentflow_templates: typing.Optional[AsyncTemplatesClient] = None
+
+    @property
+    def brand_kits(self) -> AsyncBrandKitsClient:
+        return super().brand_kits
+
+    @property
+    def profiles(self) -> AsyncProfilesClient:
+        return super().profiles
 
     @property
     def emails(self) -> AsyncEmailsClient:
