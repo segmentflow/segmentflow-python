@@ -6,6 +6,7 @@ from json.decoder import JSONDecodeError
 from ..core.api_error import ApiError
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.http_response import AsyncHttpResponse, HttpResponse
+from ..core.jsonable_encoder import encode_path_param
 from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
@@ -14,12 +15,29 @@ from ..errors.bad_request_error import BadRequestError
 from ..errors.conflict_error import ConflictError
 from ..errors.forbidden_error import ForbiddenError
 from ..errors.internal_server_error import InternalServerError
+from ..errors.not_found_error import NotFoundError
 from ..errors.service_unavailable_error import ServiceUnavailableError
 from ..errors.too_many_requests_error import TooManyRequestsError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..types.error_response import ErrorResponse
+from ..types.profile import Profile
+from ..types.profile_list_response import ProfileListResponse
 from .types.batch_upsert_profiles_request_profiles_item import BatchUpsertProfilesRequestProfilesItem
 from .types.batch_upsert_profiles_response import BatchUpsertProfilesResponse
+from .types.delete_profiles_request_mode import DeleteProfilesRequestMode
+from .types.delete_profiles_response import DeleteProfilesResponse
+from .types.edit_properties_profiles_request_changes_item import EditPropertiesProfilesRequestChangesItem
+from .types.profile_list_request_input_delivery_suppression_reason_filter_item import (
+    ProfileListRequestInputDeliverySuppressionReasonFilterItem,
+)
+from .types.profile_list_request_input_delivery_suppression_status import (
+    ProfileListRequestInputDeliverySuppressionStatus,
+)
+from .types.profile_list_request_input_direction import ProfileListRequestInputDirection
+from .types.profile_list_request_input_profile_property_filter_item import (
+    ProfileListRequestInputProfilePropertyFilterItem,
+)
+from .types.profile_list_request_input_source_filter_item import ProfileListRequestInputSourceFilterItem
 from .types.upsert_profiles_response import UpsertProfilesResponse
 from pydantic import ValidationError
 
@@ -30,6 +48,167 @@ OMIT = typing.cast(typing.Any, ...)
 class RawProfilesClient:
     def __init__(self, *, client_wrapper: SyncClientWrapper):
         self._client_wrapper = client_wrapper
+
+    def list(
+        self,
+        *,
+        search: typing.Optional[str] = OMIT,
+        segment_filter: typing.Optional[typing.Sequence[str]] = OMIT,
+        profile_property_filter: typing.Optional[
+            typing.Sequence[ProfileListRequestInputProfilePropertyFilterItem]
+        ] = OMIT,
+        source_filter: typing.Optional[typing.Sequence[ProfileListRequestInputSourceFilterItem]] = OMIT,
+        delivery_suppression_status: typing.Optional[ProfileListRequestInputDeliverySuppressionStatus] = OMIT,
+        delivery_suppression_reason_filter: typing.Optional[
+            typing.Sequence[ProfileListRequestInputDeliverySuppressionReasonFilterItem]
+        ] = OMIT,
+        cursor: typing.Optional[str] = OMIT,
+        direction: typing.Optional[ProfileListRequestInputDirection] = OMIT,
+        limit: typing.Optional[int] = OMIT,
+        profile_ids: typing.Optional[typing.Sequence[str]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[ProfileListResponse]:
+        """
+        Get paginated list of Profiles with optional filtering
+
+        Parameters
+        ----------
+        search : typing.Optional[str]
+            Search Profiles by email, phone, or external ID (case-insensitive partial match)
+
+        segment_filter : typing.Optional[typing.Sequence[str]]
+            Filter by Segment IDs
+
+        profile_property_filter : typing.Optional[typing.Sequence[ProfileListRequestInputProfilePropertyFilterItem]]
+            Filter by profile properties
+
+        source_filter : typing.Optional[typing.Sequence[ProfileListRequestInputSourceFilterItem]]
+            Filter by ingestion source. Values are the same as the dashboard's Source column.
+
+        delivery_suppression_status : typing.Optional[ProfileListRequestInputDeliverySuppressionStatus]
+            Filter by current Delivery Suppression status.
+
+        delivery_suppression_reason_filter : typing.Optional[typing.Sequence[ProfileListRequestInputDeliverySuppressionReasonFilterItem]]
+            Filter by current Delivery Suppression reason. Any reason filter implies suppressed Profiles.
+
+        cursor : typing.Optional[str]
+            Pagination cursor from previous response
+
+        direction : typing.Optional[ProfileListRequestInputDirection]
+            Pagination direction (defaults to "after")
+
+        limit : typing.Optional[int]
+            Number of Profiles to return (defaults to 10)
+
+        profile_ids : typing.Optional[typing.Sequence[str]]
+            Filter by specific Profile IDs
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[ProfileListResponse]
+            Default Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "api/v1/profiles",
+            method="POST",
+            json={
+                "search": search,
+                "segmentFilter": segment_filter,
+                "profilePropertyFilter": convert_and_respect_annotation_metadata(
+                    object_=profile_property_filter,
+                    annotation=typing.Sequence[ProfileListRequestInputProfilePropertyFilterItem],
+                    direction="write",
+                ),
+                "sourceFilter": source_filter,
+                "deliverySuppressionStatus": delivery_suppression_status,
+                "deliverySuppressionReasonFilter": delivery_suppression_reason_filter,
+                "cursor": cursor,
+                "direction": direction,
+                "limit": limit,
+                "profileIds": profile_ids,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ProfileListResponse,
+                    parse_obj_as(
+                        type_=ProfileListResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def upsert(
         self,
@@ -314,10 +493,627 @@ class RawProfilesClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def get(self, profile_id: str, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[Profile]:
+        """
+        Get a single Profile by ID
+
+        Parameters
+        ----------
+        profile_id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[Profile]
+            Default Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    Profile,
+                    parse_obj_as(
+                        type_=Profile,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def delete(
+        self,
+        profile_id: str,
+        *,
+        mode: typing.Optional[DeleteProfilesRequestMode] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[typing.Optional[DeleteProfilesResponse]]:
+        """
+        Delete a single Profile and cascade to related tables. By default (`mode=erase`) its email address is blocked from coming back; `mode=remove` blocks it only if the person unsubscribed.
+
+        Parameters
+        ----------
+        profile_id : str
+
+        mode : typing.Optional[DeleteProfilesRequestMode]
+            `erase` (default) deletes the Profile and blocks its email address for good: sign-up forms, imports, syncs and this API never add it back. Use it when the person asked you to delete their data. `remove` deletes the Profile the same way but blocks the address only if the person unsubscribed, so anyone else can sign up, be imported or sync again. Someone who unsubscribed stays out of imports, syncs and this API, and their own form sign-up lets them back in.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[typing.Optional[DeleteProfilesResponse]]
+            Default Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            method="DELETE",
+            params={
+                "mode": mode,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                if _response is None or not _response.text.strip():
+                    return HttpResponse(response=_response, data=None)
+                _data = typing.cast(
+                    typing.Optional[DeleteProfilesResponse],
+                    parse_obj_as(
+                        type_=typing.Optional[DeleteProfilesResponse],  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def update(
+        self,
+        profile_id: str,
+        *,
+        language: typing.Optional[str] = OMIT,
+        country: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[Profile]:
+        """
+        Set a Profile's language (BCP-47) and/or country (ISO 3166-1 alpha-2). Each value is saved as a manual edit, which later imports and integration syncs don't overwrite, and updates the Profile's `language` / `country`. Values can be changed but not cleared. Returns the updated Profile.
+
+        Parameters
+        ----------
+        profile_id : str
+
+        language : typing.Optional[str]
+            BCP-47 language tag (en, et-EE). Stored normalized: a bare language gets its default region (en becomes en-US).
+
+        country : typing.Optional[str]
+            ISO 3166-1 alpha-2 country code (EE). Stored upper case.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[Profile]
+            Default Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            method="PATCH",
+            json={
+                "language": language,
+                "country": country,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    Profile,
+                    parse_obj_as(
+                        type_=Profile,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def edit_properties(
+        self,
+        profile_id: str,
+        *,
+        changes: typing.Sequence[EditPropertiesProfilesRequestChangesItem],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[Profile]:
+        """
+        Set or remove one Profile's own properties. Each value is saved as a manual edit, which later imports and integration syncs don't overwrite; a removed value is deleted. The same rules as a bulk edit apply: system, computed, identity and order properties can't be edited, language and country are changed with `PATCH /profiles/{profileId}`, and a new property is created only when a change sets `createProperty`. All changes apply together, or none do. The edit is applied at once and can't be undone. Returns the updated Profile.
+
+        Parameters
+        ----------
+        profile_id : str
+
+        changes : typing.Sequence[EditPropertiesProfilesRequestChangesItem]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[Profile]
+            Default Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/v1/profiles/{encode_path_param(profile_id)}/properties",
+            method="PATCH",
+            json={
+                "changes": convert_and_respect_annotation_metadata(
+                    object_=changes,
+                    annotation=typing.Sequence[EditPropertiesProfilesRequestChangesItem],
+                    direction="write",
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    Profile,
+                    parse_obj_as(
+                        type_=Profile,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
 
 class AsyncRawProfilesClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
         self._client_wrapper = client_wrapper
+
+    async def list(
+        self,
+        *,
+        search: typing.Optional[str] = OMIT,
+        segment_filter: typing.Optional[typing.Sequence[str]] = OMIT,
+        profile_property_filter: typing.Optional[
+            typing.Sequence[ProfileListRequestInputProfilePropertyFilterItem]
+        ] = OMIT,
+        source_filter: typing.Optional[typing.Sequence[ProfileListRequestInputSourceFilterItem]] = OMIT,
+        delivery_suppression_status: typing.Optional[ProfileListRequestInputDeliverySuppressionStatus] = OMIT,
+        delivery_suppression_reason_filter: typing.Optional[
+            typing.Sequence[ProfileListRequestInputDeliverySuppressionReasonFilterItem]
+        ] = OMIT,
+        cursor: typing.Optional[str] = OMIT,
+        direction: typing.Optional[ProfileListRequestInputDirection] = OMIT,
+        limit: typing.Optional[int] = OMIT,
+        profile_ids: typing.Optional[typing.Sequence[str]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[ProfileListResponse]:
+        """
+        Get paginated list of Profiles with optional filtering
+
+        Parameters
+        ----------
+        search : typing.Optional[str]
+            Search Profiles by email, phone, or external ID (case-insensitive partial match)
+
+        segment_filter : typing.Optional[typing.Sequence[str]]
+            Filter by Segment IDs
+
+        profile_property_filter : typing.Optional[typing.Sequence[ProfileListRequestInputProfilePropertyFilterItem]]
+            Filter by profile properties
+
+        source_filter : typing.Optional[typing.Sequence[ProfileListRequestInputSourceFilterItem]]
+            Filter by ingestion source. Values are the same as the dashboard's Source column.
+
+        delivery_suppression_status : typing.Optional[ProfileListRequestInputDeliverySuppressionStatus]
+            Filter by current Delivery Suppression status.
+
+        delivery_suppression_reason_filter : typing.Optional[typing.Sequence[ProfileListRequestInputDeliverySuppressionReasonFilterItem]]
+            Filter by current Delivery Suppression reason. Any reason filter implies suppressed Profiles.
+
+        cursor : typing.Optional[str]
+            Pagination cursor from previous response
+
+        direction : typing.Optional[ProfileListRequestInputDirection]
+            Pagination direction (defaults to "after")
+
+        limit : typing.Optional[int]
+            Number of Profiles to return (defaults to 10)
+
+        profile_ids : typing.Optional[typing.Sequence[str]]
+            Filter by specific Profile IDs
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[ProfileListResponse]
+            Default Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "api/v1/profiles",
+            method="POST",
+            json={
+                "search": search,
+                "segmentFilter": segment_filter,
+                "profilePropertyFilter": convert_and_respect_annotation_metadata(
+                    object_=profile_property_filter,
+                    annotation=typing.Sequence[ProfileListRequestInputProfilePropertyFilterItem],
+                    direction="write",
+                ),
+                "sourceFilter": source_filter,
+                "deliverySuppressionStatus": delivery_suppression_status,
+                "deliverySuppressionReasonFilter": delivery_suppression_reason_filter,
+                "cursor": cursor,
+                "direction": direction,
+                "limit": limit,
+                "profileIds": profile_ids,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ProfileListResponse,
+                    parse_obj_as(
+                        type_=ProfileListResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def upsert(
         self,
@@ -584,6 +1380,464 @@ class AsyncRawProfilesClient:
                 )
             if _response.status_code == 503:
                 raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def get(
+        self, profile_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[Profile]:
+        """
+        Get a single Profile by ID
+
+        Parameters
+        ----------
+        profile_id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[Profile]
+            Default Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    Profile,
+                    parse_obj_as(
+                        type_=Profile,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def delete(
+        self,
+        profile_id: str,
+        *,
+        mode: typing.Optional[DeleteProfilesRequestMode] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[typing.Optional[DeleteProfilesResponse]]:
+        """
+        Delete a single Profile and cascade to related tables. By default (`mode=erase`) its email address is blocked from coming back; `mode=remove` blocks it only if the person unsubscribed.
+
+        Parameters
+        ----------
+        profile_id : str
+
+        mode : typing.Optional[DeleteProfilesRequestMode]
+            `erase` (default) deletes the Profile and blocks its email address for good: sign-up forms, imports, syncs and this API never add it back. Use it when the person asked you to delete their data. `remove` deletes the Profile the same way but blocks the address only if the person unsubscribed, so anyone else can sign up, be imported or sync again. Someone who unsubscribed stays out of imports, syncs and this API, and their own form sign-up lets them back in.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[typing.Optional[DeleteProfilesResponse]]
+            Default Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            method="DELETE",
+            params={
+                "mode": mode,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                if _response is None or not _response.text.strip():
+                    return AsyncHttpResponse(response=_response, data=None)
+                _data = typing.cast(
+                    typing.Optional[DeleteProfilesResponse],
+                    parse_obj_as(
+                        type_=typing.Optional[DeleteProfilesResponse],  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def update(
+        self,
+        profile_id: str,
+        *,
+        language: typing.Optional[str] = OMIT,
+        country: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[Profile]:
+        """
+        Set a Profile's language (BCP-47) and/or country (ISO 3166-1 alpha-2). Each value is saved as a manual edit, which later imports and integration syncs don't overwrite, and updates the Profile's `language` / `country`. Values can be changed but not cleared. Returns the updated Profile.
+
+        Parameters
+        ----------
+        profile_id : str
+
+        language : typing.Optional[str]
+            BCP-47 language tag (en, et-EE). Stored normalized: a bare language gets its default region (en becomes en-US).
+
+        country : typing.Optional[str]
+            ISO 3166-1 alpha-2 country code (EE). Stored upper case.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[Profile]
+            Default Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            method="PATCH",
+            json={
+                "language": language,
+                "country": country,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    Profile,
+                    parse_obj_as(
+                        type_=Profile,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def edit_properties(
+        self,
+        profile_id: str,
+        *,
+        changes: typing.Sequence[EditPropertiesProfilesRequestChangesItem],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[Profile]:
+        """
+        Set or remove one Profile's own properties. Each value is saved as a manual edit, which later imports and integration syncs don't overwrite; a removed value is deleted. The same rules as a bulk edit apply: system, computed, identity and order properties can't be edited, language and country are changed with `PATCH /profiles/{profileId}`, and a new property is created only when a change sets `createProperty`. All changes apply together, or none do. The edit is applied at once and can't be undone. Returns the updated Profile.
+
+        Parameters
+        ----------
+        profile_id : str
+
+        changes : typing.Sequence[EditPropertiesProfilesRequestChangesItem]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[Profile]
+            Default Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/v1/profiles/{encode_path_param(profile_id)}/properties",
+            method="PATCH",
+            json={
+                "changes": convert_and_respect_annotation_metadata(
+                    object_=changes,
+                    annotation=typing.Sequence[EditPropertiesProfilesRequestChangesItem],
+                    direction="write",
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    Profile,
+                    parse_obj_as(
+                        type_=Profile,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ErrorResponse,

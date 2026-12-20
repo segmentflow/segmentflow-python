@@ -18,10 +18,10 @@ email as your Organization, so it must never reach a browser or a mobile app.
 2. Create an API Key (Settings → API Keys → Create API Key) with purpose
    **Unified API** and store it as `SEGMENTFLOW_API_KEY`. Only Organization
    owners and admins can create keys. Give it the scopes for what you call:
-   `emails:write` and `emails:read` for `emails.*`, `templates:read` for
-   reading `templates.*`, `templates:write` for `templates.upload`,
-   `forms:write` for `forms.submit`, `profiles:write` for `profiles.upsert`
-   and `profiles.batch_upsert`.
+   `emails:write` for sending, `emails:read` for checking delivery and
+   `forms:write` for `forms.submit`. Brand Kits, Templates and Profiles each
+   have read and write scopes, such as `brand-kit:write`, `templates:write`
+   and `profiles:write`.
 
 ```python
 from segmentflow import SegmentflowClient
@@ -51,6 +51,91 @@ sent = segmentflow.emails.send(
 Profile on a verified Sending Domain; pass `sender_profile_id` instead if you
 prefer. Segmentflow doesn't fall back to a sender saved on the Template, so a
 send with neither fails with a `400`.
+
+## Manage a Brand Kit and editable Templates
+
+Create the kit once and save its ID. Start extraction for that specific kit.
+Poll `extraction_progress` while it runs. Starting extraction again creates
+a new job.
+
+```python
+from time import sleep
+from uuid import uuid4
+
+kit = segmentflow.brand_kits.create(name="East Motors")
+if not kit.brand_id:
+    raise RuntimeError(kit.message)
+segmentflow.brand_kits.extract(kit.brand_id, website_url="https://east.example")
+for _ in range(30):
+    progress = segmentflow.brand_kits.extraction_progress(kit.brand_id)
+    if progress.is_failed:
+        raise RuntimeError(progress.error or "Extraction failed")
+    if progress.is_complete:
+        break
+    sleep(2)
+else:
+    raise TimeoutError("Check extraction progress again later")
+
+template = segmentflow.templates.create(
+    type="Email", name="Service follow-up", purpose="Promotional",
+    key="east-service", brand_kit_id=kit.brand_id,
+)
+saved = segmentflow.templates.get_by_key("east-service")
+segmentflow.templates.update(
+    saved.id, name="East service follow-up",
+    expected_revision=saved.content_revision, save_id=str(uuid4()),
+)
+```
+
+Finish the email in the dashboard editor or pass an editable email
+`definition` to `templates.create` or `templates.update`. A revision
+conflict raises `ConflictError`. Read the latest version and review the
+change before saving again. Use `templates.delete` for unused Templates.
+
+`brand_kits` also offers `list`, `get`, `rename`, `update` and `delete`.
+To replace the kit, pass a `BrandKitInput` as `brand_kit`, the revision
+from `brand_kits.get(brand_id).brand_meta.revision` as `expected_revision`
+and a unique `save_id`.
+
+## Personalize and preview a saved Template
+
+Find a person with `profiles.list` or use a Profile ID you already have.
+Read and edit their stored properties with `profiles.get` and
+`profiles.edit_properties`. Set `create_property=True` to create a missing
+property. Manual edits take precedence over later imports and syncs.
+
+```python
+from segmentflow import RemoveProfileProperty, SetProfileProperty
+
+segmentflow.profiles.edit_properties(profile_id, changes=[
+    SetProfileProperty(property_name="vehicleModel", value="RAV4", create_property=True),
+    SetProfileProperty(property_name="recommendedService", value="Tires", create_property=True),
+])
+profile = segmentflow.profiles.get(profile_id)
+print(profile.properties["vehicleModel"].value)
+
+preview = segmentflow.emails.generate(
+    brand_kit_id=kit.brand_id,
+    profile_id=profile.id,
+    context="The customer declined tire replacement.",
+)
+if preview.status == "matched":
+    print(preview.template_id, preview.subject, preview.preheader, preview.text)
+else:
+    print("No matching Template")
+```
+
+`emails.generate` uses AI only to select a saved Template for this Brand
+Kit. It renders that Template with the Profile and returns HTML and plain
+text for review. It never sends an email. It requires `brand-kit:read`,
+`templates:read` and `profiles:read`. Use `emails.send` separately to send
+the selected Template.
+
+To clear one value, use `changes=[RemoveProfileProperty(property_name="recommendedService")]`.
+For a person's language or country, use `profiles.update`. To delete a Profile,
+choose the mode carefully. `mode="remove"` lets people sign up again and
+preserves unsubscribes. The default `mode="erase"` permanently blocks the
+email address.
 
 ## Send your own HTML
 

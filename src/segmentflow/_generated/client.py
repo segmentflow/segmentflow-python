@@ -10,6 +10,7 @@ from .core.logging import LogConfig, Logger
 from .environment import SegmentflowClientEnvironment
 
 if typing.TYPE_CHECKING:
+    from .brand_kits.client import AsyncBrandKitsClient, BrandKitsClient
     from .domains.client import AsyncDomainsClient, DomainsClient
     from .emails.client import AsyncEmailsClient, EmailsClient
     from .forms.client import AsyncFormsClient, FormsClient
@@ -104,6 +105,7 @@ class SegmentflowClient:
             logging=logging,
         )
         self._profiles: typing.Optional[ProfilesClient] = None
+        self._brand_kits: typing.Optional[BrandKitsClient] = None
         self._templates: typing.Optional[TemplatesClient] = None
         self._emails: typing.Optional[EmailsClient] = None
         self._forms: typing.Optional[FormsClient] = None
@@ -118,6 +120,14 @@ class SegmentflowClient:
 
             self._profiles = ProfilesClient(client_wrapper=self._client_wrapper)
         return self._profiles
+
+    @property
+    def brand_kits(self):
+        if self._brand_kits is None:
+            from .brand_kits.client import BrandKitsClient  # noqa: E402
+
+            self._brand_kits = BrandKitsClient(client_wrapper=self._client_wrapper)
+        return self._brand_kits
 
     @property
     def templates(self):
@@ -269,6 +279,7 @@ class AsyncSegmentflowClient:
             logging=logging,
         )
         self._profiles: typing.Optional[AsyncProfilesClient] = None
+        self._brand_kits: typing.Optional[AsyncBrandKitsClient] = None
         self._templates: typing.Optional[AsyncTemplatesClient] = None
         self._emails: typing.Optional[AsyncEmailsClient] = None
         self._forms: typing.Optional[AsyncFormsClient] = None
@@ -283,6 +294,14 @@ class AsyncSegmentflowClient:
 
             self._profiles = AsyncProfilesClient(client_wrapper=self._client_wrapper)
         return self._profiles
+
+    @property
+    def brand_kits(self):
+        if self._brand_kits is None:
+            from .brand_kits.client import AsyncBrandKitsClient  # noqa: E402
+
+            self._brand_kits = AsyncBrandKitsClient(client_wrapper=self._client_wrapper)
+        return self._brand_kits
 
     @property
     def templates(self):

@@ -6,6 +6,2123 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .create_templates_request_definition import CreateTemplatesRequestDefinition
+    from .create_templates_request_definition_authoring_mode import CreateTemplatesRequestDefinitionAuthoringMode
+    from .create_templates_request_definition_body import CreateTemplatesRequestDefinitionBody
+    from .create_templates_request_definition_body_elements_value import (
+        CreateTemplatesRequestDefinitionBodyElementsValue,
+    )
+    from .create_templates_request_definition_body_spec_version import CreateTemplatesRequestDefinitionBodySpecVersion
+    from .create_templates_request_definition_brand_overrides_value import (
+        CreateTemplatesRequestDefinitionBrandOverridesValue,
+    )
+    from .create_templates_request_definition_code_format import CreateTemplatesRequestDefinitionCodeFormat
+    from .create_templates_request_definition_default_body import CreateTemplatesRequestDefinitionDefaultBody
+    from .create_templates_request_definition_default_body_type import CreateTemplatesRequestDefinitionDefaultBodyType
+    from .create_templates_request_definition_design_profile import CreateTemplatesRequestDefinitionDesignProfile
+    from .create_templates_request_definition_design_profile_allowed_pairings_item import (
+        CreateTemplatesRequestDefinitionDesignProfileAllowedPairingsItem,
+    )
+    from .create_templates_request_definition_design_profile_allowed_pairings_item_background_role import (
+        CreateTemplatesRequestDefinitionDesignProfileAllowedPairingsItemBackgroundRole,
+    )
+    from .create_templates_request_definition_design_profile_allowed_pairings_item_foreground_role import (
+        CreateTemplatesRequestDefinitionDesignProfileAllowedPairingsItemForegroundRole,
+    )
+    from .create_templates_request_definition_design_profile_art_direction import (
+        CreateTemplatesRequestDefinitionDesignProfileArtDirection,
+    )
+    from .create_templates_request_definition_design_profile_art_direction_content_density import (
+        CreateTemplatesRequestDefinitionDesignProfileArtDirectionContentDensity,
+    )
+    from .create_templates_request_definition_design_profile_art_direction_cta_emphasis import (
+        CreateTemplatesRequestDefinitionDesignProfileArtDirectionCtaEmphasis,
+    )
+    from .create_templates_request_definition_design_profile_art_direction_hero_treatment import (
+        CreateTemplatesRequestDefinitionDesignProfileArtDirectionHeroTreatment,
+    )
+    from .create_templates_request_definition_design_profile_art_direction_palette_strategy import (
+        CreateTemplatesRequestDefinitionDesignProfileArtDirectionPaletteStrategy,
+    )
+    from .create_templates_request_definition_design_profile_colors import (
+        CreateTemplatesRequestDefinitionDesignProfileColors,
+    )
+    from .create_templates_request_definition_design_profile_imagery import (
+        CreateTemplatesRequestDefinitionDesignProfileImagery,
+    )
+    from .create_templates_request_definition_design_profile_imagery_aspect_ratio import (
+        CreateTemplatesRequestDefinitionDesignProfileImageryAspectRatio,
+    )
+    from .create_templates_request_definition_design_profile_imagery_treatment import (
+        CreateTemplatesRequestDefinitionDesignProfileImageryTreatment,
+    )
+    from .create_templates_request_definition_design_profile_palette_strategy import (
+        CreateTemplatesRequestDefinitionDesignProfilePaletteStrategy,
+    )
+    from .create_templates_request_definition_design_profile_shape import (
+        CreateTemplatesRequestDefinitionDesignProfileShape,
+    )
+    from .create_templates_request_definition_design_profile_social_icon_style import (
+        CreateTemplatesRequestDefinitionDesignProfileSocialIconStyle,
+    )
+    from .create_templates_request_definition_design_profile_source import (
+        CreateTemplatesRequestDefinitionDesignProfileSource,
+    )
+    from .create_templates_request_definition_design_profile_spacing import (
+        CreateTemplatesRequestDefinitionDesignProfileSpacing,
+    )
+    from .create_templates_request_definition_design_profile_typography import (
+        CreateTemplatesRequestDefinitionDesignProfileTypography,
+    )
+    from .create_templates_request_definition_design_profile_version import (
+        CreateTemplatesRequestDefinitionDesignProfileVersion,
+    )
+    from .create_templates_request_definition_email_contents_type import (
+        CreateTemplatesRequestDefinitionEmailContentsType,
+    )
+    from .create_templates_request_definition_preheader import CreateTemplatesRequestDefinitionPreheader
+    from .create_templates_request_definition_preheader_template import (
+        CreateTemplatesRequestDefinitionPreheaderTemplate,
+    )
+    from .create_templates_request_definition_purpose import CreateTemplatesRequestDefinitionPurpose
+    from .create_templates_request_definition_subject import CreateTemplatesRequestDefinitionSubject
+    from .create_templates_request_definition_subject_template import CreateTemplatesRequestDefinitionSubjectTemplate
+    from .create_templates_request_definition_type import CreateTemplatesRequestDefinitionType
+    from .create_templates_request_generation_inputs import CreateTemplatesRequestGenerationInputs
+    from .create_templates_request_generation_inputs_authoring_mode import (
+        CreateTemplatesRequestGenerationInputsAuthoringMode,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlan,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_advisory_recommendations_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_advisory_recommendations_item_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItemKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_advisory_recommendations_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoff,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFacts,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_fit_score import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScore,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_warnings_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_fit_score import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScore,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_image_metadata import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemImageMetadata,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_content_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemContentRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem,
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Asset,
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Product,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAsset,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScore,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_layout_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_id import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductId,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_primary_image_id import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageId,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_primary_image_url import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProduct,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_asset_id import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetId,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_asset_url import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetUrl,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScore,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_layout_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_target_surface import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemTargetSurface,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_warnings_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategy,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_asset_intent import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAssetIntent,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_asset_intent_asset_selection_mode import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAssetIntentAssetSelectionMode,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_audience_angle import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAudienceAngle,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_campaign_objective import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCampaignObjective,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_copy_guardrails import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCopyGuardrails,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_copy_guardrails_tone_guardrails_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCopyGuardrailsToneGuardrailsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_evidence_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyEvidenceItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_evidence_item_source import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyEvidenceItemSource,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_holiday_relevance import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyHolidayRelevance,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_layout_intent import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyLayoutIntent,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_merchandising_intent import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyMerchandisingIntent,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_intent import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferIntent,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategy,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_holiday_commerciality import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyHolidayCommerciality,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_live_discount import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscount,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_live_discount_available_fields_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_live_discount_missing_fields_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_mode import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyMode,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_risk_warning_codes_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyRiskWarningCodesItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_send_window_compatibility import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategySendWindowCompatibility,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_suggested_discount import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategySuggestedDiscount,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_product_intent import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyProductIntent,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_product_intent_product_selection_mode import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyProductIntentProductSelectionMode,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_qa_expectations_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyQaExpectationsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_source import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategySource,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_version import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyVersion,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_confidence import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffConfidence,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_example_lookup import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookup,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_example_lookup_coverage_status import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupCoverageStatus,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_example_lookup_selected_layout_framing import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupSelectedLayoutFraming,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_example_lookup_sub_type import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupSubType,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayout,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidance,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_expected_asset_slots_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_expected_asset_slots_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_expected_product_slots_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedProductSlotsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_expected_product_slots_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedProductSlotsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_minimum_visual_richness import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceMinimumVisualRichness,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_offer_placement import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOfferPlacement,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_optional_sections_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOptionalSectionsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_optional_sections_item_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOptionalSectionsItemRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_required_sections_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceRequiredSectionsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_required_sections_item_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceRequiredSectionsItemRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_selected_archetype import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceSelectedArchetype,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_copy_shape import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutCopyShape,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_copy_shape_length_budget import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutCopyShapeLengthBudget,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_recommendation import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutRecommendation,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayout,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout_copy_shape import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutCopyShape,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout_copy_shape_length_budget import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutCopyShapeLengthBudget,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout_framing import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutFraming,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout_source import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutSource,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFacts,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_fit_score import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScore,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_warnings_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_discounts_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_discounts_item_available_fields_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItemAvailableFieldsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_discounts_item_missing_fields_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItemMissingFieldsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_fit_score import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScore,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_image_metadata import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemImageMetadata,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_source import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffSource,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_source_creative_brief_version import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffSourceCreativeBriefVersion,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_version import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVersion,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicy,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_hero_fallback_ladder_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_hero_fallback_ladder_item_allowed_when import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemAllowedWhen,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_hero_fallback_ladder_item_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_hero_fallback_ladder_item_source import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemSource,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_no_image_behavior import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyNoImageBehavior,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_product_image_policy import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicy,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_product_image_policy_allow_product_image_in_hero_when import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyAllowProductImageInHeroWhen,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_product_image_policy_allowed_sources_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyAllowedSourcesItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_product_image_policy_forbidden_sources_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyForbiddenSourcesItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_warnings_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_warnings_item_path_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItemPathItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_authoring_handoff_warnings_item_severity import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItemSeverity,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_brand_kit_signals import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanBrandKitSignals,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_design_skeleton_reference import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReference,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_design_skeleton_reference_source import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceSource,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_design_skeleton_reference_source_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceSourceKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_design_skeleton_reference_version import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceVersion,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_layout_family import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanLayoutFamily,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_required_inputs import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputs,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item_product_snapshot import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemProductSnapshot,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item_source import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemSource,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item_product_snapshot import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemProductSnapshot,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item_source import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemSource,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_required_inputs_products_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_required_inputs_products_item_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_required_inputs_products_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_required_inputs_products_item_product_snapshot import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemProductSnapshot,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_required_inputs_products_item_source import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemSource,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_reuse_mode import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanReuseMode,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffold,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_blocks_value import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValue,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_blocks_value_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValueRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_blocks_value_source import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValueSource,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_layout_family import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldLayoutFamily,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_preserved_props_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_preserved_props_item_prop_path_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItemPropPathItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_preserved_props_item_source import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItemSource,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_required_state_refs_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_required_state_refs_item_prop_path_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItemPropPathItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_required_state_refs_item_source import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItemSource,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_surface import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldSurface,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariant,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_applies_to_slot import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemAppliesToSlot,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_props_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_props_item_one import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItemOne,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_props_item_zero import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItemZero,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_placement_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_placement_item_anchor_slot import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemAnchorSlot,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_placement_item_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_placement_item_slot import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemSlot,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_required_bindings_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantRequiredBindingsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_required_bindings_item_slot import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantRequiredBindingsItemSlot,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_slots_value import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantSlotsValue,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_structure_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_structure_item_child_slots_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemChildSlotsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_structure_item_mode import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemMode,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_structure_item_parent_slot import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemParentSlot,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_sub_type import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantSubType,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_version import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldVersion,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item_prop_path_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemPropPathItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item_value_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemValueKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item_value_type import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemValueType,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_style import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanStyle,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_surface import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanSurface,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_template_invariant import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanTemplateInvariant,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_template_invariant_sub_type import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanTemplateInvariantSubType,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectations,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_expected_recommendation_slots_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_expected_recommendation_slots_item_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItemKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_expected_recommendation_slots_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item_product_snapshot import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemProductSnapshot,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item_source import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemSource,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariant,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_applies_to_slot import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemAppliesToSlot,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_props_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_props_item_one import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItemOne,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_props_item_zero import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItemZero,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_placement_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_placement_item_anchor_slot import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemAnchorSlot,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_placement_item_kind import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemKind,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_placement_item_slot import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemSlot,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_required_bindings_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantRequiredBindingsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_required_bindings_item_slot import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantRequiredBindingsItemSlot,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_slots_value import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantSlotsValue,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_structure_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_structure_item_child_slots_item import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemChildSlotsItem,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_structure_item_mode import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemMode,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_structure_item_parent_slot import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemParentSlot,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_sub_type import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantSubType,
+    )
+    from .create_templates_request_generation_inputs_authoring_plan_version import (
+        CreateTemplatesRequestGenerationInputsAuthoringPlanVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief import (
+        CreateTemplatesRequestGenerationInputsCreativeBrief,
+        CreateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV2,
+        CreateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV3,
+        CreateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV4,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2 import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2creative_direction import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2CreativeDirection,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategy,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_selected_discounts_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_selected_discounts_item_available_fields_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemAvailableFieldsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_selected_discounts_item_missing_fields_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemMissingFieldsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_selected_discounts_item_source import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemSource,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_suggested_discounts_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySuggestedDiscountsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_suggested_discounts_item_source import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySuggestedDiscountsItemSource,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2generation_metadata import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadata,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2generation_metadata_generated_by import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadataGeneratedBy,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2generation_metadata_generator_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadataGeneratorVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Inputs,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_fit_score import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScore,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_warnings_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_fit_score import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScore,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_image_metadata import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemImageMetadata,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_usability_status import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemUsabilityStatus,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2kind import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Kind,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadata,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_content_role import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemContentRole,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem,
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset,
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_layout_role import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_id import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_id import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_url import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_id import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_url import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_layout_role import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_target_surface import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemTargetSurface,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_warnings_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVariety,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsage,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage_signals_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage_signals_item_layout_archetype import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage_signals_item_source import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage_signals_item_target_surface import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_selected import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietySelected,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_selected_layout_archetype import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietySelectedLayoutArchetype,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_email_sub_type import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataEmailSubType,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_source_signals import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataSourceSignals,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2source import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source,
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source_Freeform,
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source_Moment,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2source_freeform import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2SourceFreeform,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2source_moment import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2SourceMoment,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2unresolved_input_warnings_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2unresolved_input_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2unresolved_input_warnings_item_severity import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItemSeverity,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3 import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3creative_direction import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3CreativeDirection,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategy,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_selected_discounts_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_selected_discounts_item_available_fields_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemAvailableFieldsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_selected_discounts_item_missing_fields_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemMissingFieldsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_selected_discounts_item_source import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemSource,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_suggested_discounts_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySuggestedDiscountsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_suggested_discounts_item_source import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySuggestedDiscountsItemSource,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3generation_metadata import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadata,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3generation_metadata_generated_by import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadataGeneratedBy,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3generation_metadata_generator_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadataGeneratorVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_context import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayContext,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_context_source import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayContextSource,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_strategy import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategy,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_strategy_cta_strategy import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategyCtaStrategy,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_strategy_layout_archetype import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategyLayoutArchetype,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Inputs,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_fit_score import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScore,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_warnings_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_fit_score import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScore,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_image_metadata import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemImageMetadata,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_usability_status import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemUsabilityStatus,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3kind import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Kind,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadata,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_content_role import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemContentRole,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem,
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset,
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_layout_role import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_id import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_id import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_url import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_id import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_url import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_layout_role import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_target_surface import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemTargetSurface,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_warnings_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVariety,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsage,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage_signals_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage_signals_item_layout_archetype import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage_signals_item_source import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage_signals_item_target_surface import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_selected import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietySelected,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_selected_layout_archetype import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietySelectedLayoutArchetype,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_email_sub_type import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataEmailSubType,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_source_signals import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataSourceSignals,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3source import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source,
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source_Freeform,
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source_Moment,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3source_freeform import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3SourceFreeform,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3source_moment import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3SourceMoment,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3unresolved_input_warnings_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3unresolved_input_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3unresolved_input_warnings_item_severity import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItemSeverity,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4 import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategy,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_asset_intent import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAssetIntent,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_asset_intent_asset_selection_mode import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAssetIntentAssetSelectionMode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_audience_angle import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAudienceAngle,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_campaign_objective import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCampaignObjective,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_copy_guardrails import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCopyGuardrails,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_copy_guardrails_tone_guardrails_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCopyGuardrailsToneGuardrailsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_evidence_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyEvidenceItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_evidence_item_source import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyEvidenceItemSource,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_holiday_relevance import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyHolidayRelevance,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_layout_intent import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyLayoutIntent,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_merchandising_intent import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyMerchandisingIntent,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_intent import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferIntent,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategy,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_holiday_commerciality import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyHolidayCommerciality,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_live_discount import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscount,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_live_discount_available_fields_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_live_discount_missing_fields_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_mode import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyMode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_risk_warning_codes_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyRiskWarningCodesItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_send_window_compatibility import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategySendWindowCompatibility,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_suggested_discount import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategySuggestedDiscount,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_product_intent import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyProductIntent,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_product_intent_product_selection_mode import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyProductIntentProductSelectionMode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_qa_expectations_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyQaExpectationsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_source import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategySource,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4creative_direction import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CreativeDirection,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategy,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_selected_discounts_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_selected_discounts_item_available_fields_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemAvailableFieldsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_selected_discounts_item_missing_fields_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemMissingFieldsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_selected_discounts_item_source import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemSource,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_suggested_discounts_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySuggestedDiscountsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_suggested_discounts_item_source import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySuggestedDiscountsItemSource,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4generation_metadata import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadata,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4generation_metadata_generated_by import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadataGeneratedBy,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4generation_metadata_generator_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadataGeneratorVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_context import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayContext,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_context_source import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayContextSource,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_strategy import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategy,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_strategy_cta_strategy import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategyCtaStrategy,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_strategy_layout_archetype import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategyLayoutArchetype,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Inputs,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_fit_score import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScore,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_warnings_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_fit_score import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScore,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_image_metadata import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemImageMetadata,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_usability_status import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemUsabilityStatus,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4kind import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Kind,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadata,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_content_role import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemContentRole,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem,
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset,
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_layout_role import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_id import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_id import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_url import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_id import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_url import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_layout_role import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_target_surface import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemTargetSurface,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_warnings_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVariety,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsage,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage_signals_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage_signals_item_layout_archetype import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage_signals_item_source import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage_signals_item_target_surface import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_selected import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietySelected,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_selected_layout_archetype import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietySelectedLayoutArchetype,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_version import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyVersion,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_email_sub_type import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataEmailSubType,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_source_signals import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataSourceSignals,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4source import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source,
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source_Freeform,
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source_Moment,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4source_freeform import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4SourceFreeform,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4source_moment import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4SourceMoment,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4unresolved_input_warnings_item import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4unresolved_input_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4unresolved_input_warnings_item_severity import (
+        CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItemSeverity,
+    )
+    from .create_templates_request_generation_inputs_email_sub_type import (
+        CreateTemplatesRequestGenerationInputsEmailSubType,
+    )
+    from .create_templates_request_generation_inputs_handoff import CreateTemplatesRequestGenerationInputsHandoff
+    from .create_templates_request_generation_inputs_handoff_advisory_facts import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFacts,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_assets_item import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_assets_item_fit_score import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScore,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_assets_item_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_assets_item_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_assets_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_assets_item_warnings_item import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_assets_item_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_assets_item_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_products_item import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_products_item_fit_score import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScore,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_products_item_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_products_item_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_products_item_image_metadata import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemImageMetadata,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_products_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_content_role import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemContentRole,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem,
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Asset,
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Product,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAsset,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScore,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_layout_role import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_id import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductId,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_primary_image_id import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageId,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_primary_image_url import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProduct,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_asset_id import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetId,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_asset_url import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetUrl,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScore,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_layout_role import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_target_surface import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemTargetSurface,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_warnings_item import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategy,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_asset_intent import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyAssetIntent,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_asset_intent_asset_selection_mode import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyAssetIntentAssetSelectionMode,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_audience_angle import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyAudienceAngle,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_campaign_objective import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyCampaignObjective,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_copy_guardrails import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyCopyGuardrails,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_copy_guardrails_tone_guardrails_item import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyCopyGuardrailsToneGuardrailsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_evidence_item import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyEvidenceItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_evidence_item_source import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyEvidenceItemSource,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_holiday_relevance import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyHolidayRelevance,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_layout_intent import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyLayoutIntent,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_merchandising_intent import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyMerchandisingIntent,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_offer_intent import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferIntent,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategy,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_holiday_commerciality import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyHolidayCommerciality,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_live_discount import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscount,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_live_discount_available_fields_item import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_live_discount_missing_fields_item import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_mode import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyMode,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_risk_warning_codes_item import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyRiskWarningCodesItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_send_window_compatibility import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategySendWindowCompatibility,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_suggested_discount import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategySuggestedDiscount,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_product_intent import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyProductIntent,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_product_intent_product_selection_mode import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyProductIntentProductSelectionMode,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_qa_expectations_item import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyQaExpectationsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_source import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategySource,
+    )
+    from .create_templates_request_generation_inputs_handoff_campaign_strategy_version import (
+        CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyVersion,
+    )
+    from .create_templates_request_generation_inputs_handoff_confidence import (
+        CreateTemplatesRequestGenerationInputsHandoffConfidence,
+    )
+    from .create_templates_request_generation_inputs_handoff_example_lookup import (
+        CreateTemplatesRequestGenerationInputsHandoffExampleLookup,
+    )
+    from .create_templates_request_generation_inputs_handoff_example_lookup_coverage_status import (
+        CreateTemplatesRequestGenerationInputsHandoffExampleLookupCoverageStatus,
+    )
+    from .create_templates_request_generation_inputs_handoff_example_lookup_selected_layout_framing import (
+        CreateTemplatesRequestGenerationInputsHandoffExampleLookupSelectedLayoutFraming,
+    )
+    from .create_templates_request_generation_inputs_handoff_example_lookup_sub_type import (
+        CreateTemplatesRequestGenerationInputsHandoffExampleLookupSubType,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout import (
+        CreateTemplatesRequestGenerationInputsHandoffLayout,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_archetype_guidance import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidance,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_archetype_guidance_expected_asset_slots_item import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_archetype_guidance_expected_asset_slots_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_archetype_guidance_expected_product_slots_item import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedProductSlotsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_archetype_guidance_expected_product_slots_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedProductSlotsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_archetype_guidance_minimum_visual_richness import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceMinimumVisualRichness,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_archetype_guidance_offer_placement import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOfferPlacement,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_archetype_guidance_optional_sections_item import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOptionalSectionsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_archetype_guidance_optional_sections_item_role import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOptionalSectionsItemRole,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_archetype_guidance_required_sections_item import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceRequiredSectionsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_archetype_guidance_required_sections_item_role import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceRequiredSectionsItemRole,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_archetype_guidance_selected_archetype import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceSelectedArchetype,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_copy_shape import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutCopyShape,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_copy_shape_length_budget import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutCopyShapeLengthBudget,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_recommendation import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutRecommendation,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_selected_layout import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayout,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_selected_layout_copy_shape import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutCopyShape,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_selected_layout_copy_shape_length_budget import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutCopyShapeLengthBudget,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_selected_layout_framing import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutFraming,
+    )
+    from .create_templates_request_generation_inputs_handoff_layout_selected_layout_source import (
+        CreateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutSource,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFacts,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_assets_item import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_assets_item_fit_score import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScore,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_assets_item_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_assets_item_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_assets_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_assets_item_warnings_item import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_assets_item_warnings_item_code import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItemCode,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_assets_item_warnings_item_item_kind import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItemItemKind,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_discounts_item import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_discounts_item_available_fields_item import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItemAvailableFieldsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_discounts_item_missing_fields_item import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItemMissingFieldsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_products_item import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_products_item_fit_score import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScore,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_products_item_fit_score_components import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScoreComponents,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_products_item_fit_score_version import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScoreVersion,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_products_item_image_metadata import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemImageMetadata,
+    )
+    from .create_templates_request_generation_inputs_handoff_required_facts_products_item_layout_role import (
+        CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemLayoutRole,
+    )
+    from .create_templates_request_generation_inputs_handoff_source import (
+        CreateTemplatesRequestGenerationInputsHandoffSource,
+    )
+    from .create_templates_request_generation_inputs_handoff_source_creative_brief_version import (
+        CreateTemplatesRequestGenerationInputsHandoffSourceCreativeBriefVersion,
+    )
+    from .create_templates_request_generation_inputs_handoff_version import (
+        CreateTemplatesRequestGenerationInputsHandoffVersion,
+    )
+    from .create_templates_request_generation_inputs_handoff_visual_policy import (
+        CreateTemplatesRequestGenerationInputsHandoffVisualPolicy,
+    )
+    from .create_templates_request_generation_inputs_handoff_visual_policy_hero_fallback_ladder_item import (
+        CreateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_visual_policy_hero_fallback_ladder_item_allowed_when import (
+        CreateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemAllowedWhen,
+    )
+    from .create_templates_request_generation_inputs_handoff_visual_policy_hero_fallback_ladder_item_role import (
+        CreateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemRole,
+    )
+    from .create_templates_request_generation_inputs_handoff_visual_policy_hero_fallback_ladder_item_source import (
+        CreateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemSource,
+    )
+    from .create_templates_request_generation_inputs_handoff_visual_policy_no_image_behavior import (
+        CreateTemplatesRequestGenerationInputsHandoffVisualPolicyNoImageBehavior,
+    )
+    from .create_templates_request_generation_inputs_handoff_visual_policy_product_image_policy import (
+        CreateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicy,
+    )
+    from .create_templates_request_generation_inputs_handoff_visual_policy_product_image_policy_allow_product_image_in_hero_when import (
+        CreateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyAllowProductImageInHeroWhen,
+    )
+    from .create_templates_request_generation_inputs_handoff_visual_policy_product_image_policy_allowed_sources_item import (
+        CreateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyAllowedSourcesItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_visual_policy_product_image_policy_forbidden_sources_item import (
+        CreateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyForbiddenSourcesItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_warnings_item import (
+        CreateTemplatesRequestGenerationInputsHandoffWarningsItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_warnings_item_path_item import (
+        CreateTemplatesRequestGenerationInputsHandoffWarningsItemPathItem,
+    )
+    from .create_templates_request_generation_inputs_handoff_warnings_item_severity import (
+        CreateTemplatesRequestGenerationInputsHandoffWarningsItemSeverity,
+    )
+    from .create_templates_request_generation_inputs_purpose import CreateTemplatesRequestGenerationInputsPurpose
+    from .create_templates_request_purpose import CreateTemplatesRequestPurpose
+    from .create_templates_request_template_group import (
+        CreateTemplatesRequestTemplateGroup,
+        CreateTemplatesRequestTemplateGroup_Create,
+        CreateTemplatesRequestTemplateGroup_Existing,
+        CreateTemplatesRequestTemplateGroup_Own,
+    )
+    from .create_templates_request_template_group_create import CreateTemplatesRequestTemplateGroupCreate
+    from .create_templates_request_template_group_existing import CreateTemplatesRequestTemplateGroupExisting
+    from .create_templates_request_template_group_own import CreateTemplatesRequestTemplateGroupOwn
+    from .create_templates_response import CreateTemplatesResponse
+    from .create_templates_response_definition import CreateTemplatesResponseDefinition
+    from .create_templates_response_definition_authoring_mode import CreateTemplatesResponseDefinitionAuthoringMode
+    from .create_templates_response_definition_body import CreateTemplatesResponseDefinitionBody
+    from .create_templates_response_definition_body_elements_value import (
+        CreateTemplatesResponseDefinitionBodyElementsValue,
+    )
+    from .create_templates_response_definition_body_spec_version import CreateTemplatesResponseDefinitionBodySpecVersion
+    from .create_templates_response_definition_brand_overrides_value import (
+        CreateTemplatesResponseDefinitionBrandOverridesValue,
+    )
+    from .create_templates_response_definition_code_format import CreateTemplatesResponseDefinitionCodeFormat
+    from .create_templates_response_definition_compatibility import CreateTemplatesResponseDefinitionCompatibility
+    from .create_templates_response_definition_compatibility_expected_version import (
+        CreateTemplatesResponseDefinitionCompatibilityExpectedVersion,
+    )
+    from .create_templates_response_definition_compatibility_issues_item import (
+        CreateTemplatesResponseDefinitionCompatibilityIssuesItem,
+    )
+    from .create_templates_response_definition_compatibility_reason import (
+        CreateTemplatesResponseDefinitionCompatibilityReason,
+    )
+    from .create_templates_response_definition_compatibility_status import (
+        CreateTemplatesResponseDefinitionCompatibilityStatus,
+    )
+    from .create_templates_response_definition_default_body import CreateTemplatesResponseDefinitionDefaultBody
+    from .create_templates_response_definition_default_body_type import CreateTemplatesResponseDefinitionDefaultBodyType
+    from .create_templates_response_definition_design_profile import CreateTemplatesResponseDefinitionDesignProfile
+    from .create_templates_response_definition_design_profile_allowed_pairings_item import (
+        CreateTemplatesResponseDefinitionDesignProfileAllowedPairingsItem,
+    )
+    from .create_templates_response_definition_design_profile_allowed_pairings_item_background_role import (
+        CreateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemBackgroundRole,
+    )
+    from .create_templates_response_definition_design_profile_allowed_pairings_item_foreground_role import (
+        CreateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemForegroundRole,
+    )
+    from .create_templates_response_definition_design_profile_art_direction import (
+        CreateTemplatesResponseDefinitionDesignProfileArtDirection,
+    )
+    from .create_templates_response_definition_design_profile_art_direction_content_density import (
+        CreateTemplatesResponseDefinitionDesignProfileArtDirectionContentDensity,
+    )
+    from .create_templates_response_definition_design_profile_art_direction_cta_emphasis import (
+        CreateTemplatesResponseDefinitionDesignProfileArtDirectionCtaEmphasis,
+    )
+    from .create_templates_response_definition_design_profile_art_direction_hero_treatment import (
+        CreateTemplatesResponseDefinitionDesignProfileArtDirectionHeroTreatment,
+    )
+    from .create_templates_response_definition_design_profile_art_direction_palette_strategy import (
+        CreateTemplatesResponseDefinitionDesignProfileArtDirectionPaletteStrategy,
+    )
+    from .create_templates_response_definition_design_profile_colors import (
+        CreateTemplatesResponseDefinitionDesignProfileColors,
+    )
+    from .create_templates_response_definition_design_profile_imagery import (
+        CreateTemplatesResponseDefinitionDesignProfileImagery,
+    )
+    from .create_templates_response_definition_design_profile_imagery_aspect_ratio import (
+        CreateTemplatesResponseDefinitionDesignProfileImageryAspectRatio,
+    )
+    from .create_templates_response_definition_design_profile_imagery_treatment import (
+        CreateTemplatesResponseDefinitionDesignProfileImageryTreatment,
+    )
+    from .create_templates_response_definition_design_profile_palette_strategy import (
+        CreateTemplatesResponseDefinitionDesignProfilePaletteStrategy,
+    )
+    from .create_templates_response_definition_design_profile_shape import (
+        CreateTemplatesResponseDefinitionDesignProfileShape,
+    )
+    from .create_templates_response_definition_design_profile_social_icon_style import (
+        CreateTemplatesResponseDefinitionDesignProfileSocialIconStyle,
+    )
+    from .create_templates_response_definition_design_profile_source import (
+        CreateTemplatesResponseDefinitionDesignProfileSource,
+    )
+    from .create_templates_response_definition_design_profile_spacing import (
+        CreateTemplatesResponseDefinitionDesignProfileSpacing,
+    )
+    from .create_templates_response_definition_design_profile_typography import (
+        CreateTemplatesResponseDefinitionDesignProfileTypography,
+    )
+    from .create_templates_response_definition_design_profile_version import (
+        CreateTemplatesResponseDefinitionDesignProfileVersion,
+    )
+    from .create_templates_response_definition_email_contents_type import (
+        CreateTemplatesResponseDefinitionEmailContentsType,
+    )
+    from .create_templates_response_definition_preheader import CreateTemplatesResponseDefinitionPreheader
+    from .create_templates_response_definition_preheader_template import (
+        CreateTemplatesResponseDefinitionPreheaderTemplate,
+    )
+    from .create_templates_response_definition_purpose import CreateTemplatesResponseDefinitionPurpose
+    from .create_templates_response_definition_subject import CreateTemplatesResponseDefinitionSubject
+    from .create_templates_response_definition_subject_template import CreateTemplatesResponseDefinitionSubjectTemplate
+    from .create_templates_response_definition_type import CreateTemplatesResponseDefinitionType
+    from .create_templates_response_purpose import CreateTemplatesResponsePurpose
+    from .create_templates_response_template_authoring import CreateTemplatesResponseTemplateAuthoring
+    from .create_templates_response_template_authoring_automated_email_spec import (
+        CreateTemplatesResponseTemplateAuthoringAutomatedEmailSpec,
+    )
+    from .create_templates_response_template_authoring_automated_email_spec_reasons_item import (
+        CreateTemplatesResponseTemplateAuthoringAutomatedEmailSpecReasonsItem,
+    )
+    from .create_templates_response_template_authoring_default_design import (
+        CreateTemplatesResponseTemplateAuthoringDefaultDesign,
+    )
+    from .create_templates_response_template_authoring_default_design_reasons_item import (
+        CreateTemplatesResponseTemplateAuthoringDefaultDesignReasonsItem,
+    )
+    from .create_templates_response_template_authoring_label import CreateTemplatesResponseTemplateAuthoringLabel
+    from .create_templates_response_template_authoring_manual_broadcast import (
+        CreateTemplatesResponseTemplateAuthoringManualBroadcast,
+    )
+    from .create_templates_response_template_authoring_manual_broadcast_reasons_item import (
+        CreateTemplatesResponseTemplateAuthoringManualBroadcastReasonsItem,
+    )
+    from .create_templates_response_template_authoring_manual_message_document import (
+        CreateTemplatesResponseTemplateAuthoringManualMessageDocument,
+    )
+    from .create_templates_response_template_authoring_manual_message_document_reasons_item import (
+        CreateTemplatesResponseTemplateAuthoringManualMessageDocumentReasonsItem,
+    )
+    from .create_templates_response_template_authoring_manual_newsletter import (
+        CreateTemplatesResponseTemplateAuthoringManualNewsletter,
+    )
+    from .create_templates_response_template_authoring_manual_newsletter_reasons_item import (
+        CreateTemplatesResponseTemplateAuthoringManualNewsletterReasonsItem,
+    )
+    from .create_templates_response_template_authoring_mode import CreateTemplatesResponseTemplateAuthoringMode
+    from .create_templates_response_template_authoring_mode_source import (
+        CreateTemplatesResponseTemplateAuthoringModeSource,
+    )
+    from .create_templates_response_template_authoring_version import CreateTemplatesResponseTemplateAuthoringVersion
+    from .create_templates_response_upload import CreateTemplatesResponseUpload
+    from .create_templates_response_upload_source import CreateTemplatesResponseUploadSource
+    from .create_templates_response_upload_source_renderer import CreateTemplatesResponseUploadSourceRenderer
+    from .create_templates_response_upload_uploaded_by import CreateTemplatesResponseUploadUploadedBy
+    from .create_templates_response_upload_uploaded_by_api_key import CreateTemplatesResponseUploadUploadedByApiKey
+    from .create_templates_response_upload_uploaded_by_member import CreateTemplatesResponseUploadUploadedByMember
+    from .create_templates_response_upload_variables_item import CreateTemplatesResponseUploadVariablesItem
+    from .create_templates_response_upload_variables_item_kind import CreateTemplatesResponseUploadVariablesItemKind
+    from .delete_templates_response import DeleteTemplatesResponse
     from .get_by_key_templates_response import GetByKeyTemplatesResponse
     from .get_by_key_templates_response_definition import GetByKeyTemplatesResponseDefinition
     from .get_by_key_templates_response_definition_authoring_mode import (
@@ -356,6 +2473,2113 @@ if typing.TYPE_CHECKING:
         ListTemplatesResponseItemTemplateAuthoringVersion,
     )
     from .list_templates_response_item_website import ListTemplatesResponseItemWebsite
+    from .update_templates_request_definition import UpdateTemplatesRequestDefinition
+    from .update_templates_request_definition_authoring_mode import UpdateTemplatesRequestDefinitionAuthoringMode
+    from .update_templates_request_definition_body import UpdateTemplatesRequestDefinitionBody
+    from .update_templates_request_definition_body_elements_value import (
+        UpdateTemplatesRequestDefinitionBodyElementsValue,
+    )
+    from .update_templates_request_definition_body_spec_version import UpdateTemplatesRequestDefinitionBodySpecVersion
+    from .update_templates_request_definition_brand_overrides_value import (
+        UpdateTemplatesRequestDefinitionBrandOverridesValue,
+    )
+    from .update_templates_request_definition_code_format import UpdateTemplatesRequestDefinitionCodeFormat
+    from .update_templates_request_definition_default_body import UpdateTemplatesRequestDefinitionDefaultBody
+    from .update_templates_request_definition_default_body_type import UpdateTemplatesRequestDefinitionDefaultBodyType
+    from .update_templates_request_definition_design_profile import UpdateTemplatesRequestDefinitionDesignProfile
+    from .update_templates_request_definition_design_profile_allowed_pairings_item import (
+        UpdateTemplatesRequestDefinitionDesignProfileAllowedPairingsItem,
+    )
+    from .update_templates_request_definition_design_profile_allowed_pairings_item_background_role import (
+        UpdateTemplatesRequestDefinitionDesignProfileAllowedPairingsItemBackgroundRole,
+    )
+    from .update_templates_request_definition_design_profile_allowed_pairings_item_foreground_role import (
+        UpdateTemplatesRequestDefinitionDesignProfileAllowedPairingsItemForegroundRole,
+    )
+    from .update_templates_request_definition_design_profile_art_direction import (
+        UpdateTemplatesRequestDefinitionDesignProfileArtDirection,
+    )
+    from .update_templates_request_definition_design_profile_art_direction_content_density import (
+        UpdateTemplatesRequestDefinitionDesignProfileArtDirectionContentDensity,
+    )
+    from .update_templates_request_definition_design_profile_art_direction_cta_emphasis import (
+        UpdateTemplatesRequestDefinitionDesignProfileArtDirectionCtaEmphasis,
+    )
+    from .update_templates_request_definition_design_profile_art_direction_hero_treatment import (
+        UpdateTemplatesRequestDefinitionDesignProfileArtDirectionHeroTreatment,
+    )
+    from .update_templates_request_definition_design_profile_art_direction_palette_strategy import (
+        UpdateTemplatesRequestDefinitionDesignProfileArtDirectionPaletteStrategy,
+    )
+    from .update_templates_request_definition_design_profile_colors import (
+        UpdateTemplatesRequestDefinitionDesignProfileColors,
+    )
+    from .update_templates_request_definition_design_profile_imagery import (
+        UpdateTemplatesRequestDefinitionDesignProfileImagery,
+    )
+    from .update_templates_request_definition_design_profile_imagery_aspect_ratio import (
+        UpdateTemplatesRequestDefinitionDesignProfileImageryAspectRatio,
+    )
+    from .update_templates_request_definition_design_profile_imagery_treatment import (
+        UpdateTemplatesRequestDefinitionDesignProfileImageryTreatment,
+    )
+    from .update_templates_request_definition_design_profile_palette_strategy import (
+        UpdateTemplatesRequestDefinitionDesignProfilePaletteStrategy,
+    )
+    from .update_templates_request_definition_design_profile_shape import (
+        UpdateTemplatesRequestDefinitionDesignProfileShape,
+    )
+    from .update_templates_request_definition_design_profile_social_icon_style import (
+        UpdateTemplatesRequestDefinitionDesignProfileSocialIconStyle,
+    )
+    from .update_templates_request_definition_design_profile_source import (
+        UpdateTemplatesRequestDefinitionDesignProfileSource,
+    )
+    from .update_templates_request_definition_design_profile_spacing import (
+        UpdateTemplatesRequestDefinitionDesignProfileSpacing,
+    )
+    from .update_templates_request_definition_design_profile_typography import (
+        UpdateTemplatesRequestDefinitionDesignProfileTypography,
+    )
+    from .update_templates_request_definition_design_profile_version import (
+        UpdateTemplatesRequestDefinitionDesignProfileVersion,
+    )
+    from .update_templates_request_definition_email_contents_type import (
+        UpdateTemplatesRequestDefinitionEmailContentsType,
+    )
+    from .update_templates_request_definition_preheader import UpdateTemplatesRequestDefinitionPreheader
+    from .update_templates_request_definition_preheader_template import (
+        UpdateTemplatesRequestDefinitionPreheaderTemplate,
+    )
+    from .update_templates_request_definition_purpose import UpdateTemplatesRequestDefinitionPurpose
+    from .update_templates_request_definition_subject import UpdateTemplatesRequestDefinitionSubject
+    from .update_templates_request_definition_subject_template import UpdateTemplatesRequestDefinitionSubjectTemplate
+    from .update_templates_request_definition_type import UpdateTemplatesRequestDefinitionType
+    from .update_templates_request_generation_inputs import UpdateTemplatesRequestGenerationInputs
+    from .update_templates_request_generation_inputs_authoring_mode import (
+        UpdateTemplatesRequestGenerationInputsAuthoringMode,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlan,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_advisory_recommendations_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_advisory_recommendations_item_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItemKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_advisory_recommendations_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoff,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFacts,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_fit_score import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScore,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_fit_score import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScore,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_image_metadata import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemImageMetadata,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_content_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemContentRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem,
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Asset,
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Product,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAsset,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScore,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_layout_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_id import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductId,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_primary_image_id import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageId,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_primary_image_url import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProduct,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_asset_id import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetId,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_asset_url import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetUrl,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScore,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_layout_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_target_surface import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemTargetSurface,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategy,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_asset_intent import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAssetIntent,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_asset_intent_asset_selection_mode import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAssetIntentAssetSelectionMode,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_audience_angle import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAudienceAngle,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_campaign_objective import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCampaignObjective,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_copy_guardrails import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCopyGuardrails,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_copy_guardrails_tone_guardrails_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCopyGuardrailsToneGuardrailsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_evidence_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyEvidenceItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_evidence_item_source import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyEvidenceItemSource,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_holiday_relevance import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyHolidayRelevance,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_layout_intent import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyLayoutIntent,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_merchandising_intent import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyMerchandisingIntent,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_intent import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferIntent,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategy,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_holiday_commerciality import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyHolidayCommerciality,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_live_discount import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscount,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_live_discount_available_fields_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_live_discount_missing_fields_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_mode import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyMode,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_risk_warning_codes_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyRiskWarningCodesItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_send_window_compatibility import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategySendWindowCompatibility,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_suggested_discount import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategySuggestedDiscount,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_product_intent import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyProductIntent,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_product_intent_product_selection_mode import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyProductIntentProductSelectionMode,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_qa_expectations_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyQaExpectationsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_source import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategySource,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_version import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyVersion,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_confidence import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffConfidence,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_example_lookup import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookup,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_example_lookup_coverage_status import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupCoverageStatus,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_example_lookup_selected_layout_framing import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupSelectedLayoutFraming,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_example_lookup_sub_type import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupSubType,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayout,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidance,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_expected_asset_slots_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_expected_asset_slots_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_expected_product_slots_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedProductSlotsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_expected_product_slots_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedProductSlotsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_minimum_visual_richness import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceMinimumVisualRichness,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_offer_placement import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOfferPlacement,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_optional_sections_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOptionalSectionsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_optional_sections_item_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOptionalSectionsItemRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_required_sections_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceRequiredSectionsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_required_sections_item_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceRequiredSectionsItemRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_selected_archetype import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceSelectedArchetype,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_copy_shape import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutCopyShape,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_copy_shape_length_budget import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutCopyShapeLengthBudget,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_recommendation import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutRecommendation,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayout,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout_copy_shape import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutCopyShape,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout_copy_shape_length_budget import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutCopyShapeLengthBudget,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout_framing import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutFraming,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout_source import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutSource,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFacts,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_fit_score import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScore,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_discounts_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_discounts_item_available_fields_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItemAvailableFieldsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_discounts_item_missing_fields_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItemMissingFieldsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_fit_score import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScore,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_image_metadata import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemImageMetadata,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_source import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffSource,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_source_creative_brief_version import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffSourceCreativeBriefVersion,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_version import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVersion,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicy,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_hero_fallback_ladder_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_hero_fallback_ladder_item_allowed_when import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemAllowedWhen,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_hero_fallback_ladder_item_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_hero_fallback_ladder_item_source import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemSource,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_no_image_behavior import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyNoImageBehavior,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_product_image_policy import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicy,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_product_image_policy_allow_product_image_in_hero_when import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyAllowProductImageInHeroWhen,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_product_image_policy_allowed_sources_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyAllowedSourcesItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_product_image_policy_forbidden_sources_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyForbiddenSourcesItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_warnings_item_path_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItemPathItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_authoring_handoff_warnings_item_severity import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItemSeverity,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_brand_kit_signals import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanBrandKitSignals,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_design_skeleton_reference import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReference,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_design_skeleton_reference_source import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceSource,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_design_skeleton_reference_source_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceSourceKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_design_skeleton_reference_version import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceVersion,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_layout_family import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanLayoutFamily,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_required_inputs import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputs,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item_product_snapshot import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemProductSnapshot,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item_source import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemSource,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item_product_snapshot import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemProductSnapshot,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item_source import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemSource,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_required_inputs_products_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_required_inputs_products_item_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_required_inputs_products_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_required_inputs_products_item_product_snapshot import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemProductSnapshot,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_required_inputs_products_item_source import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemSource,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_reuse_mode import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanReuseMode,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffold,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_blocks_value import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValue,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_blocks_value_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValueRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_blocks_value_source import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValueSource,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_layout_family import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldLayoutFamily,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_preserved_props_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_preserved_props_item_prop_path_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItemPropPathItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_preserved_props_item_source import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItemSource,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_required_state_refs_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_required_state_refs_item_prop_path_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItemPropPathItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_required_state_refs_item_source import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItemSource,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_surface import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldSurface,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariant,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_applies_to_slot import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemAppliesToSlot,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_props_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_props_item_one import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItemOne,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_props_item_zero import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItemZero,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_placement_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_placement_item_anchor_slot import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemAnchorSlot,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_placement_item_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_placement_item_slot import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemSlot,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_required_bindings_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantRequiredBindingsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_required_bindings_item_slot import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantRequiredBindingsItemSlot,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_slots_value import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantSlotsValue,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_structure_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_structure_item_child_slots_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemChildSlotsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_structure_item_mode import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemMode,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_structure_item_parent_slot import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemParentSlot,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_sub_type import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantSubType,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_version import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldVersion,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item_prop_path_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemPropPathItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item_value_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemValueKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item_value_type import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemValueType,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_style import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanStyle,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_surface import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanSurface,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_template_invariant import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanTemplateInvariant,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_template_invariant_sub_type import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanTemplateInvariantSubType,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectations,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_expected_recommendation_slots_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_expected_recommendation_slots_item_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItemKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_expected_recommendation_slots_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item_product_snapshot import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemProductSnapshot,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item_source import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemSource,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariant,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_applies_to_slot import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemAppliesToSlot,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_props_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_props_item_one import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItemOne,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_props_item_zero import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItemZero,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_placement_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_placement_item_anchor_slot import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemAnchorSlot,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_placement_item_kind import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemKind,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_placement_item_slot import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemSlot,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_required_bindings_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantRequiredBindingsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_required_bindings_item_slot import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantRequiredBindingsItemSlot,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_slots_value import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantSlotsValue,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_structure_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_structure_item_child_slots_item import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemChildSlotsItem,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_structure_item_mode import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemMode,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_structure_item_parent_slot import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemParentSlot,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_sub_type import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantSubType,
+    )
+    from .update_templates_request_generation_inputs_authoring_plan_version import (
+        UpdateTemplatesRequestGenerationInputsAuthoringPlanVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief import (
+        UpdateTemplatesRequestGenerationInputsCreativeBrief,
+        UpdateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV2,
+        UpdateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV3,
+        UpdateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV4,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2 import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2creative_direction import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2CreativeDirection,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategy,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_selected_discounts_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_selected_discounts_item_available_fields_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemAvailableFieldsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_selected_discounts_item_missing_fields_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemMissingFieldsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_selected_discounts_item_source import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemSource,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_suggested_discounts_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySuggestedDiscountsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_suggested_discounts_item_source import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySuggestedDiscountsItemSource,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2generation_metadata import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadata,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2generation_metadata_generated_by import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadataGeneratedBy,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2generation_metadata_generator_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadataGeneratorVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Inputs,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_fit_score import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScore,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_fit_score import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScore,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_image_metadata import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemImageMetadata,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_usability_status import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemUsabilityStatus,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2kind import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Kind,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadata,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_content_role import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemContentRole,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem,
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset,
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_layout_role import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_id import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_id import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_url import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_id import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_url import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_layout_role import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_target_surface import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemTargetSurface,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVariety,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsage,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage_signals_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage_signals_item_layout_archetype import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage_signals_item_source import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage_signals_item_target_surface import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_selected import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietySelected,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_selected_layout_archetype import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietySelectedLayoutArchetype,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_email_sub_type import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataEmailSubType,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_source_signals import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataSourceSignals,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2source import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source,
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source_Freeform,
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source_Moment,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2source_freeform import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2SourceFreeform,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2source_moment import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2SourceMoment,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2unresolved_input_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2unresolved_input_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2unresolved_input_warnings_item_severity import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItemSeverity,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3 import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3creative_direction import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3CreativeDirection,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategy,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_selected_discounts_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_selected_discounts_item_available_fields_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemAvailableFieldsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_selected_discounts_item_missing_fields_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemMissingFieldsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_selected_discounts_item_source import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemSource,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_suggested_discounts_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySuggestedDiscountsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_suggested_discounts_item_source import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySuggestedDiscountsItemSource,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3generation_metadata import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadata,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3generation_metadata_generated_by import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadataGeneratedBy,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3generation_metadata_generator_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadataGeneratorVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_context import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayContext,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_context_source import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayContextSource,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_strategy import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategy,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_strategy_cta_strategy import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategyCtaStrategy,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_strategy_layout_archetype import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategyLayoutArchetype,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Inputs,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_fit_score import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScore,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_fit_score import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScore,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_image_metadata import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemImageMetadata,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_usability_status import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemUsabilityStatus,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3kind import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Kind,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadata,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_content_role import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemContentRole,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem,
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset,
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_layout_role import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_id import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_id import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_url import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_id import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_url import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_layout_role import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_target_surface import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemTargetSurface,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVariety,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsage,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage_signals_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage_signals_item_layout_archetype import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage_signals_item_source import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage_signals_item_target_surface import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_selected import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietySelected,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_selected_layout_archetype import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietySelectedLayoutArchetype,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_email_sub_type import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataEmailSubType,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_source_signals import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataSourceSignals,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3source import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source,
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source_Freeform,
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source_Moment,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3source_freeform import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3SourceFreeform,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3source_moment import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3SourceMoment,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3unresolved_input_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3unresolved_input_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3unresolved_input_warnings_item_severity import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItemSeverity,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4 import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategy,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_asset_intent import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAssetIntent,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_asset_intent_asset_selection_mode import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAssetIntentAssetSelectionMode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_audience_angle import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAudienceAngle,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_campaign_objective import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCampaignObjective,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_copy_guardrails import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCopyGuardrails,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_copy_guardrails_tone_guardrails_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCopyGuardrailsToneGuardrailsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_evidence_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyEvidenceItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_evidence_item_source import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyEvidenceItemSource,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_holiday_relevance import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyHolidayRelevance,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_layout_intent import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyLayoutIntent,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_merchandising_intent import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyMerchandisingIntent,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_intent import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferIntent,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategy,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_holiday_commerciality import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyHolidayCommerciality,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_live_discount import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscount,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_live_discount_available_fields_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_live_discount_missing_fields_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_mode import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyMode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_risk_warning_codes_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyRiskWarningCodesItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_send_window_compatibility import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategySendWindowCompatibility,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_suggested_discount import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategySuggestedDiscount,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_product_intent import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyProductIntent,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_product_intent_product_selection_mode import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyProductIntentProductSelectionMode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_qa_expectations_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyQaExpectationsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_source import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategySource,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4creative_direction import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CreativeDirection,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategy,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_selected_discounts_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_selected_discounts_item_available_fields_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemAvailableFieldsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_selected_discounts_item_missing_fields_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemMissingFieldsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_selected_discounts_item_source import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemSource,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_suggested_discounts_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySuggestedDiscountsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_suggested_discounts_item_source import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySuggestedDiscountsItemSource,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4generation_metadata import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadata,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4generation_metadata_generated_by import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadataGeneratedBy,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4generation_metadata_generator_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadataGeneratorVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_context import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayContext,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_context_source import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayContextSource,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_strategy import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategy,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_strategy_cta_strategy import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategyCtaStrategy,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_strategy_layout_archetype import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategyLayoutArchetype,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Inputs,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_fit_score import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScore,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_fit_score import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScore,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_image_metadata import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemImageMetadata,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_usability_status import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemUsabilityStatus,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4kind import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Kind,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadata,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_content_role import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemContentRole,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem,
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset,
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_layout_role import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_id import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_id import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_url import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_id import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_url import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_layout_role import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_target_surface import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemTargetSurface,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVariety,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsage,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage_signals_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage_signals_item_layout_archetype import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage_signals_item_source import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage_signals_item_target_surface import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_selected import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietySelected,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_selected_layout_archetype import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietySelectedLayoutArchetype,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_version import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyVersion,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_email_sub_type import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataEmailSubType,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_source_signals import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataSourceSignals,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4source import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source,
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source_Freeform,
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source_Moment,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4source_freeform import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4SourceFreeform,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4source_moment import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4SourceMoment,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4unresolved_input_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4unresolved_input_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4unresolved_input_warnings_item_severity import (
+        UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItemSeverity,
+    )
+    from .update_templates_request_generation_inputs_email_sub_type import (
+        UpdateTemplatesRequestGenerationInputsEmailSubType,
+    )
+    from .update_templates_request_generation_inputs_handoff import UpdateTemplatesRequestGenerationInputsHandoff
+    from .update_templates_request_generation_inputs_handoff_advisory_facts import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFacts,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_assets_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_assets_item_fit_score import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScore,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_assets_item_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_assets_item_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_assets_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_assets_item_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_assets_item_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_assets_item_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_products_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_products_item_fit_score import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScore,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_products_item_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_products_item_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_products_item_image_metadata import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemImageMetadata,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_products_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_content_role import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemContentRole,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem,
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Asset,
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Product,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAsset,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScore,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_layout_role import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_id import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductId,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_primary_image_id import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageId,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_primary_image_url import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProduct,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_asset_id import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetId,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_asset_url import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetUrl,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScore,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_layout_role import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_target_surface import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemTargetSurface,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategy,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_asset_intent import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyAssetIntent,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_asset_intent_asset_selection_mode import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyAssetIntentAssetSelectionMode,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_audience_angle import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyAudienceAngle,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_campaign_objective import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyCampaignObjective,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_copy_guardrails import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyCopyGuardrails,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_copy_guardrails_tone_guardrails_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyCopyGuardrailsToneGuardrailsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_evidence_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyEvidenceItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_evidence_item_source import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyEvidenceItemSource,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_holiday_relevance import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyHolidayRelevance,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_layout_intent import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyLayoutIntent,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_merchandising_intent import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyMerchandisingIntent,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_offer_intent import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferIntent,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategy,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_holiday_commerciality import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyHolidayCommerciality,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_live_discount import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscount,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_live_discount_available_fields_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_live_discount_missing_fields_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_mode import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyMode,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_risk_warning_codes_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyRiskWarningCodesItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_send_window_compatibility import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategySendWindowCompatibility,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_suggested_discount import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategySuggestedDiscount,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_product_intent import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyProductIntent,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_product_intent_product_selection_mode import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyProductIntentProductSelectionMode,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_qa_expectations_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyQaExpectationsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_source import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategySource,
+    )
+    from .update_templates_request_generation_inputs_handoff_campaign_strategy_version import (
+        UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyVersion,
+    )
+    from .update_templates_request_generation_inputs_handoff_confidence import (
+        UpdateTemplatesRequestGenerationInputsHandoffConfidence,
+    )
+    from .update_templates_request_generation_inputs_handoff_example_lookup import (
+        UpdateTemplatesRequestGenerationInputsHandoffExampleLookup,
+    )
+    from .update_templates_request_generation_inputs_handoff_example_lookup_coverage_status import (
+        UpdateTemplatesRequestGenerationInputsHandoffExampleLookupCoverageStatus,
+    )
+    from .update_templates_request_generation_inputs_handoff_example_lookup_selected_layout_framing import (
+        UpdateTemplatesRequestGenerationInputsHandoffExampleLookupSelectedLayoutFraming,
+    )
+    from .update_templates_request_generation_inputs_handoff_example_lookup_sub_type import (
+        UpdateTemplatesRequestGenerationInputsHandoffExampleLookupSubType,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayout,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_archetype_guidance import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidance,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_archetype_guidance_expected_asset_slots_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_archetype_guidance_expected_asset_slots_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_archetype_guidance_expected_product_slots_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedProductSlotsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_archetype_guidance_expected_product_slots_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedProductSlotsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_archetype_guidance_minimum_visual_richness import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceMinimumVisualRichness,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_archetype_guidance_offer_placement import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOfferPlacement,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_archetype_guidance_optional_sections_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOptionalSectionsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_archetype_guidance_optional_sections_item_role import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOptionalSectionsItemRole,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_archetype_guidance_required_sections_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceRequiredSectionsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_archetype_guidance_required_sections_item_role import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceRequiredSectionsItemRole,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_archetype_guidance_selected_archetype import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceSelectedArchetype,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_copy_shape import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutCopyShape,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_copy_shape_length_budget import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutCopyShapeLengthBudget,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_recommendation import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutRecommendation,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_selected_layout import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayout,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_selected_layout_copy_shape import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutCopyShape,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_selected_layout_copy_shape_length_budget import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutCopyShapeLengthBudget,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_selected_layout_framing import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutFraming,
+    )
+    from .update_templates_request_generation_inputs_handoff_layout_selected_layout_source import (
+        UpdateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutSource,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFacts,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_assets_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_assets_item_fit_score import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScore,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_assets_item_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_assets_item_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_assets_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_assets_item_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_assets_item_warnings_item_code import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItemCode,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_assets_item_warnings_item_item_kind import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItemItemKind,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_discounts_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_discounts_item_available_fields_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItemAvailableFieldsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_discounts_item_missing_fields_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItemMissingFieldsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_products_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_products_item_fit_score import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScore,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_products_item_fit_score_components import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScoreComponents,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_products_item_fit_score_version import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScoreVersion,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_products_item_image_metadata import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemImageMetadata,
+    )
+    from .update_templates_request_generation_inputs_handoff_required_facts_products_item_layout_role import (
+        UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemLayoutRole,
+    )
+    from .update_templates_request_generation_inputs_handoff_source import (
+        UpdateTemplatesRequestGenerationInputsHandoffSource,
+    )
+    from .update_templates_request_generation_inputs_handoff_source_creative_brief_version import (
+        UpdateTemplatesRequestGenerationInputsHandoffSourceCreativeBriefVersion,
+    )
+    from .update_templates_request_generation_inputs_handoff_version import (
+        UpdateTemplatesRequestGenerationInputsHandoffVersion,
+    )
+    from .update_templates_request_generation_inputs_handoff_visual_policy import (
+        UpdateTemplatesRequestGenerationInputsHandoffVisualPolicy,
+    )
+    from .update_templates_request_generation_inputs_handoff_visual_policy_hero_fallback_ladder_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_visual_policy_hero_fallback_ladder_item_allowed_when import (
+        UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemAllowedWhen,
+    )
+    from .update_templates_request_generation_inputs_handoff_visual_policy_hero_fallback_ladder_item_role import (
+        UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemRole,
+    )
+    from .update_templates_request_generation_inputs_handoff_visual_policy_hero_fallback_ladder_item_source import (
+        UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemSource,
+    )
+    from .update_templates_request_generation_inputs_handoff_visual_policy_no_image_behavior import (
+        UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyNoImageBehavior,
+    )
+    from .update_templates_request_generation_inputs_handoff_visual_policy_product_image_policy import (
+        UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicy,
+    )
+    from .update_templates_request_generation_inputs_handoff_visual_policy_product_image_policy_allow_product_image_in_hero_when import (
+        UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyAllowProductImageInHeroWhen,
+    )
+    from .update_templates_request_generation_inputs_handoff_visual_policy_product_image_policy_allowed_sources_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyAllowedSourcesItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_visual_policy_product_image_policy_forbidden_sources_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyForbiddenSourcesItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_warnings_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffWarningsItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_warnings_item_path_item import (
+        UpdateTemplatesRequestGenerationInputsHandoffWarningsItemPathItem,
+    )
+    from .update_templates_request_generation_inputs_handoff_warnings_item_severity import (
+        UpdateTemplatesRequestGenerationInputsHandoffWarningsItemSeverity,
+    )
+    from .update_templates_request_generation_inputs_purpose import UpdateTemplatesRequestGenerationInputsPurpose
+    from .update_templates_request_purpose import UpdateTemplatesRequestPurpose
+    from .update_templates_response import UpdateTemplatesResponse
+    from .update_templates_response_definition import UpdateTemplatesResponseDefinition
+    from .update_templates_response_definition_authoring_mode import UpdateTemplatesResponseDefinitionAuthoringMode
+    from .update_templates_response_definition_body import UpdateTemplatesResponseDefinitionBody
+    from .update_templates_response_definition_body_elements_value import (
+        UpdateTemplatesResponseDefinitionBodyElementsValue,
+    )
+    from .update_templates_response_definition_body_spec_version import UpdateTemplatesResponseDefinitionBodySpecVersion
+    from .update_templates_response_definition_brand_overrides_value import (
+        UpdateTemplatesResponseDefinitionBrandOverridesValue,
+    )
+    from .update_templates_response_definition_code_format import UpdateTemplatesResponseDefinitionCodeFormat
+    from .update_templates_response_definition_compatibility import UpdateTemplatesResponseDefinitionCompatibility
+    from .update_templates_response_definition_compatibility_expected_version import (
+        UpdateTemplatesResponseDefinitionCompatibilityExpectedVersion,
+    )
+    from .update_templates_response_definition_compatibility_issues_item import (
+        UpdateTemplatesResponseDefinitionCompatibilityIssuesItem,
+    )
+    from .update_templates_response_definition_compatibility_reason import (
+        UpdateTemplatesResponseDefinitionCompatibilityReason,
+    )
+    from .update_templates_response_definition_compatibility_status import (
+        UpdateTemplatesResponseDefinitionCompatibilityStatus,
+    )
+    from .update_templates_response_definition_default_body import UpdateTemplatesResponseDefinitionDefaultBody
+    from .update_templates_response_definition_default_body_type import UpdateTemplatesResponseDefinitionDefaultBodyType
+    from .update_templates_response_definition_design_profile import UpdateTemplatesResponseDefinitionDesignProfile
+    from .update_templates_response_definition_design_profile_allowed_pairings_item import (
+        UpdateTemplatesResponseDefinitionDesignProfileAllowedPairingsItem,
+    )
+    from .update_templates_response_definition_design_profile_allowed_pairings_item_background_role import (
+        UpdateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemBackgroundRole,
+    )
+    from .update_templates_response_definition_design_profile_allowed_pairings_item_foreground_role import (
+        UpdateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemForegroundRole,
+    )
+    from .update_templates_response_definition_design_profile_art_direction import (
+        UpdateTemplatesResponseDefinitionDesignProfileArtDirection,
+    )
+    from .update_templates_response_definition_design_profile_art_direction_content_density import (
+        UpdateTemplatesResponseDefinitionDesignProfileArtDirectionContentDensity,
+    )
+    from .update_templates_response_definition_design_profile_art_direction_cta_emphasis import (
+        UpdateTemplatesResponseDefinitionDesignProfileArtDirectionCtaEmphasis,
+    )
+    from .update_templates_response_definition_design_profile_art_direction_hero_treatment import (
+        UpdateTemplatesResponseDefinitionDesignProfileArtDirectionHeroTreatment,
+    )
+    from .update_templates_response_definition_design_profile_art_direction_palette_strategy import (
+        UpdateTemplatesResponseDefinitionDesignProfileArtDirectionPaletteStrategy,
+    )
+    from .update_templates_response_definition_design_profile_colors import (
+        UpdateTemplatesResponseDefinitionDesignProfileColors,
+    )
+    from .update_templates_response_definition_design_profile_imagery import (
+        UpdateTemplatesResponseDefinitionDesignProfileImagery,
+    )
+    from .update_templates_response_definition_design_profile_imagery_aspect_ratio import (
+        UpdateTemplatesResponseDefinitionDesignProfileImageryAspectRatio,
+    )
+    from .update_templates_response_definition_design_profile_imagery_treatment import (
+        UpdateTemplatesResponseDefinitionDesignProfileImageryTreatment,
+    )
+    from .update_templates_response_definition_design_profile_palette_strategy import (
+        UpdateTemplatesResponseDefinitionDesignProfilePaletteStrategy,
+    )
+    from .update_templates_response_definition_design_profile_shape import (
+        UpdateTemplatesResponseDefinitionDesignProfileShape,
+    )
+    from .update_templates_response_definition_design_profile_social_icon_style import (
+        UpdateTemplatesResponseDefinitionDesignProfileSocialIconStyle,
+    )
+    from .update_templates_response_definition_design_profile_source import (
+        UpdateTemplatesResponseDefinitionDesignProfileSource,
+    )
+    from .update_templates_response_definition_design_profile_spacing import (
+        UpdateTemplatesResponseDefinitionDesignProfileSpacing,
+    )
+    from .update_templates_response_definition_design_profile_typography import (
+        UpdateTemplatesResponseDefinitionDesignProfileTypography,
+    )
+    from .update_templates_response_definition_design_profile_version import (
+        UpdateTemplatesResponseDefinitionDesignProfileVersion,
+    )
+    from .update_templates_response_definition_email_contents_type import (
+        UpdateTemplatesResponseDefinitionEmailContentsType,
+    )
+    from .update_templates_response_definition_preheader import UpdateTemplatesResponseDefinitionPreheader
+    from .update_templates_response_definition_preheader_template import (
+        UpdateTemplatesResponseDefinitionPreheaderTemplate,
+    )
+    from .update_templates_response_definition_purpose import UpdateTemplatesResponseDefinitionPurpose
+    from .update_templates_response_definition_subject import UpdateTemplatesResponseDefinitionSubject
+    from .update_templates_response_definition_subject_template import UpdateTemplatesResponseDefinitionSubjectTemplate
+    from .update_templates_response_definition_type import UpdateTemplatesResponseDefinitionType
+    from .update_templates_response_purpose import UpdateTemplatesResponsePurpose
+    from .update_templates_response_template_authoring import UpdateTemplatesResponseTemplateAuthoring
+    from .update_templates_response_template_authoring_automated_email_spec import (
+        UpdateTemplatesResponseTemplateAuthoringAutomatedEmailSpec,
+    )
+    from .update_templates_response_template_authoring_automated_email_spec_reasons_item import (
+        UpdateTemplatesResponseTemplateAuthoringAutomatedEmailSpecReasonsItem,
+    )
+    from .update_templates_response_template_authoring_default_design import (
+        UpdateTemplatesResponseTemplateAuthoringDefaultDesign,
+    )
+    from .update_templates_response_template_authoring_default_design_reasons_item import (
+        UpdateTemplatesResponseTemplateAuthoringDefaultDesignReasonsItem,
+    )
+    from .update_templates_response_template_authoring_label import UpdateTemplatesResponseTemplateAuthoringLabel
+    from .update_templates_response_template_authoring_manual_broadcast import (
+        UpdateTemplatesResponseTemplateAuthoringManualBroadcast,
+    )
+    from .update_templates_response_template_authoring_manual_broadcast_reasons_item import (
+        UpdateTemplatesResponseTemplateAuthoringManualBroadcastReasonsItem,
+    )
+    from .update_templates_response_template_authoring_manual_message_document import (
+        UpdateTemplatesResponseTemplateAuthoringManualMessageDocument,
+    )
+    from .update_templates_response_template_authoring_manual_message_document_reasons_item import (
+        UpdateTemplatesResponseTemplateAuthoringManualMessageDocumentReasonsItem,
+    )
+    from .update_templates_response_template_authoring_manual_newsletter import (
+        UpdateTemplatesResponseTemplateAuthoringManualNewsletter,
+    )
+    from .update_templates_response_template_authoring_manual_newsletter_reasons_item import (
+        UpdateTemplatesResponseTemplateAuthoringManualNewsletterReasonsItem,
+    )
+    from .update_templates_response_template_authoring_mode import UpdateTemplatesResponseTemplateAuthoringMode
+    from .update_templates_response_template_authoring_mode_source import (
+        UpdateTemplatesResponseTemplateAuthoringModeSource,
+    )
+    from .update_templates_response_template_authoring_version import UpdateTemplatesResponseTemplateAuthoringVersion
+    from .update_templates_response_upload import UpdateTemplatesResponseUpload
+    from .update_templates_response_upload_source import UpdateTemplatesResponseUploadSource
+    from .update_templates_response_upload_source_renderer import UpdateTemplatesResponseUploadSourceRenderer
+    from .update_templates_response_upload_uploaded_by import UpdateTemplatesResponseUploadUploadedBy
+    from .update_templates_response_upload_uploaded_by_api_key import UpdateTemplatesResponseUploadUploadedByApiKey
+    from .update_templates_response_upload_uploaded_by_member import UpdateTemplatesResponseUploadUploadedByMember
+    from .update_templates_response_upload_variables_item import UpdateTemplatesResponseUploadVariablesItem
+    from .update_templates_response_upload_variables_item_kind import UpdateTemplatesResponseUploadVariablesItemKind
     from .upload_templates_request_purpose import UploadTemplatesRequestPurpose
     from .upload_templates_request_source import UploadTemplatesRequestSource
     from .upload_templates_request_source_renderer import UploadTemplatesRequestSourceRenderer
@@ -542,6 +4766,759 @@ if typing.TYPE_CHECKING:
     from .upload_templates_response_variables_item_kind import UploadTemplatesResponseVariablesItemKind
     from .upload_templates_response_version import UploadTemplatesResponseVersion
 _dynamic_imports: typing.Dict[str, str] = {
+    "CreateTemplatesRequestDefinition": ".create_templates_request_definition",
+    "CreateTemplatesRequestDefinitionAuthoringMode": ".create_templates_request_definition_authoring_mode",
+    "CreateTemplatesRequestDefinitionBody": ".create_templates_request_definition_body",
+    "CreateTemplatesRequestDefinitionBodyElementsValue": ".create_templates_request_definition_body_elements_value",
+    "CreateTemplatesRequestDefinitionBodySpecVersion": ".create_templates_request_definition_body_spec_version",
+    "CreateTemplatesRequestDefinitionBrandOverridesValue": ".create_templates_request_definition_brand_overrides_value",
+    "CreateTemplatesRequestDefinitionCodeFormat": ".create_templates_request_definition_code_format",
+    "CreateTemplatesRequestDefinitionDefaultBody": ".create_templates_request_definition_default_body",
+    "CreateTemplatesRequestDefinitionDefaultBodyType": ".create_templates_request_definition_default_body_type",
+    "CreateTemplatesRequestDefinitionDesignProfile": ".create_templates_request_definition_design_profile",
+    "CreateTemplatesRequestDefinitionDesignProfileAllowedPairingsItem": ".create_templates_request_definition_design_profile_allowed_pairings_item",
+    "CreateTemplatesRequestDefinitionDesignProfileAllowedPairingsItemBackgroundRole": ".create_templates_request_definition_design_profile_allowed_pairings_item_background_role",
+    "CreateTemplatesRequestDefinitionDesignProfileAllowedPairingsItemForegroundRole": ".create_templates_request_definition_design_profile_allowed_pairings_item_foreground_role",
+    "CreateTemplatesRequestDefinitionDesignProfileArtDirection": ".create_templates_request_definition_design_profile_art_direction",
+    "CreateTemplatesRequestDefinitionDesignProfileArtDirectionContentDensity": ".create_templates_request_definition_design_profile_art_direction_content_density",
+    "CreateTemplatesRequestDefinitionDesignProfileArtDirectionCtaEmphasis": ".create_templates_request_definition_design_profile_art_direction_cta_emphasis",
+    "CreateTemplatesRequestDefinitionDesignProfileArtDirectionHeroTreatment": ".create_templates_request_definition_design_profile_art_direction_hero_treatment",
+    "CreateTemplatesRequestDefinitionDesignProfileArtDirectionPaletteStrategy": ".create_templates_request_definition_design_profile_art_direction_palette_strategy",
+    "CreateTemplatesRequestDefinitionDesignProfileColors": ".create_templates_request_definition_design_profile_colors",
+    "CreateTemplatesRequestDefinitionDesignProfileImagery": ".create_templates_request_definition_design_profile_imagery",
+    "CreateTemplatesRequestDefinitionDesignProfileImageryAspectRatio": ".create_templates_request_definition_design_profile_imagery_aspect_ratio",
+    "CreateTemplatesRequestDefinitionDesignProfileImageryTreatment": ".create_templates_request_definition_design_profile_imagery_treatment",
+    "CreateTemplatesRequestDefinitionDesignProfilePaletteStrategy": ".create_templates_request_definition_design_profile_palette_strategy",
+    "CreateTemplatesRequestDefinitionDesignProfileShape": ".create_templates_request_definition_design_profile_shape",
+    "CreateTemplatesRequestDefinitionDesignProfileSocialIconStyle": ".create_templates_request_definition_design_profile_social_icon_style",
+    "CreateTemplatesRequestDefinitionDesignProfileSource": ".create_templates_request_definition_design_profile_source",
+    "CreateTemplatesRequestDefinitionDesignProfileSpacing": ".create_templates_request_definition_design_profile_spacing",
+    "CreateTemplatesRequestDefinitionDesignProfileTypography": ".create_templates_request_definition_design_profile_typography",
+    "CreateTemplatesRequestDefinitionDesignProfileVersion": ".create_templates_request_definition_design_profile_version",
+    "CreateTemplatesRequestDefinitionEmailContentsType": ".create_templates_request_definition_email_contents_type",
+    "CreateTemplatesRequestDefinitionPreheader": ".create_templates_request_definition_preheader",
+    "CreateTemplatesRequestDefinitionPreheaderTemplate": ".create_templates_request_definition_preheader_template",
+    "CreateTemplatesRequestDefinitionPurpose": ".create_templates_request_definition_purpose",
+    "CreateTemplatesRequestDefinitionSubject": ".create_templates_request_definition_subject",
+    "CreateTemplatesRequestDefinitionSubjectTemplate": ".create_templates_request_definition_subject_template",
+    "CreateTemplatesRequestDefinitionType": ".create_templates_request_definition_type",
+    "CreateTemplatesRequestGenerationInputs": ".create_templates_request_generation_inputs",
+    "CreateTemplatesRequestGenerationInputsAuthoringMode": ".create_templates_request_generation_inputs_authoring_mode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlan": ".create_templates_request_generation_inputs_authoring_plan",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItem": ".create_templates_request_generation_inputs_authoring_plan_advisory_recommendations_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItemKind": ".create_templates_request_generation_inputs_authoring_plan_advisory_recommendations_item_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItemLayoutRole": ".create_templates_request_generation_inputs_authoring_plan_advisory_recommendations_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoff": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFacts": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScore": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_fit_score",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScoreComponents": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScoreVersion": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemLayoutRole": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_warnings_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItemCode": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItemItemKind": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScore": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_fit_score",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScoreComponents": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScoreVersion": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemImageMetadata": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_image_metadata",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemLayoutRole": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemContentRole": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_content_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAsset": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScore": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreComponents": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreVersion": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetLayoutRole": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_layout_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductId": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_id",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageId": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_primary_image_id",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_primary_image_url",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemCode": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemItemKind": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProduct": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetId": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_asset_id",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetUrl": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_asset_url",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScore": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreComponents": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreVersion": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductLayoutRole": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_layout_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemCode": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemItemKind": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Asset": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Product": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemTargetSurface": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_target_surface",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_warnings_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItemCode": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItemItemKind": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategy": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAssetIntent": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_asset_intent",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAssetIntentAssetSelectionMode": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_asset_intent_asset_selection_mode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAudienceAngle": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_audience_angle",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCampaignObjective": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_campaign_objective",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCopyGuardrails": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_copy_guardrails",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCopyGuardrailsToneGuardrailsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_copy_guardrails_tone_guardrails_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyEvidenceItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_evidence_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyEvidenceItemSource": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_evidence_item_source",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyHolidayRelevance": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_holiday_relevance",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyLayoutIntent": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_layout_intent",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyMerchandisingIntent": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_merchandising_intent",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferIntent": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_intent",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategy": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyHolidayCommerciality": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_holiday_commerciality",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscount": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_live_discount",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_live_discount_available_fields_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_live_discount_missing_fields_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyMode": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_mode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyRiskWarningCodesItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_risk_warning_codes_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategySendWindowCompatibility": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_send_window_compatibility",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategySuggestedDiscount": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_suggested_discount",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyProductIntent": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_product_intent",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyProductIntentProductSelectionMode": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_product_intent_product_selection_mode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyQaExpectationsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_qa_expectations_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategySource": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_source",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyVersion": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_version",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffConfidence": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_confidence",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookup": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_example_lookup",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupCoverageStatus": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_example_lookup_coverage_status",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupSelectedLayoutFraming": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_example_lookup_selected_layout_framing",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupSubType": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_example_lookup_sub_type",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayout": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidance": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_expected_asset_slots_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItemLayoutRole": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_expected_asset_slots_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedProductSlotsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_expected_product_slots_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedProductSlotsItemLayoutRole": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_expected_product_slots_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceMinimumVisualRichness": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_minimum_visual_richness",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOfferPlacement": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_offer_placement",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOptionalSectionsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_optional_sections_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOptionalSectionsItemRole": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_optional_sections_item_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceRequiredSectionsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_required_sections_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceRequiredSectionsItemRole": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_required_sections_item_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceSelectedArchetype": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_selected_archetype",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutCopyShape": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_copy_shape",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutCopyShapeLengthBudget": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_copy_shape_length_budget",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutRecommendation": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_recommendation",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayout": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutCopyShape": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout_copy_shape",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutCopyShapeLengthBudget": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout_copy_shape_length_budget",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutFraming": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout_framing",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutSource": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout_source",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFacts": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScore": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_fit_score",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScoreComponents": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScoreVersion": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemLayoutRole": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_warnings_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItemCode": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItemItemKind": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_discounts_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItemAvailableFieldsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_discounts_item_available_fields_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItemMissingFieldsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_discounts_item_missing_fields_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScore": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_fit_score",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScoreComponents": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScoreVersion": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemImageMetadata": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_image_metadata",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemLayoutRole": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffSource": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_source",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffSourceCreativeBriefVersion": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_source_creative_brief_version",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVersion": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_version",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicy": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_hero_fallback_ladder_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemAllowedWhen": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_hero_fallback_ladder_item_allowed_when",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemRole": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_hero_fallback_ladder_item_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemSource": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_hero_fallback_ladder_item_source",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyNoImageBehavior": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_no_image_behavior",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicy": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_product_image_policy",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyAllowProductImageInHeroWhen": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_product_image_policy_allow_product_image_in_hero_when",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyAllowedSourcesItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_product_image_policy_allowed_sources_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyForbiddenSourcesItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_product_image_policy_forbidden_sources_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_warnings_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItemPathItem": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_warnings_item_path_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItemSeverity": ".create_templates_request_generation_inputs_authoring_plan_authoring_handoff_warnings_item_severity",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanBrandKitSignals": ".create_templates_request_generation_inputs_authoring_plan_brand_kit_signals",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReference": ".create_templates_request_generation_inputs_authoring_plan_design_skeleton_reference",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceSource": ".create_templates_request_generation_inputs_authoring_plan_design_skeleton_reference_source",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceSourceKind": ".create_templates_request_generation_inputs_authoring_plan_design_skeleton_reference_source_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceVersion": ".create_templates_request_generation_inputs_authoring_plan_design_skeleton_reference_version",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanLayoutFamily": ".create_templates_request_generation_inputs_authoring_plan_layout_family",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputs": ".create_templates_request_generation_inputs_authoring_plan_required_inputs",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItem": ".create_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemKind": ".create_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemLayoutRole": ".create_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemProductSnapshot": ".create_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item_product_snapshot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemSource": ".create_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item_source",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItem": ".create_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemKind": ".create_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemLayoutRole": ".create_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemProductSnapshot": ".create_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item_product_snapshot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemSource": ".create_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item_source",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItem": ".create_templates_request_generation_inputs_authoring_plan_required_inputs_products_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemKind": ".create_templates_request_generation_inputs_authoring_plan_required_inputs_products_item_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemLayoutRole": ".create_templates_request_generation_inputs_authoring_plan_required_inputs_products_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemProductSnapshot": ".create_templates_request_generation_inputs_authoring_plan_required_inputs_products_item_product_snapshot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemSource": ".create_templates_request_generation_inputs_authoring_plan_required_inputs_products_item_source",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanReuseMode": ".create_templates_request_generation_inputs_authoring_plan_reuse_mode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffold": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValue": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_blocks_value",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValueRole": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_blocks_value_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValueSource": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_blocks_value_source",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldLayoutFamily": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_layout_family",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItem": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_preserved_props_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItemPropPathItem": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_preserved_props_item_prop_path_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItemSource": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_preserved_props_item_source",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItem": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_required_state_refs_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItemPropPathItem": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_required_state_refs_item_prop_path_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItemSource": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_required_state_refs_item_source",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldSurface": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_surface",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariant": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItem": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemAppliesToSlot": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_applies_to_slot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemKind": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItem": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_props_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItemOne": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_props_item_one",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItemZero": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_props_item_zero",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItem": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_placement_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemAnchorSlot": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_placement_item_anchor_slot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemKind": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_placement_item_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemSlot": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_placement_item_slot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantRequiredBindingsItem": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_required_bindings_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantRequiredBindingsItemSlot": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_required_bindings_item_slot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantSlotsValue": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_slots_value",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItem": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_structure_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemChildSlotsItem": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_structure_item_child_slots_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemMode": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_structure_item_mode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemParentSlot": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_structure_item_parent_slot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantSubType": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_sub_type",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldVersion": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_version",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItem": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemPropPathItem": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item_prop_path_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemRole": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemValueKind": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item_value_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemValueType": ".create_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item_value_type",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanStyle": ".create_templates_request_generation_inputs_authoring_plan_style",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSurface": ".create_templates_request_generation_inputs_authoring_plan_surface",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanTemplateInvariant": ".create_templates_request_generation_inputs_authoring_plan_template_invariant",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanTemplateInvariantSubType": ".create_templates_request_generation_inputs_authoring_plan_template_invariant_sub_type",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectations": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItem": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_expected_recommendation_slots_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItemKind": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_expected_recommendation_slots_item_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItemLayoutRole": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_expected_recommendation_slots_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItem": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemKind": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemLayoutRole": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemProductSnapshot": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item_product_snapshot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemSource": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item_source",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariant": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItem": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemAppliesToSlot": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_applies_to_slot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemKind": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItem": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_props_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItemOne": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_props_item_one",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItemZero": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_props_item_zero",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItem": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_placement_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemAnchorSlot": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_placement_item_anchor_slot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemKind": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_placement_item_kind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemSlot": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_placement_item_slot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantRequiredBindingsItem": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_required_bindings_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantRequiredBindingsItemSlot": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_required_bindings_item_slot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantSlotsValue": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_slots_value",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItem": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_structure_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemChildSlotsItem": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_structure_item_child_slots_item",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemMode": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_structure_item_mode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemParentSlot": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_structure_item_parent_slot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantSubType": ".create_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_sub_type",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanVersion": ".create_templates_request_generation_inputs_authoring_plan_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBrief": ".create_templates_request_generation_inputs_creative_brief",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2CreativeDirection": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2creative_direction",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategy": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_selected_discounts_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemAvailableFieldsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_selected_discounts_item_available_fields_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemMissingFieldsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_selected_discounts_item_missing_fields_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemSource": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_selected_discounts_item_source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySuggestedDiscountsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_suggested_discounts_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySuggestedDiscountsItemSource": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_suggested_discounts_item_source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadata": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2generation_metadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadataGeneratedBy": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2generation_metadata_generated_by",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadataGeneratorVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2generation_metadata_generator_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Inputs": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScore": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_fit_score",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScoreComponents": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScoreVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemLayoutRole": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_warnings_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItemCode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItemItemKind": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScore": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_fit_score",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScoreComponents": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScoreVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemImageMetadata": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_image_metadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemUsabilityStatus": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_usability_status",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Kind": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadata": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemContentRole": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_content_role",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_layout_role",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_id",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_id",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_url",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_id",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_url",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_layout_role",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemTargetSurface": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_target_surface",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_warnings_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVariety": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsage": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage_signals_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage_signals_item_layout_archetype",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage_signals_item_source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage_signals_item_target_surface",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietySelected": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_selected",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietySelectedLayoutArchetype": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_selected_layout_archetype",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataEmailSubType": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_email_sub_type",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataSourceSignals": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_source_signals",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2SourceFreeform": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2source_freeform",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2SourceMoment": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2source_moment",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source_Freeform": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source_Moment": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2unresolved_input_warnings_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItemCode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2unresolved_input_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItemSeverity": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2unresolved_input_warnings_item_severity",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3CreativeDirection": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3creative_direction",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategy": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_selected_discounts_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemAvailableFieldsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_selected_discounts_item_available_fields_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemMissingFieldsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_selected_discounts_item_missing_fields_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemSource": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_selected_discounts_item_source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySuggestedDiscountsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_suggested_discounts_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySuggestedDiscountsItemSource": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_suggested_discounts_item_source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadata": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3generation_metadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadataGeneratedBy": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3generation_metadata_generated_by",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadataGeneratorVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3generation_metadata_generator_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayContext": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_context",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayContextSource": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_context_source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategy": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_strategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategyCtaStrategy": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_strategy_cta_strategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategyLayoutArchetype": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_strategy_layout_archetype",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Inputs": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScore": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_fit_score",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScoreComponents": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScoreVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemLayoutRole": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_warnings_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItemCode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItemItemKind": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScore": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_fit_score",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScoreComponents": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScoreVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemImageMetadata": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_image_metadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemUsabilityStatus": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_usability_status",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Kind": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadata": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemContentRole": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_content_role",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_layout_role",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_id",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_id",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_url",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_id",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_url",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_layout_role",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemTargetSurface": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_target_surface",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_warnings_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVariety": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsage": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage_signals_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage_signals_item_layout_archetype",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage_signals_item_source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage_signals_item_target_surface",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietySelected": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_selected",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietySelectedLayoutArchetype": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_selected_layout_archetype",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataEmailSubType": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_email_sub_type",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataSourceSignals": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_source_signals",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3SourceFreeform": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3source_freeform",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3SourceMoment": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3source_moment",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source_Freeform": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source_Moment": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3unresolved_input_warnings_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItemCode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3unresolved_input_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItemSeverity": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3unresolved_input_warnings_item_severity",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategy": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAssetIntent": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_asset_intent",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAssetIntentAssetSelectionMode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_asset_intent_asset_selection_mode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAudienceAngle": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_audience_angle",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCampaignObjective": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_campaign_objective",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCopyGuardrails": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_copy_guardrails",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCopyGuardrailsToneGuardrailsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_copy_guardrails_tone_guardrails_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyEvidenceItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_evidence_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyEvidenceItemSource": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_evidence_item_source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyHolidayRelevance": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_holiday_relevance",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyLayoutIntent": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_layout_intent",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyMerchandisingIntent": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_merchandising_intent",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferIntent": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_intent",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategy": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyHolidayCommerciality": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_holiday_commerciality",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscount": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_live_discount",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_live_discount_available_fields_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_live_discount_missing_fields_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyMode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_mode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyRiskWarningCodesItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_risk_warning_codes_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategySendWindowCompatibility": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_send_window_compatibility",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategySuggestedDiscount": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_suggested_discount",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyProductIntent": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_product_intent",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyProductIntentProductSelectionMode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_product_intent_product_selection_mode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyQaExpectationsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_qa_expectations_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategySource": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CreativeDirection": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4creative_direction",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategy": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_selected_discounts_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemAvailableFieldsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_selected_discounts_item_available_fields_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemMissingFieldsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_selected_discounts_item_missing_fields_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemSource": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_selected_discounts_item_source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySuggestedDiscountsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_suggested_discounts_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySuggestedDiscountsItemSource": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_suggested_discounts_item_source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadata": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4generation_metadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadataGeneratedBy": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4generation_metadata_generated_by",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadataGeneratorVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4generation_metadata_generator_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayContext": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_context",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayContextSource": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_context_source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategy": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_strategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategyCtaStrategy": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_strategy_cta_strategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategyLayoutArchetype": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_strategy_layout_archetype",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Inputs": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScore": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_fit_score",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScoreComponents": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScoreVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemLayoutRole": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_warnings_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItemCode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItemItemKind": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScore": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_fit_score",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScoreComponents": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScoreVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemImageMetadata": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_image_metadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemUsabilityStatus": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_usability_status",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Kind": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadata": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemContentRole": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_content_role",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_layout_role",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_id",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_id",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_url",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_id",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_url",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_layout_role",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemTargetSurface": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_target_surface",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_warnings_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVariety": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsage": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage_signals_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage_signals_item_layout_archetype",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage_signals_item_source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage_signals_item_target_surface",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietySelected": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_selected",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietySelectedLayoutArchetype": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_selected_layout_archetype",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyVersion": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_version",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataEmailSubType": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_email_sub_type",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataSourceSignals": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_source_signals",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4SourceFreeform": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4source_freeform",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4SourceMoment": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4source_moment",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source_Freeform": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source_Moment": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItem": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4unresolved_input_warnings_item",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItemCode": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4unresolved_input_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItemSeverity": ".create_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4unresolved_input_warnings_item_severity",
+    "CreateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV2": ".create_templates_request_generation_inputs_creative_brief",
+    "CreateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV3": ".create_templates_request_generation_inputs_creative_brief",
+    "CreateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV4": ".create_templates_request_generation_inputs_creative_brief",
+    "CreateTemplatesRequestGenerationInputsEmailSubType": ".create_templates_request_generation_inputs_email_sub_type",
+    "CreateTemplatesRequestGenerationInputsHandoff": ".create_templates_request_generation_inputs_handoff",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFacts": ".create_templates_request_generation_inputs_handoff_advisory_facts",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItem": ".create_templates_request_generation_inputs_handoff_advisory_facts_assets_item",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScore": ".create_templates_request_generation_inputs_handoff_advisory_facts_assets_item_fit_score",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScoreComponents": ".create_templates_request_generation_inputs_handoff_advisory_facts_assets_item_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScoreVersion": ".create_templates_request_generation_inputs_handoff_advisory_facts_assets_item_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemLayoutRole": ".create_templates_request_generation_inputs_handoff_advisory_facts_assets_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItem": ".create_templates_request_generation_inputs_handoff_advisory_facts_assets_item_warnings_item",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItemCode": ".create_templates_request_generation_inputs_handoff_advisory_facts_assets_item_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItemItemKind": ".create_templates_request_generation_inputs_handoff_advisory_facts_assets_item_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItem": ".create_templates_request_generation_inputs_handoff_advisory_facts_products_item",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScore": ".create_templates_request_generation_inputs_handoff_advisory_facts_products_item_fit_score",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScoreComponents": ".create_templates_request_generation_inputs_handoff_advisory_facts_products_item_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScoreVersion": ".create_templates_request_generation_inputs_handoff_advisory_facts_products_item_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemImageMetadata": ".create_templates_request_generation_inputs_handoff_advisory_facts_products_item_image_metadata",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemLayoutRole": ".create_templates_request_generation_inputs_handoff_advisory_facts_products_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItem": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemContentRole": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_content_role",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAsset": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScore": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreComponents": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreVersion": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetLayoutRole": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_layout_role",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductId": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_id",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageId": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_primary_image_id",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_primary_image_url",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItem": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemCode": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemItemKind": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProduct": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetId": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_asset_id",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetUrl": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_asset_url",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScore": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreComponents": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreVersion": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductLayoutRole": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_layout_role",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItem": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemCode": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemItemKind": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Asset": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Product": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemTargetSurface": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_target_surface",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItem": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_warnings_item",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItemCode": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItemItemKind": ".create_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategy": ".create_templates_request_generation_inputs_handoff_campaign_strategy",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyAssetIntent": ".create_templates_request_generation_inputs_handoff_campaign_strategy_asset_intent",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyAssetIntentAssetSelectionMode": ".create_templates_request_generation_inputs_handoff_campaign_strategy_asset_intent_asset_selection_mode",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyAudienceAngle": ".create_templates_request_generation_inputs_handoff_campaign_strategy_audience_angle",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyCampaignObjective": ".create_templates_request_generation_inputs_handoff_campaign_strategy_campaign_objective",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyCopyGuardrails": ".create_templates_request_generation_inputs_handoff_campaign_strategy_copy_guardrails",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyCopyGuardrailsToneGuardrailsItem": ".create_templates_request_generation_inputs_handoff_campaign_strategy_copy_guardrails_tone_guardrails_item",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyEvidenceItem": ".create_templates_request_generation_inputs_handoff_campaign_strategy_evidence_item",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyEvidenceItemSource": ".create_templates_request_generation_inputs_handoff_campaign_strategy_evidence_item_source",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyHolidayRelevance": ".create_templates_request_generation_inputs_handoff_campaign_strategy_holiday_relevance",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyLayoutIntent": ".create_templates_request_generation_inputs_handoff_campaign_strategy_layout_intent",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyMerchandisingIntent": ".create_templates_request_generation_inputs_handoff_campaign_strategy_merchandising_intent",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferIntent": ".create_templates_request_generation_inputs_handoff_campaign_strategy_offer_intent",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategy": ".create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyHolidayCommerciality": ".create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_holiday_commerciality",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscount": ".create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_live_discount",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem": ".create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_live_discount_available_fields_item",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem": ".create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_live_discount_missing_fields_item",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyMode": ".create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_mode",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyRiskWarningCodesItem": ".create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_risk_warning_codes_item",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategySendWindowCompatibility": ".create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_send_window_compatibility",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategySuggestedDiscount": ".create_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_suggested_discount",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyProductIntent": ".create_templates_request_generation_inputs_handoff_campaign_strategy_product_intent",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyProductIntentProductSelectionMode": ".create_templates_request_generation_inputs_handoff_campaign_strategy_product_intent_product_selection_mode",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyQaExpectationsItem": ".create_templates_request_generation_inputs_handoff_campaign_strategy_qa_expectations_item",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategySource": ".create_templates_request_generation_inputs_handoff_campaign_strategy_source",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyVersion": ".create_templates_request_generation_inputs_handoff_campaign_strategy_version",
+    "CreateTemplatesRequestGenerationInputsHandoffConfidence": ".create_templates_request_generation_inputs_handoff_confidence",
+    "CreateTemplatesRequestGenerationInputsHandoffExampleLookup": ".create_templates_request_generation_inputs_handoff_example_lookup",
+    "CreateTemplatesRequestGenerationInputsHandoffExampleLookupCoverageStatus": ".create_templates_request_generation_inputs_handoff_example_lookup_coverage_status",
+    "CreateTemplatesRequestGenerationInputsHandoffExampleLookupSelectedLayoutFraming": ".create_templates_request_generation_inputs_handoff_example_lookup_selected_layout_framing",
+    "CreateTemplatesRequestGenerationInputsHandoffExampleLookupSubType": ".create_templates_request_generation_inputs_handoff_example_lookup_sub_type",
+    "CreateTemplatesRequestGenerationInputsHandoffLayout": ".create_templates_request_generation_inputs_handoff_layout",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidance": ".create_templates_request_generation_inputs_handoff_layout_archetype_guidance",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItem": ".create_templates_request_generation_inputs_handoff_layout_archetype_guidance_expected_asset_slots_item",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItemLayoutRole": ".create_templates_request_generation_inputs_handoff_layout_archetype_guidance_expected_asset_slots_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedProductSlotsItem": ".create_templates_request_generation_inputs_handoff_layout_archetype_guidance_expected_product_slots_item",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedProductSlotsItemLayoutRole": ".create_templates_request_generation_inputs_handoff_layout_archetype_guidance_expected_product_slots_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceMinimumVisualRichness": ".create_templates_request_generation_inputs_handoff_layout_archetype_guidance_minimum_visual_richness",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOfferPlacement": ".create_templates_request_generation_inputs_handoff_layout_archetype_guidance_offer_placement",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOptionalSectionsItem": ".create_templates_request_generation_inputs_handoff_layout_archetype_guidance_optional_sections_item",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOptionalSectionsItemRole": ".create_templates_request_generation_inputs_handoff_layout_archetype_guidance_optional_sections_item_role",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceRequiredSectionsItem": ".create_templates_request_generation_inputs_handoff_layout_archetype_guidance_required_sections_item",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceRequiredSectionsItemRole": ".create_templates_request_generation_inputs_handoff_layout_archetype_guidance_required_sections_item_role",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceSelectedArchetype": ".create_templates_request_generation_inputs_handoff_layout_archetype_guidance_selected_archetype",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutCopyShape": ".create_templates_request_generation_inputs_handoff_layout_copy_shape",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutCopyShapeLengthBudget": ".create_templates_request_generation_inputs_handoff_layout_copy_shape_length_budget",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutRecommendation": ".create_templates_request_generation_inputs_handoff_layout_recommendation",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayout": ".create_templates_request_generation_inputs_handoff_layout_selected_layout",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutCopyShape": ".create_templates_request_generation_inputs_handoff_layout_selected_layout_copy_shape",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutCopyShapeLengthBudget": ".create_templates_request_generation_inputs_handoff_layout_selected_layout_copy_shape_length_budget",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutFraming": ".create_templates_request_generation_inputs_handoff_layout_selected_layout_framing",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutSource": ".create_templates_request_generation_inputs_handoff_layout_selected_layout_source",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFacts": ".create_templates_request_generation_inputs_handoff_required_facts",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItem": ".create_templates_request_generation_inputs_handoff_required_facts_assets_item",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScore": ".create_templates_request_generation_inputs_handoff_required_facts_assets_item_fit_score",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScoreComponents": ".create_templates_request_generation_inputs_handoff_required_facts_assets_item_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScoreVersion": ".create_templates_request_generation_inputs_handoff_required_facts_assets_item_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemLayoutRole": ".create_templates_request_generation_inputs_handoff_required_facts_assets_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItem": ".create_templates_request_generation_inputs_handoff_required_facts_assets_item_warnings_item",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItemCode": ".create_templates_request_generation_inputs_handoff_required_facts_assets_item_warnings_item_code",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItemItemKind": ".create_templates_request_generation_inputs_handoff_required_facts_assets_item_warnings_item_item_kind",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItem": ".create_templates_request_generation_inputs_handoff_required_facts_discounts_item",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItemAvailableFieldsItem": ".create_templates_request_generation_inputs_handoff_required_facts_discounts_item_available_fields_item",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItemMissingFieldsItem": ".create_templates_request_generation_inputs_handoff_required_facts_discounts_item_missing_fields_item",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItem": ".create_templates_request_generation_inputs_handoff_required_facts_products_item",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScore": ".create_templates_request_generation_inputs_handoff_required_facts_products_item_fit_score",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScoreComponents": ".create_templates_request_generation_inputs_handoff_required_facts_products_item_fit_score_components",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScoreVersion": ".create_templates_request_generation_inputs_handoff_required_facts_products_item_fit_score_version",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemImageMetadata": ".create_templates_request_generation_inputs_handoff_required_facts_products_item_image_metadata",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemLayoutRole": ".create_templates_request_generation_inputs_handoff_required_facts_products_item_layout_role",
+    "CreateTemplatesRequestGenerationInputsHandoffSource": ".create_templates_request_generation_inputs_handoff_source",
+    "CreateTemplatesRequestGenerationInputsHandoffSourceCreativeBriefVersion": ".create_templates_request_generation_inputs_handoff_source_creative_brief_version",
+    "CreateTemplatesRequestGenerationInputsHandoffVersion": ".create_templates_request_generation_inputs_handoff_version",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicy": ".create_templates_request_generation_inputs_handoff_visual_policy",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItem": ".create_templates_request_generation_inputs_handoff_visual_policy_hero_fallback_ladder_item",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemAllowedWhen": ".create_templates_request_generation_inputs_handoff_visual_policy_hero_fallback_ladder_item_allowed_when",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemRole": ".create_templates_request_generation_inputs_handoff_visual_policy_hero_fallback_ladder_item_role",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemSource": ".create_templates_request_generation_inputs_handoff_visual_policy_hero_fallback_ladder_item_source",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyNoImageBehavior": ".create_templates_request_generation_inputs_handoff_visual_policy_no_image_behavior",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicy": ".create_templates_request_generation_inputs_handoff_visual_policy_product_image_policy",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyAllowProductImageInHeroWhen": ".create_templates_request_generation_inputs_handoff_visual_policy_product_image_policy_allow_product_image_in_hero_when",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyAllowedSourcesItem": ".create_templates_request_generation_inputs_handoff_visual_policy_product_image_policy_allowed_sources_item",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyForbiddenSourcesItem": ".create_templates_request_generation_inputs_handoff_visual_policy_product_image_policy_forbidden_sources_item",
+    "CreateTemplatesRequestGenerationInputsHandoffWarningsItem": ".create_templates_request_generation_inputs_handoff_warnings_item",
+    "CreateTemplatesRequestGenerationInputsHandoffWarningsItemPathItem": ".create_templates_request_generation_inputs_handoff_warnings_item_path_item",
+    "CreateTemplatesRequestGenerationInputsHandoffWarningsItemSeverity": ".create_templates_request_generation_inputs_handoff_warnings_item_severity",
+    "CreateTemplatesRequestGenerationInputsPurpose": ".create_templates_request_generation_inputs_purpose",
+    "CreateTemplatesRequestPurpose": ".create_templates_request_purpose",
+    "CreateTemplatesRequestTemplateGroup": ".create_templates_request_template_group",
+    "CreateTemplatesRequestTemplateGroupCreate": ".create_templates_request_template_group_create",
+    "CreateTemplatesRequestTemplateGroupExisting": ".create_templates_request_template_group_existing",
+    "CreateTemplatesRequestTemplateGroupOwn": ".create_templates_request_template_group_own",
+    "CreateTemplatesRequestTemplateGroup_Create": ".create_templates_request_template_group",
+    "CreateTemplatesRequestTemplateGroup_Existing": ".create_templates_request_template_group",
+    "CreateTemplatesRequestTemplateGroup_Own": ".create_templates_request_template_group",
+    "CreateTemplatesResponse": ".create_templates_response",
+    "CreateTemplatesResponseDefinition": ".create_templates_response_definition",
+    "CreateTemplatesResponseDefinitionAuthoringMode": ".create_templates_response_definition_authoring_mode",
+    "CreateTemplatesResponseDefinitionBody": ".create_templates_response_definition_body",
+    "CreateTemplatesResponseDefinitionBodyElementsValue": ".create_templates_response_definition_body_elements_value",
+    "CreateTemplatesResponseDefinitionBodySpecVersion": ".create_templates_response_definition_body_spec_version",
+    "CreateTemplatesResponseDefinitionBrandOverridesValue": ".create_templates_response_definition_brand_overrides_value",
+    "CreateTemplatesResponseDefinitionCodeFormat": ".create_templates_response_definition_code_format",
+    "CreateTemplatesResponseDefinitionCompatibility": ".create_templates_response_definition_compatibility",
+    "CreateTemplatesResponseDefinitionCompatibilityExpectedVersion": ".create_templates_response_definition_compatibility_expected_version",
+    "CreateTemplatesResponseDefinitionCompatibilityIssuesItem": ".create_templates_response_definition_compatibility_issues_item",
+    "CreateTemplatesResponseDefinitionCompatibilityReason": ".create_templates_response_definition_compatibility_reason",
+    "CreateTemplatesResponseDefinitionCompatibilityStatus": ".create_templates_response_definition_compatibility_status",
+    "CreateTemplatesResponseDefinitionDefaultBody": ".create_templates_response_definition_default_body",
+    "CreateTemplatesResponseDefinitionDefaultBodyType": ".create_templates_response_definition_default_body_type",
+    "CreateTemplatesResponseDefinitionDesignProfile": ".create_templates_response_definition_design_profile",
+    "CreateTemplatesResponseDefinitionDesignProfileAllowedPairingsItem": ".create_templates_response_definition_design_profile_allowed_pairings_item",
+    "CreateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemBackgroundRole": ".create_templates_response_definition_design_profile_allowed_pairings_item_background_role",
+    "CreateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemForegroundRole": ".create_templates_response_definition_design_profile_allowed_pairings_item_foreground_role",
+    "CreateTemplatesResponseDefinitionDesignProfileArtDirection": ".create_templates_response_definition_design_profile_art_direction",
+    "CreateTemplatesResponseDefinitionDesignProfileArtDirectionContentDensity": ".create_templates_response_definition_design_profile_art_direction_content_density",
+    "CreateTemplatesResponseDefinitionDesignProfileArtDirectionCtaEmphasis": ".create_templates_response_definition_design_profile_art_direction_cta_emphasis",
+    "CreateTemplatesResponseDefinitionDesignProfileArtDirectionHeroTreatment": ".create_templates_response_definition_design_profile_art_direction_hero_treatment",
+    "CreateTemplatesResponseDefinitionDesignProfileArtDirectionPaletteStrategy": ".create_templates_response_definition_design_profile_art_direction_palette_strategy",
+    "CreateTemplatesResponseDefinitionDesignProfileColors": ".create_templates_response_definition_design_profile_colors",
+    "CreateTemplatesResponseDefinitionDesignProfileImagery": ".create_templates_response_definition_design_profile_imagery",
+    "CreateTemplatesResponseDefinitionDesignProfileImageryAspectRatio": ".create_templates_response_definition_design_profile_imagery_aspect_ratio",
+    "CreateTemplatesResponseDefinitionDesignProfileImageryTreatment": ".create_templates_response_definition_design_profile_imagery_treatment",
+    "CreateTemplatesResponseDefinitionDesignProfilePaletteStrategy": ".create_templates_response_definition_design_profile_palette_strategy",
+    "CreateTemplatesResponseDefinitionDesignProfileShape": ".create_templates_response_definition_design_profile_shape",
+    "CreateTemplatesResponseDefinitionDesignProfileSocialIconStyle": ".create_templates_response_definition_design_profile_social_icon_style",
+    "CreateTemplatesResponseDefinitionDesignProfileSource": ".create_templates_response_definition_design_profile_source",
+    "CreateTemplatesResponseDefinitionDesignProfileSpacing": ".create_templates_response_definition_design_profile_spacing",
+    "CreateTemplatesResponseDefinitionDesignProfileTypography": ".create_templates_response_definition_design_profile_typography",
+    "CreateTemplatesResponseDefinitionDesignProfileVersion": ".create_templates_response_definition_design_profile_version",
+    "CreateTemplatesResponseDefinitionEmailContentsType": ".create_templates_response_definition_email_contents_type",
+    "CreateTemplatesResponseDefinitionPreheader": ".create_templates_response_definition_preheader",
+    "CreateTemplatesResponseDefinitionPreheaderTemplate": ".create_templates_response_definition_preheader_template",
+    "CreateTemplatesResponseDefinitionPurpose": ".create_templates_response_definition_purpose",
+    "CreateTemplatesResponseDefinitionSubject": ".create_templates_response_definition_subject",
+    "CreateTemplatesResponseDefinitionSubjectTemplate": ".create_templates_response_definition_subject_template",
+    "CreateTemplatesResponseDefinitionType": ".create_templates_response_definition_type",
+    "CreateTemplatesResponsePurpose": ".create_templates_response_purpose",
+    "CreateTemplatesResponseTemplateAuthoring": ".create_templates_response_template_authoring",
+    "CreateTemplatesResponseTemplateAuthoringAutomatedEmailSpec": ".create_templates_response_template_authoring_automated_email_spec",
+    "CreateTemplatesResponseTemplateAuthoringAutomatedEmailSpecReasonsItem": ".create_templates_response_template_authoring_automated_email_spec_reasons_item",
+    "CreateTemplatesResponseTemplateAuthoringDefaultDesign": ".create_templates_response_template_authoring_default_design",
+    "CreateTemplatesResponseTemplateAuthoringDefaultDesignReasonsItem": ".create_templates_response_template_authoring_default_design_reasons_item",
+    "CreateTemplatesResponseTemplateAuthoringLabel": ".create_templates_response_template_authoring_label",
+    "CreateTemplatesResponseTemplateAuthoringManualBroadcast": ".create_templates_response_template_authoring_manual_broadcast",
+    "CreateTemplatesResponseTemplateAuthoringManualBroadcastReasonsItem": ".create_templates_response_template_authoring_manual_broadcast_reasons_item",
+    "CreateTemplatesResponseTemplateAuthoringManualMessageDocument": ".create_templates_response_template_authoring_manual_message_document",
+    "CreateTemplatesResponseTemplateAuthoringManualMessageDocumentReasonsItem": ".create_templates_response_template_authoring_manual_message_document_reasons_item",
+    "CreateTemplatesResponseTemplateAuthoringManualNewsletter": ".create_templates_response_template_authoring_manual_newsletter",
+    "CreateTemplatesResponseTemplateAuthoringManualNewsletterReasonsItem": ".create_templates_response_template_authoring_manual_newsletter_reasons_item",
+    "CreateTemplatesResponseTemplateAuthoringMode": ".create_templates_response_template_authoring_mode",
+    "CreateTemplatesResponseTemplateAuthoringModeSource": ".create_templates_response_template_authoring_mode_source",
+    "CreateTemplatesResponseTemplateAuthoringVersion": ".create_templates_response_template_authoring_version",
+    "CreateTemplatesResponseUpload": ".create_templates_response_upload",
+    "CreateTemplatesResponseUploadSource": ".create_templates_response_upload_source",
+    "CreateTemplatesResponseUploadSourceRenderer": ".create_templates_response_upload_source_renderer",
+    "CreateTemplatesResponseUploadUploadedBy": ".create_templates_response_upload_uploaded_by",
+    "CreateTemplatesResponseUploadUploadedByApiKey": ".create_templates_response_upload_uploaded_by_api_key",
+    "CreateTemplatesResponseUploadUploadedByMember": ".create_templates_response_upload_uploaded_by_member",
+    "CreateTemplatesResponseUploadVariablesItem": ".create_templates_response_upload_variables_item",
+    "CreateTemplatesResponseUploadVariablesItemKind": ".create_templates_response_upload_variables_item_kind",
+    "DeleteTemplatesResponse": ".delete_templates_response",
     "GetByKeyTemplatesResponse": ".get_by_key_templates_response",
     "GetByKeyTemplatesResponseDefinition": ".get_by_key_templates_response_definition",
     "GetByKeyTemplatesResponseDefinitionAuthoringMode": ".get_by_key_templates_response_definition_authoring_mode",
@@ -702,6 +5679,751 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListTemplatesResponseItemTemplateAuthoringModeSource": ".list_templates_response_item_template_authoring_mode_source",
     "ListTemplatesResponseItemTemplateAuthoringVersion": ".list_templates_response_item_template_authoring_version",
     "ListTemplatesResponseItemWebsite": ".list_templates_response_item_website",
+    "UpdateTemplatesRequestDefinition": ".update_templates_request_definition",
+    "UpdateTemplatesRequestDefinitionAuthoringMode": ".update_templates_request_definition_authoring_mode",
+    "UpdateTemplatesRequestDefinitionBody": ".update_templates_request_definition_body",
+    "UpdateTemplatesRequestDefinitionBodyElementsValue": ".update_templates_request_definition_body_elements_value",
+    "UpdateTemplatesRequestDefinitionBodySpecVersion": ".update_templates_request_definition_body_spec_version",
+    "UpdateTemplatesRequestDefinitionBrandOverridesValue": ".update_templates_request_definition_brand_overrides_value",
+    "UpdateTemplatesRequestDefinitionCodeFormat": ".update_templates_request_definition_code_format",
+    "UpdateTemplatesRequestDefinitionDefaultBody": ".update_templates_request_definition_default_body",
+    "UpdateTemplatesRequestDefinitionDefaultBodyType": ".update_templates_request_definition_default_body_type",
+    "UpdateTemplatesRequestDefinitionDesignProfile": ".update_templates_request_definition_design_profile",
+    "UpdateTemplatesRequestDefinitionDesignProfileAllowedPairingsItem": ".update_templates_request_definition_design_profile_allowed_pairings_item",
+    "UpdateTemplatesRequestDefinitionDesignProfileAllowedPairingsItemBackgroundRole": ".update_templates_request_definition_design_profile_allowed_pairings_item_background_role",
+    "UpdateTemplatesRequestDefinitionDesignProfileAllowedPairingsItemForegroundRole": ".update_templates_request_definition_design_profile_allowed_pairings_item_foreground_role",
+    "UpdateTemplatesRequestDefinitionDesignProfileArtDirection": ".update_templates_request_definition_design_profile_art_direction",
+    "UpdateTemplatesRequestDefinitionDesignProfileArtDirectionContentDensity": ".update_templates_request_definition_design_profile_art_direction_content_density",
+    "UpdateTemplatesRequestDefinitionDesignProfileArtDirectionCtaEmphasis": ".update_templates_request_definition_design_profile_art_direction_cta_emphasis",
+    "UpdateTemplatesRequestDefinitionDesignProfileArtDirectionHeroTreatment": ".update_templates_request_definition_design_profile_art_direction_hero_treatment",
+    "UpdateTemplatesRequestDefinitionDesignProfileArtDirectionPaletteStrategy": ".update_templates_request_definition_design_profile_art_direction_palette_strategy",
+    "UpdateTemplatesRequestDefinitionDesignProfileColors": ".update_templates_request_definition_design_profile_colors",
+    "UpdateTemplatesRequestDefinitionDesignProfileImagery": ".update_templates_request_definition_design_profile_imagery",
+    "UpdateTemplatesRequestDefinitionDesignProfileImageryAspectRatio": ".update_templates_request_definition_design_profile_imagery_aspect_ratio",
+    "UpdateTemplatesRequestDefinitionDesignProfileImageryTreatment": ".update_templates_request_definition_design_profile_imagery_treatment",
+    "UpdateTemplatesRequestDefinitionDesignProfilePaletteStrategy": ".update_templates_request_definition_design_profile_palette_strategy",
+    "UpdateTemplatesRequestDefinitionDesignProfileShape": ".update_templates_request_definition_design_profile_shape",
+    "UpdateTemplatesRequestDefinitionDesignProfileSocialIconStyle": ".update_templates_request_definition_design_profile_social_icon_style",
+    "UpdateTemplatesRequestDefinitionDesignProfileSource": ".update_templates_request_definition_design_profile_source",
+    "UpdateTemplatesRequestDefinitionDesignProfileSpacing": ".update_templates_request_definition_design_profile_spacing",
+    "UpdateTemplatesRequestDefinitionDesignProfileTypography": ".update_templates_request_definition_design_profile_typography",
+    "UpdateTemplatesRequestDefinitionDesignProfileVersion": ".update_templates_request_definition_design_profile_version",
+    "UpdateTemplatesRequestDefinitionEmailContentsType": ".update_templates_request_definition_email_contents_type",
+    "UpdateTemplatesRequestDefinitionPreheader": ".update_templates_request_definition_preheader",
+    "UpdateTemplatesRequestDefinitionPreheaderTemplate": ".update_templates_request_definition_preheader_template",
+    "UpdateTemplatesRequestDefinitionPurpose": ".update_templates_request_definition_purpose",
+    "UpdateTemplatesRequestDefinitionSubject": ".update_templates_request_definition_subject",
+    "UpdateTemplatesRequestDefinitionSubjectTemplate": ".update_templates_request_definition_subject_template",
+    "UpdateTemplatesRequestDefinitionType": ".update_templates_request_definition_type",
+    "UpdateTemplatesRequestGenerationInputs": ".update_templates_request_generation_inputs",
+    "UpdateTemplatesRequestGenerationInputsAuthoringMode": ".update_templates_request_generation_inputs_authoring_mode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlan": ".update_templates_request_generation_inputs_authoring_plan",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItem": ".update_templates_request_generation_inputs_authoring_plan_advisory_recommendations_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItemKind": ".update_templates_request_generation_inputs_authoring_plan_advisory_recommendations_item_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItemLayoutRole": ".update_templates_request_generation_inputs_authoring_plan_advisory_recommendations_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoff": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFacts": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScore": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_fit_score",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScoreComponents": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScoreVersion": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemLayoutRole": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItemCode": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItemItemKind": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_assets_item_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScore": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_fit_score",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScoreComponents": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScoreVersion": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemImageMetadata": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_image_metadata",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemLayoutRole": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_products_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemContentRole": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_content_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAsset": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScore": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreComponents": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreVersion": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetLayoutRole": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_layout_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductId": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_id",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageId": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_primary_image_id",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_primary_image_url",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemCode": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemItemKind": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProduct": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetId": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_asset_id",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetUrl": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_asset_url",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScore": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreComponents": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreVersion": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductLayoutRole": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_layout_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemCode": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemItemKind": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Asset": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Product": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_items_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemTargetSurface": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_target_surface",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItemCode": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItemItemKind": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_advisory_facts_recommendation_sets_item_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategy": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAssetIntent": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_asset_intent",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAssetIntentAssetSelectionMode": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_asset_intent_asset_selection_mode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAudienceAngle": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_audience_angle",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCampaignObjective": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_campaign_objective",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCopyGuardrails": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_copy_guardrails",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCopyGuardrailsToneGuardrailsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_copy_guardrails_tone_guardrails_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyEvidenceItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_evidence_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyEvidenceItemSource": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_evidence_item_source",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyHolidayRelevance": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_holiday_relevance",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyLayoutIntent": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_layout_intent",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyMerchandisingIntent": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_merchandising_intent",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferIntent": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_intent",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategy": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyHolidayCommerciality": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_holiday_commerciality",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscount": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_live_discount",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_live_discount_available_fields_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_live_discount_missing_fields_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyMode": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_mode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyRiskWarningCodesItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_risk_warning_codes_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategySendWindowCompatibility": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_send_window_compatibility",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategySuggestedDiscount": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_offer_strategy_suggested_discount",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyProductIntent": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_product_intent",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyProductIntentProductSelectionMode": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_product_intent_product_selection_mode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyQaExpectationsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_qa_expectations_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategySource": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_source",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyVersion": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_campaign_strategy_version",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffConfidence": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_confidence",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookup": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_example_lookup",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupCoverageStatus": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_example_lookup_coverage_status",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupSelectedLayoutFraming": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_example_lookup_selected_layout_framing",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupSubType": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_example_lookup_sub_type",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayout": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidance": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_expected_asset_slots_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItemLayoutRole": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_expected_asset_slots_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedProductSlotsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_expected_product_slots_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedProductSlotsItemLayoutRole": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_expected_product_slots_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceMinimumVisualRichness": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_minimum_visual_richness",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOfferPlacement": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_offer_placement",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOptionalSectionsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_optional_sections_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOptionalSectionsItemRole": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_optional_sections_item_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceRequiredSectionsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_required_sections_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceRequiredSectionsItemRole": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_required_sections_item_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceSelectedArchetype": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_archetype_guidance_selected_archetype",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutCopyShape": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_copy_shape",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutCopyShapeLengthBudget": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_copy_shape_length_budget",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutRecommendation": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_recommendation",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayout": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutCopyShape": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout_copy_shape",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutCopyShapeLengthBudget": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout_copy_shape_length_budget",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutFraming": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout_framing",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutSource": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_layout_selected_layout_source",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFacts": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScore": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_fit_score",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScoreComponents": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScoreVersion": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemLayoutRole": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItemCode": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItemItemKind": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_assets_item_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_discounts_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItemAvailableFieldsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_discounts_item_available_fields_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItemMissingFieldsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_discounts_item_missing_fields_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScore": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_fit_score",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScoreComponents": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScoreVersion": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemImageMetadata": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_image_metadata",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemLayoutRole": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_required_facts_products_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffSource": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_source",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffSourceCreativeBriefVersion": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_source_creative_brief_version",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVersion": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_version",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicy": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_hero_fallback_ladder_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemAllowedWhen": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_hero_fallback_ladder_item_allowed_when",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemRole": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_hero_fallback_ladder_item_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemSource": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_hero_fallback_ladder_item_source",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyNoImageBehavior": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_no_image_behavior",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicy": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_product_image_policy",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyAllowProductImageInHeroWhen": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_product_image_policy_allow_product_image_in_hero_when",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyAllowedSourcesItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_product_image_policy_allowed_sources_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyForbiddenSourcesItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_visual_policy_product_image_policy_forbidden_sources_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItemPathItem": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_warnings_item_path_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItemSeverity": ".update_templates_request_generation_inputs_authoring_plan_authoring_handoff_warnings_item_severity",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanBrandKitSignals": ".update_templates_request_generation_inputs_authoring_plan_brand_kit_signals",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReference": ".update_templates_request_generation_inputs_authoring_plan_design_skeleton_reference",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceSource": ".update_templates_request_generation_inputs_authoring_plan_design_skeleton_reference_source",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceSourceKind": ".update_templates_request_generation_inputs_authoring_plan_design_skeleton_reference_source_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceVersion": ".update_templates_request_generation_inputs_authoring_plan_design_skeleton_reference_version",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanLayoutFamily": ".update_templates_request_generation_inputs_authoring_plan_layout_family",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputs": ".update_templates_request_generation_inputs_authoring_plan_required_inputs",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItem": ".update_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemKind": ".update_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemLayoutRole": ".update_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemProductSnapshot": ".update_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item_product_snapshot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemSource": ".update_templates_request_generation_inputs_authoring_plan_required_inputs_assets_item_source",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItem": ".update_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemKind": ".update_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemLayoutRole": ".update_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemProductSnapshot": ".update_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item_product_snapshot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemSource": ".update_templates_request_generation_inputs_authoring_plan_required_inputs_discounts_item_source",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItem": ".update_templates_request_generation_inputs_authoring_plan_required_inputs_products_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemKind": ".update_templates_request_generation_inputs_authoring_plan_required_inputs_products_item_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemLayoutRole": ".update_templates_request_generation_inputs_authoring_plan_required_inputs_products_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemProductSnapshot": ".update_templates_request_generation_inputs_authoring_plan_required_inputs_products_item_product_snapshot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemSource": ".update_templates_request_generation_inputs_authoring_plan_required_inputs_products_item_source",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanReuseMode": ".update_templates_request_generation_inputs_authoring_plan_reuse_mode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffold": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValue": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_blocks_value",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValueRole": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_blocks_value_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValueSource": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_blocks_value_source",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldLayoutFamily": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_layout_family",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItem": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_preserved_props_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItemPropPathItem": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_preserved_props_item_prop_path_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItemSource": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_preserved_props_item_source",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItem": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_required_state_refs_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItemPropPathItem": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_required_state_refs_item_prop_path_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItemSource": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_required_state_refs_item_source",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldSurface": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_surface",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariant": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItem": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemAppliesToSlot": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_applies_to_slot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemKind": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItem": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_props_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItemOne": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_props_item_one",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItemZero": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_guidance_item_props_item_zero",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItem": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_placement_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemAnchorSlot": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_placement_item_anchor_slot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemKind": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_placement_item_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemSlot": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_placement_item_slot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantRequiredBindingsItem": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_required_bindings_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantRequiredBindingsItemSlot": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_required_bindings_item_slot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantSlotsValue": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_slots_value",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItem": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_structure_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemChildSlotsItem": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_structure_item_child_slots_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemMode": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_structure_item_mode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemParentSlot": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_structure_item_parent_slot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantSubType": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_template_invariant_sub_type",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldVersion": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_version",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItem": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemPropPathItem": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item_prop_path_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemRole": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemValueKind": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item_value_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemValueType": ".update_templates_request_generation_inputs_authoring_plan_spec_scaffold_writable_slots_item_value_type",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanStyle": ".update_templates_request_generation_inputs_authoring_plan_style",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSurface": ".update_templates_request_generation_inputs_authoring_plan_surface",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanTemplateInvariant": ".update_templates_request_generation_inputs_authoring_plan_template_invariant",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanTemplateInvariantSubType": ".update_templates_request_generation_inputs_authoring_plan_template_invariant_sub_type",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectations": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItem": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_expected_recommendation_slots_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItemKind": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_expected_recommendation_slots_item_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItemLayoutRole": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_expected_recommendation_slots_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItem": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemKind": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemLayoutRole": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemProductSnapshot": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item_product_snapshot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemSource": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_hard_constraints_item_source",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariant": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItem": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemAppliesToSlot": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_applies_to_slot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemKind": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItem": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_props_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItemOne": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_props_item_one",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItemZero": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_guidance_item_props_item_zero",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItem": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_placement_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemAnchorSlot": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_placement_item_anchor_slot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemKind": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_placement_item_kind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemSlot": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_placement_item_slot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantRequiredBindingsItem": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_required_bindings_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantRequiredBindingsItemSlot": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_required_bindings_item_slot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantSlotsValue": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_slots_value",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItem": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_structure_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemChildSlotsItem": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_structure_item_child_slots_item",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemMode": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_structure_item_mode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemParentSlot": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_structure_item_parent_slot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantSubType": ".update_templates_request_generation_inputs_authoring_plan_validation_expectations_template_invariant_sub_type",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanVersion": ".update_templates_request_generation_inputs_authoring_plan_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBrief": ".update_templates_request_generation_inputs_creative_brief",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2CreativeDirection": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2creative_direction",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategy": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_selected_discounts_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemAvailableFieldsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_selected_discounts_item_available_fields_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemMissingFieldsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_selected_discounts_item_missing_fields_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemSource": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_selected_discounts_item_source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySuggestedDiscountsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_suggested_discounts_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySuggestedDiscountsItemSource": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2discount_strategy_suggested_discounts_item_source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadata": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2generation_metadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadataGeneratedBy": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2generation_metadata_generated_by",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadataGeneratorVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2generation_metadata_generator_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Inputs": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScore": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_fit_score",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScoreComponents": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScoreVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemLayoutRole": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItemCode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItemItemKind": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_assets_item_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScore": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_fit_score",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScoreComponents": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScoreVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemImageMetadata": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_image_metadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemUsabilityStatus": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2inputs_selected_products_item_usability_status",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Kind": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadata": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemContentRole": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_content_role",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_layout_role",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_id",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_id",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_url",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_id",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_url",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_layout_role",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemTargetSurface": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_target_surface",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_applied_recommendation_sets_item_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVariety": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsage": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage_signals_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage_signals_item_layout_archetype",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage_signals_item_source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_recent_usage_signals_item_target_surface",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietySelected": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_selected",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietySelectedLayoutArchetype": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_selected_layout_archetype",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_design_variety_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataEmailSubType": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_email_sub_type",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataSourceSignals": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2recommendation_metadata_source_signals",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2SourceFreeform": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2source_freeform",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2SourceMoment": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2source_moment",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source_Freeform": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source_Moment": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2unresolved_input_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItemCode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2unresolved_input_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItemSeverity": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v2unresolved_input_warnings_item_severity",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3CreativeDirection": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3creative_direction",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategy": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_selected_discounts_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemAvailableFieldsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_selected_discounts_item_available_fields_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemMissingFieldsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_selected_discounts_item_missing_fields_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemSource": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_selected_discounts_item_source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySuggestedDiscountsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_suggested_discounts_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySuggestedDiscountsItemSource": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3discount_strategy_suggested_discounts_item_source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadata": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3generation_metadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadataGeneratedBy": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3generation_metadata_generated_by",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadataGeneratorVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3generation_metadata_generator_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayContext": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_context",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayContextSource": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_context_source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategy": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_strategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategyCtaStrategy": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_strategy_cta_strategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategyLayoutArchetype": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3holiday_strategy_layout_archetype",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Inputs": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScore": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_fit_score",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScoreComponents": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScoreVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemLayoutRole": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItemCode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItemItemKind": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_assets_item_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScore": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_fit_score",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScoreComponents": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScoreVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemImageMetadata": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_image_metadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemUsabilityStatus": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3inputs_selected_products_item_usability_status",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Kind": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadata": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemContentRole": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_content_role",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_layout_role",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_id",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_id",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_url",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_id",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_url",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_layout_role",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemTargetSurface": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_target_surface",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_applied_recommendation_sets_item_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVariety": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsage": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage_signals_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage_signals_item_layout_archetype",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage_signals_item_source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_recent_usage_signals_item_target_surface",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietySelected": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_selected",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietySelectedLayoutArchetype": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_selected_layout_archetype",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_design_variety_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataEmailSubType": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_email_sub_type",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataSourceSignals": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3recommendation_metadata_source_signals",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3SourceFreeform": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3source_freeform",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3SourceMoment": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3source_moment",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source_Freeform": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source_Moment": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3unresolved_input_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItemCode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3unresolved_input_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItemSeverity": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v3unresolved_input_warnings_item_severity",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategy": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAssetIntent": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_asset_intent",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAssetIntentAssetSelectionMode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_asset_intent_asset_selection_mode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAudienceAngle": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_audience_angle",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCampaignObjective": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_campaign_objective",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCopyGuardrails": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_copy_guardrails",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCopyGuardrailsToneGuardrailsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_copy_guardrails_tone_guardrails_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyEvidenceItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_evidence_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyEvidenceItemSource": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_evidence_item_source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyHolidayRelevance": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_holiday_relevance",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyLayoutIntent": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_layout_intent",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyMerchandisingIntent": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_merchandising_intent",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferIntent": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_intent",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategy": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyHolidayCommerciality": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_holiday_commerciality",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscount": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_live_discount",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_live_discount_available_fields_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_live_discount_missing_fields_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyMode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_mode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyRiskWarningCodesItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_risk_warning_codes_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategySendWindowCompatibility": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_send_window_compatibility",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategySuggestedDiscount": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_offer_strategy_suggested_discount",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyProductIntent": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_product_intent",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyProductIntentProductSelectionMode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_product_intent_product_selection_mode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyQaExpectationsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_qa_expectations_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategySource": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4campaign_strategy_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CreativeDirection": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4creative_direction",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategy": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_selected_discounts_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemAvailableFieldsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_selected_discounts_item_available_fields_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemMissingFieldsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_selected_discounts_item_missing_fields_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemSource": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_selected_discounts_item_source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySuggestedDiscountsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_suggested_discounts_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySuggestedDiscountsItemSource": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4discount_strategy_suggested_discounts_item_source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadata": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4generation_metadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadataGeneratedBy": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4generation_metadata_generated_by",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadataGeneratorVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4generation_metadata_generator_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayContext": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_context",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayContextSource": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_context_source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategy": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_strategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategyCtaStrategy": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_strategy_cta_strategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategyLayoutArchetype": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4holiday_strategy_layout_archetype",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Inputs": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScore": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_fit_score",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScoreComponents": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScoreVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemLayoutRole": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItemCode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItemItemKind": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_assets_item_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScore": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_fit_score",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScoreComponents": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScoreVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemImageMetadata": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_image_metadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemUsabilityStatus": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4inputs_selected_products_item_usability_status",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Kind": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadata": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemContentRole": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_content_role",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_layout_role",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_id",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_id",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_product_primary_image_url",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_asset_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_id",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_asset_url",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_layout_role",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item_product_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_items_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemTargetSurface": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_target_surface",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_applied_recommendation_sets_item_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVariety": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsage": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage_signals_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage_signals_item_layout_archetype",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage_signals_item_source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_recent_usage_signals_item_target_surface",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietySelected": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_selected",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietySelectedLayoutArchetype": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_selected_layout_archetype",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyVersion": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_design_variety_version",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataEmailSubType": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_email_sub_type",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataSourceSignals": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4recommendation_metadata_source_signals",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4SourceFreeform": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4source_freeform",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4SourceMoment": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4source_moment",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source_Freeform": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source_Moment": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItem": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4unresolved_input_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItemCode": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4unresolved_input_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItemSeverity": ".update_templates_request_generation_inputs_creative_brief_campaign_creative_brief_v4unresolved_input_warnings_item_severity",
+    "UpdateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV2": ".update_templates_request_generation_inputs_creative_brief",
+    "UpdateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV3": ".update_templates_request_generation_inputs_creative_brief",
+    "UpdateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV4": ".update_templates_request_generation_inputs_creative_brief",
+    "UpdateTemplatesRequestGenerationInputsEmailSubType": ".update_templates_request_generation_inputs_email_sub_type",
+    "UpdateTemplatesRequestGenerationInputsHandoff": ".update_templates_request_generation_inputs_handoff",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFacts": ".update_templates_request_generation_inputs_handoff_advisory_facts",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItem": ".update_templates_request_generation_inputs_handoff_advisory_facts_assets_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScore": ".update_templates_request_generation_inputs_handoff_advisory_facts_assets_item_fit_score",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScoreComponents": ".update_templates_request_generation_inputs_handoff_advisory_facts_assets_item_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScoreVersion": ".update_templates_request_generation_inputs_handoff_advisory_facts_assets_item_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemLayoutRole": ".update_templates_request_generation_inputs_handoff_advisory_facts_assets_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItem": ".update_templates_request_generation_inputs_handoff_advisory_facts_assets_item_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItemCode": ".update_templates_request_generation_inputs_handoff_advisory_facts_assets_item_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItemItemKind": ".update_templates_request_generation_inputs_handoff_advisory_facts_assets_item_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItem": ".update_templates_request_generation_inputs_handoff_advisory_facts_products_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScore": ".update_templates_request_generation_inputs_handoff_advisory_facts_products_item_fit_score",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScoreComponents": ".update_templates_request_generation_inputs_handoff_advisory_facts_products_item_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScoreVersion": ".update_templates_request_generation_inputs_handoff_advisory_facts_products_item_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemImageMetadata": ".update_templates_request_generation_inputs_handoff_advisory_facts_products_item_image_metadata",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemLayoutRole": ".update_templates_request_generation_inputs_handoff_advisory_facts_products_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItem": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemContentRole": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_content_role",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAsset": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScore": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreComponents": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreVersion": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetLayoutRole": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_layout_role",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductId": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_id",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageId": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_primary_image_id",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_product_primary_image_url",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItem": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemCode": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemItemKind": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_asset_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProduct": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetId": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_asset_id",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetUrl": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_asset_url",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScore": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreComponents": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreVersion": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductLayoutRole": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_layout_role",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItem": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemCode": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemItemKind": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item_product_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Asset": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Product": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_items_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemTargetSurface": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_target_surface",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItem": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItemCode": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItemItemKind": ".update_templates_request_generation_inputs_handoff_advisory_facts_recommendation_sets_item_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategy": ".update_templates_request_generation_inputs_handoff_campaign_strategy",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyAssetIntent": ".update_templates_request_generation_inputs_handoff_campaign_strategy_asset_intent",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyAssetIntentAssetSelectionMode": ".update_templates_request_generation_inputs_handoff_campaign_strategy_asset_intent_asset_selection_mode",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyAudienceAngle": ".update_templates_request_generation_inputs_handoff_campaign_strategy_audience_angle",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyCampaignObjective": ".update_templates_request_generation_inputs_handoff_campaign_strategy_campaign_objective",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyCopyGuardrails": ".update_templates_request_generation_inputs_handoff_campaign_strategy_copy_guardrails",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyCopyGuardrailsToneGuardrailsItem": ".update_templates_request_generation_inputs_handoff_campaign_strategy_copy_guardrails_tone_guardrails_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyEvidenceItem": ".update_templates_request_generation_inputs_handoff_campaign_strategy_evidence_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyEvidenceItemSource": ".update_templates_request_generation_inputs_handoff_campaign_strategy_evidence_item_source",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyHolidayRelevance": ".update_templates_request_generation_inputs_handoff_campaign_strategy_holiday_relevance",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyLayoutIntent": ".update_templates_request_generation_inputs_handoff_campaign_strategy_layout_intent",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyMerchandisingIntent": ".update_templates_request_generation_inputs_handoff_campaign_strategy_merchandising_intent",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferIntent": ".update_templates_request_generation_inputs_handoff_campaign_strategy_offer_intent",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategy": ".update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyHolidayCommerciality": ".update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_holiday_commerciality",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscount": ".update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_live_discount",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem": ".update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_live_discount_available_fields_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem": ".update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_live_discount_missing_fields_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyMode": ".update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_mode",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyRiskWarningCodesItem": ".update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_risk_warning_codes_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategySendWindowCompatibility": ".update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_send_window_compatibility",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategySuggestedDiscount": ".update_templates_request_generation_inputs_handoff_campaign_strategy_offer_strategy_suggested_discount",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyProductIntent": ".update_templates_request_generation_inputs_handoff_campaign_strategy_product_intent",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyProductIntentProductSelectionMode": ".update_templates_request_generation_inputs_handoff_campaign_strategy_product_intent_product_selection_mode",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyQaExpectationsItem": ".update_templates_request_generation_inputs_handoff_campaign_strategy_qa_expectations_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategySource": ".update_templates_request_generation_inputs_handoff_campaign_strategy_source",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyVersion": ".update_templates_request_generation_inputs_handoff_campaign_strategy_version",
+    "UpdateTemplatesRequestGenerationInputsHandoffConfidence": ".update_templates_request_generation_inputs_handoff_confidence",
+    "UpdateTemplatesRequestGenerationInputsHandoffExampleLookup": ".update_templates_request_generation_inputs_handoff_example_lookup",
+    "UpdateTemplatesRequestGenerationInputsHandoffExampleLookupCoverageStatus": ".update_templates_request_generation_inputs_handoff_example_lookup_coverage_status",
+    "UpdateTemplatesRequestGenerationInputsHandoffExampleLookupSelectedLayoutFraming": ".update_templates_request_generation_inputs_handoff_example_lookup_selected_layout_framing",
+    "UpdateTemplatesRequestGenerationInputsHandoffExampleLookupSubType": ".update_templates_request_generation_inputs_handoff_example_lookup_sub_type",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayout": ".update_templates_request_generation_inputs_handoff_layout",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidance": ".update_templates_request_generation_inputs_handoff_layout_archetype_guidance",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItem": ".update_templates_request_generation_inputs_handoff_layout_archetype_guidance_expected_asset_slots_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItemLayoutRole": ".update_templates_request_generation_inputs_handoff_layout_archetype_guidance_expected_asset_slots_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedProductSlotsItem": ".update_templates_request_generation_inputs_handoff_layout_archetype_guidance_expected_product_slots_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedProductSlotsItemLayoutRole": ".update_templates_request_generation_inputs_handoff_layout_archetype_guidance_expected_product_slots_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceMinimumVisualRichness": ".update_templates_request_generation_inputs_handoff_layout_archetype_guidance_minimum_visual_richness",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOfferPlacement": ".update_templates_request_generation_inputs_handoff_layout_archetype_guidance_offer_placement",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOptionalSectionsItem": ".update_templates_request_generation_inputs_handoff_layout_archetype_guidance_optional_sections_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOptionalSectionsItemRole": ".update_templates_request_generation_inputs_handoff_layout_archetype_guidance_optional_sections_item_role",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceRequiredSectionsItem": ".update_templates_request_generation_inputs_handoff_layout_archetype_guidance_required_sections_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceRequiredSectionsItemRole": ".update_templates_request_generation_inputs_handoff_layout_archetype_guidance_required_sections_item_role",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceSelectedArchetype": ".update_templates_request_generation_inputs_handoff_layout_archetype_guidance_selected_archetype",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutCopyShape": ".update_templates_request_generation_inputs_handoff_layout_copy_shape",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutCopyShapeLengthBudget": ".update_templates_request_generation_inputs_handoff_layout_copy_shape_length_budget",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutRecommendation": ".update_templates_request_generation_inputs_handoff_layout_recommendation",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayout": ".update_templates_request_generation_inputs_handoff_layout_selected_layout",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutCopyShape": ".update_templates_request_generation_inputs_handoff_layout_selected_layout_copy_shape",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutCopyShapeLengthBudget": ".update_templates_request_generation_inputs_handoff_layout_selected_layout_copy_shape_length_budget",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutFraming": ".update_templates_request_generation_inputs_handoff_layout_selected_layout_framing",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutSource": ".update_templates_request_generation_inputs_handoff_layout_selected_layout_source",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFacts": ".update_templates_request_generation_inputs_handoff_required_facts",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItem": ".update_templates_request_generation_inputs_handoff_required_facts_assets_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScore": ".update_templates_request_generation_inputs_handoff_required_facts_assets_item_fit_score",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScoreComponents": ".update_templates_request_generation_inputs_handoff_required_facts_assets_item_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScoreVersion": ".update_templates_request_generation_inputs_handoff_required_facts_assets_item_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemLayoutRole": ".update_templates_request_generation_inputs_handoff_required_facts_assets_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItem": ".update_templates_request_generation_inputs_handoff_required_facts_assets_item_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItemCode": ".update_templates_request_generation_inputs_handoff_required_facts_assets_item_warnings_item_code",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItemItemKind": ".update_templates_request_generation_inputs_handoff_required_facts_assets_item_warnings_item_item_kind",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItem": ".update_templates_request_generation_inputs_handoff_required_facts_discounts_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItemAvailableFieldsItem": ".update_templates_request_generation_inputs_handoff_required_facts_discounts_item_available_fields_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItemMissingFieldsItem": ".update_templates_request_generation_inputs_handoff_required_facts_discounts_item_missing_fields_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItem": ".update_templates_request_generation_inputs_handoff_required_facts_products_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScore": ".update_templates_request_generation_inputs_handoff_required_facts_products_item_fit_score",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScoreComponents": ".update_templates_request_generation_inputs_handoff_required_facts_products_item_fit_score_components",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScoreVersion": ".update_templates_request_generation_inputs_handoff_required_facts_products_item_fit_score_version",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemImageMetadata": ".update_templates_request_generation_inputs_handoff_required_facts_products_item_image_metadata",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemLayoutRole": ".update_templates_request_generation_inputs_handoff_required_facts_products_item_layout_role",
+    "UpdateTemplatesRequestGenerationInputsHandoffSource": ".update_templates_request_generation_inputs_handoff_source",
+    "UpdateTemplatesRequestGenerationInputsHandoffSourceCreativeBriefVersion": ".update_templates_request_generation_inputs_handoff_source_creative_brief_version",
+    "UpdateTemplatesRequestGenerationInputsHandoffVersion": ".update_templates_request_generation_inputs_handoff_version",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicy": ".update_templates_request_generation_inputs_handoff_visual_policy",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItem": ".update_templates_request_generation_inputs_handoff_visual_policy_hero_fallback_ladder_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemAllowedWhen": ".update_templates_request_generation_inputs_handoff_visual_policy_hero_fallback_ladder_item_allowed_when",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemRole": ".update_templates_request_generation_inputs_handoff_visual_policy_hero_fallback_ladder_item_role",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemSource": ".update_templates_request_generation_inputs_handoff_visual_policy_hero_fallback_ladder_item_source",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyNoImageBehavior": ".update_templates_request_generation_inputs_handoff_visual_policy_no_image_behavior",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicy": ".update_templates_request_generation_inputs_handoff_visual_policy_product_image_policy",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyAllowProductImageInHeroWhen": ".update_templates_request_generation_inputs_handoff_visual_policy_product_image_policy_allow_product_image_in_hero_when",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyAllowedSourcesItem": ".update_templates_request_generation_inputs_handoff_visual_policy_product_image_policy_allowed_sources_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyForbiddenSourcesItem": ".update_templates_request_generation_inputs_handoff_visual_policy_product_image_policy_forbidden_sources_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffWarningsItem": ".update_templates_request_generation_inputs_handoff_warnings_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffWarningsItemPathItem": ".update_templates_request_generation_inputs_handoff_warnings_item_path_item",
+    "UpdateTemplatesRequestGenerationInputsHandoffWarningsItemSeverity": ".update_templates_request_generation_inputs_handoff_warnings_item_severity",
+    "UpdateTemplatesRequestGenerationInputsPurpose": ".update_templates_request_generation_inputs_purpose",
+    "UpdateTemplatesRequestPurpose": ".update_templates_request_purpose",
+    "UpdateTemplatesResponse": ".update_templates_response",
+    "UpdateTemplatesResponseDefinition": ".update_templates_response_definition",
+    "UpdateTemplatesResponseDefinitionAuthoringMode": ".update_templates_response_definition_authoring_mode",
+    "UpdateTemplatesResponseDefinitionBody": ".update_templates_response_definition_body",
+    "UpdateTemplatesResponseDefinitionBodyElementsValue": ".update_templates_response_definition_body_elements_value",
+    "UpdateTemplatesResponseDefinitionBodySpecVersion": ".update_templates_response_definition_body_spec_version",
+    "UpdateTemplatesResponseDefinitionBrandOverridesValue": ".update_templates_response_definition_brand_overrides_value",
+    "UpdateTemplatesResponseDefinitionCodeFormat": ".update_templates_response_definition_code_format",
+    "UpdateTemplatesResponseDefinitionCompatibility": ".update_templates_response_definition_compatibility",
+    "UpdateTemplatesResponseDefinitionCompatibilityExpectedVersion": ".update_templates_response_definition_compatibility_expected_version",
+    "UpdateTemplatesResponseDefinitionCompatibilityIssuesItem": ".update_templates_response_definition_compatibility_issues_item",
+    "UpdateTemplatesResponseDefinitionCompatibilityReason": ".update_templates_response_definition_compatibility_reason",
+    "UpdateTemplatesResponseDefinitionCompatibilityStatus": ".update_templates_response_definition_compatibility_status",
+    "UpdateTemplatesResponseDefinitionDefaultBody": ".update_templates_response_definition_default_body",
+    "UpdateTemplatesResponseDefinitionDefaultBodyType": ".update_templates_response_definition_default_body_type",
+    "UpdateTemplatesResponseDefinitionDesignProfile": ".update_templates_response_definition_design_profile",
+    "UpdateTemplatesResponseDefinitionDesignProfileAllowedPairingsItem": ".update_templates_response_definition_design_profile_allowed_pairings_item",
+    "UpdateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemBackgroundRole": ".update_templates_response_definition_design_profile_allowed_pairings_item_background_role",
+    "UpdateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemForegroundRole": ".update_templates_response_definition_design_profile_allowed_pairings_item_foreground_role",
+    "UpdateTemplatesResponseDefinitionDesignProfileArtDirection": ".update_templates_response_definition_design_profile_art_direction",
+    "UpdateTemplatesResponseDefinitionDesignProfileArtDirectionContentDensity": ".update_templates_response_definition_design_profile_art_direction_content_density",
+    "UpdateTemplatesResponseDefinitionDesignProfileArtDirectionCtaEmphasis": ".update_templates_response_definition_design_profile_art_direction_cta_emphasis",
+    "UpdateTemplatesResponseDefinitionDesignProfileArtDirectionHeroTreatment": ".update_templates_response_definition_design_profile_art_direction_hero_treatment",
+    "UpdateTemplatesResponseDefinitionDesignProfileArtDirectionPaletteStrategy": ".update_templates_response_definition_design_profile_art_direction_palette_strategy",
+    "UpdateTemplatesResponseDefinitionDesignProfileColors": ".update_templates_response_definition_design_profile_colors",
+    "UpdateTemplatesResponseDefinitionDesignProfileImagery": ".update_templates_response_definition_design_profile_imagery",
+    "UpdateTemplatesResponseDefinitionDesignProfileImageryAspectRatio": ".update_templates_response_definition_design_profile_imagery_aspect_ratio",
+    "UpdateTemplatesResponseDefinitionDesignProfileImageryTreatment": ".update_templates_response_definition_design_profile_imagery_treatment",
+    "UpdateTemplatesResponseDefinitionDesignProfilePaletteStrategy": ".update_templates_response_definition_design_profile_palette_strategy",
+    "UpdateTemplatesResponseDefinitionDesignProfileShape": ".update_templates_response_definition_design_profile_shape",
+    "UpdateTemplatesResponseDefinitionDesignProfileSocialIconStyle": ".update_templates_response_definition_design_profile_social_icon_style",
+    "UpdateTemplatesResponseDefinitionDesignProfileSource": ".update_templates_response_definition_design_profile_source",
+    "UpdateTemplatesResponseDefinitionDesignProfileSpacing": ".update_templates_response_definition_design_profile_spacing",
+    "UpdateTemplatesResponseDefinitionDesignProfileTypography": ".update_templates_response_definition_design_profile_typography",
+    "UpdateTemplatesResponseDefinitionDesignProfileVersion": ".update_templates_response_definition_design_profile_version",
+    "UpdateTemplatesResponseDefinitionEmailContentsType": ".update_templates_response_definition_email_contents_type",
+    "UpdateTemplatesResponseDefinitionPreheader": ".update_templates_response_definition_preheader",
+    "UpdateTemplatesResponseDefinitionPreheaderTemplate": ".update_templates_response_definition_preheader_template",
+    "UpdateTemplatesResponseDefinitionPurpose": ".update_templates_response_definition_purpose",
+    "UpdateTemplatesResponseDefinitionSubject": ".update_templates_response_definition_subject",
+    "UpdateTemplatesResponseDefinitionSubjectTemplate": ".update_templates_response_definition_subject_template",
+    "UpdateTemplatesResponseDefinitionType": ".update_templates_response_definition_type",
+    "UpdateTemplatesResponsePurpose": ".update_templates_response_purpose",
+    "UpdateTemplatesResponseTemplateAuthoring": ".update_templates_response_template_authoring",
+    "UpdateTemplatesResponseTemplateAuthoringAutomatedEmailSpec": ".update_templates_response_template_authoring_automated_email_spec",
+    "UpdateTemplatesResponseTemplateAuthoringAutomatedEmailSpecReasonsItem": ".update_templates_response_template_authoring_automated_email_spec_reasons_item",
+    "UpdateTemplatesResponseTemplateAuthoringDefaultDesign": ".update_templates_response_template_authoring_default_design",
+    "UpdateTemplatesResponseTemplateAuthoringDefaultDesignReasonsItem": ".update_templates_response_template_authoring_default_design_reasons_item",
+    "UpdateTemplatesResponseTemplateAuthoringLabel": ".update_templates_response_template_authoring_label",
+    "UpdateTemplatesResponseTemplateAuthoringManualBroadcast": ".update_templates_response_template_authoring_manual_broadcast",
+    "UpdateTemplatesResponseTemplateAuthoringManualBroadcastReasonsItem": ".update_templates_response_template_authoring_manual_broadcast_reasons_item",
+    "UpdateTemplatesResponseTemplateAuthoringManualMessageDocument": ".update_templates_response_template_authoring_manual_message_document",
+    "UpdateTemplatesResponseTemplateAuthoringManualMessageDocumentReasonsItem": ".update_templates_response_template_authoring_manual_message_document_reasons_item",
+    "UpdateTemplatesResponseTemplateAuthoringManualNewsletter": ".update_templates_response_template_authoring_manual_newsletter",
+    "UpdateTemplatesResponseTemplateAuthoringManualNewsletterReasonsItem": ".update_templates_response_template_authoring_manual_newsletter_reasons_item",
+    "UpdateTemplatesResponseTemplateAuthoringMode": ".update_templates_response_template_authoring_mode",
+    "UpdateTemplatesResponseTemplateAuthoringModeSource": ".update_templates_response_template_authoring_mode_source",
+    "UpdateTemplatesResponseTemplateAuthoringVersion": ".update_templates_response_template_authoring_version",
+    "UpdateTemplatesResponseUpload": ".update_templates_response_upload",
+    "UpdateTemplatesResponseUploadSource": ".update_templates_response_upload_source",
+    "UpdateTemplatesResponseUploadSourceRenderer": ".update_templates_response_upload_source_renderer",
+    "UpdateTemplatesResponseUploadUploadedBy": ".update_templates_response_upload_uploaded_by",
+    "UpdateTemplatesResponseUploadUploadedByApiKey": ".update_templates_response_upload_uploaded_by_api_key",
+    "UpdateTemplatesResponseUploadUploadedByMember": ".update_templates_response_upload_uploaded_by_member",
+    "UpdateTemplatesResponseUploadVariablesItem": ".update_templates_response_upload_variables_item",
+    "UpdateTemplatesResponseUploadVariablesItemKind": ".update_templates_response_upload_variables_item_kind",
     "UploadTemplatesRequestPurpose": ".upload_templates_request_purpose",
     "UploadTemplatesRequestSource": ".upload_templates_request_source",
     "UploadTemplatesRequestSourceRenderer": ".upload_templates_request_source_renderer",
@@ -802,6 +6524,759 @@ def __dir__():
 
 
 __all__ = [
+    "CreateTemplatesRequestDefinition",
+    "CreateTemplatesRequestDefinitionAuthoringMode",
+    "CreateTemplatesRequestDefinitionBody",
+    "CreateTemplatesRequestDefinitionBodyElementsValue",
+    "CreateTemplatesRequestDefinitionBodySpecVersion",
+    "CreateTemplatesRequestDefinitionBrandOverridesValue",
+    "CreateTemplatesRequestDefinitionCodeFormat",
+    "CreateTemplatesRequestDefinitionDefaultBody",
+    "CreateTemplatesRequestDefinitionDefaultBodyType",
+    "CreateTemplatesRequestDefinitionDesignProfile",
+    "CreateTemplatesRequestDefinitionDesignProfileAllowedPairingsItem",
+    "CreateTemplatesRequestDefinitionDesignProfileAllowedPairingsItemBackgroundRole",
+    "CreateTemplatesRequestDefinitionDesignProfileAllowedPairingsItemForegroundRole",
+    "CreateTemplatesRequestDefinitionDesignProfileArtDirection",
+    "CreateTemplatesRequestDefinitionDesignProfileArtDirectionContentDensity",
+    "CreateTemplatesRequestDefinitionDesignProfileArtDirectionCtaEmphasis",
+    "CreateTemplatesRequestDefinitionDesignProfileArtDirectionHeroTreatment",
+    "CreateTemplatesRequestDefinitionDesignProfileArtDirectionPaletteStrategy",
+    "CreateTemplatesRequestDefinitionDesignProfileColors",
+    "CreateTemplatesRequestDefinitionDesignProfileImagery",
+    "CreateTemplatesRequestDefinitionDesignProfileImageryAspectRatio",
+    "CreateTemplatesRequestDefinitionDesignProfileImageryTreatment",
+    "CreateTemplatesRequestDefinitionDesignProfilePaletteStrategy",
+    "CreateTemplatesRequestDefinitionDesignProfileShape",
+    "CreateTemplatesRequestDefinitionDesignProfileSocialIconStyle",
+    "CreateTemplatesRequestDefinitionDesignProfileSource",
+    "CreateTemplatesRequestDefinitionDesignProfileSpacing",
+    "CreateTemplatesRequestDefinitionDesignProfileTypography",
+    "CreateTemplatesRequestDefinitionDesignProfileVersion",
+    "CreateTemplatesRequestDefinitionEmailContentsType",
+    "CreateTemplatesRequestDefinitionPreheader",
+    "CreateTemplatesRequestDefinitionPreheaderTemplate",
+    "CreateTemplatesRequestDefinitionPurpose",
+    "CreateTemplatesRequestDefinitionSubject",
+    "CreateTemplatesRequestDefinitionSubjectTemplate",
+    "CreateTemplatesRequestDefinitionType",
+    "CreateTemplatesRequestGenerationInputs",
+    "CreateTemplatesRequestGenerationInputsAuthoringMode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlan",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItemKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoff",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFacts",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScore",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScore",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemImageMetadata",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemContentRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAsset",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScore",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetLayoutRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductId",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageId",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProduct",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetId",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetUrl",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScore",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductLayoutRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Asset",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Product",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemTargetSurface",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategy",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAssetIntent",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAssetIntentAssetSelectionMode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAudienceAngle",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCampaignObjective",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCopyGuardrails",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCopyGuardrailsToneGuardrailsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyEvidenceItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyEvidenceItemSource",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyHolidayRelevance",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyLayoutIntent",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyMerchandisingIntent",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferIntent",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategy",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyHolidayCommerciality",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscount",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyMode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyRiskWarningCodesItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategySendWindowCompatibility",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategySuggestedDiscount",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyProductIntent",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyProductIntentProductSelectionMode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyQaExpectationsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategySource",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyVersion",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffConfidence",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookup",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupCoverageStatus",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupSelectedLayoutFraming",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupSubType",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayout",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidance",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedProductSlotsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedProductSlotsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceMinimumVisualRichness",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOfferPlacement",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOptionalSectionsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOptionalSectionsItemRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceRequiredSectionsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceRequiredSectionsItemRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceSelectedArchetype",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutCopyShape",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutCopyShapeLengthBudget",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutRecommendation",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayout",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutCopyShape",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutCopyShapeLengthBudget",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutFraming",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutSource",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFacts",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScore",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItemAvailableFieldsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItemMissingFieldsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScore",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemImageMetadata",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffSource",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffSourceCreativeBriefVersion",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVersion",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicy",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemAllowedWhen",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemSource",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyNoImageBehavior",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicy",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyAllowProductImageInHeroWhen",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyAllowedSourcesItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyForbiddenSourcesItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItemPathItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItemSeverity",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanBrandKitSignals",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReference",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceSource",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceSourceKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceVersion",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanLayoutFamily",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputs",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemProductSnapshot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemSource",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemProductSnapshot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemSource",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemProductSnapshot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemSource",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanReuseMode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffold",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValue",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValueRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValueSource",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldLayoutFamily",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItemPropPathItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItemSource",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItemPropPathItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItemSource",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldSurface",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariant",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemAppliesToSlot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItemOne",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItemZero",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemAnchorSlot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemSlot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantRequiredBindingsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantRequiredBindingsItemSlot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantSlotsValue",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemChildSlotsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemMode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemParentSlot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantSubType",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldVersion",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemPropPathItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemValueKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemValueType",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanStyle",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanSurface",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanTemplateInvariant",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanTemplateInvariantSubType",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectations",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItemKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemProductSnapshot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemSource",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariant",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemAppliesToSlot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItemOne",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItemZero",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemAnchorSlot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemKind",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemSlot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantRequiredBindingsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantRequiredBindingsItemSlot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantSlotsValue",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemChildSlotsItem",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemMode",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemParentSlot",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantSubType",
+    "CreateTemplatesRequestGenerationInputsAuthoringPlanVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBrief",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2CreativeDirection",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemAvailableFieldsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemMissingFieldsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemSource",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySuggestedDiscountsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySuggestedDiscountsItemSource",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadataGeneratedBy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadataGeneratorVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Inputs",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScore",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScore",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemImageMetadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemUsabilityStatus",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemContentRole",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemTargetSurface",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVariety",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsage",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietySelected",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietySelectedLayoutArchetype",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataEmailSubType",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataSourceSignals",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2SourceFreeform",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2SourceMoment",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source_Freeform",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source_Moment",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItemSeverity",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3CreativeDirection",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemAvailableFieldsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemMissingFieldsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemSource",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySuggestedDiscountsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySuggestedDiscountsItemSource",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadataGeneratedBy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadataGeneratorVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayContext",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayContextSource",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategyCtaStrategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategyLayoutArchetype",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Inputs",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScore",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScore",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemImageMetadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemUsabilityStatus",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemContentRole",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemTargetSurface",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVariety",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsage",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietySelected",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietySelectedLayoutArchetype",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataEmailSubType",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataSourceSignals",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3SourceFreeform",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3SourceMoment",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source_Freeform",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source_Moment",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItemSeverity",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAssetIntent",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAssetIntentAssetSelectionMode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAudienceAngle",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCampaignObjective",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCopyGuardrails",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCopyGuardrailsToneGuardrailsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyEvidenceItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyEvidenceItemSource",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyHolidayRelevance",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyLayoutIntent",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyMerchandisingIntent",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferIntent",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyHolidayCommerciality",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscount",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyMode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyRiskWarningCodesItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategySendWindowCompatibility",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategySuggestedDiscount",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyProductIntent",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyProductIntentProductSelectionMode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyQaExpectationsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategySource",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CreativeDirection",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemAvailableFieldsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemMissingFieldsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemSource",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySuggestedDiscountsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySuggestedDiscountsItemSource",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadataGeneratedBy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadataGeneratorVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayContext",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayContextSource",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategyCtaStrategy",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategyLayoutArchetype",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Inputs",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScore",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScore",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemImageMetadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemUsabilityStatus",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Kind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadata",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemContentRole",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemTargetSurface",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVariety",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsage",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietySelected",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietySelectedLayoutArchetype",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyVersion",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataEmailSubType",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataSourceSignals",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4SourceFreeform",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4SourceMoment",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source_Freeform",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source_Moment",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItem",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItemSeverity",
+    "CreateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV2",
+    "CreateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV3",
+    "CreateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV4",
+    "CreateTemplatesRequestGenerationInputsEmailSubType",
+    "CreateTemplatesRequestGenerationInputsHandoff",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFacts",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScore",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScore",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemImageMetadata",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemContentRole",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAsset",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScore",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetLayoutRole",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductId",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageId",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProduct",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetId",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetUrl",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScore",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductLayoutRole",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Asset",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Product",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemTargetSurface",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategy",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyAssetIntent",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyAssetIntentAssetSelectionMode",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyAudienceAngle",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyCampaignObjective",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyCopyGuardrails",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyCopyGuardrailsToneGuardrailsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyEvidenceItem",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyEvidenceItemSource",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyHolidayRelevance",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyLayoutIntent",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyMerchandisingIntent",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferIntent",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategy",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyHolidayCommerciality",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscount",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyMode",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyRiskWarningCodesItem",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategySendWindowCompatibility",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategySuggestedDiscount",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyProductIntent",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyProductIntentProductSelectionMode",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyQaExpectationsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategySource",
+    "CreateTemplatesRequestGenerationInputsHandoffCampaignStrategyVersion",
+    "CreateTemplatesRequestGenerationInputsHandoffConfidence",
+    "CreateTemplatesRequestGenerationInputsHandoffExampleLookup",
+    "CreateTemplatesRequestGenerationInputsHandoffExampleLookupCoverageStatus",
+    "CreateTemplatesRequestGenerationInputsHandoffExampleLookupSelectedLayoutFraming",
+    "CreateTemplatesRequestGenerationInputsHandoffExampleLookupSubType",
+    "CreateTemplatesRequestGenerationInputsHandoffLayout",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidance",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedProductSlotsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedProductSlotsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceMinimumVisualRichness",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOfferPlacement",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOptionalSectionsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOptionalSectionsItemRole",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceRequiredSectionsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceRequiredSectionsItemRole",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceSelectedArchetype",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutCopyShape",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutCopyShapeLengthBudget",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutRecommendation",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayout",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutCopyShape",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutCopyShapeLengthBudget",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutFraming",
+    "CreateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutSource",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFacts",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScore",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItemCode",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItemItemKind",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItemAvailableFieldsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItemMissingFieldsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScore",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScoreComponents",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScoreVersion",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemImageMetadata",
+    "CreateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemLayoutRole",
+    "CreateTemplatesRequestGenerationInputsHandoffSource",
+    "CreateTemplatesRequestGenerationInputsHandoffSourceCreativeBriefVersion",
+    "CreateTemplatesRequestGenerationInputsHandoffVersion",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicy",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItem",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemAllowedWhen",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemRole",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemSource",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyNoImageBehavior",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicy",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyAllowProductImageInHeroWhen",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyAllowedSourcesItem",
+    "CreateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyForbiddenSourcesItem",
+    "CreateTemplatesRequestGenerationInputsHandoffWarningsItem",
+    "CreateTemplatesRequestGenerationInputsHandoffWarningsItemPathItem",
+    "CreateTemplatesRequestGenerationInputsHandoffWarningsItemSeverity",
+    "CreateTemplatesRequestGenerationInputsPurpose",
+    "CreateTemplatesRequestPurpose",
+    "CreateTemplatesRequestTemplateGroup",
+    "CreateTemplatesRequestTemplateGroupCreate",
+    "CreateTemplatesRequestTemplateGroupExisting",
+    "CreateTemplatesRequestTemplateGroupOwn",
+    "CreateTemplatesRequestTemplateGroup_Create",
+    "CreateTemplatesRequestTemplateGroup_Existing",
+    "CreateTemplatesRequestTemplateGroup_Own",
+    "CreateTemplatesResponse",
+    "CreateTemplatesResponseDefinition",
+    "CreateTemplatesResponseDefinitionAuthoringMode",
+    "CreateTemplatesResponseDefinitionBody",
+    "CreateTemplatesResponseDefinitionBodyElementsValue",
+    "CreateTemplatesResponseDefinitionBodySpecVersion",
+    "CreateTemplatesResponseDefinitionBrandOverridesValue",
+    "CreateTemplatesResponseDefinitionCodeFormat",
+    "CreateTemplatesResponseDefinitionCompatibility",
+    "CreateTemplatesResponseDefinitionCompatibilityExpectedVersion",
+    "CreateTemplatesResponseDefinitionCompatibilityIssuesItem",
+    "CreateTemplatesResponseDefinitionCompatibilityReason",
+    "CreateTemplatesResponseDefinitionCompatibilityStatus",
+    "CreateTemplatesResponseDefinitionDefaultBody",
+    "CreateTemplatesResponseDefinitionDefaultBodyType",
+    "CreateTemplatesResponseDefinitionDesignProfile",
+    "CreateTemplatesResponseDefinitionDesignProfileAllowedPairingsItem",
+    "CreateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemBackgroundRole",
+    "CreateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemForegroundRole",
+    "CreateTemplatesResponseDefinitionDesignProfileArtDirection",
+    "CreateTemplatesResponseDefinitionDesignProfileArtDirectionContentDensity",
+    "CreateTemplatesResponseDefinitionDesignProfileArtDirectionCtaEmphasis",
+    "CreateTemplatesResponseDefinitionDesignProfileArtDirectionHeroTreatment",
+    "CreateTemplatesResponseDefinitionDesignProfileArtDirectionPaletteStrategy",
+    "CreateTemplatesResponseDefinitionDesignProfileColors",
+    "CreateTemplatesResponseDefinitionDesignProfileImagery",
+    "CreateTemplatesResponseDefinitionDesignProfileImageryAspectRatio",
+    "CreateTemplatesResponseDefinitionDesignProfileImageryTreatment",
+    "CreateTemplatesResponseDefinitionDesignProfilePaletteStrategy",
+    "CreateTemplatesResponseDefinitionDesignProfileShape",
+    "CreateTemplatesResponseDefinitionDesignProfileSocialIconStyle",
+    "CreateTemplatesResponseDefinitionDesignProfileSource",
+    "CreateTemplatesResponseDefinitionDesignProfileSpacing",
+    "CreateTemplatesResponseDefinitionDesignProfileTypography",
+    "CreateTemplatesResponseDefinitionDesignProfileVersion",
+    "CreateTemplatesResponseDefinitionEmailContentsType",
+    "CreateTemplatesResponseDefinitionPreheader",
+    "CreateTemplatesResponseDefinitionPreheaderTemplate",
+    "CreateTemplatesResponseDefinitionPurpose",
+    "CreateTemplatesResponseDefinitionSubject",
+    "CreateTemplatesResponseDefinitionSubjectTemplate",
+    "CreateTemplatesResponseDefinitionType",
+    "CreateTemplatesResponsePurpose",
+    "CreateTemplatesResponseTemplateAuthoring",
+    "CreateTemplatesResponseTemplateAuthoringAutomatedEmailSpec",
+    "CreateTemplatesResponseTemplateAuthoringAutomatedEmailSpecReasonsItem",
+    "CreateTemplatesResponseTemplateAuthoringDefaultDesign",
+    "CreateTemplatesResponseTemplateAuthoringDefaultDesignReasonsItem",
+    "CreateTemplatesResponseTemplateAuthoringLabel",
+    "CreateTemplatesResponseTemplateAuthoringManualBroadcast",
+    "CreateTemplatesResponseTemplateAuthoringManualBroadcastReasonsItem",
+    "CreateTemplatesResponseTemplateAuthoringManualMessageDocument",
+    "CreateTemplatesResponseTemplateAuthoringManualMessageDocumentReasonsItem",
+    "CreateTemplatesResponseTemplateAuthoringManualNewsletter",
+    "CreateTemplatesResponseTemplateAuthoringManualNewsletterReasonsItem",
+    "CreateTemplatesResponseTemplateAuthoringMode",
+    "CreateTemplatesResponseTemplateAuthoringModeSource",
+    "CreateTemplatesResponseTemplateAuthoringVersion",
+    "CreateTemplatesResponseUpload",
+    "CreateTemplatesResponseUploadSource",
+    "CreateTemplatesResponseUploadSourceRenderer",
+    "CreateTemplatesResponseUploadUploadedBy",
+    "CreateTemplatesResponseUploadUploadedByApiKey",
+    "CreateTemplatesResponseUploadUploadedByMember",
+    "CreateTemplatesResponseUploadVariablesItem",
+    "CreateTemplatesResponseUploadVariablesItemKind",
+    "DeleteTemplatesResponse",
     "GetByKeyTemplatesResponse",
     "GetByKeyTemplatesResponseDefinition",
     "GetByKeyTemplatesResponseDefinitionAuthoringMode",
@@ -962,6 +7437,751 @@ __all__ = [
     "ListTemplatesResponseItemTemplateAuthoringModeSource",
     "ListTemplatesResponseItemTemplateAuthoringVersion",
     "ListTemplatesResponseItemWebsite",
+    "UpdateTemplatesRequestDefinition",
+    "UpdateTemplatesRequestDefinitionAuthoringMode",
+    "UpdateTemplatesRequestDefinitionBody",
+    "UpdateTemplatesRequestDefinitionBodyElementsValue",
+    "UpdateTemplatesRequestDefinitionBodySpecVersion",
+    "UpdateTemplatesRequestDefinitionBrandOverridesValue",
+    "UpdateTemplatesRequestDefinitionCodeFormat",
+    "UpdateTemplatesRequestDefinitionDefaultBody",
+    "UpdateTemplatesRequestDefinitionDefaultBodyType",
+    "UpdateTemplatesRequestDefinitionDesignProfile",
+    "UpdateTemplatesRequestDefinitionDesignProfileAllowedPairingsItem",
+    "UpdateTemplatesRequestDefinitionDesignProfileAllowedPairingsItemBackgroundRole",
+    "UpdateTemplatesRequestDefinitionDesignProfileAllowedPairingsItemForegroundRole",
+    "UpdateTemplatesRequestDefinitionDesignProfileArtDirection",
+    "UpdateTemplatesRequestDefinitionDesignProfileArtDirectionContentDensity",
+    "UpdateTemplatesRequestDefinitionDesignProfileArtDirectionCtaEmphasis",
+    "UpdateTemplatesRequestDefinitionDesignProfileArtDirectionHeroTreatment",
+    "UpdateTemplatesRequestDefinitionDesignProfileArtDirectionPaletteStrategy",
+    "UpdateTemplatesRequestDefinitionDesignProfileColors",
+    "UpdateTemplatesRequestDefinitionDesignProfileImagery",
+    "UpdateTemplatesRequestDefinitionDesignProfileImageryAspectRatio",
+    "UpdateTemplatesRequestDefinitionDesignProfileImageryTreatment",
+    "UpdateTemplatesRequestDefinitionDesignProfilePaletteStrategy",
+    "UpdateTemplatesRequestDefinitionDesignProfileShape",
+    "UpdateTemplatesRequestDefinitionDesignProfileSocialIconStyle",
+    "UpdateTemplatesRequestDefinitionDesignProfileSource",
+    "UpdateTemplatesRequestDefinitionDesignProfileSpacing",
+    "UpdateTemplatesRequestDefinitionDesignProfileTypography",
+    "UpdateTemplatesRequestDefinitionDesignProfileVersion",
+    "UpdateTemplatesRequestDefinitionEmailContentsType",
+    "UpdateTemplatesRequestDefinitionPreheader",
+    "UpdateTemplatesRequestDefinitionPreheaderTemplate",
+    "UpdateTemplatesRequestDefinitionPurpose",
+    "UpdateTemplatesRequestDefinitionSubject",
+    "UpdateTemplatesRequestDefinitionSubjectTemplate",
+    "UpdateTemplatesRequestDefinitionType",
+    "UpdateTemplatesRequestGenerationInputs",
+    "UpdateTemplatesRequestGenerationInputsAuthoringMode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlan",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItemKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAdvisoryRecommendationsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoff",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFacts",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScore",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsAssetsItemWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScore",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemImageMetadata",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsProductsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemContentRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAsset",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScore",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductId",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageId",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProduct",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetId",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetUrl",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScore",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Asset",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Product",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemTargetSurface",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffAdvisoryFactsRecommendationSetsItemWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategy",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAssetIntent",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAssetIntentAssetSelectionMode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyAudienceAngle",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCampaignObjective",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCopyGuardrails",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyCopyGuardrailsToneGuardrailsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyEvidenceItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyEvidenceItemSource",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyHolidayRelevance",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyLayoutIntent",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyMerchandisingIntent",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferIntent",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategy",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyHolidayCommerciality",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscount",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyMode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategyRiskWarningCodesItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategySendWindowCompatibility",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyOfferStrategySuggestedDiscount",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyProductIntent",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyProductIntentProductSelectionMode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyQaExpectationsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategySource",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffCampaignStrategyVersion",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffConfidence",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookup",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupCoverageStatus",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupSelectedLayoutFraming",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffExampleLookupSubType",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayout",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidance",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedProductSlotsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceExpectedProductSlotsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceMinimumVisualRichness",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOfferPlacement",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOptionalSectionsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceOptionalSectionsItemRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceRequiredSectionsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceRequiredSectionsItemRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutArchetypeGuidanceSelectedArchetype",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutCopyShape",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutCopyShapeLengthBudget",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutRecommendation",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayout",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutCopyShape",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutCopyShapeLengthBudget",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutFraming",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffLayoutSelectedLayoutSource",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFacts",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScore",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsAssetsItemWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItemAvailableFieldsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsDiscountsItemMissingFieldsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScore",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemImageMetadata",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffRequiredFactsProductsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffSource",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffSourceCreativeBriefVersion",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVersion",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicy",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemAllowedWhen",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyHeroFallbackLadderItemSource",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyNoImageBehavior",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicy",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyAllowProductImageInHeroWhen",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyAllowedSourcesItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffVisualPolicyProductImagePolicyForbiddenSourcesItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItemPathItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanAuthoringHandoffWarningsItemSeverity",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanBrandKitSignals",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReference",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceSource",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceSourceKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanDesignSkeletonReferenceVersion",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanLayoutFamily",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputs",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemProductSnapshot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsAssetsItemSource",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemProductSnapshot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsDiscountsItemSource",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemProductSnapshot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanRequiredInputsProductsItemSource",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanReuseMode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffold",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValue",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValueRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldBlocksValueSource",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldLayoutFamily",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItemPropPathItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldPreservedPropsItemSource",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItemPropPathItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldRequiredStateRefsItemSource",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldSurface",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariant",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemAppliesToSlot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItemOne",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantGuidanceItemPropsItemZero",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemAnchorSlot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantPlacementItemSlot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantRequiredBindingsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantRequiredBindingsItemSlot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantSlotsValue",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemChildSlotsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemMode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantStructureItemParentSlot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldTemplateInvariantSubType",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldVersion",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemPropPathItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemValueKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSpecScaffoldWritableSlotsItemValueType",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanStyle",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanSurface",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanTemplateInvariant",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanTemplateInvariantSubType",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectations",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItemKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsExpectedRecommendationSlotsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemProductSnapshot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsHardConstraintsItemSource",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariant",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemAppliesToSlot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItemOne",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantGuidanceItemPropsItemZero",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemAnchorSlot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemKind",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantPlacementItemSlot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantRequiredBindingsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantRequiredBindingsItemSlot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantSlotsValue",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemChildSlotsItem",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemMode",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantStructureItemParentSlot",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanValidationExpectationsTemplateInvariantSubType",
+    "UpdateTemplatesRequestGenerationInputsAuthoringPlanVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBrief",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2CreativeDirection",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemAvailableFieldsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemMissingFieldsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySelectedDiscountsItemSource",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySuggestedDiscountsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2DiscountStrategySuggestedDiscountsItemSource",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadataGeneratedBy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2GenerationMetadataGeneratorVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Inputs",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScore",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedAssetsItemWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScore",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemImageMetadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2InputsSelectedProductsItemUsabilityStatus",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemContentRole",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemTargetSurface",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVariety",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsage",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietySelected",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietySelectedLayoutArchetype",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataDesignVarietyVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataEmailSubType",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2RecommendationMetadataSourceSignals",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2SourceFreeform",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2SourceMoment",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source_Freeform",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2Source_Moment",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV2UnresolvedInputWarningsItemSeverity",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3CreativeDirection",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemAvailableFieldsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemMissingFieldsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySelectedDiscountsItemSource",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySuggestedDiscountsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3DiscountStrategySuggestedDiscountsItemSource",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadataGeneratedBy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3GenerationMetadataGeneratorVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayContext",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayContextSource",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategyCtaStrategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3HolidayStrategyLayoutArchetype",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Inputs",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScore",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedAssetsItemWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScore",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemImageMetadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3InputsSelectedProductsItemUsabilityStatus",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemContentRole",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemTargetSurface",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVariety",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsage",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietySelected",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietySelectedLayoutArchetype",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataDesignVarietyVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataEmailSubType",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3RecommendationMetadataSourceSignals",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3SourceFreeform",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3SourceMoment",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source_Freeform",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3Source_Moment",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV3UnresolvedInputWarningsItemSeverity",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAssetIntent",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAssetIntentAssetSelectionMode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyAudienceAngle",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCampaignObjective",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCopyGuardrails",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyCopyGuardrailsToneGuardrailsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyEvidenceItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyEvidenceItemSource",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyHolidayRelevance",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyLayoutIntent",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyMerchandisingIntent",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferIntent",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyHolidayCommerciality",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscount",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyMode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategyRiskWarningCodesItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategySendWindowCompatibility",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyOfferStrategySuggestedDiscount",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyProductIntent",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyProductIntentProductSelectionMode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyQaExpectationsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategySource",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CampaignStrategyVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4CreativeDirection",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemAvailableFieldsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemMissingFieldsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySelectedDiscountsItemSource",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySuggestedDiscountsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4DiscountStrategySuggestedDiscountsItemSource",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadataGeneratedBy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4GenerationMetadataGeneratorVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayContext",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayContextSource",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategyCtaStrategy",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4HolidayStrategyLayoutArchetype",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Inputs",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScore",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedAssetsItemWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScore",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemImageMetadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4InputsSelectedProductsItemUsabilityStatus",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Kind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadata",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemContentRole",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAsset",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScore",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductId",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageId",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemAssetWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProduct",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetId",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductAssetUrl",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScore",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItemProductWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Asset",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemItemsItem_Product",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemTargetSurface",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataAppliedRecommendationSetsItemWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVariety",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsage",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemLayoutArchetype",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemSource",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyRecentUsageSignalsItemTargetSurface",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietySelected",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietySelectedLayoutArchetype",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataDesignVarietyVersion",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataEmailSubType",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4RecommendationMetadataSourceSignals",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4SourceFreeform",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4SourceMoment",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source_Freeform",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4Source_Moment",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsCreativeBriefCampaignCreativeBriefV4UnresolvedInputWarningsItemSeverity",
+    "UpdateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV2",
+    "UpdateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV3",
+    "UpdateTemplatesRequestGenerationInputsCreativeBrief_CampaignCreativeBriefV4",
+    "UpdateTemplatesRequestGenerationInputsEmailSubType",
+    "UpdateTemplatesRequestGenerationInputsHandoff",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFacts",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScore",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsAssetsItemWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScore",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemImageMetadata",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsProductsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemContentRole",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAsset",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScore",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductId",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageId",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetProductPrimaryImageUrl",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemAssetWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProduct",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetId",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductAssetUrl",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScore",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItemProductWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Asset",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemItemsItem_Product",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemTargetSurface",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsHandoffAdvisoryFactsRecommendationSetsItemWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategy",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyAssetIntent",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyAssetIntentAssetSelectionMode",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyAudienceAngle",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyCampaignObjective",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyCopyGuardrails",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyCopyGuardrailsToneGuardrailsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyEvidenceItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyEvidenceItemSource",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyHolidayRelevance",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyLayoutIntent",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyMerchandisingIntent",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferIntent",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategy",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyHolidayCommerciality",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscount",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscountAvailableFieldsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyLiveDiscountMissingFieldsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyMode",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategyRiskWarningCodesItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategySendWindowCompatibility",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyOfferStrategySuggestedDiscount",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyProductIntent",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyProductIntentProductSelectionMode",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyQaExpectationsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategySource",
+    "UpdateTemplatesRequestGenerationInputsHandoffCampaignStrategyVersion",
+    "UpdateTemplatesRequestGenerationInputsHandoffConfidence",
+    "UpdateTemplatesRequestGenerationInputsHandoffExampleLookup",
+    "UpdateTemplatesRequestGenerationInputsHandoffExampleLookupCoverageStatus",
+    "UpdateTemplatesRequestGenerationInputsHandoffExampleLookupSelectedLayoutFraming",
+    "UpdateTemplatesRequestGenerationInputsHandoffExampleLookupSubType",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayout",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidance",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedAssetSlotsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedProductSlotsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceExpectedProductSlotsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceMinimumVisualRichness",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOfferPlacement",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOptionalSectionsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceOptionalSectionsItemRole",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceRequiredSectionsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceRequiredSectionsItemRole",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutArchetypeGuidanceSelectedArchetype",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutCopyShape",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutCopyShapeLengthBudget",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutRecommendation",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayout",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutCopyShape",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutCopyShapeLengthBudget",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutFraming",
+    "UpdateTemplatesRequestGenerationInputsHandoffLayoutSelectedLayoutSource",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFacts",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScore",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItemCode",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsAssetsItemWarningsItemItemKind",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItemAvailableFieldsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsDiscountsItemMissingFieldsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScore",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScoreComponents",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemFitScoreVersion",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemImageMetadata",
+    "UpdateTemplatesRequestGenerationInputsHandoffRequiredFactsProductsItemLayoutRole",
+    "UpdateTemplatesRequestGenerationInputsHandoffSource",
+    "UpdateTemplatesRequestGenerationInputsHandoffSourceCreativeBriefVersion",
+    "UpdateTemplatesRequestGenerationInputsHandoffVersion",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicy",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemAllowedWhen",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemRole",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyHeroFallbackLadderItemSource",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyNoImageBehavior",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicy",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyAllowProductImageInHeroWhen",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyAllowedSourcesItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffVisualPolicyProductImagePolicyForbiddenSourcesItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffWarningsItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffWarningsItemPathItem",
+    "UpdateTemplatesRequestGenerationInputsHandoffWarningsItemSeverity",
+    "UpdateTemplatesRequestGenerationInputsPurpose",
+    "UpdateTemplatesRequestPurpose",
+    "UpdateTemplatesResponse",
+    "UpdateTemplatesResponseDefinition",
+    "UpdateTemplatesResponseDefinitionAuthoringMode",
+    "UpdateTemplatesResponseDefinitionBody",
+    "UpdateTemplatesResponseDefinitionBodyElementsValue",
+    "UpdateTemplatesResponseDefinitionBodySpecVersion",
+    "UpdateTemplatesResponseDefinitionBrandOverridesValue",
+    "UpdateTemplatesResponseDefinitionCodeFormat",
+    "UpdateTemplatesResponseDefinitionCompatibility",
+    "UpdateTemplatesResponseDefinitionCompatibilityExpectedVersion",
+    "UpdateTemplatesResponseDefinitionCompatibilityIssuesItem",
+    "UpdateTemplatesResponseDefinitionCompatibilityReason",
+    "UpdateTemplatesResponseDefinitionCompatibilityStatus",
+    "UpdateTemplatesResponseDefinitionDefaultBody",
+    "UpdateTemplatesResponseDefinitionDefaultBodyType",
+    "UpdateTemplatesResponseDefinitionDesignProfile",
+    "UpdateTemplatesResponseDefinitionDesignProfileAllowedPairingsItem",
+    "UpdateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemBackgroundRole",
+    "UpdateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemForegroundRole",
+    "UpdateTemplatesResponseDefinitionDesignProfileArtDirection",
+    "UpdateTemplatesResponseDefinitionDesignProfileArtDirectionContentDensity",
+    "UpdateTemplatesResponseDefinitionDesignProfileArtDirectionCtaEmphasis",
+    "UpdateTemplatesResponseDefinitionDesignProfileArtDirectionHeroTreatment",
+    "UpdateTemplatesResponseDefinitionDesignProfileArtDirectionPaletteStrategy",
+    "UpdateTemplatesResponseDefinitionDesignProfileColors",
+    "UpdateTemplatesResponseDefinitionDesignProfileImagery",
+    "UpdateTemplatesResponseDefinitionDesignProfileImageryAspectRatio",
+    "UpdateTemplatesResponseDefinitionDesignProfileImageryTreatment",
+    "UpdateTemplatesResponseDefinitionDesignProfilePaletteStrategy",
+    "UpdateTemplatesResponseDefinitionDesignProfileShape",
+    "UpdateTemplatesResponseDefinitionDesignProfileSocialIconStyle",
+    "UpdateTemplatesResponseDefinitionDesignProfileSource",
+    "UpdateTemplatesResponseDefinitionDesignProfileSpacing",
+    "UpdateTemplatesResponseDefinitionDesignProfileTypography",
+    "UpdateTemplatesResponseDefinitionDesignProfileVersion",
+    "UpdateTemplatesResponseDefinitionEmailContentsType",
+    "UpdateTemplatesResponseDefinitionPreheader",
+    "UpdateTemplatesResponseDefinitionPreheaderTemplate",
+    "UpdateTemplatesResponseDefinitionPurpose",
+    "UpdateTemplatesResponseDefinitionSubject",
+    "UpdateTemplatesResponseDefinitionSubjectTemplate",
+    "UpdateTemplatesResponseDefinitionType",
+    "UpdateTemplatesResponsePurpose",
+    "UpdateTemplatesResponseTemplateAuthoring",
+    "UpdateTemplatesResponseTemplateAuthoringAutomatedEmailSpec",
+    "UpdateTemplatesResponseTemplateAuthoringAutomatedEmailSpecReasonsItem",
+    "UpdateTemplatesResponseTemplateAuthoringDefaultDesign",
+    "UpdateTemplatesResponseTemplateAuthoringDefaultDesignReasonsItem",
+    "UpdateTemplatesResponseTemplateAuthoringLabel",
+    "UpdateTemplatesResponseTemplateAuthoringManualBroadcast",
+    "UpdateTemplatesResponseTemplateAuthoringManualBroadcastReasonsItem",
+    "UpdateTemplatesResponseTemplateAuthoringManualMessageDocument",
+    "UpdateTemplatesResponseTemplateAuthoringManualMessageDocumentReasonsItem",
+    "UpdateTemplatesResponseTemplateAuthoringManualNewsletter",
+    "UpdateTemplatesResponseTemplateAuthoringManualNewsletterReasonsItem",
+    "UpdateTemplatesResponseTemplateAuthoringMode",
+    "UpdateTemplatesResponseTemplateAuthoringModeSource",
+    "UpdateTemplatesResponseTemplateAuthoringVersion",
+    "UpdateTemplatesResponseUpload",
+    "UpdateTemplatesResponseUploadSource",
+    "UpdateTemplatesResponseUploadSourceRenderer",
+    "UpdateTemplatesResponseUploadUploadedBy",
+    "UpdateTemplatesResponseUploadUploadedByApiKey",
+    "UpdateTemplatesResponseUploadUploadedByMember",
+    "UpdateTemplatesResponseUploadVariablesItem",
+    "UpdateTemplatesResponseUploadVariablesItemKind",
     "UploadTemplatesRequestPurpose",
     "UploadTemplatesRequestSource",
     "UploadTemplatesRequestSourceRenderer",

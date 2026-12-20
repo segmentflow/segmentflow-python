@@ -1,6 +1,6 @@
 # Fern overrides for docs/mintlify/api-reference/openapi.json.
 # The SDK covers sending and receiving email, domains, sender profiles,
-# mailboxes, templates, form sign-ups and profile upserts.
+# mailboxes, Brand Kits, templates, form sign-ups and profiles.
 # Every other operation is left out with x-fern-ignore.
 # To add an operation, give it a group and method name here.
 #
@@ -82,19 +82,24 @@ paths:
       x-fern-sdk-method-name: batchUpsert
   "/api/v1/profiles":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: profiles
+      x-fern-sdk-method-name: list
     delete:
       x-fern-ignore: true
   "/api/v1/profiles/{profileId}":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: profiles
+      x-fern-sdk-method-name: get
     patch:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: profiles
+      x-fern-sdk-method-name: update
     delete:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: profiles
+      x-fern-sdk-method-name: delete
   "/api/v1/profiles/{profileId}/properties":
     patch:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: profiles
+      x-fern-sdk-method-name: editProperties
   "/api/v1/profiles/{profileId}/subscriptions":
     get:
       x-fern-ignore: true
@@ -140,18 +145,24 @@ paths:
       x-fern-ignore: true
   "/api/v1/brand-kit":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: brandKits
+      x-fern-sdk-method-name: list
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: brandKits
+      x-fern-sdk-method-name: create
   "/api/v1/brand-kit/{brandId}":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: brandKits
+      x-fern-sdk-method-name: get
     put:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: brandKits
+      x-fern-sdk-method-name: update
     patch:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: brandKits
+      x-fern-sdk-method-name: rename
     delete:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: brandKits
+      x-fern-sdk-method-name: delete
   "/api/v1/brand-kit/{brandId}/clear":
     post:
       x-fern-ignore: true
@@ -160,10 +171,12 @@ paths:
       x-fern-ignore: true
   "/api/v1/brand-kit/{brandId}/extraction-progress":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: brandKits
+      x-fern-sdk-method-name: extractionProgress
   "/api/v1/brand-kit/{brandId}/extract":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: brandKits
+      x-fern-sdk-method-name: extract
   "/api/v1/brand-kit/extract":
     post:
       x-fern-ignore: true
@@ -199,7 +212,8 @@ paths:
       x-fern-sdk-group-name: templates
       x-fern-sdk-method-name: list
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: templates
+      x-fern-sdk-method-name: create
   "/api/v1/templates/{id}/template-group":
     put:
       x-fern-ignore: true
@@ -216,9 +230,11 @@ paths:
       x-fern-sdk-group-name: templates
       x-fern-sdk-method-name: get
     put:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: templates
+      x-fern-sdk-method-name: update
     delete:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: templates
+      x-fern-sdk-method-name: delete
   "/api/v1/templates/{id}/duplicate":
     post:
       x-fern-ignore: true
@@ -257,6 +273,10 @@ paths:
     post:
       x-fern-sdk-group-name: emails
       x-fern-sdk-method-name: batchSend
+  "/api/v1/emails/generate":
+    post:
+      x-fern-sdk-group-name: emails
+      x-fern-sdk-method-name: generate
   "/api/v1/emails/{id}":
     get:
       x-fern-sdk-group-name: emails
@@ -359,3 +379,13 @@ components:
     WebhookEvent:
       discriminator:
         propertyName: type
+    # The API normalizes these fields on read. Their OpenAPI output schemas
+    # only say nullable, so restore the types to support read-modify-write.
+    BrandKit:
+      properties:
+        languages:
+          type: array
+          items:
+            type: string
+        defaultLanguage:
+          type: string

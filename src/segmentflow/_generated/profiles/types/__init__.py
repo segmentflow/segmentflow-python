@@ -25,6 +25,24 @@ if typing.TYPE_CHECKING:
         BatchUpsertProfilesResponseResultsItemUpsertedSubscriptionStatus,
     )
     from .batch_upsert_profiles_response_summary import BatchUpsertProfilesResponseSummary
+    from .delete_profiles_request_mode import DeleteProfilesRequestMode
+    from .delete_profiles_response import DeleteProfilesResponse
+    from .edit_properties_profiles_request_changes_item import (
+        EditPropertiesProfilesRequestChangesItem,
+        EditPropertiesProfilesRequestChangesItem_Remove,
+        EditPropertiesProfilesRequestChangesItem_Set,
+    )
+    from .edit_properties_profiles_request_changes_item_remove import EditPropertiesProfilesRequestChangesItemRemove
+    from .edit_properties_profiles_request_changes_item_set import EditPropertiesProfilesRequestChangesItemSet
+    from .profile_list_request_input_delivery_suppression_reason_filter_item import (
+        ProfileListRequestInputDeliverySuppressionReasonFilterItem,
+    )
+    from .profile_list_request_input_delivery_suppression_status import ProfileListRequestInputDeliverySuppressionStatus
+    from .profile_list_request_input_direction import ProfileListRequestInputDirection
+    from .profile_list_request_input_profile_property_filter_item import (
+        ProfileListRequestInputProfilePropertyFilterItem,
+    )
+    from .profile_list_request_input_source_filter_item import ProfileListRequestInputSourceFilterItem
     from .upsert_profiles_response import UpsertProfilesResponse
     from .upsert_profiles_response_segment import UpsertProfilesResponseSegment
     from .upsert_profiles_response_subscription_status import UpsertProfilesResponseSubscriptionStatus
@@ -40,6 +58,18 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BatchUpsertProfilesResponseResultsItem_Rejected": ".batch_upsert_profiles_response_results_item",
     "BatchUpsertProfilesResponseResultsItem_Upserted": ".batch_upsert_profiles_response_results_item",
     "BatchUpsertProfilesResponseSummary": ".batch_upsert_profiles_response_summary",
+    "DeleteProfilesRequestMode": ".delete_profiles_request_mode",
+    "DeleteProfilesResponse": ".delete_profiles_response",
+    "EditPropertiesProfilesRequestChangesItem": ".edit_properties_profiles_request_changes_item",
+    "EditPropertiesProfilesRequestChangesItemRemove": ".edit_properties_profiles_request_changes_item_remove",
+    "EditPropertiesProfilesRequestChangesItemSet": ".edit_properties_profiles_request_changes_item_set",
+    "EditPropertiesProfilesRequestChangesItem_Remove": ".edit_properties_profiles_request_changes_item",
+    "EditPropertiesProfilesRequestChangesItem_Set": ".edit_properties_profiles_request_changes_item",
+    "ProfileListRequestInputDeliverySuppressionReasonFilterItem": ".profile_list_request_input_delivery_suppression_reason_filter_item",
+    "ProfileListRequestInputDeliverySuppressionStatus": ".profile_list_request_input_delivery_suppression_status",
+    "ProfileListRequestInputDirection": ".profile_list_request_input_direction",
+    "ProfileListRequestInputProfilePropertyFilterItem": ".profile_list_request_input_profile_property_filter_item",
+    "ProfileListRequestInputSourceFilterItem": ".profile_list_request_input_source_filter_item",
     "UpsertProfilesResponse": ".upsert_profiles_response",
     "UpsertProfilesResponseSegment": ".upsert_profiles_response_segment",
     "UpsertProfilesResponseSubscriptionStatus": ".upsert_profiles_response_subscription_status",
@@ -79,6 +109,18 @@ __all__ = [
     "BatchUpsertProfilesResponseResultsItem_Rejected",
     "BatchUpsertProfilesResponseResultsItem_Upserted",
     "BatchUpsertProfilesResponseSummary",
+    "DeleteProfilesRequestMode",
+    "DeleteProfilesResponse",
+    "EditPropertiesProfilesRequestChangesItem",
+    "EditPropertiesProfilesRequestChangesItemRemove",
+    "EditPropertiesProfilesRequestChangesItemSet",
+    "EditPropertiesProfilesRequestChangesItem_Remove",
+    "EditPropertiesProfilesRequestChangesItem_Set",
+    "ProfileListRequestInputDeliverySuppressionReasonFilterItem",
+    "ProfileListRequestInputDeliverySuppressionStatus",
+    "ProfileListRequestInputDirection",
+    "ProfileListRequestInputProfilePropertyFilterItem",
+    "ProfileListRequestInputSourceFilterItem",
     "UpsertProfilesResponse",
     "UpsertProfilesResponseSegment",
     "UpsertProfilesResponseSubscriptionStatus",
