@@ -841,16 +841,32 @@ def test_generate_selects_a_template_and_only_previews_it() -> None:
     assert recorder.body(1) == {"brandKitId": "east", "profileId": "person", "context": "Unrelated", "mode": "select"}
 
 
+def test_generate_personal_message_is_opt_in() -> None:
+    message = "Thanks for sharing your plans."
+    match = {
+        "status": "matched", "templateId": "service", "personalMessage": message,
+        "subject": "Your visit", "preheader": "", "html": f"<p>{message}</p>", "text": message,
+    }
+    recorder = Recorder(queued(200, match))
+    preview = client(recorder).emails.generate(
+        brand_kit_id="east", profile_id="person", context="Needs a quote", personalize=True,
+    )
+    assert preview.status == "matched" and preview.personal_message == message
+    assert recorder.body(0)["personalize"] is True
+    assert len(recorder.requests) == 1
+
+
 def test_async_generate_returns_no_match() -> None:
     recorder = Recorder(queued(200, {"status": "no_match"}))
 
     async def preview() -> None:
         async with httpx.AsyncClient(transport=httpx.MockTransport(recorder)) as http:
             sdk = AsyncSegmentflowClient(api_key="sf_test_key", httpx_client=http)
-            result = await sdk.emails.generate(brand_kit_id="east", profile_id="person", context="Other")
+            result = await sdk.emails.generate(brand_kit_id="east", profile_id="person", context="Other", personalize=True)
             assert result.status == "no_match"
 
     asyncio.run(preview())
+    assert recorder.body(0)["personalize"] is True
     assert [r.url.path for r in recorder.requests] == ["/api/v1/emails/generate"]
 
 

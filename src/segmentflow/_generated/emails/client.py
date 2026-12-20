@@ -51,6 +51,7 @@ class EmailsClient:
         profile_id: str,
         context: str,
         mode: typing.Optional[GenerateEmailsRequestMode] = OMIT,
+        personalize: typing.Optional[bool] = OMIT,
         action_url: typing.Optional[str] = OMIT,
         idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
@@ -67,6 +68,9 @@ class EmailsClient:
         context : str
 
         mode : typing.Optional[GenerateEmailsRequestMode]
+
+        personalize : typing.Optional[bool]
+            In select mode, write a short plain-text message for the ai.personalMessage field in the selected Template body. Defaults to false.
 
         action_url : typing.Optional[str]
             Optional HTTPS link for the call to action in create mode.
@@ -99,6 +103,7 @@ class EmailsClient:
             profile_id=profile_id,
             context=context,
             mode=mode,
+            personalize=personalize,
             action_url=action_url,
             idempotency_key=idempotency_key,
             request_options=request_options,
@@ -330,6 +335,7 @@ class AsyncEmailsClient:
         profile_id: str,
         context: str,
         mode: typing.Optional[GenerateEmailsRequestMode] = OMIT,
+        personalize: typing.Optional[bool] = OMIT,
         action_url: typing.Optional[str] = OMIT,
         idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
@@ -346,6 +352,9 @@ class AsyncEmailsClient:
         context : str
 
         mode : typing.Optional[GenerateEmailsRequestMode]
+
+        personalize : typing.Optional[bool]
+            In select mode, write a short plain-text message for the ai.personalMessage field in the selected Template body. Defaults to false.
 
         action_url : typing.Optional[str]
             Optional HTTPS link for the call to action in create mode.
@@ -386,6 +395,7 @@ class AsyncEmailsClient:
             profile_id=profile_id,
             context=context,
             mode=mode,
+            personalize=personalize,
             action_url=action_url,
             idempotency_key=idempotency_key,
             request_options=request_options,

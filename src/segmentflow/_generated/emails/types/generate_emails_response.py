@@ -46,6 +46,9 @@ class GenerateEmailsResponse_Matched(UniversalBaseModel):
     template_key: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="templateKey"), pydantic.Field(alias="templateKey")
     ] = None
+    personal_message: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="personalMessage"), pydantic.Field(alias="personalMessage")
+    ] = None
     subject: str
     preheader: str
     html: str

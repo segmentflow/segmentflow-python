@@ -50,6 +50,7 @@ class RawEmailsClient:
         profile_id: str,
         context: str,
         mode: typing.Optional[GenerateEmailsRequestMode] = OMIT,
+        personalize: typing.Optional[bool] = OMIT,
         action_url: typing.Optional[str] = OMIT,
         idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
@@ -66,6 +67,9 @@ class RawEmailsClient:
         context : str
 
         mode : typing.Optional[GenerateEmailsRequestMode]
+
+        personalize : typing.Optional[bool]
+            In select mode, write a short plain-text message for the ai.personalMessage field in the selected Template body. Defaults to false.
 
         action_url : typing.Optional[str]
             Optional HTTPS link for the call to action in create mode.
@@ -88,6 +92,7 @@ class RawEmailsClient:
                 "profileId": profile_id,
                 "context": context,
                 "mode": mode,
+                "personalize": personalize,
                 "actionUrl": action_url,
             },
             headers={
@@ -650,6 +655,7 @@ class AsyncRawEmailsClient:
         profile_id: str,
         context: str,
         mode: typing.Optional[GenerateEmailsRequestMode] = OMIT,
+        personalize: typing.Optional[bool] = OMIT,
         action_url: typing.Optional[str] = OMIT,
         idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
@@ -666,6 +672,9 @@ class AsyncRawEmailsClient:
         context : str
 
         mode : typing.Optional[GenerateEmailsRequestMode]
+
+        personalize : typing.Optional[bool]
+            In select mode, write a short plain-text message for the ai.personalMessage field in the selected Template body. Defaults to false.
 
         action_url : typing.Optional[str]
             Optional HTTPS link for the call to action in create mode.
@@ -688,6 +697,7 @@ class AsyncRawEmailsClient:
                 "profileId": profile_id,
                 "context": context,
                 "mode": mode,
+                "personalize": personalize,
                 "actionUrl": action_url,
             },
             headers={
