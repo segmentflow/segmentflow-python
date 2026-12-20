@@ -73,9 +73,11 @@ if typing.TYPE_CHECKING:
     from .generate_emails_request_mode import GenerateEmailsRequestMode
     from .generate_emails_response import (
         GenerateEmailsResponse,
+        GenerateEmailsResponse_Created,
         GenerateEmailsResponse_Matched,
         GenerateEmailsResponse_NoMatch,
     )
+    from .generate_emails_response_created import GenerateEmailsResponseCreated
     from .generate_emails_response_matched import GenerateEmailsResponseMatched
     from .generate_emails_response_no_match import GenerateEmailsResponseNoMatch
     from .get_emails_response import GetEmailsResponse
@@ -167,8 +169,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BatchSendEmailsResponseItemsItem_Rejected": ".batch_send_emails_response_items_item",
     "GenerateEmailsRequestMode": ".generate_emails_request_mode",
     "GenerateEmailsResponse": ".generate_emails_response",
+    "GenerateEmailsResponseCreated": ".generate_emails_response_created",
     "GenerateEmailsResponseMatched": ".generate_emails_response_matched",
     "GenerateEmailsResponseNoMatch": ".generate_emails_response_no_match",
+    "GenerateEmailsResponse_Created": ".generate_emails_response",
     "GenerateEmailsResponse_Matched": ".generate_emails_response",
     "GenerateEmailsResponse_NoMatch": ".generate_emails_response",
     "GetEmailsResponse": ".get_emails_response",
@@ -276,8 +280,10 @@ __all__ = [
     "BatchSendEmailsResponseItemsItem_Rejected",
     "GenerateEmailsRequestMode",
     "GenerateEmailsResponse",
+    "GenerateEmailsResponseCreated",
     "GenerateEmailsResponseMatched",
     "GenerateEmailsResponseNoMatch",
+    "GenerateEmailsResponse_Created",
     "GenerateEmailsResponse_Matched",
     "GenerateEmailsResponse_NoMatch",
     "GetEmailsResponse",

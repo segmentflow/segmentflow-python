@@ -58317,11 +58317,11 @@
     "/api/v1/emails/generate": {
       "post": {
         "operationId": "Emails_Generate",
-        "summary": "Select and preview a saved Template",
+        "summary": "Select a Template or create a personalized email preview",
         "tags": [
           "Emails"
         ],
-        "description": "Select a Template from this Brand Kit using a short description of the situation. Render it with the saved Profile without rewriting or sending an email.",
+        "description": "Select a saved Template for free (default), or explicitly create one email for one AI Credit with email-generation:write and an Idempotency-Key. Both modes preview with the saved Profile. Neither sends email. Keep personal details out of context.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -58347,8 +58347,15 @@
                     "default": "select",
                     "type": "string",
                     "enum": [
-                      "select"
+                      "select",
+                      "create"
                     ]
+                  },
+                  "actionUrl": {
+                    "description": "Optional HTTPS link for the call to action in create mode.",
+                    "type": "string",
+                    "maxLength": 2048,
+                    "format": "uri"
                   }
                 },
                 "required": [
@@ -58362,6 +58369,17 @@
           },
           "required": true
         },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "description": "Required for create only. Reuse the same key and input to replay a preview. Changed input or concurrent use returns 409."
+          }
+        ],
         "x-required-scopes": [
           "templates:read",
           "profiles:read",
@@ -58386,6 +58404,37 @@
                       },
                       "required": [
                         "status"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "created"
+                          ]
+                        },
+                        "subject": {
+                          "type": "string"
+                        },
+                        "preheader": {
+                          "type": "string"
+                        },
+                        "html": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "subject",
+                        "preheader",
+                        "html",
+                        "text"
                       ],
                       "additionalProperties": false
                     },
@@ -58465,6 +58514,16 @@
             }
           },
           "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
             "description": "Default Response",
             "content": {
               "application/json": {

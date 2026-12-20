@@ -23,6 +23,23 @@ class GenerateEmailsResponse_NoMatch(UniversalBaseModel):
             extra = pydantic.Extra.allow
 
 
+class GenerateEmailsResponse_Created(UniversalBaseModel):
+    status: typing.Literal["created"] = "created"
+    subject: str
+    preheader: str
+    html: str
+    text: str
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class GenerateEmailsResponse_Matched(UniversalBaseModel):
     status: typing.Literal["matched"] = "matched"
     template_id: typing_extensions.Annotated[str, FieldMetadata(alias="templateId"), pydantic.Field(alias="templateId")]
@@ -45,5 +62,6 @@ class GenerateEmailsResponse_Matched(UniversalBaseModel):
 
 
 GenerateEmailsResponse = typing_extensions.Annotated[
-    typing.Union[GenerateEmailsResponse_NoMatch, GenerateEmailsResponse_Matched], pydantic.Field(discriminator="status")
+    typing.Union[GenerateEmailsResponse_NoMatch, GenerateEmailsResponse_Created, GenerateEmailsResponse_Matched],
+    pydantic.Field(discriminator="status"),
 ]

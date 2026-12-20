@@ -50,10 +50,12 @@ class RawEmailsClient:
         profile_id: str,
         context: str,
         mode: typing.Optional[GenerateEmailsRequestMode] = OMIT,
+        action_url: typing.Optional[str] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[GenerateEmailsResponse]:
         """
-        Select a Template from this Brand Kit using a short description of the situation. Render it with the saved Profile without rewriting or sending an email.
+        Select a saved Template for free (default), or explicitly create one email for one AI Credit with email-generation:write and an Idempotency-Key. Both modes preview with the saved Profile. Neither sends email. Keep personal details out of context.
 
         Parameters
         ----------
@@ -64,6 +66,11 @@ class RawEmailsClient:
         context : str
 
         mode : typing.Optional[GenerateEmailsRequestMode]
+
+        action_url : typing.Optional[str]
+            Optional HTTPS link for the call to action in create mode.
+
+        idempotency_key : typing.Optional[str]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -81,9 +88,11 @@ class RawEmailsClient:
                 "profileId": profile_id,
                 "context": context,
                 "mode": mode,
+                "actionUrl": action_url,
             },
             headers={
                 "content-type": "application/json",
+                "Idempotency-Key": str(idempotency_key) if idempotency_key is not None else None,
             },
             request_options=request_options,
             omit=OMIT,
@@ -138,6 +147,17 @@ class RawEmailsClient:
                         ErrorResponse,
                         parse_obj_as(
                             type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -630,10 +650,12 @@ class AsyncRawEmailsClient:
         profile_id: str,
         context: str,
         mode: typing.Optional[GenerateEmailsRequestMode] = OMIT,
+        action_url: typing.Optional[str] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[GenerateEmailsResponse]:
         """
-        Select a Template from this Brand Kit using a short description of the situation. Render it with the saved Profile without rewriting or sending an email.
+        Select a saved Template for free (default), or explicitly create one email for one AI Credit with email-generation:write and an Idempotency-Key. Both modes preview with the saved Profile. Neither sends email. Keep personal details out of context.
 
         Parameters
         ----------
@@ -644,6 +666,11 @@ class AsyncRawEmailsClient:
         context : str
 
         mode : typing.Optional[GenerateEmailsRequestMode]
+
+        action_url : typing.Optional[str]
+            Optional HTTPS link for the call to action in create mode.
+
+        idempotency_key : typing.Optional[str]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -661,9 +688,11 @@ class AsyncRawEmailsClient:
                 "profileId": profile_id,
                 "context": context,
                 "mode": mode,
+                "actionUrl": action_url,
             },
             headers={
                 "content-type": "application/json",
+                "Idempotency-Key": str(idempotency_key) if idempotency_key is not None else None,
             },
             request_options=request_options,
             omit=OMIT,
@@ -718,6 +747,17 @@ class AsyncRawEmailsClient:
                         ErrorResponse,
                         parse_obj_as(
                             type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

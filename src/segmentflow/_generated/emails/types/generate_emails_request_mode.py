@@ -2,4 +2,4 @@
 
 import typing
 
-GenerateEmailsRequestMode = typing.Union[typing.Literal["select"], typing.Any]
+GenerateEmailsRequestMode = typing.Union[typing.Literal["select", "create"], typing.Any]
