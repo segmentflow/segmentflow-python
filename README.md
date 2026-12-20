@@ -327,8 +327,9 @@ profiles. API keys need the matching read or write scope for each resource
 (`mailboxes`, `domains`, or `sender-profiles`). For example, creating a mailbox
 requires `mailboxes:write` and a key created by an owner or admin.
 
-Replies a Member writes in the dashboard go out plain, like a mail app's, until
-you give the mailbox a Reply Design: set `reply_template_id` to one of your Support
+Reply Designs require SDK version 0.9.0 or later. Replies a Member writes in
+the dashboard go out plain, like a mail app's, until you give the mailbox a
+Reply Design: set `reply_template_id` to one of your Support
 Reply Templates. Set it to `None` to go back to plain. An archived template
 sends plain.
 
