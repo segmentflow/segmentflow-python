@@ -3,5 +3,5 @@
 import typing
 
 UploadTemplatesResponseTemplateDefinitionBodySpecVersion = typing.Union[
-    typing.Literal["email-spec.v1", "email-spec.v2", "email-spec.v3"], typing.Any
+    typing.Literal["email-spec.v1", "email-spec.v2", "email-spec.v3", "email-spec.v4"], typing.Any
 ]
