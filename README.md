@@ -112,7 +112,9 @@ segmentflow.profiles.edit_properties(profile_id, changes=[
     SetProfileProperty(property_name="recommendedService", value="Tires", create_property=True),
 ])
 profile = segmentflow.profiles.get(profile_id)
-print(profile.properties["vehicleModel"].value)
+# The response is keyed by property ID. Look up values by name.
+values = {entry.name: entry.value for entry in profile.properties.values()}
+print(values["vehicleModel"])
 
 preview = segmentflow.emails.generate(
     brand_kit_id=kit.brand_id,

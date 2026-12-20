@@ -756,12 +756,20 @@ def test_brand_kit_crud_and_extraction_use_the_selected_kit() -> None:
 
 
 def test_edit_and_read_stored_profile_properties() -> None:
+    property_ids = {
+        "vehicleModel": "018f7a35-2222-7222-8222-222222222222",
+        "recommendedService": "018f7a35-6666-7666-8666-666666666666",
+    }
+
     def profile(**values: str) -> dict[str, typing.Any]:
         return {
             "id": "person", "email": "sample@example.com", "sources": [], "segments": [],
             "deliverySuppression": {"suppressed": False, "email": "sample@example.com"},
             "createdAt": QUEUED["createdAt"], "updatedAt": QUEUED["updatedAt"],
-            "properties": {k: {"name": k, "value": v, "source": "manual_edit"} for k, v in values.items()},
+            "properties": {
+                property_ids[name]: {"name": name, "value": value, "source": "manual_edit"}
+                for name, value in values.items()
+            },
         }
 
     initial = profile(vehicleModel="RAV4", recommendedService="Tires")
@@ -781,13 +789,16 @@ def test_edit_and_read_stored_profile_properties() -> None:
         SetProfileProperty(property_name="recommendedService", value="Tires"),
     ])
     stored = profiles.get(profile_id)
-    assert stored.properties["recommendedService"].value == "Tires"
+    assert stored.properties[property_ids["recommendedService"]].value == "Tires"
+    assert {entry.name: entry.value for entry in stored.properties.values()} == {
+        "vehicleModel": "RAV4",
+        "recommendedService": "Tires",
+    }
     edited = profiles.edit_properties(profile_id, changes=[
         SetProfileProperty(property_name="vehicleModel", value="Camry"),
         RemoveProfileProperty(property_name="recommendedService"),
     ])
-    assert edited.properties["vehicleModel"].value == "Camry"
-    assert "recommendedService" not in edited.properties
+    assert {entry.name: entry.value for entry in edited.properties.values()} == {"vehicleModel": "Camry"}
     with pytest.raises(BadRequestError):
         profiles.edit_properties(profile_id, changes=[RemoveProfileProperty(property_name="email")])
     profiles.delete(profile_id, mode="remove")
