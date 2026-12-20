@@ -31945,7 +31945,8 @@
                             "enum": [
                               "email-spec.v1",
                               "email-spec.v2",
-                              "email-spec.v3"
+                              "email-spec.v3",
+                              "email-spec.v4"
                             ]
                           },
                           "root": {
@@ -32744,7 +32745,8 @@
                               "enum": [
                                 "email-spec.v1",
                                 "email-spec.v2",
-                                "email-spec.v3"
+                                "email-spec.v3",
+                                "email-spec.v4"
                               ]
                             },
                             "root": {
@@ -34711,7 +34713,8 @@
                               "enum": [
                                 "email-spec.v1",
                                 "email-spec.v2",
-                                "email-spec.v3"
+                                "email-spec.v3",
+                                "email-spec.v4"
                               ]
                             },
                             "root": {
@@ -36194,7 +36197,8 @@
                                   "enum": [
                                     "email-spec.v1",
                                     "email-spec.v2",
-                                    "email-spec.v3"
+                                    "email-spec.v3",
+                                    "email-spec.v4"
                                   ]
                                 },
                                 "root": {
@@ -37529,7 +37533,8 @@
                                   "enum": [
                                     "email-spec.v1",
                                     "email-spec.v2",
-                                    "email-spec.v3"
+                                    "email-spec.v3",
+                                    "email-spec.v4"
                                   ]
                                 },
                                 "root": {
@@ -38966,7 +38971,8 @@
                               "enum": [
                                 "email-spec.v1",
                                 "email-spec.v2",
-                                "email-spec.v3"
+                                "email-spec.v3",
+                                "email-spec.v4"
                               ]
                             },
                             "root": {
@@ -53144,7 +53150,8 @@
                             "enum": [
                               "email-spec.v1",
                               "email-spec.v2",
-                              "email-spec.v3"
+                              "email-spec.v3",
+                              "email-spec.v4"
                             ]
                           },
                           "root": {
@@ -53897,7 +53904,8 @@
                               "enum": [
                                 "email-spec.v1",
                                 "email-spec.v2",
-                                "email-spec.v3"
+                                "email-spec.v3",
+                                "email-spec.v4"
                               ]
                             },
                             "root": {
@@ -55540,7 +55548,8 @@
                               "enum": [
                                 "email-spec.v1",
                                 "email-spec.v2",
-                                "email-spec.v3"
+                                "email-spec.v3",
+                                "email-spec.v4"
                               ]
                             },
                             "root": {
