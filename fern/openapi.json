@@ -58351,6 +58351,10 @@
                       "create"
                     ]
                   },
+                  "personalize": {
+                    "description": "In select mode, write a short plain-text message for the ai.personalMessage field in the selected Template body. Defaults to false.",
+                    "type": "boolean"
+                  },
                   "actionUrl": {
                     "description": "Optional HTTPS link for the call to action in create mode.",
                     "type": "string",
@@ -58453,6 +58457,10 @@
                           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                         },
                         "templateKey": {
+                          "type": "string"
+                        },
+                        "personalMessage": {
+                          "description": "The generated plain text, omitted when the preview uses the saved copy.",
                           "type": "string"
                         },
                         "subject": {

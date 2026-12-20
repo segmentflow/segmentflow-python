@@ -119,7 +119,8 @@ print(values["vehicleModel"])
 preview = segmentflow.emails.generate(
     brand_kit_id=kit.brand_id,
     profile_id=profile.id,
-    context="The customer declined tire replacement.",
+    context="Customer deferred tires and asked for a written quote to review tonight.",
+    personalize=True,
 )
 if preview.status == "matched":
     print(preview.template_id, preview.subject, preview.preheader, preview.text)
@@ -132,6 +133,12 @@ the Template with the Profile and returns HTML and plain text for review.
 It never sends an email. It requires `brand-kit:read`,
 `templates:read` and `profiles:read`. Use `emails.send` separately to send
 the selected Template.
+
+For one personalized paragraph, insert a **Send data** field named
+`ai.personalMessage` once in the Template body and set its fallback text.
+With personalization enabled, a match includes `preview.personal_message` when
+generation succeeds. Otherwise the template keeps its fallback. Previewing
+does not save the message to the Profile or Template.
 
 To clear one value, use `changes=[RemoveProfileProperty(property_name="recommendedService")]`.
 For a person's language or country, use `profiles.update`. To delete a Profile,

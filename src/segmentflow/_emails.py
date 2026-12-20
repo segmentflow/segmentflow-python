@@ -24,6 +24,7 @@ class _PreviewFields(typing.TypedDict):
     brand_kit_id: str
     profile_id: str
     context: str
+    personalize: NotRequired[typing.Optional[bool]]
     action_url: NotRequired[typing.Optional[str]]
     idempotency_key: NotRequired[typing.Optional[str]]
     request_options: NotRequired[typing.Optional[RequestOptions]]
