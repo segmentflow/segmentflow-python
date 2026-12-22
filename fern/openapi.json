@@ -2947,6 +2947,21 @@
             ],
             "description": "`enabled`: sends grow day by day on the warming schedule. `disabled`: no daily limit."
           },
+          "canSend": {
+            "type": "boolean",
+            "description": "Whether the domain can send now. A `Verified` domain can still be stopped; `cannotSendReason` says by what. It doesn't count daily or plan limits."
+          },
+          "cannotSendReason": {
+            "nullable": true,
+            "description": "The first thing that stops the domain from sending: `not_verified`, its DNS records aren't verified; `no_sender`, it has no Email SenderProfile; `paused`, its warming is paused; `under_review`, Segmentflow is reviewing the organization's sending. Null when it can send.",
+            "type": "string",
+            "enum": [
+              "not_verified",
+              "no_sender",
+              "paused",
+              "under_review"
+            ]
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time",
@@ -2988,6 +3003,8 @@
           "isPrimary",
           "purpose",
           "warmingMode",
+          "canSend",
+          "cannotSendReason",
           "createdAt",
           "updatedAt"
         ],

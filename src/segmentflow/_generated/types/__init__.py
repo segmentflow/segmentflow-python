@@ -348,6 +348,7 @@ if typing.TYPE_CHECKING:
     from .sender_profile_warnings_item_code import SenderProfileWarningsItemCode
     from .sender_profile_warnings_item_severity import SenderProfileWarningsItemSeverity
     from .sending_domain import SendingDomain
+    from .sending_domain_cannot_send_reason import SendingDomainCannotSendReason
     from .sending_domain_dns import SendingDomainDns
     from .sending_domain_dns_dmarc import SendingDomainDnsDmarc
     from .sending_domain_dns_provider import SendingDomainDnsProvider
@@ -738,6 +739,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SenderProfileWarningsItemCode": ".sender_profile_warnings_item_code",
     "SenderProfileWarningsItemSeverity": ".sender_profile_warnings_item_severity",
     "SendingDomain": ".sending_domain",
+    "SendingDomainCannotSendReason": ".sending_domain_cannot_send_reason",
     "SendingDomainDns": ".sending_domain_dns",
     "SendingDomainDnsDmarc": ".sending_domain_dns_dmarc",
     "SendingDomainDnsProvider": ".sending_domain_dns_provider",
@@ -1148,6 +1150,7 @@ __all__ = [
     "SenderProfileWarningsItemCode",
     "SenderProfileWarningsItemSeverity",
     "SendingDomain",
+    "SendingDomainCannotSendReason",
     "SendingDomainDns",
     "SendingDomainDnsDmarc",
     "SendingDomainDnsProvider",
