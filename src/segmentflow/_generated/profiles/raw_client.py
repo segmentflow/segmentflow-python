@@ -6,7 +6,7 @@ from json.decoder import JSONDecodeError
 from ..core.api_error import ApiError
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.http_response import AsyncHttpResponse, HttpResponse
-from ..core.jsonable_encoder import encode_path_param
+from ..core.jsonable_encoder import quote_path_param
 from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
@@ -223,7 +223,7 @@ class RawProfilesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[UpsertProfilesResponse]:
         """
-        Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. By default it subscribes them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. Sending the same request again is safe.
+        Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. By default it subscribes them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. An API Key made for an AI assistant must set `startJourneys` to false; otherwise it gets 403 AI_ASSISTANT_KEY_CANNOT_SEND. Sending the same request again is safe.
 
         Parameters
         ----------
@@ -377,7 +377,7 @@ class RawProfilesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[BatchUpsertProfilesResponse]:
         """
-        Push up to 100 of your app's users at once, for example to add the users you already have. Each person is handled like a single push, one by one in request order, with one result each: a person who can't be added is rejected without stopping the rest. Set `startJourneys` to false on each person when you backfill. A `segment` key that names a rule-based Segment refuses the whole batch with 400 before anyone is written. Sending a batch again is safe.
+        Push up to 100 of your app's users at once, for example to add the users you already have. Each person is handled like a single push, one by one in request order, with one result each: a person who can't be added is rejected without stopping the rest. Set `startJourneys` to false on each person when you backfill, or when the API Key was made for an AI assistant: otherwise that key gets 403 AI_ASSISTANT_KEY_CANNOT_SEND before anyone is written. A `segment` key that names a rule-based Segment refuses the whole batch with 400 before anyone is written. Sending a batch again is safe.
 
         Parameters
         ----------
@@ -510,7 +510,7 @@ class RawProfilesClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            f"api/v1/profiles/{quote_path_param(profile_id)}",
             method="GET",
             request_options=request_options,
         )
@@ -614,7 +614,7 @@ class RawProfilesClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            f"api/v1/profiles/{quote_path_param(profile_id)}",
             method="DELETE",
             params={
                 "mode": mode,
@@ -727,7 +727,7 @@ class RawProfilesClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            f"api/v1/profiles/{quote_path_param(profile_id)}",
             method="PATCH",
             json={
                 "language": language,
@@ -849,7 +849,7 @@ class RawProfilesClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/profiles/{encode_path_param(profile_id)}/properties",
+            f"api/v1/profiles/{quote_path_param(profile_id)}/properties",
             method="PATCH",
             json={
                 "changes": convert_and_respect_annotation_metadata(
@@ -1128,7 +1128,7 @@ class AsyncRawProfilesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[UpsertProfilesResponse]:
         """
-        Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. By default it subscribes them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. Sending the same request again is safe.
+        Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. By default it subscribes them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. An API Key made for an AI assistant must set `startJourneys` to false; otherwise it gets 403 AI_ASSISTANT_KEY_CANNOT_SEND. Sending the same request again is safe.
 
         Parameters
         ----------
@@ -1282,7 +1282,7 @@ class AsyncRawProfilesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[BatchUpsertProfilesResponse]:
         """
-        Push up to 100 of your app's users at once, for example to add the users you already have. Each person is handled like a single push, one by one in request order, with one result each: a person who can't be added is rejected without stopping the rest. Set `startJourneys` to false on each person when you backfill. A `segment` key that names a rule-based Segment refuses the whole batch with 400 before anyone is written. Sending a batch again is safe.
+        Push up to 100 of your app's users at once, for example to add the users you already have. Each person is handled like a single push, one by one in request order, with one result each: a person who can't be added is rejected without stopping the rest. Set `startJourneys` to false on each person when you backfill, or when the API Key was made for an AI assistant: otherwise that key gets 403 AI_ASSISTANT_KEY_CANNOT_SEND before anyone is written. A `segment` key that names a rule-based Segment refuses the whole batch with 400 before anyone is written. Sending a batch again is safe.
 
         Parameters
         ----------
@@ -1417,7 +1417,7 @@ class AsyncRawProfilesClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            f"api/v1/profiles/{quote_path_param(profile_id)}",
             method="GET",
             request_options=request_options,
         )
@@ -1521,7 +1521,7 @@ class AsyncRawProfilesClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            f"api/v1/profiles/{quote_path_param(profile_id)}",
             method="DELETE",
             params={
                 "mode": mode,
@@ -1634,7 +1634,7 @@ class AsyncRawProfilesClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            f"api/v1/profiles/{quote_path_param(profile_id)}",
             method="PATCH",
             json={
                 "language": language,
@@ -1756,7 +1756,7 @@ class AsyncRawProfilesClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/profiles/{encode_path_param(profile_id)}/properties",
+            f"api/v1/profiles/{quote_path_param(profile_id)}/properties",
             method="PATCH",
             json={
                 "changes": convert_and_respect_annotation_metadata(

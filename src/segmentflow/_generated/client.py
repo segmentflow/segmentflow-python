@@ -11,9 +11,13 @@ from .environment import SegmentflowClientEnvironment
 
 if typing.TYPE_CHECKING:
     from .brand_kits.client import AsyncBrandKitsClient, BrandKitsClient
+    from .catalog_products.client import AsyncCatalogProductsClient, CatalogProductsClient
     from .domains.client import AsyncDomainsClient, DomainsClient
     from .emails.client import AsyncEmailsClient, EmailsClient
+    from .events.client import AsyncEventsClient, EventsClient
     from .forms.client import AsyncFormsClient, FormsClient
+    from .journey_enrollments.client import AsyncJourneyEnrollmentsClient, JourneyEnrollmentsClient
+    from .journeys.client import AsyncJourneysClient, JourneysClient
     from .mailboxes.client import AsyncMailboxesClient, MailboxesClient
     from .profiles.client import AsyncProfilesClient, ProfilesClient
     from .sender_profiles.client import AsyncSenderProfilesClient, SenderProfilesClient
@@ -106,8 +110,12 @@ class SegmentflowClient:
         )
         self._profiles: typing.Optional[ProfilesClient] = None
         self._brand_kits: typing.Optional[BrandKitsClient] = None
+        self._catalog_products: typing.Optional[CatalogProductsClient] = None
         self._templates: typing.Optional[TemplatesClient] = None
+        self._journeys: typing.Optional[JourneysClient] = None
+        self._journey_enrollments: typing.Optional[JourneyEnrollmentsClient] = None
         self._emails: typing.Optional[EmailsClient] = None
+        self._events: typing.Optional[EventsClient] = None
         self._forms: typing.Optional[FormsClient] = None
         self._domains: typing.Optional[DomainsClient] = None
         self._sender_profiles: typing.Optional[SenderProfilesClient] = None
@@ -130,6 +138,14 @@ class SegmentflowClient:
         return self._brand_kits
 
     @property
+    def catalog_products(self):
+        if self._catalog_products is None:
+            from .catalog_products.client import CatalogProductsClient  # noqa: E402
+
+            self._catalog_products = CatalogProductsClient(client_wrapper=self._client_wrapper)
+        return self._catalog_products
+
+    @property
     def templates(self):
         if self._templates is None:
             from .templates.client import TemplatesClient  # noqa: E402
@@ -138,12 +154,36 @@ class SegmentflowClient:
         return self._templates
 
     @property
+    def journeys(self):
+        if self._journeys is None:
+            from .journeys.client import JourneysClient  # noqa: E402
+
+            self._journeys = JourneysClient(client_wrapper=self._client_wrapper)
+        return self._journeys
+
+    @property
+    def journey_enrollments(self):
+        if self._journey_enrollments is None:
+            from .journey_enrollments.client import JourneyEnrollmentsClient  # noqa: E402
+
+            self._journey_enrollments = JourneyEnrollmentsClient(client_wrapper=self._client_wrapper)
+        return self._journey_enrollments
+
+    @property
     def emails(self):
         if self._emails is None:
             from .emails.client import EmailsClient  # noqa: E402
 
             self._emails = EmailsClient(client_wrapper=self._client_wrapper)
         return self._emails
+
+    @property
+    def events(self):
+        if self._events is None:
+            from .events.client import EventsClient  # noqa: E402
+
+            self._events = EventsClient(client_wrapper=self._client_wrapper)
+        return self._events
 
     @property
     def forms(self):
@@ -280,8 +320,12 @@ class AsyncSegmentflowClient:
         )
         self._profiles: typing.Optional[AsyncProfilesClient] = None
         self._brand_kits: typing.Optional[AsyncBrandKitsClient] = None
+        self._catalog_products: typing.Optional[AsyncCatalogProductsClient] = None
         self._templates: typing.Optional[AsyncTemplatesClient] = None
+        self._journeys: typing.Optional[AsyncJourneysClient] = None
+        self._journey_enrollments: typing.Optional[AsyncJourneyEnrollmentsClient] = None
         self._emails: typing.Optional[AsyncEmailsClient] = None
+        self._events: typing.Optional[AsyncEventsClient] = None
         self._forms: typing.Optional[AsyncFormsClient] = None
         self._domains: typing.Optional[AsyncDomainsClient] = None
         self._sender_profiles: typing.Optional[AsyncSenderProfilesClient] = None
@@ -304,6 +348,14 @@ class AsyncSegmentflowClient:
         return self._brand_kits
 
     @property
+    def catalog_products(self):
+        if self._catalog_products is None:
+            from .catalog_products.client import AsyncCatalogProductsClient  # noqa: E402
+
+            self._catalog_products = AsyncCatalogProductsClient(client_wrapper=self._client_wrapper)
+        return self._catalog_products
+
+    @property
     def templates(self):
         if self._templates is None:
             from .templates.client import AsyncTemplatesClient  # noqa: E402
@@ -312,12 +364,36 @@ class AsyncSegmentflowClient:
         return self._templates
 
     @property
+    def journeys(self):
+        if self._journeys is None:
+            from .journeys.client import AsyncJourneysClient  # noqa: E402
+
+            self._journeys = AsyncJourneysClient(client_wrapper=self._client_wrapper)
+        return self._journeys
+
+    @property
+    def journey_enrollments(self):
+        if self._journey_enrollments is None:
+            from .journey_enrollments.client import AsyncJourneyEnrollmentsClient  # noqa: E402
+
+            self._journey_enrollments = AsyncJourneyEnrollmentsClient(client_wrapper=self._client_wrapper)
+        return self._journey_enrollments
+
+    @property
     def emails(self):
         if self._emails is None:
             from .emails.client import AsyncEmailsClient  # noqa: E402
 
             self._emails = AsyncEmailsClient(client_wrapper=self._client_wrapper)
         return self._emails
+
+    @property
+    def events(self):
+        if self._events is None:
+            from .events.client import AsyncEventsClient  # noqa: E402
+
+            self._events = AsyncEventsClient(client_wrapper=self._client_wrapper)
+        return self._events
 
     @property
     def forms(self):

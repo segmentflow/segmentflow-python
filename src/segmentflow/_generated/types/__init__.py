@@ -243,6 +243,14 @@ if typing.TYPE_CHECKING:
     from .error_issue_path_one_item import ErrorIssuePathOneItem
     from .error_response import ErrorResponse
     from .error_response_details import ErrorResponseDetails
+    from .external_product_list_response import ExternalProductListResponse
+    from .external_product_list_response_pagination import ExternalProductListResponsePagination
+    from .external_product_response import ExternalProductResponse
+    from .external_product_response_gallery_images_item import ExternalProductResponseGalleryImagesItem
+    from .external_product_response_primary_image_issue import ExternalProductResponsePrimaryImageIssue
+    from .external_product_response_primary_image_issue_code import ExternalProductResponsePrimaryImageIssueCode
+    from .external_product_response_source import ExternalProductResponseSource
+    from .external_product_response_status import ExternalProductResponseStatus
     from .form_submitted_webhook_data import FormSubmittedWebhookData
     from .form_submitted_webhook_data_fields_value import FormSubmittedWebhookDataFieldsValue
     from .form_submitted_webhook_data_fields_value_files import FormSubmittedWebhookDataFieldsValueFiles
@@ -633,6 +641,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ErrorIssuePathOneItem": ".error_issue_path_one_item",
     "ErrorResponse": ".error_response",
     "ErrorResponseDetails": ".error_response_details",
+    "ExternalProductListResponse": ".external_product_list_response",
+    "ExternalProductListResponsePagination": ".external_product_list_response_pagination",
+    "ExternalProductResponse": ".external_product_response",
+    "ExternalProductResponseGalleryImagesItem": ".external_product_response_gallery_images_item",
+    "ExternalProductResponsePrimaryImageIssue": ".external_product_response_primary_image_issue",
+    "ExternalProductResponsePrimaryImageIssueCode": ".external_product_response_primary_image_issue_code",
+    "ExternalProductResponseSource": ".external_product_response_source",
+    "ExternalProductResponseStatus": ".external_product_response_status",
     "FormSubmittedWebhookData": ".form_submitted_webhook_data",
     "FormSubmittedWebhookDataFieldsValue": ".form_submitted_webhook_data_fields_value",
     "FormSubmittedWebhookDataFieldsValueFiles": ".form_submitted_webhook_data_fields_value_files",
@@ -1035,6 +1051,14 @@ __all__ = [
     "ErrorIssuePathOneItem",
     "ErrorResponse",
     "ErrorResponseDetails",
+    "ExternalProductListResponse",
+    "ExternalProductListResponsePagination",
+    "ExternalProductResponse",
+    "ExternalProductResponseGalleryImagesItem",
+    "ExternalProductResponsePrimaryImageIssue",
+    "ExternalProductResponsePrimaryImageIssueCode",
+    "ExternalProductResponseSource",
+    "ExternalProductResponseStatus",
     "FormSubmittedWebhookData",
     "FormSubmittedWebhookDataFieldsValue",
     "FormSubmittedWebhookDataFieldsValueFiles",

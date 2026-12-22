@@ -8,7 +8,7 @@ from ...core.api_error import ApiError
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.datetime_utils import serialize_datetime
 from ...core.http_response import AsyncHttpResponse, HttpResponse
-from ...core.jsonable_encoder import encode_path_param
+from ...core.jsonable_encoder import quote_path_param
 from ...core.parse_error import ParsingError
 from ...core.pydantic_utilities import parse_obj_as
 from ...core.request_options import RequestOptions
@@ -205,7 +205,7 @@ class RawReceivingClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/emails/receiving/{encode_path_param(id)}",
+            f"api/v1/emails/receiving/{quote_path_param(id)}",
             method="GET",
             params={
                 "htmlFormat": html_format,
@@ -316,7 +316,7 @@ class RawReceivingClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/emails/receiving/{encode_path_param(id)}",
+            f"api/v1/emails/receiving/{quote_path_param(id)}",
             method="DELETE",
             request_options=request_options,
         )
@@ -573,7 +573,7 @@ class AsyncRawReceivingClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/emails/receiving/{encode_path_param(id)}",
+            f"api/v1/emails/receiving/{quote_path_param(id)}",
             method="GET",
             params={
                 "htmlFormat": html_format,
@@ -684,7 +684,7 @@ class AsyncRawReceivingClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/emails/receiving/{encode_path_param(id)}",
+            f"api/v1/emails/receiving/{quote_path_param(id)}",
             method="DELETE",
             request_options=request_options,
         )
