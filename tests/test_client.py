@@ -783,6 +783,41 @@ def test_the_async_client_checks_dns() -> None:
     assert asyncio.run(check()).domain_id == DOMAIN_ID
 
 
+def test_a_domain_says_whether_it_can_send_and_why_not() -> None:
+    ready = {
+        "id": DOMAIN_ID,
+        "domain": "mail.example.com",
+        "senderProfileId": "018f7a35-7777-7777-8777-777777777777",
+        "fromEmail": "hello@mail.example.com",
+        "fromName": "Example",
+        "replyTo": None,
+        "status": "Verified",
+        "dnsRecords": [],
+        "lastVerifiedAt": "2026-12-22T10:00:00.000Z",
+        "verificationError": None,
+        "isCustomDomain": True,
+        "isPrimary": True,
+        "purpose": None,
+        "warmingMode": "enabled",
+        "canSend": True,
+        "cannotSendReason": None,
+        "createdAt": "2026-12-22T09:00:00.000Z",
+        "updatedAt": "2026-12-22T10:00:00.000Z",
+    }
+    paused = {**ready, "canSend": False, "cannotSendReason": "paused"}
+    recorder = Recorder(httpx.Response(200, json=ready), httpx.Response(200, json=paused))
+    domains = client(recorder).domains
+
+    can_send = domains.get(DOMAIN_ID)
+    cannot_send = domains.get(DOMAIN_ID)
+
+    assert recorder.requests[0].method == "GET"
+    assert recorder.requests[0].url.path == f"/api/v1/domains/{DOMAIN_ID}"
+    assert (can_send.can_send, can_send.cannot_send_reason) == (True, None)
+    assert cannot_send.status == "Verified"
+    assert (cannot_send.can_send, cannot_send.cannot_send_reason) == (False, "paused")
+
+
 def test_brand_kit_crud_and_extraction_use_the_selected_kit() -> None:
     meta = {"id": "east", "name": "East", "slug": "east", "revision": 2, "isPrimary": False}
     summary = {

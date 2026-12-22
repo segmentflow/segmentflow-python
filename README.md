@@ -538,10 +538,29 @@ for record in dns.records:
 
 Each record's `state` is `found`, `missing`, `different`, `misplaced` or
 `unknown`. `different` means its name has another value: check what uses it
-before you change it. `found` means the record is in DNS; the domain can send
-once its own `status` is `Verified`. The API key needs `domains:read`. For a
-script that adds the records at your DNS provider, see the
+before you change it. `found` means the record is in DNS; the domain is ready
+once its own `status` is `Verified` and [`can_send`](#check-that-a-domain-can-send)
+is true. The API key needs `domains:read`. For a script that adds the records
+at your DNS provider, see the
 [sending domain guide](https://segmentflow.ai/docs/sending-domain#add-the-records-with-cloudflare).
+
+## Check that a domain can send
+
+A verified domain can still be stopped from sending. From SDK version 0.14.0,
+every Sending Domain has `can_send`, and `cannot_send_reason` with the first thing
+that stops it.
+
+```python
+domain = client.domains.get(domain_id)
+if not domain.can_send:
+    print(f"{domain.domain} can't send: {domain.cannot_send_reason}")
+```
+
+The reasons are `not_verified` (its DNS records aren't verified), `no_sender`
+(no Sender Profile uses it), `paused` (its warm-up is paused) and
+`under_review` (SegmentFlow.ai is reviewing your account; emails sent through
+the API meanwhile are skipped). Daily limits, plan limits and consent aren't
+part of the answer.
 
 ## Set up Mailboxes
 

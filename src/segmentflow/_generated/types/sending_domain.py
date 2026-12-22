@@ -7,6 +7,7 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .sending_domain_cannot_send_reason import SendingDomainCannotSendReason
 from .sending_domain_dns_records_item import SendingDomainDnsRecordsItem
 from .sending_domain_purpose import SendingDomainPurpose
 from .sending_domain_status import SendingDomainStatus
@@ -79,6 +80,30 @@ class SendingDomain(UniversalBaseModel):
     ]
     """
     `enabled`: sends grow day by day on the warming schedule. `disabled`: no daily limit.
+    """
+
+    can_send: typing_extensions.Annotated[
+        bool,
+        FieldMetadata(alias="canSend"),
+        pydantic.Field(
+            alias="canSend",
+            description="Whether the domain can send now. A `Verified` domain can still be stopped; `cannotSendReason` says by what. It doesn't count daily or plan limits.",
+        ),
+    ]
+    """
+    Whether the domain can send now. A `Verified` domain can still be stopped; `cannotSendReason` says by what. It doesn't count daily or plan limits.
+    """
+
+    cannot_send_reason: typing_extensions.Annotated[
+        typing.Optional[SendingDomainCannotSendReason],
+        FieldMetadata(alias="cannotSendReason"),
+        pydantic.Field(
+            alias="cannotSendReason",
+            description="The first thing that stops the domain from sending: `not_verified`, its DNS records aren't verified; `no_sender`, it has no Email SenderProfile; `paused`, its warming is paused; `under_review`, Segmentflow is reviewing the organization's sending. Null when it can send.",
+        ),
+    ] = None
+    """
+    The first thing that stops the domain from sending: `not_verified`, its DNS records aren't verified; `no_sender`, it has no Email SenderProfile; `paused`, its warming is paused; `under_review`, Segmentflow is reviewing the organization's sending. Null when it can send.
     """
 
     created_at: typing_extensions.Annotated[
