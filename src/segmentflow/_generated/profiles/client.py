@@ -143,7 +143,7 @@ class ProfilesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpsertProfilesResponse:
         """
-        Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. By default it subscribes them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. Sending the same request again is safe.
+        Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. By default it subscribes them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. An API Key made for an AI assistant must set `startJourneys` to false; otherwise it gets 403 AI_ASSISTANT_KEY_CANNOT_SEND. Sending the same request again is safe.
 
         Parameters
         ----------
@@ -206,7 +206,7 @@ class ProfilesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> BatchUpsertProfilesResponse:
         """
-        Push up to 100 of your app's users at once, for example to add the users you already have. Each person is handled like a single push, one by one in request order, with one result each: a person who can't be added is rejected without stopping the rest. Set `startJourneys` to false on each person when you backfill. A `segment` key that names a rule-based Segment refuses the whole batch with 400 before anyone is written. Sending a batch again is safe.
+        Push up to 100 of your app's users at once, for example to add the users you already have. Each person is handled like a single push, one by one in request order, with one result each: a person who can't be added is rejected without stopping the rest. Set `startJourneys` to false on each person when you backfill, or when the API Key was made for an AI assistant: otherwise that key gets 403 AI_ASSISTANT_KEY_CANNOT_SEND before anyone is written. A `segment` key that names a rule-based Segment refuses the whole batch with 400 before anyone is written. Sending a batch again is safe.
 
         Parameters
         ----------
@@ -522,7 +522,7 @@ class AsyncProfilesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpsertProfilesResponse:
         """
-        Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. By default it subscribes them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. Sending the same request again is safe.
+        Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. By default it subscribes them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. An API Key made for an AI assistant must set `startJourneys` to false; otherwise it gets 403 AI_ASSISTANT_KEY_CANNOT_SEND. Sending the same request again is safe.
 
         Parameters
         ----------
@@ -593,7 +593,7 @@ class AsyncProfilesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> BatchUpsertProfilesResponse:
         """
-        Push up to 100 of your app's users at once, for example to add the users you already have. Each person is handled like a single push, one by one in request order, with one result each: a person who can't be added is rejected without stopping the rest. Set `startJourneys` to false on each person when you backfill. A `segment` key that names a rule-based Segment refuses the whole batch with 400 before anyone is written. Sending a batch again is safe.
+        Push up to 100 of your app's users at once, for example to add the users you already have. Each person is handled like a single push, one by one in request order, with one result each: a person who can't be added is rejected without stopping the rest. Set `startJourneys` to false on each person when you backfill, or when the API Key was made for an AI assistant: otherwise that key gets 403 AI_ASSISTANT_KEY_CANNOT_SEND before anyone is written. A `segment` key that names a rule-based Segment refuses the whole batch with 400 before anyone is written. Sending a batch again is safe.
 
         Parameters
         ----------

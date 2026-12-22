@@ -41,7 +41,7 @@ class RawJourneysClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[TriggerJourneysResponse]:
         """
-        Trigger one active API-triggerable Journey by stable developer key and return a Journey enrollment handle.
+        Trigger one active API-triggerable Journey by stable developer key and return a Journey enrollment handle. An API Key made for an AI assistant can't: it gets 403 AI_ASSISTANT_KEY_CANNOT_SEND.
 
         Parameters
         ----------
@@ -189,7 +189,7 @@ class AsyncRawJourneysClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[TriggerJourneysResponse]:
         """
-        Trigger one active API-triggerable Journey by stable developer key and return a Journey enrollment handle.
+        Trigger one active API-triggerable Journey by stable developer key and return a Journey enrollment handle. An API Key made for an AI assistant can't: it gets 403 AI_ASSISTANT_KEY_CANNOT_SEND.
 
         Parameters
         ----------

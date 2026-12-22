@@ -6110,6 +6110,7 @@
           "BROADCAST_SCHEDULING_NOT_IMPLEMENTED",
           "BROADCAST_INVALID_STATE",
           "BROADCAST_SEND_NOT_ALLOWED",
+          "AI_ASSISTANT_KEY_CANNOT_SEND",
           "PREPARED_SEND_NOT_FOUND",
           "PREPARED_SEND_EXPIRED",
           "PREPARED_SEND_CROSS_USER",
@@ -10632,7 +10633,7 @@
         "tags": [
           "Profiles"
         ],
-        "description": "Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. By default it subscribes them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. Sending the same request again is safe.",
+        "description": "Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. By default it subscribes them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. An API Key made for an AI assistant must set `startJourneys` to false; otherwise it gets 403 AI_ASSISTANT_KEY_CANNOT_SEND. Sending the same request again is safe.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -10865,7 +10866,7 @@
         "tags": [
           "Profiles"
         ],
-        "description": "Push up to 100 of your app's users at once, for example to add the users you already have. Each person is handled like a single push, one by one in request order, with one result each: a person who can't be added is rejected without stopping the rest. Set `startJourneys` to false on each person when you backfill. A `segment` key that names a rule-based Segment refuses the whole batch with 400 before anyone is written. Sending a batch again is safe.",
+        "description": "Push up to 100 of your app's users at once, for example to add the users you already have. Each person is handled like a single push, one by one in request order, with one result each: a person who can't be added is rejected without stopping the rest. Set `startJourneys` to false on each person when you backfill, or when the API Key was made for an AI assistant: otherwise that key gets 403 AI_ASSISTANT_KEY_CANNOT_SEND before anyone is written. A `segment` key that names a rule-based Segment refuses the whole batch with 400 before anyone is written. Sending a batch again is safe.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -57182,7 +57183,7 @@
         "tags": [
           "Broadcasts"
         ],
-        "description": "Create a Broadcast for a Segment. Inline content creates a saved Email Template first; templateId reuses an existing Template. Set send=true to send immediately, or combine send=true with scheduledAt to schedule.",
+        "description": "Create a Broadcast for a Segment. Inline content creates a saved Email Template first; templateId reuses an existing Template. Set send=true to send immediately, or combine send=true with scheduledAt to schedule. An API Key made for an AI assistant can only create drafts: send=true returns 403 AI_ASSISTANT_KEY_CANNOT_SEND.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -58093,7 +58094,7 @@
         "tags": [
           "Journeys"
         ],
-        "description": "Trigger one active API-triggerable Journey by stable developer key and return a Journey enrollment handle.",
+        "description": "Trigger one active API-triggerable Journey by stable developer key and return a Journey enrollment handle. An API Key made for an AI assistant can't: it gets 403 AI_ASSISTANT_KEY_CANNOT_SEND.",
         "requestBody": {
           "content": {
             "application/json": {
