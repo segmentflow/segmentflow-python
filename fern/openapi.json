@@ -2994,6 +2994,71 @@
         "additionalProperties": false,
         "description": "A domain the organization sends email from, with the DNS records it needs and their status."
       },
+      "SendingDomainDns": {
+        "type": "object",
+        "properties": {
+          "domainId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "zone": {
+            "nullable": true,
+            "description": "The DNS zone the domain's records go in, such as shop.com for mail.shop.com; null when DNS gave no answer.",
+            "type": "string"
+          },
+          "provider": {
+            "nullable": true,
+            "description": "The zone's DNS provider, when its nameservers name one.",
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "The DNS provider's name, such as Cloudflare."
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "Where the customer signs in to change the domain's DNS."
+              }
+            },
+            "required": [
+              "name",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          "dmarc": {
+            "type": "string",
+            "enum": [
+              "configured",
+              "missing",
+              "unknown"
+            ],
+            "description": "`configured`: the domain or its registered parent has a working DMARC record. `missing`: neither has one, or the one there can't be read. `unknown`: DNS gave no answer."
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SendingDomainDnsRecordCheck"
+            },
+            "description": "The records the domain needs, and a DMARC record to add when `dmarc` is `missing`."
+          }
+        },
+        "required": [
+          "domainId",
+          "domain",
+          "zone",
+          "provider",
+          "dmarc",
+          "records"
+        ],
+        "additionalProperties": false,
+        "description": "A sending domain's DNS as it is now: its zone and provider, and each record the domain needs beside what DNS has."
+      },
       "SendingDomainReceiving": {
         "type": "object",
         "properties": {
@@ -7937,6 +8002,85 @@
         ],
         "additionalProperties": false,
         "description": "One attempt to send a delivery: the headers sent and what the endpoint answered."
+      },
+      "SendingDomainDnsRecordCheck": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "MX",
+              "TXT",
+              "CNAME"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "The record's full name, such as `send.mail.shop.com`."
+          },
+          "host": {
+            "nullable": true,
+            "description": "The name without the DNS zone, such as `send.mail` in the zone shop.com, for DNS providers that add the zone themselves. `@` is the zone itself; null when the zone is unknown.",
+            "type": "string"
+          },
+          "value": {
+            "type": "string",
+            "description": "The value the record needs."
+          },
+          "priority": {
+            "description": "The priority of an MX record.",
+            "type": "number"
+          },
+          "use": {
+            "type": "string",
+            "enum": [
+              "dkim",
+              "mail_from",
+              "dmarc"
+            ],
+            "description": "What the record is for. `dkim`: signs your email. `mail_from`: takes bounces and passes SPF. `dmarc`: tells inboxes what to do with fakes."
+          },
+          "required": {
+            "type": "boolean",
+            "description": "True for the records the domain needs; false for a recommended one (DMARC)."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "found",
+              "missing",
+              "different",
+              "misplaced",
+              "unknown"
+            ],
+            "description": "What DNS has now. `found`: the record is there. `missing`: add it. `different`: its name has another value, listed in `currentValues`; check what uses it before you change it. `misplaced`: it is at `foundAt`, with the zone added twice. `unknown`: DNS gave no answer, so look again later. `found` doesn't mean verified: the Sending Domain's `status` says when it can send."
+          },
+          "currentValues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The values DNS has instead when `state` is `different`; an MX value starts with its priority. Empty otherwise."
+          },
+          "foundAt": {
+            "nullable": true,
+            "description": "Where the record is when `state` is `misplaced`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "name",
+          "host",
+          "value",
+          "use",
+          "required",
+          "state",
+          "currentValues",
+          "foundAt"
+        ],
+        "additionalProperties": false,
+        "description": "One DNS record a sending domain needs, beside what DNS has now."
       },
       "ReceivingDomain": {
         "type": "object",
@@ -65117,6 +65261,131 @@
                     "deleted"
                   ],
                   "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/domains/{id}/dns-check": {
+      "get": {
+        "operationId": "Domains_DomainDns_Check",
+        "summary": "Check a sending domain's DNS",
+        "tags": [
+          "Domains"
+        ],
+        "description": "Looks up the domain's DNS now and answers what is left to set up: the DNS zone and provider, each record with its name inside the zone and what DNS has instead, and a DMARC record to add when there is none. It never asks for verification; use the verify operation once the records are found.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "The Sending Domain's id."
+          }
+        ],
+        "x-required-scopes": [
+          "domains:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendingDomainDns"
                 }
               }
             }

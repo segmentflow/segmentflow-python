@@ -20,6 +20,7 @@ from segmentflow import (
     RemoveProfileProperty,
     SegmentflowClient,
     SegmentflowError,
+    SendingDomainDns,
     SetProfileProperty,
     TooManyRequestsError,
     UnauthorizedError,
@@ -707,6 +708,79 @@ def test_enables_receiving_and_lists_email_sender_profiles() -> None:
     segmentflow.sender_profiles.list(channel="Email")
     assert recorder.requests[1].url.path == "/api/v1/sender-profiles"
     assert recorder.requests[1].url.params["channel"] == "Email"
+
+
+DOMAIN_ID = "018f7a35-6666-7666-8666-666666666666"
+DOMAIN_DNS = {
+    "domainId": DOMAIN_ID,
+    "domain": "mail.example.com",
+    "zone": "example.com",
+    "provider": {"name": "Cloudflare", "url": "https://dash.cloudflare.com/"},
+    "dmarc": "missing",
+    "records": [
+        {
+            "type": "MX",
+            "name": "send.mail.example.com",
+            "host": "send.mail",
+            "value": "feedback-smtp.example.net",
+            "priority": 10,
+            "use": "mail_from",
+            "required": True,
+            "state": "different",
+            "currentValues": ["10 mx.other.example"],
+            "foundAt": None,
+        },
+        {
+            "type": "TXT",
+            "name": "_dmarc.mail.example.com",
+            "host": "_dmarc.mail",
+            "value": "v=DMARC1; p=none",
+            "use": "dmarc",
+            "required": False,
+            "state": "missing",
+            "currentValues": [],
+            "foundAt": None,
+        },
+    ],
+}
+
+
+def test_check_dns_reads_what_is_left_to_set_up() -> None:
+    recorder = Recorder(httpx.Response(200, json=DOMAIN_DNS))
+
+    dns: SendingDomainDns = client(recorder).domains.check_dns(DOMAIN_ID)
+
+    request = recorder.requests[0]
+    assert request.method == "GET"
+    assert str(request.url) == f"https://api.segmentflow.ai/api/v1/domains/{DOMAIN_ID}/dns-check"
+    assert request.content == b""
+    assert request.headers["x-api-key"] == "sf_test_key"
+    assert dns.zone == "example.com"
+    assert dns.provider is not None and dns.provider.name == "Cloudflare"
+    mx, dmarc = dns.records
+    assert (mx.state, mx.current_values, mx.priority) == ("different", ["10 mx.other.example"], 10)
+    assert (dmarc.state, dmarc.required, dmarc.priority) == ("missing", False, None)
+
+
+def test_check_dns_of_an_unknown_domain_raises_not_found() -> None:
+    recorder = Recorder(httpx.Response(404, json={"errorCode": "NOT_FOUND", "message": "Domain not found"}))
+
+    with pytest.raises(NotFoundError):
+        client(recorder).domains.check_dns(DOMAIN_ID)
+    assert len(recorder.requests) == 1
+
+
+def test_the_async_client_checks_dns() -> None:
+    recorder = Recorder(httpx.Response(200, json=DOMAIN_DNS))
+
+    async def check() -> SendingDomainDns:
+        segmentflow = AsyncSegmentflowClient(
+            api_key="sf_test_key",
+            httpx_client=httpx.AsyncClient(transport=httpx.MockTransport(recorder)),
+        )
+        return await segmentflow.domains.check_dns(DOMAIN_ID)
+
+    assert asyncio.run(check()).domain_id == DOMAIN_ID
 
 
 def test_brand_kit_crud_and_extraction_use_the_selected_kit() -> None:

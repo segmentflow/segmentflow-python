@@ -5,6 +5,7 @@ import typing
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from ..types.sending_domain import SendingDomain
+from ..types.sending_domain_dns import SendingDomainDns
 from ..types.sending_domain_list_response import SendingDomainListResponse
 from ..types.sending_domain_receiving import SendingDomainReceiving
 from .raw_client import AsyncRawDomainsClient, RawDomainsClient
@@ -177,6 +178,37 @@ class DomainsClient:
         )
         """
         _response = self._raw_client.delete(id, request_options=request_options)
+        return _response.data
+
+    def check_dns(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> SendingDomainDns:
+        """
+        Looks up the domain's DNS now and answers what is left to set up: the DNS zone and provider, each record with its name inside the zone and what DNS has instead, and a DMARC record to add when there is none. It never asks for verification; use the verify operation once the records are found.
+
+        Parameters
+        ----------
+        id : str
+            The Sending Domain's id.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SendingDomainDns
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.domains.check_dns(
+            id="id",
+        )
+        """
+        _response = self._raw_client.check_dns(id, request_options=request_options)
         return _response.data
 
     def verify(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> SendingDomain:
@@ -507,6 +539,45 @@ class AsyncDomainsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.delete(id, request_options=request_options)
+        return _response.data
+
+    async def check_dns(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> SendingDomainDns:
+        """
+        Looks up the domain's DNS now and answers what is left to set up: the DNS zone and provider, each record with its name inside the zone and what DNS has instead, and a DMARC record to add when there is none. It never asks for verification; use the verify operation once the records are found.
+
+        Parameters
+        ----------
+        id : str
+            The Sending Domain's id.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SendingDomainDns
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.domains.check_dns(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.check_dns(id, request_options=request_options)
         return _response.data
 
     async def verify(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> SendingDomain:
