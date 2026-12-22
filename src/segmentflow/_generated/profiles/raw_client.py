@@ -6,7 +6,7 @@ from json.decoder import JSONDecodeError
 from ..core.api_error import ApiError
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.http_response import AsyncHttpResponse, HttpResponse
-from ..core.jsonable_encoder import encode_path_param
+from ..core.jsonable_encoder import quote_path_param
 from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
@@ -510,7 +510,7 @@ class RawProfilesClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            f"api/v1/profiles/{quote_path_param(profile_id)}",
             method="GET",
             request_options=request_options,
         )
@@ -614,7 +614,7 @@ class RawProfilesClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            f"api/v1/profiles/{quote_path_param(profile_id)}",
             method="DELETE",
             params={
                 "mode": mode,
@@ -727,7 +727,7 @@ class RawProfilesClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            f"api/v1/profiles/{quote_path_param(profile_id)}",
             method="PATCH",
             json={
                 "language": language,
@@ -849,7 +849,7 @@ class RawProfilesClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/profiles/{encode_path_param(profile_id)}/properties",
+            f"api/v1/profiles/{quote_path_param(profile_id)}/properties",
             method="PATCH",
             json={
                 "changes": convert_and_respect_annotation_metadata(
@@ -1417,7 +1417,7 @@ class AsyncRawProfilesClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            f"api/v1/profiles/{quote_path_param(profile_id)}",
             method="GET",
             request_options=request_options,
         )
@@ -1521,7 +1521,7 @@ class AsyncRawProfilesClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            f"api/v1/profiles/{quote_path_param(profile_id)}",
             method="DELETE",
             params={
                 "mode": mode,
@@ -1634,7 +1634,7 @@ class AsyncRawProfilesClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/profiles/{encode_path_param(profile_id)}",
+            f"api/v1/profiles/{quote_path_param(profile_id)}",
             method="PATCH",
             json={
                 "language": language,
@@ -1756,7 +1756,7 @@ class AsyncRawProfilesClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/profiles/{encode_path_param(profile_id)}/properties",
+            f"api/v1/profiles/{quote_path_param(profile_id)}/properties",
             method="PATCH",
             json={
                 "changes": convert_and_respect_annotation_metadata(

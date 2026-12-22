@@ -5,9 +5,11 @@ import typing
 
 from ._emails import AsyncEmailsClient, EmailsClient
 from ._errors import SegmentflowError
+from ._events import AsyncEventsClient, EventsClient
 from ._forms import AsyncFormsClient, FormsClient
 from ._generated.client import AsyncSegmentflowClient as _GeneratedAsyncClient
 from ._generated.client import SegmentflowClient as _GeneratedClient
+from ._journeys import AsyncJourneysClient, JourneysClient
 from ._templates import AsyncTemplatesClient, TemplatesClient
 from ._version import __version__
 from ._webhooks import Webhooks, webhooks
@@ -67,7 +69,9 @@ class SegmentflowClient(_GeneratedClient):
             **kwargs,
         )
         self._segmentflow_emails: typing.Optional[EmailsClient] = None
+        self._segmentflow_events: typing.Optional[EventsClient] = None
         self._segmentflow_forms: typing.Optional[FormsClient] = None
+        self._segmentflow_journeys: typing.Optional[JourneysClient] = None
         self._segmentflow_templates: typing.Optional[TemplatesClient] = None
 
     @property
@@ -85,10 +89,22 @@ class SegmentflowClient(_GeneratedClient):
         return self._segmentflow_emails
 
     @property
+    def events(self) -> EventsClient:
+        if self._segmentflow_events is None:
+            self._segmentflow_events = EventsClient(client_wrapper=self._client_wrapper)
+        return self._segmentflow_events
+
+    @property
     def forms(self) -> FormsClient:
         if self._segmentflow_forms is None:
             self._segmentflow_forms = FormsClient(client_wrapper=self._client_wrapper)
         return self._segmentflow_forms
+
+    @property
+    def journeys(self) -> JourneysClient:
+        if self._segmentflow_journeys is None:
+            self._segmentflow_journeys = JourneysClient(client_wrapper=self._client_wrapper)
+        return self._segmentflow_journeys
 
     @property
     def templates(self) -> TemplatesClient:
@@ -118,7 +134,9 @@ class AsyncSegmentflowClient(_GeneratedAsyncClient):
             **kwargs,
         )
         self._segmentflow_emails: typing.Optional[AsyncEmailsClient] = None
+        self._segmentflow_events: typing.Optional[AsyncEventsClient] = None
         self._segmentflow_forms: typing.Optional[AsyncFormsClient] = None
+        self._segmentflow_journeys: typing.Optional[AsyncJourneysClient] = None
         self._segmentflow_templates: typing.Optional[AsyncTemplatesClient] = None
 
     @property
@@ -136,10 +154,22 @@ class AsyncSegmentflowClient(_GeneratedAsyncClient):
         return self._segmentflow_emails
 
     @property
+    def events(self) -> AsyncEventsClient:
+        if self._segmentflow_events is None:
+            self._segmentflow_events = AsyncEventsClient(client_wrapper=self._client_wrapper)
+        return self._segmentflow_events
+
+    @property
     def forms(self) -> AsyncFormsClient:
         if self._segmentflow_forms is None:
             self._segmentflow_forms = AsyncFormsClient(client_wrapper=self._client_wrapper)
         return self._segmentflow_forms
+
+    @property
+    def journeys(self) -> AsyncJourneysClient:
+        if self._segmentflow_journeys is None:
+            self._segmentflow_journeys = AsyncJourneysClient(client_wrapper=self._client_wrapper)
+        return self._segmentflow_journeys
 
     @property
     def templates(self) -> AsyncTemplatesClient:

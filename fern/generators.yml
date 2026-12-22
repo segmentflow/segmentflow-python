@@ -24,3 +24,6 @@ groups:
           path: ../src/segmentflow/_generated
         config:
           client_class_name: SegmentflowClient
+          # Percent-encode path parameters, as the TypeScript SDK does: a product
+          # ID such as "MUG/1" or "MUG#1" must not change the request path.
+          encode_path_params: true

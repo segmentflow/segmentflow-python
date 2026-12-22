@@ -6,7 +6,7 @@ from json.decoder import JSONDecodeError
 from ..core.api_error import ApiError
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.http_response import AsyncHttpResponse, HttpResponse
-from ..core.jsonable_encoder import encode_path_param
+from ..core.jsonable_encoder import quote_path_param
 from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
@@ -309,7 +309,7 @@ class RawDomainsClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/domains/{encode_path_param(id)}",
+            f"api/v1/domains/{quote_path_param(id)}",
             method="GET",
             request_options=request_options,
         )
@@ -418,7 +418,7 @@ class RawDomainsClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/domains/{encode_path_param(id)}",
+            f"api/v1/domains/{quote_path_param(id)}",
             method="DELETE",
             request_options=request_options,
         )
@@ -527,7 +527,7 @@ class RawDomainsClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/domains/{encode_path_param(id)}/dns-check",
+            f"api/v1/domains/{quote_path_param(id)}/dns-check",
             method="GET",
             request_options=request_options,
         )
@@ -636,7 +636,7 @@ class RawDomainsClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/domains/{encode_path_param(id)}/verify",
+            f"api/v1/domains/{quote_path_param(id)}/verify",
             method="POST",
             request_options=request_options,
         )
@@ -745,7 +745,7 @@ class RawDomainsClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/domains/{encode_path_param(id)}/receiving",
+            f"api/v1/domains/{quote_path_param(id)}/receiving",
             method="GET",
             request_options=request_options,
         )
@@ -856,7 +856,7 @@ class RawDomainsClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/domains/{encode_path_param(id)}/receiving",
+            f"api/v1/domains/{quote_path_param(id)}/receiving",
             method="PUT",
             json={
                 "enabled": enabled,
@@ -983,7 +983,7 @@ class RawDomainsClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/domains/{encode_path_param(id)}/receiving/verify",
+            f"api/v1/domains/{quote_path_param(id)}/receiving/verify",
             method="POST",
             request_options=request_options,
         )
@@ -1352,7 +1352,7 @@ class AsyncRawDomainsClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/domains/{encode_path_param(id)}",
+            f"api/v1/domains/{quote_path_param(id)}",
             method="GET",
             request_options=request_options,
         )
@@ -1461,7 +1461,7 @@ class AsyncRawDomainsClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/domains/{encode_path_param(id)}",
+            f"api/v1/domains/{quote_path_param(id)}",
             method="DELETE",
             request_options=request_options,
         )
@@ -1570,7 +1570,7 @@ class AsyncRawDomainsClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/domains/{encode_path_param(id)}/dns-check",
+            f"api/v1/domains/{quote_path_param(id)}/dns-check",
             method="GET",
             request_options=request_options,
         )
@@ -1679,7 +1679,7 @@ class AsyncRawDomainsClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/domains/{encode_path_param(id)}/verify",
+            f"api/v1/domains/{quote_path_param(id)}/verify",
             method="POST",
             request_options=request_options,
         )
@@ -1788,7 +1788,7 @@ class AsyncRawDomainsClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/domains/{encode_path_param(id)}/receiving",
+            f"api/v1/domains/{quote_path_param(id)}/receiving",
             method="GET",
             request_options=request_options,
         )
@@ -1899,7 +1899,7 @@ class AsyncRawDomainsClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/domains/{encode_path_param(id)}/receiving",
+            f"api/v1/domains/{quote_path_param(id)}/receiving",
             method="PUT",
             json={
                 "enabled": enabled,
@@ -2026,7 +2026,7 @@ class AsyncRawDomainsClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/domains/{encode_path_param(id)}/receiving/verify",
+            f"api/v1/domains/{quote_path_param(id)}/receiving/verify",
             method="POST",
             request_options=request_options,
         )

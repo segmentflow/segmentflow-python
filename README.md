@@ -1,7 +1,8 @@
 # segmentflow
 
-Send email, Form sign-ups and your app's users from your server with
-[Segmentflow](https://segmentflow.ai), and verify the webhooks it sends you.
+Send email, Form sign-ups, your app's users and your store's products and
+orders from your server with [SegmentFlow.ai](https://segmentflow.ai), start
+Journeys, and verify the webhooks it sends you.
 
 ```bash
 pip install segmentflow
@@ -18,10 +19,11 @@ email as your Organization, so it must never reach a browser or a mobile app.
 2. Create an API Key (Settings → API Keys → Create API Key) with purpose
    **Unified API** and store it as `SEGMENTFLOW_API_KEY`. Only Organization
    owners and admins can create keys. Give it the scopes for what you call:
-   `emails:write` for sending, `emails:read` for checking delivery and
-   `forms:write` for `forms.submit`. Brand Kits, Templates and Profiles each
-   have read and write scopes, such as `brand-kit:write`, `templates:write`
-   and `profiles:write`.
+   `emails:write` for sending, `emails:read` for checking delivery,
+   `forms:write` for `forms.submit` and `events:write` for events and orders.
+   Brand Kits, Templates, Profiles, catalog products and Journeys each have
+   read and write scopes, such as `brand-kit:write`, `templates:write`,
+   `profiles:write`, `catalog-products:write` and `journeys:write`.
 
 ```python
 from segmentflow import SegmentflowClient
@@ -363,6 +365,88 @@ result = segmentflow.profiles.batch_upsert(
 )
 # result.results: one per person, "upserted" or "rejected" with a code
 ```
+
+## Send your store's products and orders
+
+For a store that isn't on Shopify or WooCommerce. `catalog_products` and
+`events` require SDK version 0.13.0 or later. Send each product under your own
+product ID; sending the same ID again updates it. Each call sends the whole
+product: fields you leave out are cleared.
+
+```python
+segmentflow.catalog_products.upsert(
+    "8812345",  # your product ID
+    title="Red mug",
+    price="27.50",
+    currency="EUR",
+    product_url="https://shop.example.com/products/red-mug",
+    image_url="https://cdn.shop.example.com/red-mug.jpg",
+)
+segmentflow.catalog_products.archive("8812340")
+```
+
+`catalog_products.batch_upsert` and `batch_archive` take up to 100 products.
+Then send each order once it is paid, with the same product IDs:
+
+```python
+result = segmentflow.events.track_order_transaction(
+    request={
+        "type": "order",
+        "source": "my-shop",  # your store's name, the same every time
+        "order_id": "1001",
+        "occurred_at": "2026-11-20T10:00:00Z",
+        "currency": "EUR",
+        "totals": {"total": 59.9},
+        "customer": {"email": "alex@example.com"},
+        "line_items": [
+            {"product_id": "8812345", "title": "Red mug", "quantity": 2, "unit_price": 27.5},
+        ],
+    }
+)
+# result.outcome: created | updated | unchanged
+```
+
+`source` and `order_id` identify the order, so sending it again updates it and
+you need no idempotency key. For a refund, send `"type": "refund"` with a
+`refund_id`. `events.batch_track_order_transactions` takes up to 100 orders and
+refunds as `transactions`; mark past ones `"historical": True` so they never
+start a Journey. Each gets its own result, `accepted` or `rejected`.
+
+`catalog_products.list_unmatched_order_items` shows ordered items that match no
+product. `catalog_products.list` and `get` read the catalog, and `enrich` and
+`batch_enrich` fill in thin product details with AI. **Enriching is paid:**
+each call costs 1 AI Credit, for one product or a batch of up to 10.
+
+## Track events and start Journeys
+
+`events` and `journeys` require SDK version 0.13.0 or later. `events.track`
+records something a known customer did, and starts the Journeys that listen for
+it. The Profile must already exist.
+
+```python
+segmentflow.events.track(
+    event="trial.started",
+    profile={"external_customer_id": "user_42"},
+    data={"seats": 3},  # the Journey's emails read it as /event/seats
+    idempotency_key="trial.started:user_42",  # optional
+)
+```
+
+`journeys.trigger` starts one Journey for one Profile, by the Journey's key:
+
+```python
+started = segmentflow.journeys.trigger(
+    "onboarding",
+    profile={"profile_id": profile_id},  # from profiles.upsert
+    variables={"plan": "Pro"},
+    idempotency_key="onboarding:user_42",  # optional
+)
+enrollment = segmentflow.journey_enrollments.get(started.enrollment_id)
+# enrollment.status: queued | running | completed | failed | exited
+```
+
+Like `emails.send`, both carry an idempotency key on every call, so a retry
+never records the event or starts the Journey twice.
 
 ## Many emails at once
 

@@ -1,6 +1,7 @@
 # Fern overrides for docs/mintlify/api-reference/openapi.json.
 # The SDK covers sending and receiving email, domains, sender profiles,
-# mailboxes, Brand Kits, templates, form sign-ups and profiles.
+# mailboxes, Brand Kits, templates, form sign-ups, profiles, catalog products,
+# events, order transactions and Journey triggers.
 # Every other operation is left out with x-fern-ignore.
 # To add an operation, give it a group and method name here.
 #
@@ -186,31 +187,50 @@ paths:
       x-fern-ignore: true
   "/api/v1/catalog-products":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: catalogProducts
+      x-fern-sdk-method-name: list
   "/api/v1/catalog-products/unmatched-order-items":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: catalogProducts
+      x-fern-sdk-method-name: listUnmatchedOrderItems
   "/api/v1/catalog-products/{id}":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: catalogProducts
+      x-fern-sdk-method-name: get
   "/api/v1/catalog-products/enrich":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: catalogProducts
+      x-fern-sdk-method-name: batchEnrich
+      # The spec has no description, and callers must see the price.
+      description: >-
+        Starts an AI job that fills in thin descriptions, categories and tags of
+        up to 10 catalog products. Paid: each call costs 1 AI Credit, and fails
+        with a 403 `AI_ALLOWANCE_EXHAUSTED` when none are left.
   "/api/v1/catalog-products/{id}/enrich":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: catalogProducts
+      x-fern-sdk-method-name: enrich
+      description: >-
+        Starts an AI job that fills in a catalog product's thin description,
+        category and tags. Paid: each call costs 1 AI Credit, and fails with a
+        403 `AI_ALLOWANCE_EXHAUSTED` when none are left. For several products,
+        the batch call costs 1 AI Credit for up to 10.
   "/api/v1/catalog-products/by-external-id/{externalId}":
     put:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: catalogProducts
+      x-fern-sdk-method-name: upsert
   "/api/v1/catalog-products/by-external-id/{externalId}/archive":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: catalogProducts
+      x-fern-sdk-method-name: archive
   "/api/v1/catalog-products/batch":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: catalogProducts
+      x-fern-sdk-method-name: batchUpsert
   "/api/v1/catalog-products/batch-archive":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: catalogProducts
+      x-fern-sdk-method-name: batchArchive
   "/api/v1/templates":
     get:
       x-fern-sdk-group-name: templates
@@ -265,10 +285,12 @@ paths:
       x-fern-ignore: true
   "/api/v1/journeys/{journeyKey}/trigger":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: journeys
+      x-fern-sdk-method-name: trigger
   "/api/v1/journey-enrollments/{enrollmentId}":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: journeyEnrollments
+      x-fern-sdk-method-name: get
   "/api/v1/emails":
     post:
       x-fern-sdk-group-name: emails
@@ -310,17 +332,20 @@ paths:
       x-fern-sdk-method-name: list
   "/api/v1/events":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: events
+      x-fern-sdk-method-name: track
   "/api/v1/forms/{formId}/submissions":
     post:
       x-fern-sdk-group-name: forms
       x-fern-sdk-method-name: submit
   "/api/v1/events/order-transactions":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: events
+      x-fern-sdk-method-name: trackOrderTransaction
   "/api/v1/events/order-transactions/batch":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: events
+      x-fern-sdk-method-name: batchTrackOrderTransactions
   "/api/v1/privacy-requests/exports":
     post:
       x-fern-ignore: true

@@ -1,0 +1,489 @@
+"""Catalog products, events, orders and Journeys: the request each operation sends."""
+
+from __future__ import annotations
+
+import asyncio
+import datetime as dt
+import json
+import re
+import typing
+
+import httpx
+import pytest
+
+from segmentflow import (
+    AsyncSegmentflowClient,
+    ForbiddenError,
+    NotFoundError,
+    SegmentflowClient,
+    __version__,
+)
+
+API = "https://api.segmentflow.ai/api/v1"
+UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+PRODUCT_ID = "018f7a35-6666-7666-8666-666666666666"
+PROFILE_ID = "018f7a35-5555-7555-8555-555555555555"
+ENROLLMENT_ID = "018f7a35-7777-7777-8777-777777777777"
+NOW = "2026-11-20T10:00:00.000Z"
+Json = typing.Dict[str, typing.Any]
+
+PRODUCT: Json = {
+    "id": PRODUCT_ID,
+    "externalId": "8812345",
+    "source": "api",
+    "status": "active",
+    "title": "Canvas Tote",
+    "handle": None,
+    "description": None,
+    "price": "24.90",
+    "compareAtPrice": None,
+    "currency": "EUR",
+    "primaryImageId": None,
+    "primaryImageUrl": None,
+    "primaryImageExternalId": None,
+    "primaryImageAltText": None,
+    "primaryImageIssue": None,
+    "imageIds": [],
+    "galleryImages": [],
+    "productUrl": "https://shop.example.com/products/canvas-tote",
+    "category": None,
+    "tags": ["canvas"],
+    "sku": None,
+    "vendor": None,
+    "featured": False,
+    "lastSyncedAt": None,
+    "createdAt": NOW,
+    "updatedAt": NOW,
+}
+TRACKED: Json = {
+    "eventId": ENROLLMENT_ID,
+    "profileId": PROFILE_ID,
+    "matchedJourneys": 1,
+    "enrolledJourneys": 1,
+    "skippedJourneys": 0,
+}
+TRIGGERED: Json = {"enrollmentId": ENROLLMENT_ID, "status": "queued"}
+JOB: Json = {"success": True, "workflowId": "enrich-1", "status": "accepted", "message": "Started"}
+
+ORDER: Json = {
+    "type": "order",
+    "source": "my-shop",
+    "order_id": "1001",
+    "occurred_at": dt.datetime(2026, 11, 20, 10, tzinfo=dt.timezone.utc),
+    "currency": "EUR",
+    "totals": {"total": 59.9, "shipping": 4.9},
+    "customer": {"external_customer_id": "cus_123", "marketing_consent": "subscribed"},
+    "line_items": [{"product_id": "8812345", "title": "Red mug", "quantity": 2, "unit_price": 27.5}],
+}
+ORDER_BODY: Json = {
+    "type": "order",
+    "source": "my-shop",
+    "orderId": "1001",
+    "occurredAt": "2026-11-20T10:00:00Z",
+    "currency": "EUR",
+    "totals": {"total": 59.9, "shipping": 4.9},
+    "customer": {"externalCustomerId": "cus_123", "marketingConsent": "subscribed"},
+    "lineItems": [{"productId": "8812345", "title": "Red mug", "quantity": 2, "unitPrice": 27.5}],
+}
+REFUND: Json = {
+    "type": "refund",
+    "source": "my-shop",
+    "order_id": "1001",
+    "refund_id": "re_1",
+    "occurred_at": "2026-11-22T09:00:00+02:00",
+    "currency": "EUR",
+    "amount": 27.5,
+}
+REFUND_BODY: Json = {
+    "type": "refund",
+    "source": "my-shop",
+    "orderId": "1001",
+    "refundId": "re_1",
+    "occurredAt": "2026-11-22T09:00:00+02:00",
+    "currency": "EUR",
+    "amount": 27.5,
+}
+BATCH_RESULT: Json = {
+    "results": [
+        {"index": 0, "status": "accepted", "outcome": "created", **TRACKED},
+        {"index": 1, "status": "rejected", "code": "order_not_found", "message": "Not stored."},
+    ],
+    "summary": {"accepted": 1, "rejected": 1},
+}
+TOTE: Json = {
+    "title": "Canvas Tote",
+    "price": "24.90",
+    "currency": "EUR",
+    "product_url": "https://shop.example.com/products/canvas-tote",
+}
+TOTE_BODY: Json = {
+    "title": "Canvas Tote",
+    "price": "24.90",
+    "currency": "EUR",
+    "productUrl": "https://shop.example.com/products/canvas-tote",
+}
+
+
+class Case(typing.NamedTuple):
+    # The operation's name, its arguments, the request it sends and the API's answer.
+    name: str
+    args: typing.Sequence[typing.Any]
+    kwargs: Json
+    method: str
+    path: str
+    body: typing.Optional[Json]
+    answer: Json
+    idempotent: bool = False
+
+
+CASES = [
+    Case(
+        "events.track",
+        [],
+        {
+            "event": "trial.started",
+            "profile": {"external_customer_id": "user_42", "properties": {"plan_name": "Pro"}},
+            "data": {"seat_count": 3},
+            "occurred_at": dt.datetime(2026, 11, 20, 10, tzinfo=dt.timezone.utc),
+        },
+        "POST",
+        "/events",
+        {
+            "event": "trial.started",
+            "profile": {"externalCustomerId": "user_42", "properties": {"plan_name": "Pro"}},
+            "data": {"seat_count": 3},
+            "occurredAt": "2026-11-20T10:00:00Z",
+        },
+        TRACKED,
+        idempotent=True,
+    ),
+    Case(
+        "events.track_order_transaction",
+        [],
+        {"request": ORDER},
+        "POST",
+        "/events/order-transactions",
+        ORDER_BODY,
+        {**TRACKED, "outcome": "created"},
+    ),
+    Case(
+        "events.track_order_transaction",
+        [],
+        {"request": REFUND},
+        "POST",
+        "/events/order-transactions",
+        REFUND_BODY,
+        {**TRACKED, "outcome": "created"},
+    ),
+    Case(
+        "events.batch_track_order_transactions",
+        [],
+        {"transactions": [{**ORDER, "historical": True}, REFUND]},
+        "POST",
+        "/events/order-transactions/batch",
+        {"transactions": [{**ORDER_BODY, "historical": True}, REFUND_BODY]},
+        BATCH_RESULT,
+    ),
+    Case(
+        "journeys.trigger",
+        ["onboarding"],
+        {"profile": {"profile_id": PROFILE_ID}, "variables": {"plan_name": "Pro"}},
+        "POST",
+        "/journeys/onboarding/trigger",
+        {"profile": {"profileId": PROFILE_ID}, "variables": {"plan_name": "Pro"}},
+        TRIGGERED,
+        idempotent=True,
+    ),
+    Case(
+        "journey_enrollments.get",
+        [ENROLLMENT_ID],
+        {},
+        "GET",
+        f"/journey-enrollments/{ENROLLMENT_ID}",
+        None,
+        {
+            "enrollmentId": ENROLLMENT_ID,
+            "journeyId": PRODUCT_ID,
+            "profileId": PROFILE_ID,
+            "status": "running",
+            "startedAt": NOW,
+            "terminalAt": None,
+            "error": None,
+        },
+    ),
+    Case(
+        "catalog_products.list",
+        [],
+        {"source": "api", "status": "active", "missing_image": "true", "limit": 50},
+        "GET",
+        "/catalog-products?limit=50&source=api&status=active&missingImage=true",
+        None,
+        {
+            "success": True,
+            "data": [PRODUCT],
+            "pagination": {"page": 1, "limit": 50, "totalCount": 1, "totalPages": 1},
+        },
+    ),
+    Case(
+        "catalog_products.get",
+        [PRODUCT_ID],
+        {},
+        "GET",
+        f"/catalog-products/{PRODUCT_ID}",
+        None,
+        {"success": True, "data": PRODUCT},
+    ),
+    Case(
+        "catalog_products.upsert",
+        ["8812345"],
+        {**TOTE, "compare_at_price": None, "tags": ["canvas"]},
+        "PUT",
+        "/catalog-products/by-external-id/8812345",
+        {**TOTE_BODY, "compareAtPrice": None, "tags": ["canvas"]},
+        {"success": True, "outcome": "created", "data": PRODUCT},
+    ),
+    Case(
+        "catalog_products.batch_upsert",
+        [],
+        {"products": [{"external_id": "8812345", **TOTE}]},
+        "POST",
+        "/catalog-products/batch",
+        {"products": [{"externalId": "8812345", **TOTE_BODY}]},
+        {
+            "success": True,
+            "created": 1,
+            "updated": 0,
+            "results": [{"externalId": "8812345", "id": PRODUCT_ID, "outcome": "created"}],
+        },
+    ),
+    Case(
+        "catalog_products.archive",
+        ["8812345"],
+        {},
+        "POST",
+        "/catalog-products/by-external-id/8812345/archive",
+        None,
+        {"success": True, "data": {**PRODUCT, "status": "archived"}},
+    ),
+    Case(
+        "catalog_products.batch_archive",
+        [],
+        {"external_ids": ["8812345", "2"]},
+        "POST",
+        "/catalog-products/batch-archive",
+        {"externalIds": ["8812345", "2"]},
+        {
+            "success": True,
+            "archived": 1,
+            "notFound": 1,
+            "results": [
+                {"externalId": "8812345", "id": PRODUCT_ID, "outcome": "archived"},
+                {"externalId": "2", "id": None, "outcome": "not_found"},
+            ],
+        },
+    ),
+    Case(
+        "catalog_products.enrich",
+        [PRODUCT_ID],
+        {},
+        "POST",
+        f"/catalog-products/{PRODUCT_ID}/enrich",
+        None,
+        JOB,
+    ),
+    Case(
+        "catalog_products.batch_enrich",
+        [],
+        {"ids": [PRODUCT_ID]},
+        "POST",
+        "/catalog-products/enrich",
+        {"ids": [PRODUCT_ID]},
+        {
+            "success": True,
+            "requestedCount": 1,
+            "acceptedCount": 1,
+            "jobs": [{**JOB, "itemId": PRODUCT_ID, "itemType": "catalog_product"}],
+        },
+    ),
+    Case(
+        "catalog_products.list_unmatched_order_items",
+        [],
+        {},
+        "GET",
+        "/catalog-products/unmatched-order-items",
+        None,
+        {
+            "success": True,
+            "data": {
+                "countedAt": NOW,
+                "periodStart": NOW,
+                "periodEnd": NOW,
+                "ordersCounted": 120,
+                "sources": [
+                    {
+                        "source": "api",
+                        "unmatchedLineItems": 6,
+                        "lineItems": 240,
+                        "examples": [
+                            {
+                                "productId": "8812346",
+                                "sku": None,
+                                "title": "Blue mug",
+                                "lineItems": 6,
+                                "lastOrderedAt": NOW,
+                            }
+                        ],
+                    }
+                ],
+            },
+        },
+    ),
+]
+IDEMPOTENT = [case for case in CASES if case.idempotent]
+
+
+class Recorder:
+    """An httpx handler that answers with canned responses and keeps requests."""
+
+    def __init__(self, *responses: httpx.Response) -> None:
+        self.responses = list(responses)
+        self.requests: typing.List[httpx.Request] = []
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        self.requests.append(request)
+        return self.responses.pop(0)
+
+
+def client(recorder: Recorder) -> SegmentflowClient:
+    return SegmentflowClient(
+        api_key="sf_test_key",
+        httpx_client=httpx.Client(transport=httpx.MockTransport(recorder)),
+    )
+
+
+def operation(segmentflow: typing.Any, name: str) -> typing.Any:
+    group, method = name.split(".")
+    return getattr(getattr(segmentflow, group), method)
+
+
+def assert_request(request: httpx.Request, case: Case) -> None:
+    expected = httpx.URL(f"{API}{case.path}")
+    assert request.method == case.method
+    assert request.url.copy_with(query=None) == expected.copy_with(query=None)
+    assert dict(request.url.params) == dict(expected.params)
+    assert request.headers["x-api-key"] == "sf_test_key"
+    assert request.headers["x-segmentflow-sdk"] == f"python/{__version__}"
+    assert (json.loads(request.content) if request.content else None) == case.body
+    if case.idempotent:
+        assert UUID.match(request.headers["idempotency-key"])
+    else:
+        assert "idempotency-key" not in request.headers
+
+
+@pytest.mark.parametrize("case", CASES, ids=lambda case: case.name)
+def test_sends_the_request_the_api_expects(case: Case) -> None:
+    recorder = Recorder(httpx.Response(200, json=case.answer))
+
+    result = operation(client(recorder), case.name)(*case.args, **case.kwargs)
+
+    assert result is not None
+    assert len(recorder.requests) == 1
+    assert_request(recorder.requests[0], case)
+
+
+@pytest.mark.parametrize("case", CASES, ids=lambda case: case.name)
+def test_the_async_client_sends_the_same_request(case: Case) -> None:
+    recorder = Recorder(httpx.Response(200, json=case.answer))
+
+    async def run() -> None:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(recorder)) as http:
+            segmentflow = AsyncSegmentflowClient(api_key="sf_test_key", httpx_client=http)
+            await operation(segmentflow, case.name)(*case.args, **case.kwargs)
+
+    asyncio.run(run())
+
+    assert_request(recorder.requests[0], case)
+
+
+@pytest.mark.parametrize("case", IDEMPOTENT, ids=lambda case: case.name)
+def test_the_callers_idempotency_key_wins(case: Case) -> None:
+    recorder = Recorder(*(httpx.Response(202, json=case.answer) for _ in range(2)))
+
+    operation(client(recorder), case.name)(*case.args, **case.kwargs, idempotency_key="trial:user_42")
+
+    async def run() -> None:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(recorder)) as http:
+            segmentflow = AsyncSegmentflowClient(api_key="sf_test_key", httpx_client=http)
+            await operation(segmentflow, case.name)(
+                *case.args, **case.kwargs, idempotency_key="trial:user_42"
+            )
+
+    asyncio.run(run())
+
+    keys = [request.headers["idempotency-key"] for request in recorder.requests]
+    assert keys == ["trial:user_42", "trial:user_42"]
+
+
+@pytest.mark.parametrize("case", IDEMPOTENT, ids=lambda case: case.name)
+def test_a_retry_keeps_the_key_and_a_new_call_gets_a_new_one(case: Case) -> None:
+    recorder = Recorder(
+        httpx.Response(500, json={}, headers={"retry-after": "0"}),
+        httpx.Response(202, json=case.answer),
+        httpx.Response(202, json=case.answer),
+    )
+    call = operation(client(recorder), case.name)
+
+    call(*case.args, **case.kwargs)
+    call(*case.args, **case.kwargs)
+
+    first, retry, second = (request.headers["idempotency-key"] for request in recorder.requests)
+    assert retry == first
+    assert second != first
+
+
+def test_a_product_id_with_reserved_characters_stays_one_path_segment() -> None:
+    recorder = Recorder(
+        httpx.Response(200, json={"success": True, "outcome": "updated", "data": PRODUCT}),
+        httpx.Response(200, json={"success": True, "data": PRODUCT}),
+    )
+    segmentflow = client(recorder)
+
+    segmentflow.catalog_products.upsert("MUG/1#red ?", **TOTE)
+    segmentflow.catalog_products.archive("MUG/1#red ?")
+
+    assert [request.url.raw_path for request in recorder.requests] == [
+        b"/api/v1/catalog-products/by-external-id/MUG%2F1%23red%20%3F",
+        b"/api/v1/catalog-products/by-external-id/MUG%2F1%23red%20%3F/archive",
+    ]
+
+
+def test_batch_orders_return_typed_accepted_and_rejected_results() -> None:
+    recorder = Recorder(httpx.Response(202, json=BATCH_RESULT))
+
+    answer = client(recorder).events.batch_track_order_transactions(
+        transactions=typing.cast(typing.Any, [ORDER, REFUND])
+    )
+
+    outcomes = [
+        result.outcome if result.status == "accepted" else result.code for result in answer.results
+    ]
+    assert outcomes == ["created", "order_not_found"]
+    assert answer.summary.rejected == 1
+
+
+def test_enriching_without_ai_credits_raises_forbidden() -> None:
+    body = {"errorCode": "AI_ALLOWANCE_EXHAUSTED", "message": "No AI Credits left."}
+    recorder = Recorder(httpx.Response(403, json=body))
+
+    with pytest.raises(ForbiddenError):
+        client(recorder).catalog_products.enrich(PRODUCT_ID)
+
+
+def test_triggering_an_unknown_journey_raises_not_found() -> None:
+    body = {"errorCode": "NOT_FOUND", "message": "Journey not found"}
+    recorder = Recorder(httpx.Response(404, json=body))
+
+    with pytest.raises(NotFoundError):
+        client(recorder).journeys.trigger(
+            "missing", profile=typing.cast(typing.Any, {"profile_id": PROFILE_ID})
+        )

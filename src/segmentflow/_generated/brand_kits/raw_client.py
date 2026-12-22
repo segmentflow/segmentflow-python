@@ -6,7 +6,7 @@ from json.decoder import JSONDecodeError
 from ..core.api_error import ApiError
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.http_response import AsyncHttpResponse, HttpResponse
-from ..core.jsonable_encoder import encode_path_param
+from ..core.jsonable_encoder import quote_path_param
 from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
@@ -221,7 +221,7 @@ class RawBrandKitsClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/brand-kit/{encode_path_param(brand_id)}",
+            f"api/v1/brand-kit/{quote_path_param(brand_id)}",
             method="GET",
             request_options=request_options,
         )
@@ -312,7 +312,7 @@ class RawBrandKitsClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/brand-kit/{encode_path_param(brand_id)}",
+            f"api/v1/brand-kit/{quote_path_param(brand_id)}",
             method="PUT",
             json={
                 "expectedRevision": expected_revision,
@@ -419,7 +419,7 @@ class RawBrandKitsClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/brand-kit/{encode_path_param(brand_id)}",
+            f"api/v1/brand-kit/{quote_path_param(brand_id)}",
             method="DELETE",
             request_options=request_options,
         )
@@ -505,7 +505,7 @@ class RawBrandKitsClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/brand-kit/{encode_path_param(brand_id)}",
+            f"api/v1/brand-kit/{quote_path_param(brand_id)}",
             method="PATCH",
             json={
                 "name": name,
@@ -587,7 +587,7 @@ class RawBrandKitsClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/brand-kit/{encode_path_param(brand_id)}/extraction-progress",
+            f"api/v1/brand-kit/{quote_path_param(brand_id)}/extraction-progress",
             method="GET",
             request_options=request_options,
         )
@@ -662,7 +662,7 @@ class RawBrandKitsClient:
             Default Response
         """
         _response = self._client_wrapper.httpx_client.request(
-            f"api/v1/brand-kit/{encode_path_param(brand_id)}/extract",
+            f"api/v1/brand-kit/{quote_path_param(brand_id)}/extract",
             method="POST",
             json={
                 "websiteUrl": website_url,
@@ -926,7 +926,7 @@ class AsyncRawBrandKitsClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/brand-kit/{encode_path_param(brand_id)}",
+            f"api/v1/brand-kit/{quote_path_param(brand_id)}",
             method="GET",
             request_options=request_options,
         )
@@ -1017,7 +1017,7 @@ class AsyncRawBrandKitsClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/brand-kit/{encode_path_param(brand_id)}",
+            f"api/v1/brand-kit/{quote_path_param(brand_id)}",
             method="PUT",
             json={
                 "expectedRevision": expected_revision,
@@ -1124,7 +1124,7 @@ class AsyncRawBrandKitsClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/brand-kit/{encode_path_param(brand_id)}",
+            f"api/v1/brand-kit/{quote_path_param(brand_id)}",
             method="DELETE",
             request_options=request_options,
         )
@@ -1210,7 +1210,7 @@ class AsyncRawBrandKitsClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/brand-kit/{encode_path_param(brand_id)}",
+            f"api/v1/brand-kit/{quote_path_param(brand_id)}",
             method="PATCH",
             json={
                 "name": name,
@@ -1292,7 +1292,7 @@ class AsyncRawBrandKitsClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/brand-kit/{encode_path_param(brand_id)}/extraction-progress",
+            f"api/v1/brand-kit/{quote_path_param(brand_id)}/extraction-progress",
             method="GET",
             request_options=request_options,
         )
@@ -1367,7 +1367,7 @@ class AsyncRawBrandKitsClient:
             Default Response
         """
         _response = await self._client_wrapper.httpx_client.request(
-            f"api/v1/brand-kit/{encode_path_param(brand_id)}/extract",
+            f"api/v1/brand-kit/{quote_path_param(brand_id)}/extract",
             method="POST",
             json={
                 "websiteUrl": website_url,
