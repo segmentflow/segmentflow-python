@@ -439,6 +439,26 @@ FastAPI; pass `request.headers` in each. A client you already have works too:
   verifies, as an `UnknownWebhookEvent` with `type` and a `data` dict: ignore
   types you don't handle.
 
+## Check a Sending Domain's DNS
+
+`domains.check_dns` requires SDK version 0.12.0 or later. It looks up the
+domain's DNS now and answers which records are left to add, without starting
+verification.
+
+```python
+dns = client.domains.check_dns(domain.id)
+print(dns.zone, dns.provider.name if dns.provider else None)
+for record in dns.records:
+    print(record.type, record.host or record.name, record.value, record.state)
+```
+
+Each record's `state` is `found`, `missing`, `different`, `misplaced` or
+`unknown`. `different` means its name has another value: check what uses it
+before you change it. `found` means the record is in DNS; the domain can send
+once its own `status` is `Verified`. The API key needs `domains:read`. For a
+script that adds the records at your DNS provider, see the
+[sending domain guide](https://segmentflow.ai/docs/sending-domain#add-the-records-with-cloudflare).
+
 ## Set up Mailboxes
 
 Mailboxes and receiving email require SDK version 0.8.0 or later.

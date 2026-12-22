@@ -27,6 +27,10 @@ paths:
     post:
       x-fern-sdk-group-name: domains
       x-fern-sdk-method-name: verify
+  "/api/v1/domains/{id}/dns-check":
+    get:
+      x-fern-sdk-group-name: domains
+      x-fern-sdk-method-name: checkDns
   "/api/v1/domains/{id}/receiving":
     get:
       x-fern-sdk-group-name: domains

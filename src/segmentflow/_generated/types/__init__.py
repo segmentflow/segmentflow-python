@@ -340,6 +340,13 @@ if typing.TYPE_CHECKING:
     from .sender_profile_warnings_item_code import SenderProfileWarningsItemCode
     from .sender_profile_warnings_item_severity import SenderProfileWarningsItemSeverity
     from .sending_domain import SendingDomain
+    from .sending_domain_dns import SendingDomainDns
+    from .sending_domain_dns_dmarc import SendingDomainDnsDmarc
+    from .sending_domain_dns_provider import SendingDomainDnsProvider
+    from .sending_domain_dns_record_check import SendingDomainDnsRecordCheck
+    from .sending_domain_dns_record_check_state import SendingDomainDnsRecordCheckState
+    from .sending_domain_dns_record_check_type import SendingDomainDnsRecordCheckType
+    from .sending_domain_dns_record_check_use import SendingDomainDnsRecordCheckUse
     from .sending_domain_dns_records_item import SendingDomainDnsRecordsItem
     from .sending_domain_dns_records_item_status import SendingDomainDnsRecordsItemStatus
     from .sending_domain_dns_records_item_type import SendingDomainDnsRecordsItemType
@@ -715,6 +722,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SenderProfileWarningsItemCode": ".sender_profile_warnings_item_code",
     "SenderProfileWarningsItemSeverity": ".sender_profile_warnings_item_severity",
     "SendingDomain": ".sending_domain",
+    "SendingDomainDns": ".sending_domain_dns",
+    "SendingDomainDnsDmarc": ".sending_domain_dns_dmarc",
+    "SendingDomainDnsProvider": ".sending_domain_dns_provider",
+    "SendingDomainDnsRecordCheck": ".sending_domain_dns_record_check",
+    "SendingDomainDnsRecordCheckState": ".sending_domain_dns_record_check_state",
+    "SendingDomainDnsRecordCheckType": ".sending_domain_dns_record_check_type",
+    "SendingDomainDnsRecordCheckUse": ".sending_domain_dns_record_check_use",
     "SendingDomainDnsRecordsItem": ".sending_domain_dns_records_item",
     "SendingDomainDnsRecordsItemStatus": ".sending_domain_dns_records_item_status",
     "SendingDomainDnsRecordsItemType": ".sending_domain_dns_records_item_type",
@@ -1110,6 +1124,13 @@ __all__ = [
     "SenderProfileWarningsItemCode",
     "SenderProfileWarningsItemSeverity",
     "SendingDomain",
+    "SendingDomainDns",
+    "SendingDomainDnsDmarc",
+    "SendingDomainDnsProvider",
+    "SendingDomainDnsRecordCheck",
+    "SendingDomainDnsRecordCheckState",
+    "SendingDomainDnsRecordCheckType",
+    "SendingDomainDnsRecordCheckUse",
     "SendingDomainDnsRecordsItem",
     "SendingDomainDnsRecordsItemStatus",
     "SendingDomainDnsRecordsItemType",
