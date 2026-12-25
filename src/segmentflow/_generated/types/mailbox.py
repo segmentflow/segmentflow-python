@@ -52,7 +52,7 @@ class Mailbox(UniversalBaseModel):
 
     inbox: bool = pydantic.Field()
     """
-    Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out.
+    Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Inbox page and its counts leave it out.
     """
 
     reply_template_id: typing_extensions.Annotated[

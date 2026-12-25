@@ -20,11 +20,12 @@ checkout), whose `segmentflow-sdks` skill covers the full workflow.
 - **Keep the TypeScript SDK in step.** `fern/openapi-overrides.yml` and
   `fern/openapi-overlay.yml` are identical in both repositories; change them
   together, with the same operation names.
-- **The hand-written wrapper is `src/segmentflow/_client.py`, `_emails.py`,
-  `_events.py`, `_forms.py`, `_journeys.py`, `_templates.py`, `_webhooks.py`,
-  `_errors.py` and `__init__.py`.** Keep: API key from `SEGMENTFLOW_API_KEY`,
-  an idempotency key on every send, Form sign-up, `events.track` and
-  `journeys.trigger`, `emails.send_html`, `templates.upload` with the SDK as
+- **The hand-written wrapper is `src/segmentflow/_client.py`,
+  `_conversations.py`, `_emails.py`, `_events.py`, `_forms.py`,
+  `_journeys.py`, `_templates.py`, `_webhooks.py`, `_errors.py` and
+  `__init__.py`.** Keep: API key from `SEGMENTFLOW_API_KEY`,
+  an idempotency key on every send, `conversations.reply`, Form sign-up,
+  `events.track` and `journeys.trigger`, `emails.send_html`, `templates.upload` with the SDK as
   the default source, sync and async clients, and `webhooks.verify` on the
   standard library only (no new dependency).
 - **Before committing:** `uv run pytest && uv run mypy && uv build`. The

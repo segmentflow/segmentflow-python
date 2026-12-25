@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import typing
 
+from ._conversations import AsyncConversationsClient, ConversationsClient
 from ._emails import AsyncEmailsClient, EmailsClient
 from ._errors import SegmentflowError
 from ._events import AsyncEventsClient, EventsClient
@@ -68,6 +69,7 @@ class SegmentflowClient(_GeneratedClient):
             headers=_with_sdk_header(headers),
             **kwargs,
         )
+        self._segmentflow_conversations: typing.Optional[ConversationsClient] = None
         self._segmentflow_emails: typing.Optional[EmailsClient] = None
         self._segmentflow_events: typing.Optional[EventsClient] = None
         self._segmentflow_forms: typing.Optional[FormsClient] = None
@@ -81,6 +83,12 @@ class SegmentflowClient(_GeneratedClient):
     @property
     def profiles(self) -> ProfilesClient:
         return super().profiles
+
+    @property
+    def conversations(self) -> ConversationsClient:
+        if self._segmentflow_conversations is None:
+            self._segmentflow_conversations = ConversationsClient(client_wrapper=self._client_wrapper)
+        return self._segmentflow_conversations
 
     @property
     def emails(self) -> EmailsClient:
@@ -133,6 +141,7 @@ class AsyncSegmentflowClient(_GeneratedAsyncClient):
             headers=_with_sdk_header(headers),
             **kwargs,
         )
+        self._segmentflow_conversations: typing.Optional[AsyncConversationsClient] = None
         self._segmentflow_emails: typing.Optional[AsyncEmailsClient] = None
         self._segmentflow_events: typing.Optional[AsyncEventsClient] = None
         self._segmentflow_forms: typing.Optional[AsyncFormsClient] = None
@@ -146,6 +155,12 @@ class AsyncSegmentflowClient(_GeneratedAsyncClient):
     @property
     def profiles(self) -> AsyncProfilesClient:
         return super().profiles
+
+    @property
+    def conversations(self) -> AsyncConversationsClient:
+        if self._segmentflow_conversations is None:
+            self._segmentflow_conversations = AsyncConversationsClient(client_wrapper=self._client_wrapper)
+        return self._segmentflow_conversations
 
     @property
     def emails(self) -> AsyncEmailsClient:

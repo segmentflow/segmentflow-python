@@ -102,7 +102,7 @@ class EmailReceivedWebhookData(UniversalBaseModel):
 
     mailboxes: typing.List[EmailReceivedWebhookDataMailboxesItem] = pydantic.Field()
     """
-    Each Mailbox the email reached, with the address it arrived at and the address's tag. A Mailbox with its inbox off is listed too.
+    Each Mailbox the email reached, with the address it arrived at, the address's tag and the Conversation it belongs to there. A Mailbox with its inbox off is listed too.
     """
 
     attachments: typing.List[EmailReceivedWebhookDataAttachmentsItem]

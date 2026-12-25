@@ -243,6 +243,19 @@ if typing.TYPE_CHECKING:
     from .error_issue_path_one_item import ErrorIssuePathOneItem
     from .error_response import ErrorResponse
     from .error_response_details import ErrorResponseDetails
+    from .external_conversation import ExternalConversation
+    from .external_conversation_latest import ExternalConversationLatest
+    from .external_conversation_list_response import ExternalConversationListResponse
+    from .external_conversation_mailbox import ExternalConversationMailbox
+    from .external_conversation_reply import ExternalConversationReply
+    from .external_conversation_reply_delivery import ExternalConversationReplyDelivery
+    from .external_conversation_reply_sent_by import ExternalConversationReplySentBy
+    from .external_conversation_reply_source import ExternalConversationReplySource
+    from .external_conversation_status import ExternalConversationStatus
+    from .external_conversation_summary import ExternalConversationSummary
+    from .external_conversation_summary_latest import ExternalConversationSummaryLatest
+    from .external_conversation_summary_mailbox import ExternalConversationSummaryMailbox
+    from .external_conversation_summary_status import ExternalConversationSummaryStatus
     from .external_product_list_response import ExternalProductListResponse
     from .external_product_list_response_pagination import ExternalProductListResponsePagination
     from .external_product_response import ExternalProductResponse
@@ -642,6 +655,19 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ErrorIssuePathOneItem": ".error_issue_path_one_item",
     "ErrorResponse": ".error_response",
     "ErrorResponseDetails": ".error_response_details",
+    "ExternalConversation": ".external_conversation",
+    "ExternalConversationLatest": ".external_conversation_latest",
+    "ExternalConversationListResponse": ".external_conversation_list_response",
+    "ExternalConversationMailbox": ".external_conversation_mailbox",
+    "ExternalConversationReply": ".external_conversation_reply",
+    "ExternalConversationReplyDelivery": ".external_conversation_reply_delivery",
+    "ExternalConversationReplySentBy": ".external_conversation_reply_sent_by",
+    "ExternalConversationReplySource": ".external_conversation_reply_source",
+    "ExternalConversationStatus": ".external_conversation_status",
+    "ExternalConversationSummary": ".external_conversation_summary",
+    "ExternalConversationSummaryLatest": ".external_conversation_summary_latest",
+    "ExternalConversationSummaryMailbox": ".external_conversation_summary_mailbox",
+    "ExternalConversationSummaryStatus": ".external_conversation_summary_status",
     "ExternalProductListResponse": ".external_product_list_response",
     "ExternalProductListResponsePagination": ".external_product_list_response_pagination",
     "ExternalProductResponse": ".external_product_response",
@@ -1053,6 +1079,19 @@ __all__ = [
     "ErrorIssuePathOneItem",
     "ErrorResponse",
     "ErrorResponseDetails",
+    "ExternalConversation",
+    "ExternalConversationLatest",
+    "ExternalConversationListResponse",
+    "ExternalConversationMailbox",
+    "ExternalConversationReply",
+    "ExternalConversationReplyDelivery",
+    "ExternalConversationReplySentBy",
+    "ExternalConversationReplySource",
+    "ExternalConversationStatus",
+    "ExternalConversationSummary",
+    "ExternalConversationSummaryLatest",
+    "ExternalConversationSummaryMailbox",
+    "ExternalConversationSummaryStatus",
     "ExternalProductListResponse",
     "ExternalProductListResponsePagination",
     "ExternalProductResponse",

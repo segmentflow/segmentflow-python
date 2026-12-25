@@ -246,7 +246,7 @@
           },
           "phone": {
             "nullable": true,
-            "description": "Optional phone number from Profile.phone. Non-canonical in v1.",
+            "description": "The contact's phone number in international format, like +37255512345. A number whose country isn't known stays as it was typed. Two contacts can share a number, and it doesn't identify a contact.",
             "type": "string"
           },
           "language": {
@@ -3477,7 +3477,7 @@
           },
           "html": {
             "nullable": true,
-            "description": "The HTML body, sanitized: no scripts, event handlers, forms, frames or plugins, and links open in a new tab. Remote images are kept; show it in a sandboxed frame and block them until the reader asks. Null when the email has no HTML, or its HTML is larger than 1 MB; the original message has it then.",
+            "description": "The HTML body, sanitized: no scripts, event handlers, forms, frames or plugins, and links open in a new tab. Remote images are kept; show it in a sandboxed frame and block them until the reader asks. Null when the email has no HTML, or its HTML is larger than 1 MB or takes too long to sanitize; the original message has it then.",
             "type": "string"
           },
           "headers": {
@@ -3687,7 +3687,7 @@
           },
           "inbox": {
             "type": "boolean",
-            "description": "Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out."
+            "description": "Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Inbox page and its counts leave it out."
           },
           "replyTemplateId": {
             "nullable": true,
@@ -3720,6 +3720,493 @@
         ],
         "additionalProperties": false,
         "description": "An address the organization receives email at, on every one of its Receiving Domains. Only Mailboxes receive email."
+      },
+      "ExternalConversationListResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalConversationSummary"
+            }
+          },
+          "nextCursor": {
+            "nullable": true,
+            "description": "Pass it as `cursor` for the next page. Null on the last one.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "nextCursor"
+        ],
+        "additionalProperties": false,
+        "description": "One page of Conversations, newest email first."
+      },
+      "ExternalConversation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "mailbox": {
+            "nullable": true,
+            "description": "The Mailbox it is in. Null once the Mailbox is deleted.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "displayName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "displayName"
+            ],
+            "additionalProperties": false
+          },
+          "subject": {
+            "nullable": true,
+            "description": "The subject of its first email.",
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "needs_reply",
+              "done"
+            ],
+            "description": "`needs_reply` once a customer writes; `done` once a Member marks it done. Automatic emails, such as out-of-office replies and delivery reports, never make it `needs_reply`."
+          },
+          "spam": {
+            "type": "boolean",
+            "description": "In Spam: set from the first email's spam verdict, and changed by Move to spam or Not spam."
+          },
+          "unread": {
+            "type": "boolean",
+            "description": "Nobody in the organization has opened it since its last email arrived. Reading it through the API leaves this as it was."
+          },
+          "emailCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "lastEmailAt": {
+            "description": "When its newest email arrived.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "latest": {
+            "nullable": true,
+            "description": "Its newest email.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "description": "The Received Email's id."
+              },
+              "from": {
+                "type": "string",
+                "description": "The sender's bare address."
+              },
+              "fromName": {
+                "nullable": true,
+                "description": "The sender's name.",
+                "type": "string"
+              },
+              "snippet": {
+                "type": "string",
+                "description": "The first 200 characters of its text."
+              },
+              "attachmentCount": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "autoReply": {
+                "type": "boolean",
+                "description": "An automatic reply or a delivery report."
+              },
+              "profileId": {
+                "nullable": true,
+                "description": "The Profile whose email is the sender's.",
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "receivedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+              }
+            },
+            "required": [
+              "id",
+              "from",
+              "fromName",
+              "snippet",
+              "attachmentCount",
+              "autoReply",
+              "profileId",
+              "receivedAt"
+            ],
+            "additionalProperties": false
+          },
+          "repliesTo": {
+            "nullable": true,
+            "description": "The Broadcast, Newsletter issue or Journey email it answers. Null when none of its emails answers one.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReceivedEmailRepliesTo"
+              }
+            ]
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceivedEmail"
+            },
+            "description": "Its emails, oldest first: at most the newest 100."
+          },
+          "replies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExternalConversationReply"
+            },
+            "description": "The replies the store sent, oldest first: at most the newest 100."
+          }
+        },
+        "required": [
+          "id",
+          "mailbox",
+          "subject",
+          "status",
+          "spam",
+          "unread",
+          "emailCount",
+          "lastEmailAt",
+          "createdAt",
+          "latest",
+          "repliesTo",
+          "emails",
+          "replies"
+        ],
+        "additionalProperties": false,
+        "description": "One thread in one Mailbox, with the customer's emails and the store's replies, each oldest first."
+      },
+      "ExternalConversationSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "mailbox": {
+            "nullable": true,
+            "description": "The Mailbox it is in. Null once the Mailbox is deleted.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "displayName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "displayName"
+            ],
+            "additionalProperties": false
+          },
+          "subject": {
+            "nullable": true,
+            "description": "The subject of its first email.",
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "needs_reply",
+              "done"
+            ],
+            "description": "`needs_reply` once a customer writes; `done` once a Member marks it done. Automatic emails, such as out-of-office replies and delivery reports, never make it `needs_reply`."
+          },
+          "spam": {
+            "type": "boolean",
+            "description": "In Spam: set from the first email's spam verdict, and changed by Move to spam or Not spam."
+          },
+          "unread": {
+            "type": "boolean",
+            "description": "Nobody in the organization has opened it since its last email arrived. Reading it through the API leaves this as it was."
+          },
+          "emailCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "lastEmailAt": {
+            "description": "When its newest email arrived.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "latest": {
+            "nullable": true,
+            "description": "Its newest email.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                "description": "The Received Email's id."
+              },
+              "from": {
+                "type": "string",
+                "description": "The sender's bare address."
+              },
+              "fromName": {
+                "nullable": true,
+                "description": "The sender's name.",
+                "type": "string"
+              },
+              "snippet": {
+                "type": "string",
+                "description": "The first 200 characters of its text."
+              },
+              "attachmentCount": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "autoReply": {
+                "type": "boolean",
+                "description": "An automatic reply or a delivery report."
+              },
+              "profileId": {
+                "nullable": true,
+                "description": "The Profile whose email is the sender's.",
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "receivedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+              }
+            },
+            "required": [
+              "id",
+              "from",
+              "fromName",
+              "snippet",
+              "attachmentCount",
+              "autoReply",
+              "profileId",
+              "receivedAt"
+            ],
+            "additionalProperties": false
+          },
+          "repliesTo": {
+            "nullable": true,
+            "description": "The Broadcast, Newsletter issue or Journey email it answers. Null when none of its emails answers one.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReceivedEmailRepliesTo"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "mailbox",
+          "subject",
+          "status",
+          "spam",
+          "unread",
+          "emailCount",
+          "lastEmailAt",
+          "createdAt",
+          "latest",
+          "repliesTo"
+        ],
+        "additionalProperties": false,
+        "description": "One thread in one Mailbox, with its status, spam mark, read state and newest email."
+      },
+      "ReplyToConversationRequestInput": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000,
+            "description": "The reply as plain text. Line breaks and links are kept. The Mailbox's sign-off is added under it."
+          },
+          "answersEmailId": {
+            "description": "The id of the customer's email you read, from the Conversation's `emails`. When the customer has written again since, the reply is refused with status 409 and nothing is sent. Without it, the reply answers the newest email.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "description": "Request body for replying to a Conversation"
+      },
+      "ExternalConversationReply": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "conversationId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "from": {
+            "type": "string",
+            "description": "The address it was sent from."
+          },
+          "fromName": {
+            "nullable": true,
+            "description": "The name it was sent under: the Mailbox's display name.",
+            "type": "string"
+          },
+          "replyTo": {
+            "nullable": true,
+            "description": "The Public Address answers go to, when it was sent from a subdomain address.",
+            "type": "string"
+          },
+          "to": {
+            "type": "string",
+            "description": "The address it was sent to: the Reply-To of the customer's email, else its From."
+          },
+          "subject": {
+            "type": "string"
+          },
+          "text": {
+            "nullable": true,
+            "description": "What the store wrote, as plain text, also for a reply sent with formatting. Null once the customer's Profile was erased.",
+            "type": "string"
+          },
+          "sentBy": {
+            "nullable": true,
+            "description": "The Member who sent it. Null once their account was deleted, and for a reply from an API Key, whose `source` is `api`.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "name": {
+                "nullable": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "dashboard",
+              "api",
+              "assistant"
+            ],
+            "description": "Where the reply was sent from: `dashboard`, a Member in the Inbox; `api`, an API Key; or `assistant`, an AI assistant whose user approved it."
+          },
+          "apiKeyName": {
+            "nullable": true,
+            "description": "The API Key's name when it sent the reply. Null for a key without a name, and for a reply that wasn't sent through the API.",
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "sentAt": {
+            "nullable": true,
+            "description": "When it was handed to the sending service.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+          },
+          "delivery": {
+            "type": "string",
+            "enum": [
+              "sending",
+              "delivered",
+              "bounced",
+              "not_sent"
+            ],
+            "description": "`sending` until the receiving server reports on it, also while it waits for paused or held email; `delivered`; `bounced`; or `not_sent` when SegmentFlow.ai didn't send it, for example to an address that bounced or complained before."
+          },
+          "draftedWithAi": {
+            "type": "boolean",
+            "description": "Whether the reply began as a draft the AI wrote. Nothing in the email says it."
+          }
+        },
+        "required": [
+          "id",
+          "conversationId",
+          "from",
+          "fromName",
+          "replyTo",
+          "to",
+          "subject",
+          "text",
+          "sentBy",
+          "source",
+          "apiKeyName",
+          "createdAt",
+          "sentAt",
+          "delivery",
+          "draftedWithAi"
+        ],
+        "additionalProperties": false,
+        "description": "A reply the store sent to a Conversation, from the Mailbox's address, with its delivery state."
       },
       "WebhookEvent": {
         "oneOf": [
@@ -5599,6 +6086,13 @@
                   "nullable": true,
                   "description": "What followed the + in the address, as the sender wrote it, such as `abc123` in `reply+abc123@`. Null without one. Put your own token there to match a reply to what it answers.",
                   "type": "string"
+                },
+                "conversationId": {
+                  "description": "The Conversation the email belongs to in this Mailbox: the same ID for every email in one thread, and for two addresses of one Mailbox. Null only when `mailbox` is null. Absent from events recorded before the field was added.",
+                  "nullable": true,
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                 }
               },
               "required": [
@@ -5608,7 +6102,7 @@
               ],
               "additionalProperties": false
             },
-            "description": "Each Mailbox the email reached, with the address it arrived at and the address's tag. A Mailbox with its inbox off is listed too."
+            "description": "Each Mailbox the email reached, with the address it arrived at, the address's tag and the Conversation it belongs to there. A Mailbox with its inbox off is listed too."
           },
           "attachments": {
             "type": "array",
@@ -6153,6 +6647,7 @@
           "TEMPLATE_RESTYLE_TEMPLATES_CHANGED",
           "FORM_NOT_DEPLOYED",
           "FORM_NOT_PUBLISHED",
+          "CAPTCHA_REQUIRED",
           "PROFILE_NOT_FOUND",
           "PROFILE_SUBSCRIPTION_GROUP_NOT_FOUND",
           "PROFILE_TRAITS_WRITE_UNSUPPORTED",
@@ -18420,7 +18915,7 @@
         "tags": [
           "Templates"
         ],
-        "description": "Get all templates for the organization",
+        "description": "Get the organization's email templates",
         "parameters": [
           {
             "schema": {
@@ -31994,7 +32489,12 @@
                     "maxLength": 120
                   },
                   "type": {
-                    "type": "string"
+                    "description": "The template's channel. Only Email templates can be made.",
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/ChannelTypeInput"
+                      }
+                    ]
                   },
                   "definition": {
                     "type": "object",
@@ -34147,6 +34647,17 @@
                       "nullable": true,
                       "type": "string"
                     },
+                    "channel": {
+                      "type": "string",
+                      "enum": [
+                        "Email",
+                        "Sms",
+                        "MobilePush",
+                        "Webhook",
+                        "Whatsapp"
+                      ],
+                      "description": "The channel of every template in the group."
+                    },
                     "defaultLocale": {
                       "type": "string"
                     },
@@ -34566,6 +35077,7 @@
                     "organizationId",
                     "name",
                     "key",
+                    "channel",
                     "defaultLocale",
                     "fallbackMode",
                     "mappingRevision",
@@ -66031,7 +66543,7 @@
         "tags": [
           "Sender-Profiles"
         ],
-        "description": "The organization's SenderProfiles: who its emails come from. Filter by `channel`. With `includeSegmentflowTestSenders`, the read-only Segmentflow Test Senders, usable for test sends only, come last.",
+        "description": "The organization's SenderProfiles: who its emails come from. Lists Email senders unless `channel` names another. With `includeSegmentflowTestSenders`, the read-only Segmentflow Test Senders, usable for test sends only, come last.",
         "parameters": [
           {
             "schema": {
@@ -66044,7 +66556,8 @@
             },
             "in": "query",
             "name": "channel",
-            "required": false
+            "required": false,
+            "description": "The channel to list. Defaults to Email."
           },
           {
             "schema": {
@@ -66171,7 +66684,7 @@
         "tags": [
           "Sender-Profiles"
         ],
-        "description": "Creates a SenderProfile. An Email sender needs `domainId` and a `fromEmail` on that Sending Domain, and its `purpose` must fit the domain's purpose label. `isDefault` makes it the channel's default sender.",
+        "description": "Creates an Email SenderProfile. It needs `domainId` and a `fromEmail` on that Sending Domain, and its `purpose` must fit the domain's purpose label. `isDefault` makes it the channel's default sender.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -66181,9 +66694,7 @@
                   "channel": {
                     "type": "string",
                     "enum": [
-                      "Email",
-                      "Sms",
-                      "Whatsapp"
+                      "Email"
                     ]
                   },
                   "name": {
@@ -67980,7 +68491,7 @@
                   "inbox": {
                     "default": true,
                     "type": "boolean",
-                    "description": "Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out."
+                    "description": "Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Inbox page and its counts leave it out."
                   }
                 },
                 "required": [
@@ -68258,7 +68769,7 @@
                   },
                   "inbox": {
                     "type": "boolean",
-                    "description": "Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out."
+                    "description": "Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Inbox page and its counts leave it out."
                   },
                   "replyTemplateId": {
                     "nullable": true,
@@ -68490,6 +69001,636 @@
             }
           },
           "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/conversations": {
+      "get": {
+        "operationId": "Emails_Conversations_List",
+        "summary": "List conversations",
+        "tags": [
+          "Emails"
+        ],
+        "description": "The email threads in your Mailboxes, newest first, with cursor paging. Filter by Mailbox, status, spam or Profile, or search senders and subjects. Mailboxes with their inbox off are included.",
+        "parameters": [
+          {
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "description": "The `nextCursor` of the previous page."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "mailboxId",
+            "required": false,
+            "description": "Only this Mailbox's Conversations."
+          },
+          {
+            "schema": {
+              "default": "all",
+              "type": "string",
+              "enum": [
+                "needs_reply",
+                "done",
+                "all"
+              ]
+            },
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "description": "Only Conversations that need a reply, only done ones, or all."
+          },
+          {
+            "schema": {
+              "default": "exclude",
+              "type": "string",
+              "enum": [
+                "exclude",
+                "only",
+                "include"
+              ]
+            },
+            "in": "query",
+            "name": "spam",
+            "required": false,
+            "description": "Leave spam out, show only spam, or show both."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "description": "Text a sender's address or name, or a subject, contains. Case is ignored."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "profileId",
+            "required": false,
+            "description": "Only Conversations with an email from this Profile."
+          }
+        ],
+        "x-required-scopes": [
+          "conversations:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExternalConversationListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/conversations/{id}": {
+      "get": {
+        "operationId": "Emails_Conversations_Get",
+        "summary": "Get a conversation",
+        "tags": [
+          "Emails"
+        ],
+        "description": "One Conversation with the customer's emails and your store's replies, each oldest first. An email has its text, sanitized HTML, sender checks, spam verdict, attachments and a download link for the original message. A reply has its text, who sent it and its delivery. Reading a Conversation doesn't mark it read.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "x-required-scopes": [
+          "conversations:read"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExternalConversation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      },
+      "patch": {
+        "operationId": "Emails_Conversations_Update",
+        "summary": "Update a conversation",
+        "tags": [
+          "Emails"
+        ],
+        "description": "Mark as done or as needing a reply, move to spam or out of it, or mark read or unread for the whole organization. Fields left out stay as they are.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "needs_reply",
+                      "done"
+                    ],
+                    "description": "`needs_reply` once a customer writes; `done` once a Member marks it done. Automatic emails, such as out-of-office replies and delivery reports, never make it `needs_reply`."
+                  },
+                  "spam": {
+                    "type": "boolean"
+                  },
+                  "read": {
+                    "description": "True marks it read for the whole organization.",
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "x-required-scopes": [
+          "conversations:write"
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExternalConversationSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Wait for `Retry-After` seconds, then retry.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests allowed in the current window."
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Requests left in the current window."
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds until the current window resets."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitedErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-segmentflow-exposure": "external"
+      }
+    },
+    "/api/v1/conversations/{id}/replies": {
+      "post": {
+        "operationId": "Emails_Conversations_Reply",
+        "summary": "Reply to a conversation",
+        "tags": [
+          "Emails"
+        ],
+        "description": "Sends a plain-text reply to the customer, as a reply from the Inbox is sent: from the Mailbox's address, in its Reply Design, with its sign-off and the quoted email, in the same thread. The Conversation moves to Done, and the Inbox shows the reply as sent through the API with the key's name. You can't set the recipient, the sender or the subject. A reply is transactional: no unsubscribe link and no tracking. It counts toward the monthly email allowance and waits while the organization's email is paused or held.\n\nRefused with status 409 when the customer has written again since `answersEmailId`, and with status 422 and a `details.reason` when the Conversation can't be answered: `auto_reply` (an automatic email, which only a Member can answer), `email_not_in_conversation`, `spam`, `mailbox_deleted`, `no_email`, `domain_not_verified` (with `details.domainToVerify`), `recipient_erased` or `empty_text`. Nothing is sent then, and the same key can be used again. An API Key made for an AI assistant can't reply: it gets 403 AI_ASSISTANT_KEY_CANNOT_SEND.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplyToConversationRequestInput"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "in": "header",
+            "name": "idempotency-key",
+            "required": true,
+            "description": "Required idempotency key. One key sends one reply: using it again with the same reply returns the reply already sent, and using it with a different reply or Conversation returns 409."
+          }
+        ],
+        "x-idempotency": {
+          "required": true,
+          "header": "Idempotency-Key",
+          "conflictStatus": 409
+        },
+        "x-required-scopes": [
+          "conversations:write"
+        ],
+        "responses": {
+          "201": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExternalConversationReply"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
             "description": "Default Response",
             "content": {
               "application/json": {

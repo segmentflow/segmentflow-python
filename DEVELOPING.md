@@ -14,11 +14,12 @@ uv build         # dist/segmentflow-<version>-py3-none-any.whl and .tar.gz
 
 - `src/segmentflow/_generated/` is the API client that Fern generates from
   `fern/openapi.json`. Never edit it by hand.
-- `src/segmentflow/_client.py`, `_emails.py`, `_events.py`, `_forms.py`,
-  `_journeys.py`, `_templates.py`, `_webhooks.py`, `_errors.py` and
-  `__init__.py` are the hand-written wrapper customers use: the API key from
-  `SEGMENTFLOW_API_KEY`, automatic idempotency keys on `emails.send`,
-  `forms.submit`, `events.track` and `journeys.trigger`, `emails.send_html`,
+- `src/segmentflow/_client.py`, `_conversations.py`, `_emails.py`,
+  `_events.py`, `_forms.py`, `_journeys.py`, `_templates.py`, `_webhooks.py`,
+  `_errors.py` and `__init__.py` are the hand-written wrapper customers use:
+  the API key from `SEGMENTFLOW_API_KEY`, automatic idempotency keys on
+  `emails.send`, `conversations.reply`, `forms.submit`, `events.track` and
+  `journeys.trigger`, `emails.send_html`,
   `templates.upload` (which records the SDK as the upload's source), and
   `webhooks.verify`.
 

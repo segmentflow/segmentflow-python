@@ -12,6 +12,7 @@ from .environment import SegmentflowClientEnvironment
 if typing.TYPE_CHECKING:
     from .brand_kits.client import AsyncBrandKitsClient, BrandKitsClient
     from .catalog_products.client import AsyncCatalogProductsClient, CatalogProductsClient
+    from .conversations.client import AsyncConversationsClient, ConversationsClient
     from .domains.client import AsyncDomainsClient, DomainsClient
     from .emails.client import AsyncEmailsClient, EmailsClient
     from .events.client import AsyncEventsClient, EventsClient
@@ -120,6 +121,7 @@ class SegmentflowClient:
         self._domains: typing.Optional[DomainsClient] = None
         self._sender_profiles: typing.Optional[SenderProfilesClient] = None
         self._mailboxes: typing.Optional[MailboxesClient] = None
+        self._conversations: typing.Optional[ConversationsClient] = None
 
     @property
     def profiles(self):
@@ -216,6 +218,14 @@ class SegmentflowClient:
 
             self._mailboxes = MailboxesClient(client_wrapper=self._client_wrapper)
         return self._mailboxes
+
+    @property
+    def conversations(self):
+        if self._conversations is None:
+            from .conversations.client import ConversationsClient  # noqa: E402
+
+            self._conversations = ConversationsClient(client_wrapper=self._client_wrapper)
+        return self._conversations
 
 
 def _make_default_async_client(
@@ -330,6 +340,7 @@ class AsyncSegmentflowClient:
         self._domains: typing.Optional[AsyncDomainsClient] = None
         self._sender_profiles: typing.Optional[AsyncSenderProfilesClient] = None
         self._mailboxes: typing.Optional[AsyncMailboxesClient] = None
+        self._conversations: typing.Optional[AsyncConversationsClient] = None
 
     @property
     def profiles(self):
@@ -426,6 +437,14 @@ class AsyncSegmentflowClient:
 
             self._mailboxes = AsyncMailboxesClient(client_wrapper=self._client_wrapper)
         return self._mailboxes
+
+    @property
+    def conversations(self):
+        if self._conversations is None:
+            from .conversations.client import AsyncConversationsClient  # noqa: E402
+
+            self._conversations = AsyncConversationsClient(client_wrapper=self._client_wrapper)
+        return self._conversations
 
 
 def _get_base_url(*, base_url: typing.Optional[str] = None, environment: SegmentflowClientEnvironment) -> str:
