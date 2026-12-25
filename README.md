@@ -726,7 +726,13 @@ A Flask endpoint that reads the Conversation and answers it:
 
 ```python
 from flask import Flask, request
-from segmentflow import ConflictError, SegmentflowClient, WebhookEvent_EmailReceived, verify_webhook
+from segmentflow import (
+    ConflictError,
+    SegmentflowClient,
+    UnprocessableEntityError,
+    WebhookEvent_EmailReceived,
+    verify_webhook,
+)
 
 app = Flask(__name__)
 client = SegmentflowClient()
@@ -737,7 +743,7 @@ def segmentflow_webhook():
     event = verify_webhook(request.get_data(), request.headers)
     if not isinstance(event, WebhookEvent_EmailReceived) or event.test:
         return "", 204
-    # Never answer spam, or an automatic email such as an out-of-office reply.
+    # Never answer spam, or an automatic reply such as an out-of-office message.
     if event.data.spam or event.data.auto_reply:
         return "", 204
 
@@ -747,12 +753,18 @@ def segmentflow_webhook():
     if not conversation_id:
         return "", 204
 
-    # Done means it's answered already, for example by your team.
+    # Done means nobody waits for an answer: your team replied, for example.
     conversation = client.conversations.get(conversation_id)
     if conversation.spam or conversation.status == "done":
         return "", 204
 
+    # `auto_reply` is false for bulk mail, such as a newsletter. This header shows it.
     email_id = event.data.received_email_id
+    headers = next((item.headers for item in conversation.emails if item.id == email_id), [])
+    precedence = next((h.value for h in headers if h.name.lower() == "precedence"), "")
+    if precedence.strip().lower() in ("bulk", "junk", "list"):
+        return "", 204
+
     try:
         client.conversations.reply(
             conversation_id,
@@ -762,6 +774,10 @@ def segmentflow_webhook():
         )
     except ConflictError:
         pass  # The customer has written again, or this email already has its answer.
+    except UnprocessableEntityError as error:
+        # It can't be answered. Log why: it may be something to fix, such as a domain.
+        reason = getattr(error.body.details, "reason", None)
+        app.logger.warning("No reply to Conversation %s: %s", conversation_id, reason)
     return "", 204
 ```
 
@@ -770,7 +786,10 @@ and moves the Conversation to Done. You can't set the recipient, the sender or
 the subject. With `answers_email_id`, the email you read, it raises
 `ConflictError` and sends nothing when the customer has written again since.
 A Conversation that can't be answered raises `UnprocessableEntityError`, with
-the cause in `error.body.details.reason`, such as `spam` or `auto_reply`.
+the cause in `error.body.details.reason`, such as `spam` or `auto_reply`. The
+example logs it and answers `204`, so the webhook isn't sent again; the
+Conversation keeps its status in the Inbox. Watch for `domain_not_verified`:
+verify the domain, then answer the Conversation from the Inbox.
 
 Like `emails.send`, every call carries an idempotency key. Pass your own, as
 above, so a repeated webhook doesn't answer the customer twice.
