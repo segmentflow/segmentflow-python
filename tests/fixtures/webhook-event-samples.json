@@ -442,7 +442,8 @@
             "displayName": "Replies"
           },
           "address": "reply+order-1042@mail.example.com",
-          "tag": "order-1042"
+          "tag": "order-1042",
+          "conversationId": "00000000-0000-4000-8000-000000000504"
         }
       ],
       "attachments": [

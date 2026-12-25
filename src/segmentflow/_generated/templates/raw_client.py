@@ -60,7 +60,7 @@ class RawTemplatesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[typing.List[ListTemplatesResponseItem]]:
         """
-        Get all templates for the organization
+        Get the organization's email templates
 
         Parameters
         ----------
@@ -179,6 +179,7 @@ class RawTemplatesClient:
         name : str
 
         type : str
+            The template's channel. Only Email templates can be made.
 
         generation_inputs : typing.Optional[CreateTemplatesRequestGenerationInputs]
 
@@ -1023,7 +1024,7 @@ class AsyncRawTemplatesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[typing.List[ListTemplatesResponseItem]]:
         """
-        Get all templates for the organization
+        Get the organization's email templates
 
         Parameters
         ----------
@@ -1142,6 +1143,7 @@ class AsyncRawTemplatesClient:
         name : str
 
         type : str
+            The template's channel. Only Email templates can be made.
 
         generation_inputs : typing.Optional[CreateTemplatesRequestGenerationInputs]
 

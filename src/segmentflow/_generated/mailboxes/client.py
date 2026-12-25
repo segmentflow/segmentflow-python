@@ -81,7 +81,7 @@ class MailboxesClient:
         catch_all : typing.Optional[bool]
 
         inbox : typing.Optional[bool]
-            Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out.
+            Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Inbox page and its counts leave it out.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -204,7 +204,7 @@ class MailboxesClient:
         catch_all : typing.Optional[bool]
 
         inbox : typing.Optional[bool]
-            Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out.
+            Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Inbox page and its counts leave it out.
 
         reply_template_id : typing.Optional[str]
             The Reply Design: the id of the Support Reply Template replies from this Mailbox go out in, with the reply and the customer's quoted email in its Reply Slot. Null is Plain, a reply written like a mail app's, which new Mailboxes start on. Only an active Support Reply Template of the organization can be chosen. Replies go out Plain while the chosen Template is archived; deleting it sets this back to null.
@@ -317,7 +317,7 @@ class AsyncMailboxesClient:
         catch_all : typing.Optional[bool]
 
         inbox : typing.Optional[bool]
-            Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out.
+            Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Inbox page and its counts leave it out.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -466,7 +466,7 @@ class AsyncMailboxesClient:
         catch_all : typing.Optional[bool]
 
         inbox : typing.Optional[bool]
-            Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Mailboxes page and its counts leave it out.
+            Whether the Mailbox shows in the dashboard's inbox. Turn it off for a Mailbox only your app reads, such as `reply`: its email is still stored, grouped into Conversations and sent to the API and webhooks, but the Inbox page and its counts leave it out.
 
         reply_template_id : typing.Optional[str]
             The Reply Design: the id of the Support Reply Template replies from this Mailbox go out in, with the reply and the customer's quoted email in its Reply Slot. Null is Plain, a reply written like a mail app's, which new Mailboxes start on. Only an active Support Reply Template of the organization can be chosen. Replies go out Plain while the chosen Template is archived; deleting it sets this back to null.

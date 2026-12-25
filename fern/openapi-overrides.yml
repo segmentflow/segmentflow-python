@@ -1,7 +1,7 @@
 # Fern overrides for docs/mintlify/api-reference/openapi.json.
 # The SDK covers sending and receiving email, domains, sender profiles,
-# mailboxes, Brand Kits, templates, form sign-ups, profiles, catalog products,
-# events, order transactions and Journey triggers.
+# mailboxes, Conversations, Brand Kits, templates, form sign-ups, profiles,
+# catalog products, events, order transactions and Journey triggers.
 # Every other operation is left out with x-fern-ignore.
 # To add an operation, give it a group and method name here.
 #
@@ -50,6 +50,15 @@ paths:
     post:
       x-fern-sdk-group-name: senderProfiles
       x-fern-sdk-method-name: create
+      # The API takes only Email here now. The other values stay in the SDK's
+      # types, so code that names them still compiles.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                channel:
+                  enum: [Email, Sms, Whatsapp]
   "/api/v1/sender-profiles/{id}":
     get:
       x-fern-sdk-group-name: senderProfiles
@@ -238,6 +247,16 @@ paths:
     post:
       x-fern-sdk-group-name: templates
       x-fern-sdk-method-name: create
+      # The API takes only Email here now. The SDK's type stays a string, so code
+      # that passes a string variable still compiles.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                type:
+                  type: string
+                  allOf: null
   "/api/v1/templates/{id}/template-group":
     put:
       x-fern-ignore: true
@@ -330,6 +349,21 @@ paths:
     get:
       x-fern-sdk-group-name: [emails, receiving, domains]
       x-fern-sdk-method-name: list
+  "/api/v1/conversations":
+    get:
+      x-fern-sdk-group-name: conversations
+      x-fern-sdk-method-name: list
+  "/api/v1/conversations/{id}":
+    get:
+      x-fern-sdk-group-name: conversations
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: conversations
+      x-fern-sdk-method-name: update
+  "/api/v1/conversations/{id}/replies":
+    post:
+      x-fern-sdk-group-name: conversations
+      x-fern-sdk-method-name: reply
   "/api/v1/events":
     post:
       x-fern-sdk-group-name: events

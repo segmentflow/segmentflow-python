@@ -3,7 +3,9 @@
 import typing
 
 import pydantic
+import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ..core.serialization import FieldMetadata
 from .email_received_webhook_data_mailboxes_item_mailbox import EmailReceivedWebhookDataMailboxesItemMailbox
 
 
@@ -21,6 +23,18 @@ class EmailReceivedWebhookDataMailboxesItem(UniversalBaseModel):
     tag: typing.Optional[str] = pydantic.Field(default=None)
     """
     What followed the + in the address, as the sender wrote it, such as `abc123` in `reply+abc123@`. Null without one. Put your own token there to match a reply to what it answers.
+    """
+
+    conversation_id: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="conversationId"),
+        pydantic.Field(
+            alias="conversationId",
+            description="The Conversation the email belongs to in this Mailbox: the same ID for every email in one thread, and for two addresses of one Mailbox. Null only when `mailbox` is null. Absent from events recorded before the field was added.",
+        ),
+    ] = None
+    """
+    The Conversation the email belongs to in this Mailbox: the same ID for every email in one thread, and for two addresses of one Mailbox. Null only when `mailbox` is null. Absent from events recorded before the field was added.
     """
 
     if IS_PYDANTIC_V2:

@@ -226,6 +226,26 @@ def test_is_a_method_on_both_clients(clock: typing.Callable[[int], None]) -> Non
         assert event.type == "form.submitted"
 
 
+def test_email_received_names_the_conversation(clock: typing.Callable[[int], None]) -> None:
+    from segmentflow import WebhookEvent_EmailReceived
+
+    sample = next(sample for sample in SAMPLES if sample["type"] == "email.received")
+    # An event recorded before the field was added has no conversationId.
+    earlier = json.loads(json.dumps(sample))
+    for mailbox in earlier["data"]["mailboxes"]:
+        del mailbox["conversationId"]
+
+    ids: typing.List[typing.Optional[str]] = []
+    for event_sample in (sample, earlier):
+        body = json.dumps(event_sample)
+        signature = sign(SIGNED["secret"], sample["id"], SIGNED["timestamp"], body)
+        event = verify_webhook(body, headers_of(signature, webhook_id=sample["id"]), secret=SIGNED["secret"])
+        assert isinstance(event, WebhookEvent_EmailReceived)
+        ids.append(event.data.mailboxes[0].conversation_id)
+
+    assert ids == ["00000000-0000-4000-8000-000000000504", None]
+
+
 def test_answers_email_received_with_in_reply_to(clock: typing.Callable[[int], None]) -> None:
     import httpx
 

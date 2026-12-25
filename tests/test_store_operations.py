@@ -1,4 +1,4 @@
-"""Catalog products, events, orders and Journeys: the request each operation sends."""
+"""Catalog products, events, orders, Journeys and Conversations: the request each operation sends."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ import pytest
 
 from segmentflow import (
     AsyncSegmentflowClient,
+    ConflictError,
     ForbiddenError,
     NotFoundError,
     SegmentflowClient,
@@ -24,6 +25,9 @@ UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 PRODUCT_ID = "018f7a35-6666-7666-8666-666666666666"
 PROFILE_ID = "018f7a35-5555-7555-8555-555555555555"
 ENROLLMENT_ID = "018f7a35-7777-7777-8777-777777777777"
+CONVERSATION_ID = "018f7a35-8888-7888-8888-888888888888"
+RECEIVED_EMAIL_ID = "018f7a35-9999-7999-8999-999999999999"
+MAILBOX_ID = "018f7a35-4444-7444-8444-444444444444"
 NOW = "2026-11-20T10:00:00.000Z"
 Json = typing.Dict[str, typing.Any]
 
@@ -109,6 +113,44 @@ BATCH_RESULT: Json = {
         {"index": 1, "status": "rejected", "code": "order_not_found", "message": "Not stored."},
     ],
     "summary": {"accepted": 1, "rejected": 1},
+}
+CONVERSATION: Json = {
+    "id": CONVERSATION_ID,
+    "mailbox": {"id": MAILBOX_ID, "name": "support", "displayName": "Support"},
+    "subject": "Where is order 1042?",
+    "status": "needs_reply",
+    "spam": False,
+    "unread": True,
+    "emailCount": 1,
+    "lastEmailAt": NOW,
+    "createdAt": NOW,
+    "latest": {
+        "id": RECEIVED_EMAIL_ID,
+        "from": "alex@example.com",
+        "fromName": None,
+        "snippet": "Where is it?",
+        "attachmentCount": 0,
+        "autoReply": False,
+        "profileId": PROFILE_ID,
+        "receivedAt": NOW,
+    },
+}
+REPLY: Json = {
+    "id": ENROLLMENT_ID,
+    "conversationId": CONVERSATION_ID,
+    "from": "support@example.com",
+    "fromName": "Support",
+    "replyTo": None,
+    "to": "alex@example.com",
+    "subject": "Re: Where is order 1042?",
+    "text": "It ships today.",
+    "sentBy": None,
+    "source": "api",
+    "apiKeyName": "Order bot",
+    "createdAt": NOW,
+    "sentAt": None,
+    "delivery": "sending",
+    "draftedWithAi": False,
 }
 TOTE: Json = {
     "title": "Canvas Tote",
@@ -338,6 +380,52 @@ CASES = [
             },
         },
     ),
+    Case(
+        "conversations.list",
+        [],
+        {
+            "status": "needs_reply",
+            "spam": "exclude",
+            "mailbox_id": MAILBOX_ID,
+            "profile_id": PROFILE_ID,
+            "search": "order 1042",
+            "cursor": "next-page",
+            "limit": 50,
+        },
+        "GET",
+        f"/conversations?limit=50&cursor=next-page&mailboxId={MAILBOX_ID}&status=needs_reply"
+        f"&spam=exclude&search=order%201042&profileId={PROFILE_ID}",
+        None,
+        {"data": [CONVERSATION], "nextCursor": None},
+    ),
+    Case(
+        "conversations.get",
+        [CONVERSATION_ID],
+        {},
+        "GET",
+        f"/conversations/{CONVERSATION_ID}",
+        None,
+        {**CONVERSATION, "repliesTo": None, "emails": [], "replies": [REPLY]},
+    ),
+    Case(
+        "conversations.update",
+        [CONVERSATION_ID],
+        {"status": "done", "spam": False, "read": True},
+        "PATCH",
+        f"/conversations/{CONVERSATION_ID}",
+        {"status": "done", "spam": False, "read": True},
+        {**CONVERSATION, "status": "done", "unread": False},
+    ),
+    Case(
+        "conversations.reply",
+        [CONVERSATION_ID],
+        {"text": "It ships today.", "answers_email_id": RECEIVED_EMAIL_ID},
+        "POST",
+        f"/conversations/{CONVERSATION_ID}/replies",
+        {"text": "It ships today.", "answersEmailId": RECEIVED_EMAIL_ID},
+        REPLY,
+        idempotent=True,
+    ),
 ]
 IDEMPOTENT = [case for case in CASES if case.idempotent]
 
@@ -439,6 +527,23 @@ def test_a_retry_keeps_the_key_and_a_new_call_gets_a_new_one(case: Case) -> None
     first, retry, second = (request.headers["idempotency-key"] for request in recorder.requests)
     assert retry == first
     assert second != first
+
+
+def test_a_reply_after_the_customer_wrote_again_raises_conflict_error() -> None:
+    refusal = {
+        "errorCode": "CONFLICT",
+        "message": "The customer has written again.",
+        "details": {"reason": "conversation_changed"},
+    }
+    # Fern's Python client also retries a 409, with the same key.
+    recorder = Recorder(*(httpx.Response(409, json=refusal, headers={"retry-after": "0"}) for _ in range(3)))
+
+    with pytest.raises(ConflictError):
+        client(recorder).conversations.reply(
+            CONVERSATION_ID, text="It ships today.", answers_email_id=RECEIVED_EMAIL_ID
+        )
+
+    assert len({request.headers["idempotency-key"] for request in recorder.requests}) == 1
 
 
 def test_a_product_id_with_reserved_characters_stays_one_path_segment() -> None:

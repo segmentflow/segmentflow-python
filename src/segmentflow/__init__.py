@@ -6,6 +6,7 @@ import typing
 
 from . import _generated
 from ._client import AsyncSegmentflowClient, SegmentflowClient, SegmentflowError
+from ._conversations import AsyncConversationsClient, ConversationsClient
 from ._emails import AsyncEmailsClient, EmailsClient
 from ._events import AsyncEventsClient, EventsClient
 from ._forms import AsyncFormsClient, FormsClient
@@ -32,6 +33,10 @@ from ._generated import (
     CreateTemplatesResponse,
     EmailReceivedWebhookData,
     EnrichCatalogProductsResponse,
+    ExternalConversation,
+    ExternalConversationListResponse,
+    ExternalConversationReply,
+    ExternalConversationSummary,
     ExternalProductListResponse,
     ExternalProductResponse,
     ForbiddenError,
@@ -135,6 +140,7 @@ from ._webhooks import (
 __all__ = [
     "ApiError",
     "ArchiveCatalogProductsResponse",
+    "AsyncConversationsClient",
     "AsyncEmailsClient",
     "AsyncEventsClient",
     "AsyncFormsClient",
@@ -157,6 +163,7 @@ __all__ = [
     "BrandKit",
     "BrandKitInput",
     "ConflictError",
+    "ConversationsClient",
     "CreateBrandKitsResponse",
     "CreateTemplatesRequestDefinition",
     "CreateTemplatesResponse",
@@ -164,6 +171,10 @@ __all__ = [
     "EmailsClient",
     "EnrichCatalogProductsResponse",
     "EventsClient",
+    "ExternalConversation",
+    "ExternalConversationListResponse",
+    "ExternalConversationReply",
+    "ExternalConversationSummary",
     "ExternalProductListResponse",
     "ExternalProductResponse",
     "ForbiddenError",

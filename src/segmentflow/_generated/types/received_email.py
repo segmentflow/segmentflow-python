@@ -142,7 +142,7 @@ class ReceivedEmail(UniversalBaseModel):
 
     html: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The HTML body, sanitized: no scripts, event handlers, forms, frames or plugins, and links open in a new tab. Remote images are kept; show it in a sandboxed frame and block them until the reader asks. Null when the email has no HTML, or its HTML is larger than 1 MB; the original message has it then.
+    The HTML body, sanitized: no scripts, event handlers, forms, frames or plugins, and links open in a new tab. Remote images are kept; show it in a sandboxed frame and block them until the reader asks. Null when the email has no HTML, or its HTML is larger than 1 MB or takes too long to sanitize; the original message has it then.
     """
 
     headers: typing.List[ReceivedEmailHeader] = pydantic.Field()

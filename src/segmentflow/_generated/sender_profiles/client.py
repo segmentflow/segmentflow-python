@@ -45,11 +45,12 @@ class SenderProfilesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SenderProfileListResponse:
         """
-        The organization's SenderProfiles: who its emails come from. Filter by `channel`. With `includeSegmentflowTestSenders`, the read-only Segmentflow Test Senders, usable for test sends only, come last.
+        The organization's SenderProfiles: who its emails come from. Lists Email senders unless `channel` names another. With `includeSegmentflowTestSenders`, the read-only Segmentflow Test Senders, usable for test sends only, come last.
 
         Parameters
         ----------
         channel : typing.Optional[ListSenderProfilesRequestChannel]
+            The channel to list. Defaults to Email.
 
         include_segmentflow_test_senders : typing.Optional[ListSenderProfilesRequestIncludeSegmentflowTestSenders]
 
@@ -95,7 +96,7 @@ class SenderProfilesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SenderProfile:
         """
-        Creates a SenderProfile. An Email sender needs `domainId` and a `fromEmail` on that Sending Domain, and its `purpose` must fit the domain's purpose label. `isDefault` makes it the channel's default sender.
+        Creates an Email SenderProfile. It needs `domainId` and a `fromEmail` on that Sending Domain, and its `purpose` must fit the domain's purpose label. `isDefault` makes it the channel's default sender.
 
         Parameters
         ----------
@@ -345,11 +346,12 @@ class AsyncSenderProfilesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SenderProfileListResponse:
         """
-        The organization's SenderProfiles: who its emails come from. Filter by `channel`. With `includeSegmentflowTestSenders`, the read-only Segmentflow Test Senders, usable for test sends only, come last.
+        The organization's SenderProfiles: who its emails come from. Lists Email senders unless `channel` names another. With `includeSegmentflowTestSenders`, the read-only Segmentflow Test Senders, usable for test sends only, come last.
 
         Parameters
         ----------
         channel : typing.Optional[ListSenderProfilesRequestChannel]
+            The channel to list. Defaults to Email.
 
         include_segmentflow_test_senders : typing.Optional[ListSenderProfilesRequestIncludeSegmentflowTestSenders]
 
@@ -403,7 +405,7 @@ class AsyncSenderProfilesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SenderProfile:
         """
-        Creates a SenderProfile. An Email sender needs `domainId` and a `fromEmail` on that Sending Domain, and its `purpose` must fit the domain's purpose label. `isDefault` makes it the channel's default sender.
+        Creates an Email SenderProfile. It needs `domainId` and a `fromEmail` on that Sending Domain, and its `purpose` must fit the domain's purpose label. `isDefault` makes it the channel's default sender.
 
         Parameters
         ----------

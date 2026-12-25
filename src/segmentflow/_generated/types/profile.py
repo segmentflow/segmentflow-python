@@ -24,7 +24,7 @@ class Profile(UniversalBaseModel):
 
     phone: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Optional phone number from Profile.phone. Non-canonical in v1.
+    The contact's phone number in international format, like +37255512345. A number whose country isn't known stays as it was typed. Two contacts can share a number, and it doesn't identify a contact.
     """
 
     language: typing.Optional[str] = pydantic.Field(default=None)

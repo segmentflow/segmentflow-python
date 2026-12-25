@@ -2,8 +2,8 @@ overlay: 1.0.0
 info:
   title: Segmentflow SDK idempotency
   version: 1.0.0
-# The API takes Idempotency-Key as a header on sends, create mode, sign-ups,
-# events and Journey triggers.
+# The API takes Idempotency-Key as a header on sends, create mode, replies to
+# a Conversation, sign-ups, events and Journey triggers.
 # Fern's idempotency feature moves it out of the request body type and into
 # request options: client.emails.send(body, { idempotencyKey }). The package's
 # wrapper creates one when the caller passes none.
@@ -17,6 +17,9 @@ actions:
     update:
       x-fern-idempotent: true
   - target: "$.paths['/api/v1/emails/generate'].post"
+    update:
+      x-fern-idempotent: true
+  - target: "$.paths['/api/v1/conversations/{id}/replies'].post"
     update:
       x-fern-idempotent: true
   - target: "$.paths['/api/v1/forms/{formId}/submissions'].post"

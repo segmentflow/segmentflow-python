@@ -21,9 +21,10 @@ email as your Organization, so it must never reach a browser or a mobile app.
    owners and admins can create keys. Give it the scopes for what you call:
    `emails:write` for sending, `emails:read` for checking delivery,
    `forms:write` for `forms.submit` and `events:write` for events and orders.
-   Brand Kits, Templates, Profiles, catalog products and Journeys each have
-   read and write scopes, such as `brand-kit:write`, `templates:write`,
-   `profiles:write`, `catalog-products:write` and `journeys:write`.
+   Brand Kits, Templates, Profiles, catalog products, Journeys and
+   Conversations each have read and write scopes, such as `brand-kit:write`,
+   `templates:write`, `profiles:write`, `catalog-products:write`,
+   `journeys:write` and `conversations:write`.
 
 ```python
 from segmentflow import SegmentflowClient
@@ -655,6 +656,10 @@ needs the `received-emails:read` scope, and `received-emails:write` to delete.
 
 ## Answer email you receive
 
+To answer a customer from the Mailbox they wrote to, use
+[`conversations.reply`](#read-and-answer-conversations). To choose the
+template, sender and recipients yourself, send your own email:
+
 Pass `in_reply_to` with a received email's id to send your answer in the same
 thread: Segmentflow sets `In-Reply-To` and `References` from the email you're
 answering. You still choose the recipients. An unknown or deleted id raises
@@ -708,6 +713,97 @@ Catch `WebhookVerificationError` and answer `400`, as in
 `AsyncSegmentflowClient` and `await` its calls. Skip spam and automatic
 replies, such as out-of-office messages, so two auto-responders don't answer
 each other.
+
+## Read and answer Conversations
+
+`conversations` requires SDK version 0.15.0 or later. A Conversation is one
+email thread in one of your Mailboxes, with the customer's emails and your
+replies, as your team sees it in the dashboard's Inbox. Each
+`email.received` webhook names it in `event.data.mailboxes[].conversation_id`.
+Events recorded before the field was added don't have it.
+
+A Flask endpoint that reads the Conversation and answers it:
+
+```python
+from flask import Flask, request
+from segmentflow import (
+    ConflictError,
+    SegmentflowClient,
+    UnprocessableEntityError,
+    WebhookEvent_EmailReceived,
+    verify_webhook,
+)
+
+app = Flask(__name__)
+client = SegmentflowClient()
+
+
+@app.post("/webhooks/segmentflow")
+def segmentflow_webhook():
+    event = verify_webhook(request.get_data(), request.headers)
+    if not isinstance(event, WebhookEvent_EmailReceived) or event.test:
+        return "", 204
+    # Never answer spam, or an automatic reply such as an out-of-office message.
+    if event.data.spam or event.data.auto_reply:
+        return "", 204
+
+    conversation_id = next(
+        (box.conversation_id for box in event.data.mailboxes if box.conversation_id), None
+    )
+    if not conversation_id:
+        return "", 204
+
+    # Done means nobody waits for an answer: your team replied, for example.
+    conversation = client.conversations.get(conversation_id)
+    if conversation.spam or conversation.status == "done":
+        return "", 204
+
+    # `auto_reply` is false for bulk mail, such as a newsletter. This header shows it.
+    email_id = event.data.received_email_id
+    headers = next((item.headers for item in conversation.emails if item.id == email_id), [])
+    precedence = next((h.value for h in headers if h.name.lower() == "precedence"), "")
+    if precedence.strip().lower() in ("bulk", "junk", "list"):
+        return "", 204
+
+    try:
+        client.conversations.reply(
+            conversation_id,
+            text=write_answer(conversation),
+            answers_email_id=email_id,
+            idempotency_key=f"reply-{email_id}",
+        )
+    except ConflictError:
+        pass  # The customer has written again, or this email already has its answer.
+    except UnprocessableEntityError as error:
+        # It can't be answered. Log why: it may be something to fix, such as a domain.
+        reason = getattr(error.body.details, "reason", None)
+        app.logger.warning("No reply to Conversation %s: %s", conversation_id, reason)
+    return "", 204
+```
+
+`reply` sends plain text from the Mailbox's own address, in the same thread,
+and moves the Conversation to Done. You can't set the recipient, the sender or
+the subject. With `answers_email_id`, the email you read, it raises
+`ConflictError` and sends nothing when the customer has written again since.
+A Conversation that can't be answered raises `UnprocessableEntityError`, with
+the cause in `error.body.details.reason`, such as `spam` or `auto_reply`. The
+example logs it and answers `204`, so the webhook isn't sent again; the
+Conversation keeps its status in the Inbox. Watch for `domain_not_verified`:
+verify the domain, then answer the Conversation from the Inbox.
+
+Like `emails.send`, every call carries an idempotency key. Pass your own, as
+above, so a repeated webhook doesn't answer the customer twice.
+
+```python
+page = client.conversations.list(status="needs_reply")
+# Pass page.next_cursor as cursor= for the next page; None means no more.
+client.conversations.update(conversation_id, status="done")
+```
+
+`update` also takes `spam` and `read`. What you don't pass stays as it is.
+`list` leaves out spam unless you pass `spam="include"` or `"only"`. Reading
+needs the `conversations:read` scope; `update` and `reply` need
+`conversations:write`.
 
 ## Errors
 
