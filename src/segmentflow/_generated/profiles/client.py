@@ -8,6 +8,8 @@ from ..types.control_profile_subscriptions_response import ControlProfileSubscri
 from ..types.profile import Profile
 from ..types.profile_list_response import ProfileListResponse
 from .raw_client import AsyncRawProfilesClient, RawProfilesClient
+from .types.batch_delete_profiles_request_mode import BatchDeleteProfilesRequestMode
+from .types.batch_delete_profiles_response import BatchDeleteProfilesResponse
 from .types.batch_upsert_profiles_request_profiles_item import BatchUpsertProfilesRequestProfilesItem
 from .types.batch_upsert_profiles_response import BatchUpsertProfilesResponse
 from .types.delete_profiles_request_mode import DeleteProfilesRequestMode
@@ -129,6 +131,45 @@ class ProfilesClient:
             profile_ids=profile_ids,
             request_options=request_options,
         )
+        return _response.data
+
+    def batch_delete(
+        self,
+        *,
+        ids: typing.Sequence[str],
+        mode: typing.Optional[BatchDeleteProfilesRequestMode] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BatchDeleteProfilesResponse:
+        """
+        Delete multiple Profiles and cascade to related tables. By default (`mode: erase`) their email addresses are blocked from coming back; `mode: remove` blocks only those of people who unsubscribed.
+
+        Parameters
+        ----------
+        ids : typing.Sequence[str]
+
+        mode : typing.Optional[BatchDeleteProfilesRequestMode]
+            `erase` (default) deletes the Profile and blocks its email address for good: sign-up forms, imports, syncs and this API never add it back. Use it when the person asked you to delete their data. `remove` deletes the Profile the same way but blocks the address only if the person unsubscribed, so anyone else can sign up, be imported or sync again. Someone who unsubscribed stays out of imports, syncs and this API, and their own form sign-up lets them back in.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BatchDeleteProfilesResponse
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.profiles.batch_delete(
+            ids=["ids"],
+        )
+        """
+        _response = self._raw_client.batch_delete(ids=ids, mode=mode, request_options=request_options)
         return _response.data
 
     def upsert(
@@ -540,6 +581,53 @@ class AsyncProfilesClient:
             profile_ids=profile_ids,
             request_options=request_options,
         )
+        return _response.data
+
+    async def batch_delete(
+        self,
+        *,
+        ids: typing.Sequence[str],
+        mode: typing.Optional[BatchDeleteProfilesRequestMode] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> BatchDeleteProfilesResponse:
+        """
+        Delete multiple Profiles and cascade to related tables. By default (`mode: erase`) their email addresses are blocked from coming back; `mode: remove` blocks only those of people who unsubscribed.
+
+        Parameters
+        ----------
+        ids : typing.Sequence[str]
+
+        mode : typing.Optional[BatchDeleteProfilesRequestMode]
+            `erase` (default) deletes the Profile and blocks its email address for good: sign-up forms, imports, syncs and this API never add it back. Use it when the person asked you to delete their data. `remove` deletes the Profile the same way but blocks the address only if the person unsubscribed, so anyone else can sign up, be imported or sync again. Someone who unsubscribed stays out of imports, syncs and this API, and their own form sign-up lets them back in.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        BatchDeleteProfilesResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.profiles.batch_delete(
+                ids=["ids"],
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.batch_delete(ids=ids, mode=mode, request_options=request_options)
         return _response.data
 
     async def upsert(

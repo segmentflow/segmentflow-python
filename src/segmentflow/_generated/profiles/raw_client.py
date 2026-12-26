@@ -23,6 +23,8 @@ from ..types.control_profile_subscriptions_response import ControlProfileSubscri
 from ..types.error_response import ErrorResponse
 from ..types.profile import Profile
 from ..types.profile_list_response import ProfileListResponse
+from .types.batch_delete_profiles_request_mode import BatchDeleteProfilesRequestMode
+from .types.batch_delete_profiles_response import BatchDeleteProfilesResponse
 from .types.batch_upsert_profiles_request_profiles_item import BatchUpsertProfilesRequestProfilesItem
 from .types.batch_upsert_profiles_response import BatchUpsertProfilesResponse
 from .types.delete_profiles_request_mode import DeleteProfilesRequestMode
@@ -143,6 +145,118 @@ class RawProfilesClient:
                     ProfileListResponse,
                     parse_obj_as(
                         type_=ProfileListResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def batch_delete(
+        self,
+        *,
+        ids: typing.Sequence[str],
+        mode: typing.Optional[BatchDeleteProfilesRequestMode] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[BatchDeleteProfilesResponse]:
+        """
+        Delete multiple Profiles and cascade to related tables. By default (`mode: erase`) their email addresses are blocked from coming back; `mode: remove` blocks only those of people who unsubscribed.
+
+        Parameters
+        ----------
+        ids : typing.Sequence[str]
+
+        mode : typing.Optional[BatchDeleteProfilesRequestMode]
+            `erase` (default) deletes the Profile and blocks its email address for good: sign-up forms, imports, syncs and this API never add it back. Use it when the person asked you to delete their data. `remove` deletes the Profile the same way but blocks the address only if the person unsubscribed, so anyone else can sign up, be imported or sync again. Someone who unsubscribed stays out of imports, syncs and this API, and their own form sign-up lets them back in.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[BatchDeleteProfilesResponse]
+            Default Response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "api/v1/profiles",
+            method="DELETE",
+            json={
+                "ids": ids,
+                "mode": mode,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    BatchDeleteProfilesResponse,
+                    parse_obj_as(
+                        type_=BatchDeleteProfilesResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1123,6 +1237,118 @@ class AsyncRawProfilesClient:
                     ProfileListResponse,
                     parse_obj_as(
                         type_=ProfileListResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def batch_delete(
+        self,
+        *,
+        ids: typing.Sequence[str],
+        mode: typing.Optional[BatchDeleteProfilesRequestMode] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[BatchDeleteProfilesResponse]:
+        """
+        Delete multiple Profiles and cascade to related tables. By default (`mode: erase`) their email addresses are blocked from coming back; `mode: remove` blocks only those of people who unsubscribed.
+
+        Parameters
+        ----------
+        ids : typing.Sequence[str]
+
+        mode : typing.Optional[BatchDeleteProfilesRequestMode]
+            `erase` (default) deletes the Profile and blocks its email address for good: sign-up forms, imports, syncs and this API never add it back. Use it when the person asked you to delete their data. `remove` deletes the Profile the same way but blocks the address only if the person unsubscribed, so anyone else can sign up, be imported or sync again. Someone who unsubscribed stays out of imports, syncs and this API, and their own form sign-up lets them back in.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[BatchDeleteProfilesResponse]
+            Default Response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "api/v1/profiles",
+            method="DELETE",
+            json={
+                "ids": ids,
+                "mode": mode,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    BatchDeleteProfilesResponse,
+                    parse_obj_as(
+                        type_=BatchDeleteProfilesResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

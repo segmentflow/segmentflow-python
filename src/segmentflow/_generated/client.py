@@ -23,6 +23,7 @@ if typing.TYPE_CHECKING:
     from .journey_enrollments.client import AsyncJourneyEnrollmentsClient, JourneyEnrollmentsClient
     from .journeys.client import AsyncJourneysClient, JourneysClient
     from .mailboxes.client import AsyncMailboxesClient, MailboxesClient
+    from .privacy_requests.client import AsyncPrivacyRequestsClient, PrivacyRequestsClient
     from .profiles.client import AsyncProfilesClient, ProfilesClient
     from .segments.client import AsyncSegmentsClient, SegmentsClient
     from .sender_profiles.client import AsyncSenderProfilesClient, SenderProfilesClient
@@ -129,6 +130,7 @@ class SegmentflowClient:
         self._emails: typing.Optional[EmailsClient] = None
         self._events: typing.Optional[EventsClient] = None
         self._forms: typing.Optional[FormsClient] = None
+        self._privacy_requests: typing.Optional[PrivacyRequestsClient] = None
         self._webhook_endpoints: typing.Optional[WebhookEndpointsClient] = None
         self._domains: typing.Optional[DomainsClient] = None
         self._sender_profiles: typing.Optional[SenderProfilesClient] = None
@@ -246,6 +248,14 @@ class SegmentflowClient:
 
             self._forms = FormsClient(client_wrapper=self._client_wrapper)
         return self._forms
+
+    @property
+    def privacy_requests(self):
+        if self._privacy_requests is None:
+            from .privacy_requests.client import PrivacyRequestsClient  # noqa: E402
+
+            self._privacy_requests = PrivacyRequestsClient(client_wrapper=self._client_wrapper)
+        return self._privacy_requests
 
     @property
     def webhook_endpoints(self):
@@ -402,6 +412,7 @@ class AsyncSegmentflowClient:
         self._emails: typing.Optional[AsyncEmailsClient] = None
         self._events: typing.Optional[AsyncEventsClient] = None
         self._forms: typing.Optional[AsyncFormsClient] = None
+        self._privacy_requests: typing.Optional[AsyncPrivacyRequestsClient] = None
         self._webhook_endpoints: typing.Optional[AsyncWebhookEndpointsClient] = None
         self._domains: typing.Optional[AsyncDomainsClient] = None
         self._sender_profiles: typing.Optional[AsyncSenderProfilesClient] = None
@@ -519,6 +530,14 @@ class AsyncSegmentflowClient:
 
             self._forms = AsyncFormsClient(client_wrapper=self._client_wrapper)
         return self._forms
+
+    @property
+    def privacy_requests(self):
+        if self._privacy_requests is None:
+            from .privacy_requests.client import AsyncPrivacyRequestsClient  # noqa: E402
+
+            self._privacy_requests = AsyncPrivacyRequestsClient(client_wrapper=self._client_wrapper)
+        return self._privacy_requests
 
     @property
     def webhook_endpoints(self):

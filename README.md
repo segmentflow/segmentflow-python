@@ -187,6 +187,28 @@ choose the mode carefully. `mode="remove"` lets people sign up again and
 preserves unsubscribes. The default `mode="erase"` permanently blocks the
 email address.
 
+## Privacy requests and bulk deletion
+
+Available in SDK 0.19.0 or later.
+
+Use an owner or admin's API key with `privacy-requests:write` to request an
+export and `privacy-requests:read` to check its status and get a private link.
+Pass a Profile ID or an email address, never both. Check again later if the
+request is pending or running. Links expire in five minutes.
+
+```python
+export = segmentflow.privacy_requests.create_export(profile_id=profile_id)
+current = segmentflow.privacy_requests.get(export.request.id)
+if current.status == "ready":
+    link = segmentflow.privacy_requests.create_download_link(current.id)
+    # Deliver link.url privately to the verified requester.
+page = segmentflow.privacy_requests.list(limit=20)
+```
+
+To delete 1–500 Profiles with `profiles:write`, call `profiles.batch_delete(ids=ids, mode="remove")`.
+Omitting the mode defaults to `erase`, which permanently blocks the addresses.
+The SDK disables retries for batch deletion and export mutations.
+
 ## Create and review a new email
 
 Explicit `create` mode works without a saved Template. Add

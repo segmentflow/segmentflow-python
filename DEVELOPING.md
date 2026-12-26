@@ -23,6 +23,12 @@ uv build         # dist/segmentflow-<version>-py3-none-any.whl and .tar.gz
   `templates.upload` (which records the SDK as the upload's source), and
   `webhooks.verify`.
 
+## Privacy requests and bulk deletion
+
+`src/segmentflow/_privacy.py` keeps bulk deletion, export creation and download
+link creation single-attempt. A duplicate export request can start a new
+export once the first finishes. Never log or persist a private download URL.
+
 ## Webhooks
 
 `src/segmentflow/_webhook_endpoints.py` wraps Fern's `webhook_endpoints` resource. Keep

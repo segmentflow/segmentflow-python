@@ -230,7 +230,32 @@ DELIVERY = {
     "lastErrorKind": "http_status", "completedAt": NOW, "createdAt": NOW,
 }
 
+REQUEST_ID = "018f7a35-1111-7111-8111-444444444444"
+PRIVACY = "/privacy-requests"
+IDS = [PROFILE_ID, "018f7a35-5555-7555-8555-555555555556"]
+ACCESS = {
+    "id": REQUEST_ID, "type": "access", "status": "running", "source": "api",
+    "subject": {"profileId": PROFILE_ID, "email": "alex@example.com"},
+    "subjectReference": "masked", "requestedAt": NOW, "completedAt": None,
+    "expiresAt": None, "failureReason": None, "resultReason": None,
+}
+
 CASES = [
+    Case("profiles.batch_delete", [], {"ids": IDS, "mode": "remove"}, "DELETE", "/profiles",
+         {"ids": IDS, "mode": "remove"}, {"deletedCount": 2}),
+    Case("profiles.batch_delete", [], {"ids": IDS}, "DELETE", "/profiles",
+         {"ids": IDS}, {"deletedCount": 2}),
+    Case("privacy_requests.create_export", [], {"profile_id": PROFILE_ID}, "POST", f"{PRIVACY}/exports",
+         {"profileId": PROFILE_ID}, {"created": False, "request": ACCESS}),
+    Case("privacy_requests.create_export", [], {"email": "alex@example.com"}, "POST", f"{PRIVACY}/exports",
+         {"email": "alex@example.com"}, {"created": True, "request": ACCESS}),
+    Case("privacy_requests.list", [], {"cursor": REQUEST_ID, "limit": 5}, "GET",
+         f"{PRIVACY}?cursor={REQUEST_ID}&limit=5", None, {"requests": [ACCESS], "nextCursor": None}),
+    Case("privacy_requests.get", [REQUEST_ID], {}, "GET", f"{PRIVACY}/{REQUEST_ID}", None,
+         {**ACCESS, "type": "erasure", "subject": None, "status": "completed"}),
+    Case("privacy_requests.create_download_link", [REQUEST_ID], {}, "POST",
+         f"{PRIVACY}/{REQUEST_ID}/download-link", None,
+         {"url": "https://example.com/export", "fileName": "data.zip", "expiresIn": 300}),
     Case("webhook_endpoints.list", [], {}, "GET", "/webhook-endpoints", None,
          {"data": [{**ENDPOINT, "last24Hours": {"succeeded": 0, "failed": 1}}]}),
     Case("webhook_endpoints.create", [], {"url": URL, "event_types": ["email.sent"]},
@@ -760,6 +785,50 @@ def test_content_requests_and_typed_errors(case: Case) -> None:
     assert len(recorder.requests) == 2
     for request in recorder.requests:
         assert_request(request, case)
+
+
+def test_privacy_export_reuse_and_not_ready() -> None:
+    recorder = Recorder(
+        httpx.Response(202, json={"created": False, "request": ACCESS}),
+        httpx.Response(409, json={"errorCode": "CONFLICT", "message": "Still running."}),
+    )
+    privacy = client(recorder).privacy_requests
+    export = privacy.create_export(profile_id=PROFILE_ID)
+    assert export.created is False
+    with pytest.raises(ConflictError):
+        privacy.create_download_link(export.request.id)
+
+
+def test_privacy_mutations_are_not_retried() -> None:
+    error = {"errorCode": "INTERNAL_SERVER_ERROR", "message": "Failed"}
+    recorder = Recorder(*(httpx.Response(500, json=error) for _ in range(3)))
+    sdk = client(recorder)
+    with pytest.raises(InternalServerError):
+        sdk.profiles.batch_delete(ids=IDS, request_options={"max_retries": 2})
+    with pytest.raises(InternalServerError):
+        sdk.privacy_requests.with_raw_response.create_export(profile_id=PROFILE_ID, request_options={"max_retries": 2})
+    with pytest.raises(InternalServerError):
+        sdk.privacy_requests.create_download_link(REQUEST_ID, request_options={"max_retries": 2})
+    assert len(recorder.requests) == 3
+
+
+def test_async_raw_privacy_mutations_are_single_attempt() -> None:
+    error = {"errorCode": "INTERNAL_SERVER_ERROR", "message": "Failed"}
+    recorder = Recorder(*(httpx.Response(500, json=error) for _ in range(3)))
+
+    async def run() -> None:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(recorder)) as http:
+            sdk = AsyncSegmentflowClient(api_key="sf_test_key", httpx_client=http, max_retries=2)
+            with pytest.raises(InternalServerError):
+                await sdk.profiles.with_raw_response.batch_delete(ids=IDS, mode="erase")
+            with pytest.raises(InternalServerError):
+                await sdk.privacy_requests.create_export(email="alex@example.com")
+            with pytest.raises(InternalServerError):
+                await sdk.privacy_requests.with_raw_response.create_download_link(REQUEST_ID)
+
+    asyncio.run(run())
+    assert len(recorder.requests) == 3
+    assert json.loads(recorder.requests[0].content) == {"ids": IDS, "mode": "erase"}
 
 
 def test_webhook_delete_and_no_repeated_rotation() -> None:

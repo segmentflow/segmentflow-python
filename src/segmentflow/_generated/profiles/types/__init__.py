@@ -6,6 +6,8 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .batch_delete_profiles_request_mode import BatchDeleteProfilesRequestMode
+    from .batch_delete_profiles_response import BatchDeleteProfilesResponse
     from .batch_upsert_profiles_request_profiles_item import BatchUpsertProfilesRequestProfilesItem
     from .batch_upsert_profiles_response import BatchUpsertProfilesResponse
     from .batch_upsert_profiles_response_results_item import (
@@ -47,6 +49,8 @@ if typing.TYPE_CHECKING:
     from .upsert_profiles_response_segment import UpsertProfilesResponseSegment
     from .upsert_profiles_response_subscription_status import UpsertProfilesResponseSubscriptionStatus
 _dynamic_imports: typing.Dict[str, str] = {
+    "BatchDeleteProfilesRequestMode": ".batch_delete_profiles_request_mode",
+    "BatchDeleteProfilesResponse": ".batch_delete_profiles_response",
     "BatchUpsertProfilesRequestProfilesItem": ".batch_upsert_profiles_request_profiles_item",
     "BatchUpsertProfilesResponse": ".batch_upsert_profiles_response",
     "BatchUpsertProfilesResponseResultsItem": ".batch_upsert_profiles_response_results_item",
@@ -98,6 +102,8 @@ def __dir__():
 
 
 __all__ = [
+    "BatchDeleteProfilesRequestMode",
+    "BatchDeleteProfilesResponse",
     "BatchUpsertProfilesRequestProfilesItem",
     "BatchUpsertProfilesResponse",
     "BatchUpsertProfilesResponseResultsItem",

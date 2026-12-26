@@ -12,6 +12,12 @@ from ._emails import AsyncEmailsClient, EmailsClient
 from ._events import AsyncEventsClient, EventsClient
 from ._forms import AsyncFormsClient, FormsClient
 from ._generated import (
+    BatchDeleteProfilesRequestMode,
+    BatchDeleteProfilesResponse,
+    CreateDownloadLinkPrivacyRequestsResponse,
+    CreateExportPrivacyRequestsResponse,
+    GetPrivacyRequestsResponse,
+    ListPrivacyRequestsResponse,
     AnsweredMessageSource,
     ArchiveCatalogProductsResponse,
     ArchiveTemplatesResponse,
@@ -174,6 +180,7 @@ from ._generated.types.webhook_event import (
     WebhookEvent_ProfileUnsubscribed,
 )
 from ._journeys import AsyncJourneysClient, JourneysClient
+from ._privacy import AsyncPrivacyRequestsClient, AsyncProfilesClient, PrivacyRequestsClient, ProfilesClient
 from ._templates import AsyncTemplatesClient, TemplatesClient
 from ._version import __version__
 from ._webhook_endpoints import AsyncWebhookEndpointsClient, WebhookEndpointsClient
@@ -346,6 +353,16 @@ __all__ = [
     "ListDeliveriesWebhookEndpointsResponse",
     "ListWebhookEndpointsResponse",
     "UpdateWebhookEndpointsRequestStatus",
+    "BatchDeleteProfilesRequestMode",
+    "BatchDeleteProfilesResponse",
+    "CreateDownloadLinkPrivacyRequestsResponse",
+    "CreateExportPrivacyRequestsResponse",
+    "GetPrivacyRequestsResponse",
+    "ListPrivacyRequestsResponse",
+    "AsyncProfilesClient",
+    "ProfilesClient",
+    "AsyncPrivacyRequestsClient",
+    "PrivacyRequestsClient",
     "WebhookEndpointsClient",
     "AsyncWebhookEndpointsClient",
     "WebhookEvent",

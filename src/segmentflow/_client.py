@@ -12,6 +12,7 @@ from ._forms import AsyncFormsClient, FormsClient
 from ._generated.client import AsyncSegmentflowClient as _GeneratedAsyncClient
 from ._generated.client import SegmentflowClient as _GeneratedClient
 from ._journeys import AsyncJourneysClient, JourneysClient
+from ._privacy import AsyncPrivacyRequestsClient, AsyncProfilesClient, PrivacyRequestsClient, ProfilesClient
 from ._templates import AsyncTemplatesClient, TemplatesClient
 from ._version import __version__
 from ._webhook_endpoints import AsyncWebhookEndpointsClient, WebhookEndpointsClient
@@ -19,7 +20,6 @@ from ._webhooks import Webhooks, webhooks
 
 if typing.TYPE_CHECKING:
     from ._generated.brand_kits.client import AsyncBrandKitsClient, BrandKitsClient
-    from ._generated.profiles.client import AsyncProfilesClient, ProfilesClient
 
 API_KEY_ENV = "SEGMENTFLOW_API_KEY"
 
@@ -72,6 +72,8 @@ class SegmentflowClient(_GeneratedClient):
             **kwargs,
         )
         self._segmentflow_broadcasts: typing.Optional[BroadcastsClient] = None
+        self._sf_privacy: typing.Optional[PrivacyRequestsClient] = None
+        self._sf_profiles: typing.Optional[ProfilesClient] = None
         self._sf_endpoints: typing.Optional[WebhookEndpointsClient] = None
         self._segmentflow_conversations: typing.Optional[ConversationsClient] = None
         self._segmentflow_emails: typing.Optional[EmailsClient] = None
@@ -86,7 +88,15 @@ class SegmentflowClient(_GeneratedClient):
 
     @property
     def profiles(self) -> ProfilesClient:
-        return super().profiles
+        if self._sf_profiles is None:
+            self._sf_profiles = ProfilesClient(client_wrapper=self._client_wrapper)
+        return self._sf_profiles
+
+    @property
+    def privacy_requests(self) -> PrivacyRequestsClient:
+        if self._sf_privacy is None:
+            self._sf_privacy = PrivacyRequestsClient(client_wrapper=self._client_wrapper)
+        return self._sf_privacy
 
     @property
     def webhook_endpoints(self) -> WebhookEndpointsClient:
@@ -158,6 +168,8 @@ class AsyncSegmentflowClient(_GeneratedAsyncClient):
             **kwargs,
         )
         self._segmentflow_broadcasts: typing.Optional[AsyncBroadcastsClient] = None
+        self._sf_privacy: typing.Optional[AsyncPrivacyRequestsClient] = None
+        self._sf_profiles: typing.Optional[AsyncProfilesClient] = None
         self._sf_endpoints: typing.Optional[AsyncWebhookEndpointsClient] = None
         self._segmentflow_conversations: typing.Optional[AsyncConversationsClient] = None
         self._segmentflow_emails: typing.Optional[AsyncEmailsClient] = None
@@ -172,7 +184,15 @@ class AsyncSegmentflowClient(_GeneratedAsyncClient):
 
     @property
     def profiles(self) -> AsyncProfilesClient:
-        return super().profiles
+        if self._sf_profiles is None:
+            self._sf_profiles = AsyncProfilesClient(client_wrapper=self._client_wrapper)
+        return self._sf_profiles
+
+    @property
+    def privacy_requests(self) -> AsyncPrivacyRequestsClient:
+        if self._sf_privacy is None:
+            self._sf_privacy = AsyncPrivacyRequestsClient(client_wrapper=self._client_wrapper)
+        return self._sf_privacy
 
     @property
     def webhook_endpoints(self) -> AsyncWebhookEndpointsClient:

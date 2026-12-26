@@ -7,6 +7,8 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
+        BatchDeleteProfilesRequestMode,
+        BatchDeleteProfilesResponse,
         BatchUpsertProfilesRequestProfilesItem,
         BatchUpsertProfilesResponse,
         BatchUpsertProfilesResponseResultsItem,
@@ -35,6 +37,8 @@ if typing.TYPE_CHECKING:
         UpsertProfilesResponseSubscriptionStatus,
     )
 _dynamic_imports: typing.Dict[str, str] = {
+    "BatchDeleteProfilesRequestMode": ".types",
+    "BatchDeleteProfilesResponse": ".types",
     "BatchUpsertProfilesRequestProfilesItem": ".types",
     "BatchUpsertProfilesResponse": ".types",
     "BatchUpsertProfilesResponseResultsItem": ".types",
@@ -86,6 +90,8 @@ def __dir__():
 
 
 __all__ = [
+    "BatchDeleteProfilesRequestMode",
+    "BatchDeleteProfilesResponse",
     "BatchUpsertProfilesRequestProfilesItem",
     "BatchUpsertProfilesResponse",
     "BatchUpsertProfilesResponseResultsItem",
