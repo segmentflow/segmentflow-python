@@ -15,6 +15,7 @@ from segmentflow import (
     AsyncSegmentflowClient,
     ConflictError,
     ForbiddenError,
+    InternalServerError,
     NotFoundError,
     SegmentflowClient,
     __version__,
@@ -178,7 +179,46 @@ class Case(typing.NamedTuple):
     idempotent: bool = False
 
 
+GROUP_ID = "018f7a35-3333-7333-8333-333333333333"
+BROADCAST_ID = "018f7a35-2222-7222-8222-222222222222"
+GROUP = {
+    "id": GROUP_ID, "name": "VIP", "description": None, "isDefault": False,
+    "type": "OptIn", "channel": "Email", "isActive": True, "createdAt": NOW, "updatedAt": NOW,
+}
+SCHEDULED: Json = {
+    "segment_key": "vip", "template_key": "launch", "topic_id": GROUP_ID,
+    "from_": "hello@example.com", "scheduled_at": "in 1 hour", "send": True,
+}
+
 CASES = [
+    Case("segments.get", ["vip"], {}, "GET", "/segments/vip", None, {
+        "id": GROUP_ID, "key": "vip", "name": "VIP", "membershipType": "computed",
+        "status": "Running", "userCount": 5, "createdAt": NOW, "updatedAt": NOW,
+    }),
+    Case("segments.preview", ["vip"], {}, "GET", "/segments/vip/preview", None,
+         {"matchedUserCount": 5, "previewedAt": NOW}),
+    Case("subscription_groups.list", [], {}, "GET", "/subscription-groups", None, {"data": [GROUP]}),
+    Case("subscription_groups.get", [GROUP_ID], {}, "GET", f"/subscription-groups/{GROUP_ID}", None, GROUP),
+    Case("subscription_groups.create", [], {"name": "VIP"}, "POST", "/subscription-groups", {"name": "VIP"}, GROUP),
+    Case("subscription_groups.update", [GROUP_ID], {"is_active": False}, "PUT", f"/subscription-groups/{GROUP_ID}",
+         {"isActive": False}, {**GROUP, "isActive": False}),
+    Case("profiles.get_subscriptions", [PROFILE_ID], {}, "GET", f"/profiles/{PROFILE_ID}/subscriptions", None,
+         {"profileId": PROFILE_ID, "subscriptionGroups": [{"id": GROUP_ID, "name": "VIP", "isSubscribed": True}]}),
+    Case("broadcasts.create", [], {"segment_key": "vip", "template_key": "launch"}, "POST", "/broadcasts",
+         {"segmentKey": "vip", "templateKey": "launch"}, {"id": BROADCAST_ID}),
+    Case("broadcasts.create", [], SCHEDULED, "POST", "/broadcasts", {
+        "segmentKey": "vip", "templateKey": "launch", "topicId": GROUP_ID,
+        "from": "hello@example.com", "scheduledAt": "in 1 hour", "send": True,
+    }, {"id": BROADCAST_ID}),
+    Case("broadcasts.get", [BROADCAST_ID], {}, "GET", f"/broadcasts/{BROADCAST_ID}", None, {
+        "id": BROADCAST_ID, "name": "Launch", "status": "NotStarted", "purpose": "Promotional",
+        "createdAt": NOW, "updatedAt": NOW,
+    }),
+    Case("broadcasts.stats", [BROADCAST_ID], {}, "GET", f"/broadcasts/{BROADCAST_ID}/stats", None, {
+        "broadcastId": BROADCAST_ID, "totalRecipients": 5, "sent": 5, "delivered": 5, "opened": 0,
+        "clicked": 0, "bounced": 0, "complained": 0, "failed": 0, "skipped": 0, "deliveryRate": 1,
+        "openRate": 0, "clickRate": 0, "bounceRate": 0, "complaintRate": 0,
+    }),
     Case(
         "events.track",
         [],
@@ -592,3 +632,33 @@ def test_triggering_an_unknown_journey_raises_not_found() -> None:
         client(recorder).journeys.trigger(
             "missing", profile=typing.cast(typing.Any, {"profile_id": PROFILE_ID})
         )
+
+
+def test_broadcast_rejects_sends_with_an_assistant_key() -> None:
+    body = {"errorCode": "AI_ASSISTANT_KEY_CANNOT_SEND", "message": "Drafts only."}
+    recorder = Recorder(httpx.Response(403, json=body))
+    with pytest.raises(ForbiddenError):
+        client(recorder).broadcasts.create(**SCHEDULED)
+    assert len(recorder.requests) == 1
+
+
+def test_group_delete_and_broadcast_no_retry() -> None:
+    error = {"errorCode": "INTERNAL_SERVER_ERROR", "message": "Failed"}
+    recorder = Recorder(httpx.Response(204), httpx.Response(500, json=error),
+                        httpx.Response(204), httpx.Response(500, json=error))
+    sdk = client(recorder)
+    sdk.subscription_groups.delete(GROUP_ID)
+    with pytest.raises(InternalServerError):
+        sdk.broadcasts.create(segment_key="vip", template_key="launch", request_options={"max_retries": 2})
+
+    async def run() -> None:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(recorder)) as http:
+            async_sdk = AsyncSegmentflowClient(api_key="sf_test_key", httpx_client=http)
+            await async_sdk.subscription_groups.delete(GROUP_ID)
+            with pytest.raises(InternalServerError):
+                await async_sdk.broadcasts.create(segment_key="vip", template_key="launch")
+
+    asyncio.run(run())
+    assert [(req.method, str(req.url)) for req in recorder.requests] == [
+        ("DELETE", f"{API}/subscription-groups/{GROUP_ID}"), ("POST", f"{API}/broadcasts")
+    ] * 2

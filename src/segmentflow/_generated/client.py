@@ -11,6 +11,7 @@ from .environment import SegmentflowClientEnvironment
 
 if typing.TYPE_CHECKING:
     from .brand_kits.client import AsyncBrandKitsClient, BrandKitsClient
+    from .broadcasts.client import AsyncBroadcastsClient, BroadcastsClient
     from .catalog_products.client import AsyncCatalogProductsClient, CatalogProductsClient
     from .conversations.client import AsyncConversationsClient, ConversationsClient
     from .domains.client import AsyncDomainsClient, DomainsClient
@@ -21,7 +22,9 @@ if typing.TYPE_CHECKING:
     from .journeys.client import AsyncJourneysClient, JourneysClient
     from .mailboxes.client import AsyncMailboxesClient, MailboxesClient
     from .profiles.client import AsyncProfilesClient, ProfilesClient
+    from .segments.client import AsyncSegmentsClient, SegmentsClient
     from .sender_profiles.client import AsyncSenderProfilesClient, SenderProfilesClient
+    from .subscription_groups.client import AsyncSubscriptionGroupsClient, SubscriptionGroupsClient
     from .templates.client import AsyncTemplatesClient, TemplatesClient
 
 
@@ -110,9 +113,12 @@ class SegmentflowClient:
             logging=logging,
         )
         self._profiles: typing.Optional[ProfilesClient] = None
+        self._subscription_groups: typing.Optional[SubscriptionGroupsClient] = None
         self._brand_kits: typing.Optional[BrandKitsClient] = None
         self._catalog_products: typing.Optional[CatalogProductsClient] = None
         self._templates: typing.Optional[TemplatesClient] = None
+        self._broadcasts: typing.Optional[BroadcastsClient] = None
+        self._segments: typing.Optional[SegmentsClient] = None
         self._journeys: typing.Optional[JourneysClient] = None
         self._journey_enrollments: typing.Optional[JourneyEnrollmentsClient] = None
         self._emails: typing.Optional[EmailsClient] = None
@@ -130,6 +136,14 @@ class SegmentflowClient:
 
             self._profiles = ProfilesClient(client_wrapper=self._client_wrapper)
         return self._profiles
+
+    @property
+    def subscription_groups(self):
+        if self._subscription_groups is None:
+            from .subscription_groups.client import SubscriptionGroupsClient  # noqa: E402
+
+            self._subscription_groups = SubscriptionGroupsClient(client_wrapper=self._client_wrapper)
+        return self._subscription_groups
 
     @property
     def brand_kits(self):
@@ -154,6 +168,22 @@ class SegmentflowClient:
 
             self._templates = TemplatesClient(client_wrapper=self._client_wrapper)
         return self._templates
+
+    @property
+    def broadcasts(self):
+        if self._broadcasts is None:
+            from .broadcasts.client import BroadcastsClient  # noqa: E402
+
+            self._broadcasts = BroadcastsClient(client_wrapper=self._client_wrapper)
+        return self._broadcasts
+
+    @property
+    def segments(self):
+        if self._segments is None:
+            from .segments.client import SegmentsClient  # noqa: E402
+
+            self._segments = SegmentsClient(client_wrapper=self._client_wrapper)
+        return self._segments
 
     @property
     def journeys(self):
@@ -329,9 +359,12 @@ class AsyncSegmentflowClient:
             logging=logging,
         )
         self._profiles: typing.Optional[AsyncProfilesClient] = None
+        self._subscription_groups: typing.Optional[AsyncSubscriptionGroupsClient] = None
         self._brand_kits: typing.Optional[AsyncBrandKitsClient] = None
         self._catalog_products: typing.Optional[AsyncCatalogProductsClient] = None
         self._templates: typing.Optional[AsyncTemplatesClient] = None
+        self._broadcasts: typing.Optional[AsyncBroadcastsClient] = None
+        self._segments: typing.Optional[AsyncSegmentsClient] = None
         self._journeys: typing.Optional[AsyncJourneysClient] = None
         self._journey_enrollments: typing.Optional[AsyncJourneyEnrollmentsClient] = None
         self._emails: typing.Optional[AsyncEmailsClient] = None
@@ -349,6 +382,14 @@ class AsyncSegmentflowClient:
 
             self._profiles = AsyncProfilesClient(client_wrapper=self._client_wrapper)
         return self._profiles
+
+    @property
+    def subscription_groups(self):
+        if self._subscription_groups is None:
+            from .subscription_groups.client import AsyncSubscriptionGroupsClient  # noqa: E402
+
+            self._subscription_groups = AsyncSubscriptionGroupsClient(client_wrapper=self._client_wrapper)
+        return self._subscription_groups
 
     @property
     def brand_kits(self):
@@ -373,6 +414,22 @@ class AsyncSegmentflowClient:
 
             self._templates = AsyncTemplatesClient(client_wrapper=self._client_wrapper)
         return self._templates
+
+    @property
+    def broadcasts(self):
+        if self._broadcasts is None:
+            from .broadcasts.client import AsyncBroadcastsClient  # noqa: E402
+
+            self._broadcasts = AsyncBroadcastsClient(client_wrapper=self._client_wrapper)
+        return self._broadcasts
+
+    @property
+    def segments(self):
+        if self._segments is None:
+            from .segments.client import AsyncSegmentsClient  # noqa: E402
+
+            self._segments = AsyncSegmentsClient(client_wrapper=self._client_wrapper)
+        return self._segments
 
     @property
     def journeys(self):

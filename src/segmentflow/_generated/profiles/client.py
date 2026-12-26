@@ -4,6 +4,7 @@ import typing
 
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
+from ..types.control_profile_subscriptions_response import ControlProfileSubscriptionsResponse
 from ..types.profile import Profile
 from ..types.profile_list_response import ProfileListResponse
 from .raw_client import AsyncRawProfilesClient, RawProfilesClient
@@ -397,6 +398,38 @@ class ProfilesClient:
         )
         """
         _response = self._raw_client.edit_properties(profile_id, changes=changes, request_options=request_options)
+        return _response.data
+
+    def get_subscriptions(
+        self, profile_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ControlProfileSubscriptionsResponse:
+        """
+        Get subscription group statuses for a Profile
+
+        Parameters
+        ----------
+        profile_id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ControlProfileSubscriptionsResponse
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.profiles.get_subscriptions(
+            profile_id="profileId",
+        )
+        """
+        _response = self._raw_client.get_subscriptions(profile_id, request_options=request_options)
         return _response.data
 
 
@@ -824,4 +857,44 @@ class AsyncProfilesClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.edit_properties(profile_id, changes=changes, request_options=request_options)
+        return _response.data
+
+    async def get_subscriptions(
+        self, profile_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ControlProfileSubscriptionsResponse:
+        """
+        Get subscription group statuses for a Profile
+
+        Parameters
+        ----------
+        profile_id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ControlProfileSubscriptionsResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.profiles.get_subscriptions(
+                profile_id="profileId",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_subscriptions(profile_id, request_options=request_options)
         return _response.data

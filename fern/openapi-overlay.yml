@@ -42,3 +42,6 @@ actions:
   - target: "$.components.schemas.FormSubmittedWebhookData.properties.fields.additionalProperties"
     update:
       nullable: true
+  # A 204 has no response body. Avoid generating an empty enum for null.
+  - target: "$.paths['/api/v1/subscription-groups/{id}'].delete.responses['204'].content"
+    remove: true

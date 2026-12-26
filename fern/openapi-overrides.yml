@@ -1,7 +1,8 @@
 # Fern overrides for docs/mintlify/api-reference/openapi.json.
 # The SDK covers sending and receiving email, domains, sender profiles,
 # mailboxes, Conversations, Brand Kits, templates, form sign-ups, profiles,
-# catalog products, events, order transactions and Journey triggers.
+# catalog products, events, order transactions, Journey triggers,
+# broadcasts, segments and subscription groups.
 # Every other operation is left out with x-fern-ignore.
 # To add an operation, give it a group and method name here.
 #
@@ -116,19 +117,25 @@ paths:
       x-fern-sdk-method-name: editProperties
   "/api/v1/profiles/{profileId}/subscriptions":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: profiles
+      x-fern-sdk-method-name: getSubscriptions
   "/api/v1/subscription-groups":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: subscriptionGroups
+      x-fern-sdk-method-name: list
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: subscriptionGroups
+      x-fern-sdk-method-name: create
   "/api/v1/subscription-groups/{id}":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: subscriptionGroups
+      x-fern-sdk-method-name: get
     put:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: subscriptionGroups
+      x-fern-sdk-method-name: update
     delete:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: subscriptionGroups
+      x-fern-sdk-method-name: delete
   "/api/v1/assets":
     get:
       x-fern-ignore: true
@@ -289,19 +296,24 @@ paths:
       x-fern-ignore: true
   "/api/v1/broadcasts":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: broadcasts
+      x-fern-sdk-method-name: create
   "/api/v1/broadcasts/{id}":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: broadcasts
+      x-fern-sdk-method-name: get
   "/api/v1/broadcasts/{id}/stats":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: broadcasts
+      x-fern-sdk-method-name: stats
   "/api/v1/segments/{segmentKey}":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: segments
+      x-fern-sdk-method-name: get
   "/api/v1/segments/{segmentKey}/preview":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: segments
+      x-fern-sdk-method-name: preview
   "/api/v1/journeys/{journeyKey}/trigger":
     post:
       x-fern-sdk-group-name: journeys

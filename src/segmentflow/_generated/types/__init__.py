@@ -130,6 +130,8 @@ if typing.TYPE_CHECKING:
     from .broadcast_sent_webhook_event_data import BroadcastSentWebhookEventData
     from .broadcast_sent_webhook_event_data_broadcast import BroadcastSentWebhookEventDataBroadcast
     from .broadcast_sent_webhook_event_data_status import BroadcastSentWebhookEventDataStatus
+    from .channel_type import ChannelType
+    from .channel_type_input import ChannelTypeInput
     from .component_style import ComponentStyle
     from .component_style_input import ComponentStyleInput
     from .conflict_error_body import ConflictErrorBody
@@ -141,6 +143,10 @@ if typing.TYPE_CHECKING:
     from .conflict_error_body_details_saved_by import ConflictErrorBodyDetailsSavedBy
     from .conflict_error_body_details_saved_by_kind import ConflictErrorBodyDetailsSavedByKind
     from .conflict_error_body_error_code import ConflictErrorBodyErrorCode
+    from .control_profile_subscriptions_response import ControlProfileSubscriptionsResponse
+    from .control_profile_subscriptions_response_subscription_groups_item import (
+        ControlProfileSubscriptionsResponseSubscriptionGroupsItem,
+    )
     from .discount_kind import DiscountKind
     from .discount_kind_input import DiscountKindInput
     from .email_bounced_webhook_data import EmailBouncedWebhookData
@@ -351,6 +357,8 @@ if typing.TYPE_CHECKING:
     from .receiving_domain_list_response import ReceivingDomainListResponse
     from .receiving_domain_status import ReceivingDomainStatus
     from .receiving_verdict import ReceivingVerdict
+    from .segment_membership_type import SegmentMembershipType
+    from .segment_status import SegmentStatus
     from .segmentflow_error_code import SegmentflowErrorCode
     from .sender_profile import SenderProfile
     from .sender_profile_channel import SenderProfileChannel
@@ -384,6 +392,8 @@ if typing.TYPE_CHECKING:
     from .social_size_input import SocialSizeInput
     from .social_style import SocialStyle
     from .social_style_input import SocialStyleInput
+    from .subscription_group_type import SubscriptionGroupType
+    from .subscription_group_type_input import SubscriptionGroupTypeInput
     from .template_discount import TemplateDiscount
     from .template_status import TemplateStatus
     from .template_status_input import TemplateStatusInput
@@ -544,6 +554,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BroadcastSentWebhookEventData": ".broadcast_sent_webhook_event_data",
     "BroadcastSentWebhookEventDataBroadcast": ".broadcast_sent_webhook_event_data_broadcast",
     "BroadcastSentWebhookEventDataStatus": ".broadcast_sent_webhook_event_data_status",
+    "ChannelType": ".channel_type",
+    "ChannelTypeInput": ".channel_type_input",
     "ComponentStyle": ".component_style",
     "ComponentStyleInput": ".component_style_input",
     "ConflictErrorBody": ".conflict_error_body",
@@ -555,6 +567,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConflictErrorBodyDetailsSavedBy": ".conflict_error_body_details_saved_by",
     "ConflictErrorBodyDetailsSavedByKind": ".conflict_error_body_details_saved_by_kind",
     "ConflictErrorBodyErrorCode": ".conflict_error_body_error_code",
+    "ControlProfileSubscriptionsResponse": ".control_profile_subscriptions_response",
+    "ControlProfileSubscriptionsResponseSubscriptionGroupsItem": ".control_profile_subscriptions_response_subscription_groups_item",
     "DiscountKind": ".discount_kind",
     "DiscountKindInput": ".discount_kind_input",
     "EmailBouncedWebhookData": ".email_bounced_webhook_data",
@@ -755,6 +769,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReceivingDomainListResponse": ".receiving_domain_list_response",
     "ReceivingDomainStatus": ".receiving_domain_status",
     "ReceivingVerdict": ".receiving_verdict",
+    "SegmentMembershipType": ".segment_membership_type",
+    "SegmentStatus": ".segment_status",
     "SegmentflowErrorCode": ".segmentflow_error_code",
     "SenderProfile": ".sender_profile",
     "SenderProfileChannel": ".sender_profile_channel",
@@ -788,6 +804,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SocialSizeInput": ".social_size_input",
     "SocialStyle": ".social_style",
     "SocialStyleInput": ".social_style_input",
+    "SubscriptionGroupType": ".subscription_group_type",
+    "SubscriptionGroupTypeInput": ".subscription_group_type_input",
     "TemplateDiscount": ".template_discount",
     "TemplateStatus": ".template_status",
     "TemplateStatusInput": ".template_status_input",
@@ -968,6 +986,8 @@ __all__ = [
     "BroadcastSentWebhookEventData",
     "BroadcastSentWebhookEventDataBroadcast",
     "BroadcastSentWebhookEventDataStatus",
+    "ChannelType",
+    "ChannelTypeInput",
     "ComponentStyle",
     "ComponentStyleInput",
     "ConflictErrorBody",
@@ -979,6 +999,8 @@ __all__ = [
     "ConflictErrorBodyDetailsSavedBy",
     "ConflictErrorBodyDetailsSavedByKind",
     "ConflictErrorBodyErrorCode",
+    "ControlProfileSubscriptionsResponse",
+    "ControlProfileSubscriptionsResponseSubscriptionGroupsItem",
     "DiscountKind",
     "DiscountKindInput",
     "EmailBouncedWebhookData",
@@ -1179,6 +1201,8 @@ __all__ = [
     "ReceivingDomainListResponse",
     "ReceivingDomainStatus",
     "ReceivingVerdict",
+    "SegmentMembershipType",
+    "SegmentStatus",
     "SegmentflowErrorCode",
     "SenderProfile",
     "SenderProfileChannel",
@@ -1212,6 +1236,8 @@ __all__ = [
     "SocialSizeInput",
     "SocialStyle",
     "SocialStyleInput",
+    "SubscriptionGroupType",
+    "SubscriptionGroupTypeInput",
     "TemplateDiscount",
     "TemplateStatus",
     "TemplateStatusInput",

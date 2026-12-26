@@ -449,6 +449,34 @@ enrollment = segmentflow.journey_enrollments.get(started.enrollment_id)
 Like `emails.send`, both carry an idempotency key on every call, so a retry
 never records the event or starts the Journey twice.
 
+## Broadcasts, Segments and Subscription Groups
+
+These methods require version 0.16.0 or later.
+
+Preview a saved audience and create an unscheduled draft from a Template.
+Use `segments:read`, `subscription-groups:read`, `broadcasts:write` and
+`broadcasts:read` for this example.
+
+```python
+saved = segmentflow.segments.get("vip")
+count = segmentflow.segments.preview("vip")
+groups = segmentflow.subscription_groups.list()
+draft = segmentflow.broadcasts.create(segment_id=saved.id, template_key="product-launch")
+status = segmentflow.broadcasts.get(draft.id)
+stats = segmentflow.broadcasts.stats(draft.id)
+```
+
+To send immediately, include `send=True`, `from_` and `topic_id`. Add `scheduled_at`
+to schedule instead. Use a configured sender and the intended email group's
+ID. An AI assistant key can only draft. Broadcast creation has no idempotency
+key and never retries automatically. Check the dashboard before repeating a
+request that timed out.
+
+Use `subscription_groups.get` to read one group. With
+`subscription-groups:write`, use `create`, `update` and `delete` on the same
+client. Hide a group with subscribers to preserve their choices. To see one
+Profile's subscriptions, use `profiles.get_subscriptions` with `profiles:read`.
+
 ## Many emails at once
 
 `emails.batch_send` takes up to 100 independent sends. Each item has its own

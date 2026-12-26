@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import typing
 
+from ._broadcasts import AsyncBroadcastsClient, BroadcastsClient
 from ._conversations import AsyncConversationsClient, ConversationsClient
 from ._emails import AsyncEmailsClient, EmailsClient
 from ._errors import SegmentflowError
@@ -69,6 +70,7 @@ class SegmentflowClient(_GeneratedClient):
             headers=_with_sdk_header(headers),
             **kwargs,
         )
+        self._segmentflow_broadcasts: typing.Optional[BroadcastsClient] = None
         self._segmentflow_conversations: typing.Optional[ConversationsClient] = None
         self._segmentflow_emails: typing.Optional[EmailsClient] = None
         self._segmentflow_events: typing.Optional[EventsClient] = None
@@ -83,6 +85,12 @@ class SegmentflowClient(_GeneratedClient):
     @property
     def profiles(self) -> ProfilesClient:
         return super().profiles
+
+    @property
+    def broadcasts(self) -> BroadcastsClient:
+        if self._segmentflow_broadcasts is None:
+            self._segmentflow_broadcasts = BroadcastsClient(client_wrapper=self._client_wrapper)
+        return self._segmentflow_broadcasts
 
     @property
     def conversations(self) -> ConversationsClient:
@@ -141,6 +149,7 @@ class AsyncSegmentflowClient(_GeneratedAsyncClient):
             headers=_with_sdk_header(headers),
             **kwargs,
         )
+        self._segmentflow_broadcasts: typing.Optional[AsyncBroadcastsClient] = None
         self._segmentflow_conversations: typing.Optional[AsyncConversationsClient] = None
         self._segmentflow_emails: typing.Optional[AsyncEmailsClient] = None
         self._segmentflow_events: typing.Optional[AsyncEventsClient] = None
@@ -155,6 +164,12 @@ class AsyncSegmentflowClient(_GeneratedAsyncClient):
     @property
     def profiles(self) -> AsyncProfilesClient:
         return super().profiles
+
+    @property
+    def broadcasts(self) -> AsyncBroadcastsClient:
+        if self._segmentflow_broadcasts is None:
+            self._segmentflow_broadcasts = AsyncBroadcastsClient(client_wrapper=self._client_wrapper)
+        return self._segmentflow_broadcasts
 
     @property
     def conversations(self) -> AsyncConversationsClient:
