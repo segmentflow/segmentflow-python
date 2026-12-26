@@ -404,8 +404,25 @@ if typing.TYPE_CHECKING:
     )
     from .warming_capacity_exhausted_error_response import WarmingCapacityExhaustedErrorResponse
     from .warming_capacity_exhausted_error_response_details import WarmingCapacityExhaustedErrorResponseDetails
+    from .webhook_attempt_error_kind import WebhookAttemptErrorKind
+    from .webhook_delivery import WebhookDelivery
+    from .webhook_delivery_attempt import WebhookDeliveryAttempt
+    from .webhook_delivery_detail import WebhookDeliveryDetail
+    from .webhook_delivery_error_kind import WebhookDeliveryErrorKind
+    from .webhook_delivery_resend_failed_result import WebhookDeliveryResendFailedResult
+    from .webhook_delivery_status import WebhookDeliveryStatus
+    from .webhook_delivery_status_input import WebhookDeliveryStatusInput
     from .webhook_email_source import WebhookEmailSource
     from .webhook_email_source_type import WebhookEmailSourceType
+    from .webhook_endpoint import WebhookEndpoint
+    from .webhook_endpoint_created import WebhookEndpointCreated
+    from .webhook_endpoint_created_status import WebhookEndpointCreatedStatus
+    from .webhook_endpoint_list_item import WebhookEndpointListItem
+    from .webhook_endpoint_list_item_last24hours import WebhookEndpointListItemLast24Hours
+    from .webhook_endpoint_list_item_status import WebhookEndpointListItemStatus
+    from .webhook_endpoint_secret_rotated import WebhookEndpointSecretRotated
+    from .webhook_endpoint_secret_rotated_status import WebhookEndpointSecretRotatedStatus
+    from .webhook_endpoint_status import WebhookEndpointStatus
     from .webhook_event import (
         WebhookEvent,
         WebhookEvent_BroadcastFailed,
@@ -429,6 +446,10 @@ if typing.TYPE_CHECKING:
         WebhookEvent_ProfileSuppressionReleased,
         WebhookEvent_ProfileUnsubscribed,
     )
+    from .webhook_event_type import WebhookEventType
+    from .webhook_event_type_input import WebhookEventTypeInput
+    from .webhook_test_event_result import WebhookTestEventResult
+    from .webhook_test_event_result_status import WebhookTestEventResultStatus
 _dynamic_imports: typing.Dict[str, str] = {
     "AnsweredMessageSource": ".answered_message_source",
     "AnsweredMessageSourceType": ".answered_message_source_type",
@@ -814,9 +835,28 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TooManyRequestsErrorBody_WarmingCapacityExhausted": ".too_many_requests_error_body",
     "WarmingCapacityExhaustedErrorResponse": ".warming_capacity_exhausted_error_response",
     "WarmingCapacityExhaustedErrorResponseDetails": ".warming_capacity_exhausted_error_response_details",
+    "WebhookAttemptErrorKind": ".webhook_attempt_error_kind",
+    "WebhookDelivery": ".webhook_delivery",
+    "WebhookDeliveryAttempt": ".webhook_delivery_attempt",
+    "WebhookDeliveryDetail": ".webhook_delivery_detail",
+    "WebhookDeliveryErrorKind": ".webhook_delivery_error_kind",
+    "WebhookDeliveryResendFailedResult": ".webhook_delivery_resend_failed_result",
+    "WebhookDeliveryStatus": ".webhook_delivery_status",
+    "WebhookDeliveryStatusInput": ".webhook_delivery_status_input",
     "WebhookEmailSource": ".webhook_email_source",
     "WebhookEmailSourceType": ".webhook_email_source_type",
+    "WebhookEndpoint": ".webhook_endpoint",
+    "WebhookEndpointCreated": ".webhook_endpoint_created",
+    "WebhookEndpointCreatedStatus": ".webhook_endpoint_created_status",
+    "WebhookEndpointListItem": ".webhook_endpoint_list_item",
+    "WebhookEndpointListItemLast24Hours": ".webhook_endpoint_list_item_last24hours",
+    "WebhookEndpointListItemStatus": ".webhook_endpoint_list_item_status",
+    "WebhookEndpointSecretRotated": ".webhook_endpoint_secret_rotated",
+    "WebhookEndpointSecretRotatedStatus": ".webhook_endpoint_secret_rotated_status",
+    "WebhookEndpointStatus": ".webhook_endpoint_status",
     "WebhookEvent": ".webhook_event",
+    "WebhookEventType": ".webhook_event_type",
+    "WebhookEventTypeInput": ".webhook_event_type_input",
     "WebhookEvent_BroadcastFailed": ".webhook_event",
     "WebhookEvent_BroadcastSent": ".webhook_event",
     "WebhookEvent_EmailBounced": ".webhook_event",
@@ -837,6 +877,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WebhookEvent_ProfileSuppressed": ".webhook_event",
     "WebhookEvent_ProfileSuppressionReleased": ".webhook_event",
     "WebhookEvent_ProfileUnsubscribed": ".webhook_event",
+    "WebhookTestEventResult": ".webhook_test_event_result",
+    "WebhookTestEventResultStatus": ".webhook_test_event_result_status",
 }
 
 
@@ -1246,9 +1288,28 @@ __all__ = [
     "TooManyRequestsErrorBody_WarmingCapacityExhausted",
     "WarmingCapacityExhaustedErrorResponse",
     "WarmingCapacityExhaustedErrorResponseDetails",
+    "WebhookAttemptErrorKind",
+    "WebhookDelivery",
+    "WebhookDeliveryAttempt",
+    "WebhookDeliveryDetail",
+    "WebhookDeliveryErrorKind",
+    "WebhookDeliveryResendFailedResult",
+    "WebhookDeliveryStatus",
+    "WebhookDeliveryStatusInput",
     "WebhookEmailSource",
     "WebhookEmailSourceType",
+    "WebhookEndpoint",
+    "WebhookEndpointCreated",
+    "WebhookEndpointCreatedStatus",
+    "WebhookEndpointListItem",
+    "WebhookEndpointListItemLast24Hours",
+    "WebhookEndpointListItemStatus",
+    "WebhookEndpointSecretRotated",
+    "WebhookEndpointSecretRotatedStatus",
+    "WebhookEndpointStatus",
     "WebhookEvent",
+    "WebhookEventType",
+    "WebhookEventTypeInput",
     "WebhookEvent_BroadcastFailed",
     "WebhookEvent_BroadcastSent",
     "WebhookEvent_EmailBounced",
@@ -1269,4 +1330,6 @@ __all__ = [
     "WebhookEvent_ProfileSuppressed",
     "WebhookEvent_ProfileSuppressionReleased",
     "WebhookEvent_ProfileUnsubscribed",
+    "WebhookTestEventResult",
+    "WebhookTestEventResultStatus",
 ]

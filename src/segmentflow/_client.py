@@ -14,6 +14,7 @@ from ._generated.client import SegmentflowClient as _GeneratedClient
 from ._journeys import AsyncJourneysClient, JourneysClient
 from ._templates import AsyncTemplatesClient, TemplatesClient
 from ._version import __version__
+from ._webhook_endpoints import AsyncWebhookEndpointsClient, WebhookEndpointsClient
 from ._webhooks import Webhooks, webhooks
 
 if typing.TYPE_CHECKING:
@@ -71,6 +72,7 @@ class SegmentflowClient(_GeneratedClient):
             **kwargs,
         )
         self._segmentflow_broadcasts: typing.Optional[BroadcastsClient] = None
+        self._sf_endpoints: typing.Optional[WebhookEndpointsClient] = None
         self._segmentflow_conversations: typing.Optional[ConversationsClient] = None
         self._segmentflow_emails: typing.Optional[EmailsClient] = None
         self._segmentflow_events: typing.Optional[EventsClient] = None
@@ -85,6 +87,12 @@ class SegmentflowClient(_GeneratedClient):
     @property
     def profiles(self) -> ProfilesClient:
         return super().profiles
+
+    @property
+    def webhook_endpoints(self) -> WebhookEndpointsClient:
+        if self._sf_endpoints is None:
+            self._sf_endpoints = WebhookEndpointsClient(client_wrapper=self._client_wrapper)
+        return self._sf_endpoints
 
     @property
     def broadcasts(self) -> BroadcastsClient:
@@ -150,6 +158,7 @@ class AsyncSegmentflowClient(_GeneratedAsyncClient):
             **kwargs,
         )
         self._segmentflow_broadcasts: typing.Optional[AsyncBroadcastsClient] = None
+        self._sf_endpoints: typing.Optional[AsyncWebhookEndpointsClient] = None
         self._segmentflow_conversations: typing.Optional[AsyncConversationsClient] = None
         self._segmentflow_emails: typing.Optional[AsyncEmailsClient] = None
         self._segmentflow_events: typing.Optional[AsyncEventsClient] = None
@@ -164,6 +173,12 @@ class AsyncSegmentflowClient(_GeneratedAsyncClient):
     @property
     def profiles(self) -> AsyncProfilesClient:
         return super().profiles
+
+    @property
+    def webhook_endpoints(self) -> AsyncWebhookEndpointsClient:
+        if self._sf_endpoints is None:
+            self._sf_endpoints = AsyncWebhookEndpointsClient(client_wrapper=self._client_wrapper)
+        return self._sf_endpoints
 
     @property
     def broadcasts(self) -> AsyncBroadcastsClient:

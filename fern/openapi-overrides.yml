@@ -423,34 +423,45 @@ paths:
       x-fern-ignore: true
   "/api/v1/webhook-endpoints":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: webhookEndpoints
+      x-fern-sdk-method-name: list
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: webhookEndpoints
+      x-fern-sdk-method-name: create
   "/api/v1/webhook-endpoints/{endpointId}":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: webhookEndpoints
+      x-fern-sdk-method-name: get
     patch:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: webhookEndpoints
+      x-fern-sdk-method-name: update
     delete:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: webhookEndpoints
+      x-fern-sdk-method-name: delete
   "/api/v1/webhook-endpoints/{endpointId}/rotate-secret":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: webhookEndpoints
+      x-fern-sdk-method-name: rotateSecret
   "/api/v1/webhook-endpoints/{endpointId}/test":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: webhookEndpoints
+      x-fern-sdk-method-name: test
   "/api/v1/webhook-endpoints/{endpointId}/deliveries":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: webhookEndpoints
+      x-fern-sdk-method-name: listDeliveries
   "/api/v1/webhook-endpoints/{endpointId}/deliveries/{deliveryId}":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: webhookEndpoints
+      x-fern-sdk-method-name: getDelivery
   "/api/v1/webhook-endpoints/{endpointId}/deliveries/{deliveryId}/resend":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: webhookEndpoints
+      x-fern-sdk-method-name: resendDelivery
   "/api/v1/webhook-endpoints/{endpointId}/deliveries/resend-failed":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: webhookEndpoints
+      x-fern-sdk-method-name: resendFailed
   "/webhooks/segmentflow-event":
     post:
       x-fern-webhook: true

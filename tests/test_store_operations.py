@@ -213,7 +213,46 @@ CONTENT_CASES = [
 ]
 
 
+ENDPOINT_ID = "018f7a35-1111-7111-8111-222222222222"
+DELIVERY_ID = "018f7a35-1111-7111-8111-333333333333"
+HOOK = f"/webhook-endpoints/{ENDPOINT_ID}"
+LOG = f"{HOOK}/deliveries"
+URL = "https://example.com/events"
+ENDPOINT = {
+    "id": ENDPOINT_ID, "url": URL, "description": None, "eventTypes": ["email.sent"],
+    "version": 1, "status": "enabled", "revision": 1, "createdAt": NOW, "updatedAt": NOW,
+    "failingSince": None, "disabledAt": None,
+}
+DELIVERY = {
+    "id": DELIVERY_ID, "eventId": ENROLLMENT_ID, "eventType": "email.sent",
+    "test": False, "status": "failed", "attemptCount": 1, "occurredAt": NOW,
+    "lastAttemptAt": NOW, "nextAttemptAt": None, "lastResponseStatus": 400,
+    "lastErrorKind": "http_status", "completedAt": NOW, "createdAt": NOW,
+}
+
 CASES = [
+    Case("webhook_endpoints.list", [], {}, "GET", "/webhook-endpoints", None,
+         {"data": [{**ENDPOINT, "last24Hours": {"succeeded": 0, "failed": 1}}]}),
+    Case("webhook_endpoints.create", [], {"url": URL, "event_types": ["email.sent"]},
+         "POST", "/webhook-endpoints", {"url": URL, "eventTypes": ["email.sent"]}, {**ENDPOINT, "secret": "test-only"}),
+    Case("webhook_endpoints.get", [ENDPOINT_ID], {}, "GET", HOOK, None, ENDPOINT),
+    Case("webhook_endpoints.update", [ENDPOINT_ID], {"description": None, "expected_revision": 1},
+         "PATCH", HOOK, {"description": None, "expectedRevision": 1}, ENDPOINT),
+    Case("webhook_endpoints.rotate_secret", [ENDPOINT_ID], {}, "POST", f"{HOOK}/rotate-secret", None,
+         {**ENDPOINT, "secret": "test-only", "previousSecretExpiresAt": NOW}),
+    Case("webhook_endpoints.test", [ENDPOINT_ID], {"event_type": "email.sent"}, "POST", f"{HOOK}/test",
+         {"eventType": "email.sent"}, {"eventId": ENROLLMENT_ID, "deliveryId": DELIVERY_ID, "eventType": "email.sent",
+         "status": "failed", "attemptedAt": NOW, "durationMs": 5, "responseStatus": 400,
+         "responseExcerpt": None, "errorKind": "http_status"}),
+    Case("webhook_endpoints.list_deliveries", [ENDPOINT_ID],
+         {"status": "failed", "event_type": "email.sent", "cursor": DELIVERY_ID, "limit": 5},
+         "GET", f"{LOG}?status=failed&eventType=email.sent&cursor={DELIVERY_ID}&limit=5", None,
+         {"data": [DELIVERY], "nextCursor": None}),
+    Case("webhook_endpoints.get_delivery", [ENDPOINT_ID, DELIVERY_ID], {}, "GET", f"{LOG}/{DELIVERY_ID}", None,
+         {**DELIVERY, "requestBody": "{}", "attempts": []}),
+    Case("webhook_endpoints.resend_delivery", [ENDPOINT_ID, DELIVERY_ID], {}, "POST", f"{LOG}/{DELIVERY_ID}/resend", None, DELIVERY),
+    Case("webhook_endpoints.resend_failed", [ENDPOINT_ID], {"since": dt.datetime(2026, 11, 20, 10, tzinfo=dt.timezone.utc)},
+         "POST", f"{LOG}/resend-failed", {"since": "2026-11-20T10:00:00Z"}, {"queued": 1}),
     Case("assets.request_upload", [], {"filename": "hero.png", "content_type": "image/png", "size": 512},
          "POST", "/assets/upload-request", {"filename": "hero.png", "contentType": "image/png", "size": 512},
          {"assetId": CONTENT_ID, "uploadUrl": "https://upload.example.com/hero.png",
@@ -721,3 +760,25 @@ def test_content_requests_and_typed_errors(case: Case) -> None:
     assert len(recorder.requests) == 2
     for request in recorder.requests:
         assert_request(request, case)
+
+
+def test_webhook_delete_and_no_repeated_rotation() -> None:
+    error = {"errorCode": "INTERNAL_SERVER_ERROR", "message": "Failed"}
+    recorder = Recorder(httpx.Response(204), httpx.Response(500, json=error),
+                        httpx.Response(204), httpx.Response(500, json=error))
+    hooks = client(recorder).webhook_endpoints
+    hooks.delete(ENDPOINT_ID)
+    with pytest.raises(InternalServerError):
+        hooks.rotate_secret(ENDPOINT_ID, request_options={"max_retries": 2})
+
+    async def run() -> None:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(recorder)) as http:
+            endpoints = AsyncSegmentflowClient(api_key="sf_test_key", httpx_client=http).webhook_endpoints
+            await endpoints.delete(ENDPOINT_ID)
+            with pytest.raises(InternalServerError):
+                await endpoints.with_raw_response.rotate_secret(ENDPOINT_ID, request_options={"max_retries": 2})
+
+    asyncio.run(run())
+    assert [(req.method, str(req.url)) for req in recorder.requests] == [
+        ("DELETE", f"{API}{HOOK}"), ("POST", f"{API}{HOOK}/rotate-secret")
+    ] * 2

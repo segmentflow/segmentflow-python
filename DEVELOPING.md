@@ -25,6 +25,11 @@ uv build         # dist/segmentflow-<version>-py3-none-any.whl and .tar.gz
 
 ## Webhooks
 
+`src/segmentflow/_webhook_endpoints.py` wraps Fern's `webhook_endpoints` resource. Keep
+automatic retries off for mutations. Repeating a rotation can invalidate the
+previous secret, and repeating a test or replay can deliver twice. Keep
+signature verification separate so receivers can use it without an API key.
+
 `src/segmentflow/_webhooks.py` verifies Standard Webhooks signatures with the
 standard library (`hmac`, `hashlib`, `base64`) and parses the event into
 Fern's pydantic models, generated from the spec's `WebhookEvent` component: no

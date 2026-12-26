@@ -28,6 +28,7 @@ if typing.TYPE_CHECKING:
     from .sender_profiles.client import AsyncSenderProfilesClient, SenderProfilesClient
     from .subscription_groups.client import AsyncSubscriptionGroupsClient, SubscriptionGroupsClient
     from .templates.client import AsyncTemplatesClient, TemplatesClient
+    from .webhook_endpoints.client import AsyncWebhookEndpointsClient, WebhookEndpointsClient
 
 
 class SegmentflowClient:
@@ -128,6 +129,7 @@ class SegmentflowClient:
         self._emails: typing.Optional[EmailsClient] = None
         self._events: typing.Optional[EventsClient] = None
         self._forms: typing.Optional[FormsClient] = None
+        self._webhook_endpoints: typing.Optional[WebhookEndpointsClient] = None
         self._domains: typing.Optional[DomainsClient] = None
         self._sender_profiles: typing.Optional[SenderProfilesClient] = None
         self._mailboxes: typing.Optional[MailboxesClient] = None
@@ -244,6 +246,14 @@ class SegmentflowClient:
 
             self._forms = FormsClient(client_wrapper=self._client_wrapper)
         return self._forms
+
+    @property
+    def webhook_endpoints(self):
+        if self._webhook_endpoints is None:
+            from .webhook_endpoints.client import WebhookEndpointsClient  # noqa: E402
+
+            self._webhook_endpoints = WebhookEndpointsClient(client_wrapper=self._client_wrapper)
+        return self._webhook_endpoints
 
     @property
     def domains(self):
@@ -392,6 +402,7 @@ class AsyncSegmentflowClient:
         self._emails: typing.Optional[AsyncEmailsClient] = None
         self._events: typing.Optional[AsyncEventsClient] = None
         self._forms: typing.Optional[AsyncFormsClient] = None
+        self._webhook_endpoints: typing.Optional[AsyncWebhookEndpointsClient] = None
         self._domains: typing.Optional[AsyncDomainsClient] = None
         self._sender_profiles: typing.Optional[AsyncSenderProfilesClient] = None
         self._mailboxes: typing.Optional[AsyncMailboxesClient] = None
@@ -508,6 +519,14 @@ class AsyncSegmentflowClient:
 
             self._forms = AsyncFormsClient(client_wrapper=self._client_wrapper)
         return self._forms
+
+    @property
+    def webhook_endpoints(self):
+        if self._webhook_endpoints is None:
+            from .webhook_endpoints.client import AsyncWebhookEndpointsClient  # noqa: E402
+
+            self._webhook_endpoints = AsyncWebhookEndpointsClient(client_wrapper=self._client_wrapper)
+        return self._webhook_endpoints
 
     @property
     def domains(self):

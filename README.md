@@ -534,6 +534,31 @@ segmentflow.emails.batch_send(
 )
 ```
 
+## Manage webhook endpoints
+
+Available in SDK 0.18.0 or later.
+
+Reading endpoints and deliveries needs `webhooks:read`. Changes, tests and
+resends need `webhooks:write` and an owner or admin's key.
+
+```python
+hooks = segmentflow.webhook_endpoints
+endpoint = hooks.create(url="https://example.com/events", event_types=["email.bounced"])
+# Save endpoint.secret in your secret manager before testing.
+result = hooks.test(endpoint.id, event_type="email.bounced")
+failures = hooks.list_deliveries(endpoint.id, status="failed")
+```
+
+Use `list`, `get`, `update` and `delete` to manage endpoints. Pass the current
+`expected_revision` on updates. `rotate_secret` returns the new secret and
+`previous_secret_expires_at`. Inspect attempts with `get_delivery`, replay one
+with `resend_delivery` or queue failures with `resend_failed(endpoint.id, since=since)`
+using a timezone-aware datetime. The async client has the same methods.
+
+Keep secrets, delivery payloads and receiver responses out of logs. A resend
+keeps the event ID. Deduplicate by that ID. The SDK never automatically
+retries webhook mutations, including secret rotation.
+
 ## Receive webhooks
 
 Segmentflow POSTs an event to your Webhook Endpoint when something happens,
