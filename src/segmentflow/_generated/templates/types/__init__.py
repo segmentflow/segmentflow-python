@@ -6,6 +6,67 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .archive_templates_response import ArchiveTemplatesResponse
+    from .assign_template_group_templates_request_assignment import AssignTemplateGroupTemplatesRequestAssignment
+    from .assign_template_group_templates_response import AssignTemplateGroupTemplatesResponse
+    from .assign_template_group_templates_response_channel import AssignTemplateGroupTemplatesResponseChannel
+    from .assign_template_group_templates_response_fallback_mode import AssignTemplateGroupTemplatesResponseFallbackMode
+    from .assign_template_group_templates_response_generation_configuration_status import (
+        AssignTemplateGroupTemplatesResponseGenerationConfigurationStatus,
+    )
+    from .assign_template_group_templates_response_mappings_item import AssignTemplateGroupTemplatesResponseMappingsItem
+    from .assign_template_group_templates_response_mappings_item_generation_status import (
+        AssignTemplateGroupTemplatesResponseMappingsItemGenerationStatus,
+    )
+    from .assign_template_group_templates_response_mappings_item_template_authoring import (
+        AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoring,
+    )
+    from .assign_template_group_templates_response_mappings_item_template_authoring_automated_email_spec import (
+        AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringAutomatedEmailSpec,
+    )
+    from .assign_template_group_templates_response_mappings_item_template_authoring_automated_email_spec_reasons_item import (
+        AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringAutomatedEmailSpecReasonsItem,
+    )
+    from .assign_template_group_templates_response_mappings_item_template_authoring_default_design import (
+        AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringDefaultDesign,
+    )
+    from .assign_template_group_templates_response_mappings_item_template_authoring_default_design_reasons_item import (
+        AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringDefaultDesignReasonsItem,
+    )
+    from .assign_template_group_templates_response_mappings_item_template_authoring_label import (
+        AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringLabel,
+    )
+    from .assign_template_group_templates_response_mappings_item_template_authoring_manual_broadcast import (
+        AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualBroadcast,
+    )
+    from .assign_template_group_templates_response_mappings_item_template_authoring_manual_broadcast_reasons_item import (
+        AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualBroadcastReasonsItem,
+    )
+    from .assign_template_group_templates_response_mappings_item_template_authoring_manual_message_document import (
+        AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualMessageDocument,
+    )
+    from .assign_template_group_templates_response_mappings_item_template_authoring_manual_message_document_reasons_item import (
+        AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualMessageDocumentReasonsItem,
+    )
+    from .assign_template_group_templates_response_mappings_item_template_authoring_manual_newsletter import (
+        AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualNewsletter,
+    )
+    from .assign_template_group_templates_response_mappings_item_template_authoring_manual_newsletter_reasons_item import (
+        AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualNewsletterReasonsItem,
+    )
+    from .assign_template_group_templates_response_mappings_item_template_authoring_mode import (
+        AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringMode,
+    )
+    from .assign_template_group_templates_response_mappings_item_template_authoring_mode_source import (
+        AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringModeSource,
+    )
+    from .assign_template_group_templates_response_mappings_item_template_authoring_version import (
+        AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringVersion,
+    )
+    from .assign_template_group_templates_response_mappings_item_template_purpose import (
+        AssignTemplateGroupTemplatesResponseMappingsItemTemplatePurpose,
+    )
+    from .assign_template_group_templates_response_purpose import AssignTemplateGroupTemplatesResponsePurpose
     from .create_templates_request_definition import CreateTemplatesRequestDefinition
     from .create_templates_request_definition_authoring_mode import CreateTemplatesRequestDefinitionAuthoringMode
     from .create_templates_request_definition_body import CreateTemplatesRequestDefinitionBody
@@ -2123,6 +2184,166 @@ if typing.TYPE_CHECKING:
     from .create_templates_response_upload_variables_item import CreateTemplatesResponseUploadVariablesItem
     from .create_templates_response_upload_variables_item_kind import CreateTemplatesResponseUploadVariablesItemKind
     from .delete_templates_response import DeleteTemplatesResponse
+    from .duplicate_templates_request_body import DuplicateTemplatesRequestBody
+    from .duplicate_templates_request_body_purpose import DuplicateTemplatesRequestBodyPurpose
+    from .duplicate_templates_response import DuplicateTemplatesResponse
+    from .duplicate_templates_response_definition import DuplicateTemplatesResponseDefinition
+    from .duplicate_templates_response_definition_authoring_mode import (
+        DuplicateTemplatesResponseDefinitionAuthoringMode,
+    )
+    from .duplicate_templates_response_definition_body import DuplicateTemplatesResponseDefinitionBody
+    from .duplicate_templates_response_definition_body_elements_value import (
+        DuplicateTemplatesResponseDefinitionBodyElementsValue,
+    )
+    from .duplicate_templates_response_definition_body_spec_version import (
+        DuplicateTemplatesResponseDefinitionBodySpecVersion,
+    )
+    from .duplicate_templates_response_definition_brand_overrides_value import (
+        DuplicateTemplatesResponseDefinitionBrandOverridesValue,
+    )
+    from .duplicate_templates_response_definition_code_format import DuplicateTemplatesResponseDefinitionCodeFormat
+    from .duplicate_templates_response_definition_compatibility import DuplicateTemplatesResponseDefinitionCompatibility
+    from .duplicate_templates_response_definition_compatibility_expected_version import (
+        DuplicateTemplatesResponseDefinitionCompatibilityExpectedVersion,
+    )
+    from .duplicate_templates_response_definition_compatibility_issues_item import (
+        DuplicateTemplatesResponseDefinitionCompatibilityIssuesItem,
+    )
+    from .duplicate_templates_response_definition_compatibility_reason import (
+        DuplicateTemplatesResponseDefinitionCompatibilityReason,
+    )
+    from .duplicate_templates_response_definition_compatibility_status import (
+        DuplicateTemplatesResponseDefinitionCompatibilityStatus,
+    )
+    from .duplicate_templates_response_definition_default_body import DuplicateTemplatesResponseDefinitionDefaultBody
+    from .duplicate_templates_response_definition_default_body_type import (
+        DuplicateTemplatesResponseDefinitionDefaultBodyType,
+    )
+    from .duplicate_templates_response_definition_design_profile import (
+        DuplicateTemplatesResponseDefinitionDesignProfile,
+    )
+    from .duplicate_templates_response_definition_design_profile_allowed_pairings_item import (
+        DuplicateTemplatesResponseDefinitionDesignProfileAllowedPairingsItem,
+    )
+    from .duplicate_templates_response_definition_design_profile_allowed_pairings_item_background_role import (
+        DuplicateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemBackgroundRole,
+    )
+    from .duplicate_templates_response_definition_design_profile_allowed_pairings_item_foreground_role import (
+        DuplicateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemForegroundRole,
+    )
+    from .duplicate_templates_response_definition_design_profile_art_direction import (
+        DuplicateTemplatesResponseDefinitionDesignProfileArtDirection,
+    )
+    from .duplicate_templates_response_definition_design_profile_art_direction_content_density import (
+        DuplicateTemplatesResponseDefinitionDesignProfileArtDirectionContentDensity,
+    )
+    from .duplicate_templates_response_definition_design_profile_art_direction_cta_emphasis import (
+        DuplicateTemplatesResponseDefinitionDesignProfileArtDirectionCtaEmphasis,
+    )
+    from .duplicate_templates_response_definition_design_profile_art_direction_hero_treatment import (
+        DuplicateTemplatesResponseDefinitionDesignProfileArtDirectionHeroTreatment,
+    )
+    from .duplicate_templates_response_definition_design_profile_art_direction_palette_strategy import (
+        DuplicateTemplatesResponseDefinitionDesignProfileArtDirectionPaletteStrategy,
+    )
+    from .duplicate_templates_response_definition_design_profile_colors import (
+        DuplicateTemplatesResponseDefinitionDesignProfileColors,
+    )
+    from .duplicate_templates_response_definition_design_profile_imagery import (
+        DuplicateTemplatesResponseDefinitionDesignProfileImagery,
+    )
+    from .duplicate_templates_response_definition_design_profile_imagery_aspect_ratio import (
+        DuplicateTemplatesResponseDefinitionDesignProfileImageryAspectRatio,
+    )
+    from .duplicate_templates_response_definition_design_profile_imagery_treatment import (
+        DuplicateTemplatesResponseDefinitionDesignProfileImageryTreatment,
+    )
+    from .duplicate_templates_response_definition_design_profile_palette_strategy import (
+        DuplicateTemplatesResponseDefinitionDesignProfilePaletteStrategy,
+    )
+    from .duplicate_templates_response_definition_design_profile_shape import (
+        DuplicateTemplatesResponseDefinitionDesignProfileShape,
+    )
+    from .duplicate_templates_response_definition_design_profile_social_icon_style import (
+        DuplicateTemplatesResponseDefinitionDesignProfileSocialIconStyle,
+    )
+    from .duplicate_templates_response_definition_design_profile_source import (
+        DuplicateTemplatesResponseDefinitionDesignProfileSource,
+    )
+    from .duplicate_templates_response_definition_design_profile_spacing import (
+        DuplicateTemplatesResponseDefinitionDesignProfileSpacing,
+    )
+    from .duplicate_templates_response_definition_design_profile_typography import (
+        DuplicateTemplatesResponseDefinitionDesignProfileTypography,
+    )
+    from .duplicate_templates_response_definition_design_profile_version import (
+        DuplicateTemplatesResponseDefinitionDesignProfileVersion,
+    )
+    from .duplicate_templates_response_definition_email_contents_type import (
+        DuplicateTemplatesResponseDefinitionEmailContentsType,
+    )
+    from .duplicate_templates_response_definition_preheader import DuplicateTemplatesResponseDefinitionPreheader
+    from .duplicate_templates_response_definition_preheader_template import (
+        DuplicateTemplatesResponseDefinitionPreheaderTemplate,
+    )
+    from .duplicate_templates_response_definition_purpose import DuplicateTemplatesResponseDefinitionPurpose
+    from .duplicate_templates_response_definition_subject import DuplicateTemplatesResponseDefinitionSubject
+    from .duplicate_templates_response_definition_subject_template import (
+        DuplicateTemplatesResponseDefinitionSubjectTemplate,
+    )
+    from .duplicate_templates_response_definition_type import DuplicateTemplatesResponseDefinitionType
+    from .duplicate_templates_response_purpose import DuplicateTemplatesResponsePurpose
+    from .duplicate_templates_response_template_authoring import DuplicateTemplatesResponseTemplateAuthoring
+    from .duplicate_templates_response_template_authoring_automated_email_spec import (
+        DuplicateTemplatesResponseTemplateAuthoringAutomatedEmailSpec,
+    )
+    from .duplicate_templates_response_template_authoring_automated_email_spec_reasons_item import (
+        DuplicateTemplatesResponseTemplateAuthoringAutomatedEmailSpecReasonsItem,
+    )
+    from .duplicate_templates_response_template_authoring_default_design import (
+        DuplicateTemplatesResponseTemplateAuthoringDefaultDesign,
+    )
+    from .duplicate_templates_response_template_authoring_default_design_reasons_item import (
+        DuplicateTemplatesResponseTemplateAuthoringDefaultDesignReasonsItem,
+    )
+    from .duplicate_templates_response_template_authoring_label import DuplicateTemplatesResponseTemplateAuthoringLabel
+    from .duplicate_templates_response_template_authoring_manual_broadcast import (
+        DuplicateTemplatesResponseTemplateAuthoringManualBroadcast,
+    )
+    from .duplicate_templates_response_template_authoring_manual_broadcast_reasons_item import (
+        DuplicateTemplatesResponseTemplateAuthoringManualBroadcastReasonsItem,
+    )
+    from .duplicate_templates_response_template_authoring_manual_message_document import (
+        DuplicateTemplatesResponseTemplateAuthoringManualMessageDocument,
+    )
+    from .duplicate_templates_response_template_authoring_manual_message_document_reasons_item import (
+        DuplicateTemplatesResponseTemplateAuthoringManualMessageDocumentReasonsItem,
+    )
+    from .duplicate_templates_response_template_authoring_manual_newsletter import (
+        DuplicateTemplatesResponseTemplateAuthoringManualNewsletter,
+    )
+    from .duplicate_templates_response_template_authoring_manual_newsletter_reasons_item import (
+        DuplicateTemplatesResponseTemplateAuthoringManualNewsletterReasonsItem,
+    )
+    from .duplicate_templates_response_template_authoring_mode import DuplicateTemplatesResponseTemplateAuthoringMode
+    from .duplicate_templates_response_template_authoring_mode_source import (
+        DuplicateTemplatesResponseTemplateAuthoringModeSource,
+    )
+    from .duplicate_templates_response_template_authoring_version import (
+        DuplicateTemplatesResponseTemplateAuthoringVersion,
+    )
+    from .duplicate_templates_response_upload import DuplicateTemplatesResponseUpload
+    from .duplicate_templates_response_upload_source import DuplicateTemplatesResponseUploadSource
+    from .duplicate_templates_response_upload_source_renderer import DuplicateTemplatesResponseUploadSourceRenderer
+    from .duplicate_templates_response_upload_uploaded_by import DuplicateTemplatesResponseUploadUploadedBy
+    from .duplicate_templates_response_upload_uploaded_by_api_key import (
+        DuplicateTemplatesResponseUploadUploadedByApiKey,
+    )
+    from .duplicate_templates_response_upload_uploaded_by_member import DuplicateTemplatesResponseUploadUploadedByMember
+    from .duplicate_templates_response_upload_variables_item import DuplicateTemplatesResponseUploadVariablesItem
+    from .duplicate_templates_response_upload_variables_item_kind import (
+        DuplicateTemplatesResponseUploadVariablesItemKind,
+    )
     from .get_by_key_templates_response import GetByKeyTemplatesResponse
     from .get_by_key_templates_response_definition import GetByKeyTemplatesResponseDefinition
     from .get_by_key_templates_response_definition_authoring_mode import (
@@ -2473,6 +2694,7 @@ if typing.TYPE_CHECKING:
         ListTemplatesResponseItemTemplateAuthoringVersion,
     )
     from .list_templates_response_item_website import ListTemplatesResponseItemWebsite
+    from .unarchive_templates_response import UnarchiveTemplatesResponse
     from .update_templates_request_definition import UpdateTemplatesRequestDefinition
     from .update_templates_request_definition_authoring_mode import UpdateTemplatesRequestDefinitionAuthoringMode
     from .update_templates_request_definition_body import UpdateTemplatesRequestDefinitionBody
@@ -4766,6 +4988,31 @@ if typing.TYPE_CHECKING:
     from .upload_templates_response_variables_item_kind import UploadTemplatesResponseVariablesItemKind
     from .upload_templates_response_version import UploadTemplatesResponseVersion
 _dynamic_imports: typing.Dict[str, str] = {
+    "ArchiveTemplatesResponse": ".archive_templates_response",
+    "AssignTemplateGroupTemplatesRequestAssignment": ".assign_template_group_templates_request_assignment",
+    "AssignTemplateGroupTemplatesResponse": ".assign_template_group_templates_response",
+    "AssignTemplateGroupTemplatesResponseChannel": ".assign_template_group_templates_response_channel",
+    "AssignTemplateGroupTemplatesResponseFallbackMode": ".assign_template_group_templates_response_fallback_mode",
+    "AssignTemplateGroupTemplatesResponseGenerationConfigurationStatus": ".assign_template_group_templates_response_generation_configuration_status",
+    "AssignTemplateGroupTemplatesResponseMappingsItem": ".assign_template_group_templates_response_mappings_item",
+    "AssignTemplateGroupTemplatesResponseMappingsItemGenerationStatus": ".assign_template_group_templates_response_mappings_item_generation_status",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoring": ".assign_template_group_templates_response_mappings_item_template_authoring",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringAutomatedEmailSpec": ".assign_template_group_templates_response_mappings_item_template_authoring_automated_email_spec",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringAutomatedEmailSpecReasonsItem": ".assign_template_group_templates_response_mappings_item_template_authoring_automated_email_spec_reasons_item",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringDefaultDesign": ".assign_template_group_templates_response_mappings_item_template_authoring_default_design",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringDefaultDesignReasonsItem": ".assign_template_group_templates_response_mappings_item_template_authoring_default_design_reasons_item",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringLabel": ".assign_template_group_templates_response_mappings_item_template_authoring_label",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualBroadcast": ".assign_template_group_templates_response_mappings_item_template_authoring_manual_broadcast",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualBroadcastReasonsItem": ".assign_template_group_templates_response_mappings_item_template_authoring_manual_broadcast_reasons_item",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualMessageDocument": ".assign_template_group_templates_response_mappings_item_template_authoring_manual_message_document",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualMessageDocumentReasonsItem": ".assign_template_group_templates_response_mappings_item_template_authoring_manual_message_document_reasons_item",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualNewsletter": ".assign_template_group_templates_response_mappings_item_template_authoring_manual_newsletter",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualNewsletterReasonsItem": ".assign_template_group_templates_response_mappings_item_template_authoring_manual_newsletter_reasons_item",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringMode": ".assign_template_group_templates_response_mappings_item_template_authoring_mode",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringModeSource": ".assign_template_group_templates_response_mappings_item_template_authoring_mode_source",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringVersion": ".assign_template_group_templates_response_mappings_item_template_authoring_version",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplatePurpose": ".assign_template_group_templates_response_mappings_item_template_purpose",
+    "AssignTemplateGroupTemplatesResponsePurpose": ".assign_template_group_templates_response_purpose",
     "CreateTemplatesRequestDefinition": ".create_templates_request_definition",
     "CreateTemplatesRequestDefinitionAuthoringMode": ".create_templates_request_definition_authoring_mode",
     "CreateTemplatesRequestDefinitionBody": ".create_templates_request_definition_body",
@@ -5519,6 +5766,74 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateTemplatesResponseUploadVariablesItem": ".create_templates_response_upload_variables_item",
     "CreateTemplatesResponseUploadVariablesItemKind": ".create_templates_response_upload_variables_item_kind",
     "DeleteTemplatesResponse": ".delete_templates_response",
+    "DuplicateTemplatesRequestBody": ".duplicate_templates_request_body",
+    "DuplicateTemplatesRequestBodyPurpose": ".duplicate_templates_request_body_purpose",
+    "DuplicateTemplatesResponse": ".duplicate_templates_response",
+    "DuplicateTemplatesResponseDefinition": ".duplicate_templates_response_definition",
+    "DuplicateTemplatesResponseDefinitionAuthoringMode": ".duplicate_templates_response_definition_authoring_mode",
+    "DuplicateTemplatesResponseDefinitionBody": ".duplicate_templates_response_definition_body",
+    "DuplicateTemplatesResponseDefinitionBodyElementsValue": ".duplicate_templates_response_definition_body_elements_value",
+    "DuplicateTemplatesResponseDefinitionBodySpecVersion": ".duplicate_templates_response_definition_body_spec_version",
+    "DuplicateTemplatesResponseDefinitionBrandOverridesValue": ".duplicate_templates_response_definition_brand_overrides_value",
+    "DuplicateTemplatesResponseDefinitionCodeFormat": ".duplicate_templates_response_definition_code_format",
+    "DuplicateTemplatesResponseDefinitionCompatibility": ".duplicate_templates_response_definition_compatibility",
+    "DuplicateTemplatesResponseDefinitionCompatibilityExpectedVersion": ".duplicate_templates_response_definition_compatibility_expected_version",
+    "DuplicateTemplatesResponseDefinitionCompatibilityIssuesItem": ".duplicate_templates_response_definition_compatibility_issues_item",
+    "DuplicateTemplatesResponseDefinitionCompatibilityReason": ".duplicate_templates_response_definition_compatibility_reason",
+    "DuplicateTemplatesResponseDefinitionCompatibilityStatus": ".duplicate_templates_response_definition_compatibility_status",
+    "DuplicateTemplatesResponseDefinitionDefaultBody": ".duplicate_templates_response_definition_default_body",
+    "DuplicateTemplatesResponseDefinitionDefaultBodyType": ".duplicate_templates_response_definition_default_body_type",
+    "DuplicateTemplatesResponseDefinitionDesignProfile": ".duplicate_templates_response_definition_design_profile",
+    "DuplicateTemplatesResponseDefinitionDesignProfileAllowedPairingsItem": ".duplicate_templates_response_definition_design_profile_allowed_pairings_item",
+    "DuplicateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemBackgroundRole": ".duplicate_templates_response_definition_design_profile_allowed_pairings_item_background_role",
+    "DuplicateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemForegroundRole": ".duplicate_templates_response_definition_design_profile_allowed_pairings_item_foreground_role",
+    "DuplicateTemplatesResponseDefinitionDesignProfileArtDirection": ".duplicate_templates_response_definition_design_profile_art_direction",
+    "DuplicateTemplatesResponseDefinitionDesignProfileArtDirectionContentDensity": ".duplicate_templates_response_definition_design_profile_art_direction_content_density",
+    "DuplicateTemplatesResponseDefinitionDesignProfileArtDirectionCtaEmphasis": ".duplicate_templates_response_definition_design_profile_art_direction_cta_emphasis",
+    "DuplicateTemplatesResponseDefinitionDesignProfileArtDirectionHeroTreatment": ".duplicate_templates_response_definition_design_profile_art_direction_hero_treatment",
+    "DuplicateTemplatesResponseDefinitionDesignProfileArtDirectionPaletteStrategy": ".duplicate_templates_response_definition_design_profile_art_direction_palette_strategy",
+    "DuplicateTemplatesResponseDefinitionDesignProfileColors": ".duplicate_templates_response_definition_design_profile_colors",
+    "DuplicateTemplatesResponseDefinitionDesignProfileImagery": ".duplicate_templates_response_definition_design_profile_imagery",
+    "DuplicateTemplatesResponseDefinitionDesignProfileImageryAspectRatio": ".duplicate_templates_response_definition_design_profile_imagery_aspect_ratio",
+    "DuplicateTemplatesResponseDefinitionDesignProfileImageryTreatment": ".duplicate_templates_response_definition_design_profile_imagery_treatment",
+    "DuplicateTemplatesResponseDefinitionDesignProfilePaletteStrategy": ".duplicate_templates_response_definition_design_profile_palette_strategy",
+    "DuplicateTemplatesResponseDefinitionDesignProfileShape": ".duplicate_templates_response_definition_design_profile_shape",
+    "DuplicateTemplatesResponseDefinitionDesignProfileSocialIconStyle": ".duplicate_templates_response_definition_design_profile_social_icon_style",
+    "DuplicateTemplatesResponseDefinitionDesignProfileSource": ".duplicate_templates_response_definition_design_profile_source",
+    "DuplicateTemplatesResponseDefinitionDesignProfileSpacing": ".duplicate_templates_response_definition_design_profile_spacing",
+    "DuplicateTemplatesResponseDefinitionDesignProfileTypography": ".duplicate_templates_response_definition_design_profile_typography",
+    "DuplicateTemplatesResponseDefinitionDesignProfileVersion": ".duplicate_templates_response_definition_design_profile_version",
+    "DuplicateTemplatesResponseDefinitionEmailContentsType": ".duplicate_templates_response_definition_email_contents_type",
+    "DuplicateTemplatesResponseDefinitionPreheader": ".duplicate_templates_response_definition_preheader",
+    "DuplicateTemplatesResponseDefinitionPreheaderTemplate": ".duplicate_templates_response_definition_preheader_template",
+    "DuplicateTemplatesResponseDefinitionPurpose": ".duplicate_templates_response_definition_purpose",
+    "DuplicateTemplatesResponseDefinitionSubject": ".duplicate_templates_response_definition_subject",
+    "DuplicateTemplatesResponseDefinitionSubjectTemplate": ".duplicate_templates_response_definition_subject_template",
+    "DuplicateTemplatesResponseDefinitionType": ".duplicate_templates_response_definition_type",
+    "DuplicateTemplatesResponsePurpose": ".duplicate_templates_response_purpose",
+    "DuplicateTemplatesResponseTemplateAuthoring": ".duplicate_templates_response_template_authoring",
+    "DuplicateTemplatesResponseTemplateAuthoringAutomatedEmailSpec": ".duplicate_templates_response_template_authoring_automated_email_spec",
+    "DuplicateTemplatesResponseTemplateAuthoringAutomatedEmailSpecReasonsItem": ".duplicate_templates_response_template_authoring_automated_email_spec_reasons_item",
+    "DuplicateTemplatesResponseTemplateAuthoringDefaultDesign": ".duplicate_templates_response_template_authoring_default_design",
+    "DuplicateTemplatesResponseTemplateAuthoringDefaultDesignReasonsItem": ".duplicate_templates_response_template_authoring_default_design_reasons_item",
+    "DuplicateTemplatesResponseTemplateAuthoringLabel": ".duplicate_templates_response_template_authoring_label",
+    "DuplicateTemplatesResponseTemplateAuthoringManualBroadcast": ".duplicate_templates_response_template_authoring_manual_broadcast",
+    "DuplicateTemplatesResponseTemplateAuthoringManualBroadcastReasonsItem": ".duplicate_templates_response_template_authoring_manual_broadcast_reasons_item",
+    "DuplicateTemplatesResponseTemplateAuthoringManualMessageDocument": ".duplicate_templates_response_template_authoring_manual_message_document",
+    "DuplicateTemplatesResponseTemplateAuthoringManualMessageDocumentReasonsItem": ".duplicate_templates_response_template_authoring_manual_message_document_reasons_item",
+    "DuplicateTemplatesResponseTemplateAuthoringManualNewsletter": ".duplicate_templates_response_template_authoring_manual_newsletter",
+    "DuplicateTemplatesResponseTemplateAuthoringManualNewsletterReasonsItem": ".duplicate_templates_response_template_authoring_manual_newsletter_reasons_item",
+    "DuplicateTemplatesResponseTemplateAuthoringMode": ".duplicate_templates_response_template_authoring_mode",
+    "DuplicateTemplatesResponseTemplateAuthoringModeSource": ".duplicate_templates_response_template_authoring_mode_source",
+    "DuplicateTemplatesResponseTemplateAuthoringVersion": ".duplicate_templates_response_template_authoring_version",
+    "DuplicateTemplatesResponseUpload": ".duplicate_templates_response_upload",
+    "DuplicateTemplatesResponseUploadSource": ".duplicate_templates_response_upload_source",
+    "DuplicateTemplatesResponseUploadSourceRenderer": ".duplicate_templates_response_upload_source_renderer",
+    "DuplicateTemplatesResponseUploadUploadedBy": ".duplicate_templates_response_upload_uploaded_by",
+    "DuplicateTemplatesResponseUploadUploadedByApiKey": ".duplicate_templates_response_upload_uploaded_by_api_key",
+    "DuplicateTemplatesResponseUploadUploadedByMember": ".duplicate_templates_response_upload_uploaded_by_member",
+    "DuplicateTemplatesResponseUploadVariablesItem": ".duplicate_templates_response_upload_variables_item",
+    "DuplicateTemplatesResponseUploadVariablesItemKind": ".duplicate_templates_response_upload_variables_item_kind",
     "GetByKeyTemplatesResponse": ".get_by_key_templates_response",
     "GetByKeyTemplatesResponseDefinition": ".get_by_key_templates_response_definition",
     "GetByKeyTemplatesResponseDefinitionAuthoringMode": ".get_by_key_templates_response_definition_authoring_mode",
@@ -5679,6 +5994,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListTemplatesResponseItemTemplateAuthoringModeSource": ".list_templates_response_item_template_authoring_mode_source",
     "ListTemplatesResponseItemTemplateAuthoringVersion": ".list_templates_response_item_template_authoring_version",
     "ListTemplatesResponseItemWebsite": ".list_templates_response_item_website",
+    "UnarchiveTemplatesResponse": ".unarchive_templates_response",
     "UpdateTemplatesRequestDefinition": ".update_templates_request_definition",
     "UpdateTemplatesRequestDefinitionAuthoringMode": ".update_templates_request_definition_authoring_mode",
     "UpdateTemplatesRequestDefinitionBody": ".update_templates_request_definition_body",
@@ -6524,6 +6840,31 @@ def __dir__():
 
 
 __all__ = [
+    "ArchiveTemplatesResponse",
+    "AssignTemplateGroupTemplatesRequestAssignment",
+    "AssignTemplateGroupTemplatesResponse",
+    "AssignTemplateGroupTemplatesResponseChannel",
+    "AssignTemplateGroupTemplatesResponseFallbackMode",
+    "AssignTemplateGroupTemplatesResponseGenerationConfigurationStatus",
+    "AssignTemplateGroupTemplatesResponseMappingsItem",
+    "AssignTemplateGroupTemplatesResponseMappingsItemGenerationStatus",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoring",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringAutomatedEmailSpec",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringAutomatedEmailSpecReasonsItem",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringDefaultDesign",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringDefaultDesignReasonsItem",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringLabel",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualBroadcast",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualBroadcastReasonsItem",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualMessageDocument",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualMessageDocumentReasonsItem",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualNewsletter",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringManualNewsletterReasonsItem",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringMode",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringModeSource",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplateAuthoringVersion",
+    "AssignTemplateGroupTemplatesResponseMappingsItemTemplatePurpose",
+    "AssignTemplateGroupTemplatesResponsePurpose",
     "CreateTemplatesRequestDefinition",
     "CreateTemplatesRequestDefinitionAuthoringMode",
     "CreateTemplatesRequestDefinitionBody",
@@ -7277,6 +7618,74 @@ __all__ = [
     "CreateTemplatesResponseUploadVariablesItem",
     "CreateTemplatesResponseUploadVariablesItemKind",
     "DeleteTemplatesResponse",
+    "DuplicateTemplatesRequestBody",
+    "DuplicateTemplatesRequestBodyPurpose",
+    "DuplicateTemplatesResponse",
+    "DuplicateTemplatesResponseDefinition",
+    "DuplicateTemplatesResponseDefinitionAuthoringMode",
+    "DuplicateTemplatesResponseDefinitionBody",
+    "DuplicateTemplatesResponseDefinitionBodyElementsValue",
+    "DuplicateTemplatesResponseDefinitionBodySpecVersion",
+    "DuplicateTemplatesResponseDefinitionBrandOverridesValue",
+    "DuplicateTemplatesResponseDefinitionCodeFormat",
+    "DuplicateTemplatesResponseDefinitionCompatibility",
+    "DuplicateTemplatesResponseDefinitionCompatibilityExpectedVersion",
+    "DuplicateTemplatesResponseDefinitionCompatibilityIssuesItem",
+    "DuplicateTemplatesResponseDefinitionCompatibilityReason",
+    "DuplicateTemplatesResponseDefinitionCompatibilityStatus",
+    "DuplicateTemplatesResponseDefinitionDefaultBody",
+    "DuplicateTemplatesResponseDefinitionDefaultBodyType",
+    "DuplicateTemplatesResponseDefinitionDesignProfile",
+    "DuplicateTemplatesResponseDefinitionDesignProfileAllowedPairingsItem",
+    "DuplicateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemBackgroundRole",
+    "DuplicateTemplatesResponseDefinitionDesignProfileAllowedPairingsItemForegroundRole",
+    "DuplicateTemplatesResponseDefinitionDesignProfileArtDirection",
+    "DuplicateTemplatesResponseDefinitionDesignProfileArtDirectionContentDensity",
+    "DuplicateTemplatesResponseDefinitionDesignProfileArtDirectionCtaEmphasis",
+    "DuplicateTemplatesResponseDefinitionDesignProfileArtDirectionHeroTreatment",
+    "DuplicateTemplatesResponseDefinitionDesignProfileArtDirectionPaletteStrategy",
+    "DuplicateTemplatesResponseDefinitionDesignProfileColors",
+    "DuplicateTemplatesResponseDefinitionDesignProfileImagery",
+    "DuplicateTemplatesResponseDefinitionDesignProfileImageryAspectRatio",
+    "DuplicateTemplatesResponseDefinitionDesignProfileImageryTreatment",
+    "DuplicateTemplatesResponseDefinitionDesignProfilePaletteStrategy",
+    "DuplicateTemplatesResponseDefinitionDesignProfileShape",
+    "DuplicateTemplatesResponseDefinitionDesignProfileSocialIconStyle",
+    "DuplicateTemplatesResponseDefinitionDesignProfileSource",
+    "DuplicateTemplatesResponseDefinitionDesignProfileSpacing",
+    "DuplicateTemplatesResponseDefinitionDesignProfileTypography",
+    "DuplicateTemplatesResponseDefinitionDesignProfileVersion",
+    "DuplicateTemplatesResponseDefinitionEmailContentsType",
+    "DuplicateTemplatesResponseDefinitionPreheader",
+    "DuplicateTemplatesResponseDefinitionPreheaderTemplate",
+    "DuplicateTemplatesResponseDefinitionPurpose",
+    "DuplicateTemplatesResponseDefinitionSubject",
+    "DuplicateTemplatesResponseDefinitionSubjectTemplate",
+    "DuplicateTemplatesResponseDefinitionType",
+    "DuplicateTemplatesResponsePurpose",
+    "DuplicateTemplatesResponseTemplateAuthoring",
+    "DuplicateTemplatesResponseTemplateAuthoringAutomatedEmailSpec",
+    "DuplicateTemplatesResponseTemplateAuthoringAutomatedEmailSpecReasonsItem",
+    "DuplicateTemplatesResponseTemplateAuthoringDefaultDesign",
+    "DuplicateTemplatesResponseTemplateAuthoringDefaultDesignReasonsItem",
+    "DuplicateTemplatesResponseTemplateAuthoringLabel",
+    "DuplicateTemplatesResponseTemplateAuthoringManualBroadcast",
+    "DuplicateTemplatesResponseTemplateAuthoringManualBroadcastReasonsItem",
+    "DuplicateTemplatesResponseTemplateAuthoringManualMessageDocument",
+    "DuplicateTemplatesResponseTemplateAuthoringManualMessageDocumentReasonsItem",
+    "DuplicateTemplatesResponseTemplateAuthoringManualNewsletter",
+    "DuplicateTemplatesResponseTemplateAuthoringManualNewsletterReasonsItem",
+    "DuplicateTemplatesResponseTemplateAuthoringMode",
+    "DuplicateTemplatesResponseTemplateAuthoringModeSource",
+    "DuplicateTemplatesResponseTemplateAuthoringVersion",
+    "DuplicateTemplatesResponseUpload",
+    "DuplicateTemplatesResponseUploadSource",
+    "DuplicateTemplatesResponseUploadSourceRenderer",
+    "DuplicateTemplatesResponseUploadUploadedBy",
+    "DuplicateTemplatesResponseUploadUploadedByApiKey",
+    "DuplicateTemplatesResponseUploadUploadedByMember",
+    "DuplicateTemplatesResponseUploadVariablesItem",
+    "DuplicateTemplatesResponseUploadVariablesItemKind",
     "GetByKeyTemplatesResponse",
     "GetByKeyTemplatesResponseDefinition",
     "GetByKeyTemplatesResponseDefinitionAuthoringMode",
@@ -7437,6 +7846,7 @@ __all__ = [
     "ListTemplatesResponseItemTemplateAuthoringModeSource",
     "ListTemplatesResponseItemTemplateAuthoringVersion",
     "ListTemplatesResponseItemWebsite",
+    "UnarchiveTemplatesResponse",
     "UpdateTemplatesRequestDefinition",
     "UpdateTemplatesRequestDefinitionAuthoringMode",
     "UpdateTemplatesRequestDefinitionBody",

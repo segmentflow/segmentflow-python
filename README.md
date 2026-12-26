@@ -100,6 +100,44 @@ To replace the kit, pass a `BrandKitInput` as `brand_kit`, the revision
 from `brand_kits.get(brand_id).brand_meta.revision` as `expected_revision`
 and a unique `save_id`.
 
+## Upload public assets and check jobs
+
+With SDK 0.17.0 or later, use `assets:write` to publish marketing files.
+Keep the upload URL private and use the returned headers for the PUT.
+Use the final `asset.url` in an email. Never publish customer files here.
+
+```python
+from pathlib import Path
+import httpx
+
+data = Path("hero.png").read_bytes()
+upload = segmentflow.assets.request_upload(
+    filename="hero.png", content_type="image/png", size=len(data),
+)
+httpx.put(upload.upload_url, headers=upload.headers, content=data).raise_for_status()
+asset = segmentflow.assets.finalize(
+    upload.asset_id, alt_text="Our spring collection",
+).asset
+```
+
+To analyze an image, call `job = segmentflow.assets.enrich(asset.id)`.
+This can use AI Credits. Check the job with `background-jobs:read` and
+`segmentflow.background_jobs.status(job.workflow_id)`.
+
+Create a separate copy of an editable Template.
+
+```python
+from segmentflow import DuplicateTemplatesRequestBody
+
+copy = segmentflow.templates.duplicate(
+    saved.id, request=DuplicateTemplatesRequestBody(name="Reminder copy"),
+)
+```
+
+Use `templates.assign_template_group`, `archive` and `unarchive` to manage it.
+`brand_kits.set_default` selects a kit, `clear` removes its settings and
+`extract_from_website` starts extraction without an explicit kit ID.
+
 ## Personalize and preview a saved Template
 
 Find a person with `profiles.list` or use a Profile ID you already have.

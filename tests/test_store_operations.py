@@ -14,6 +14,7 @@ import pytest
 from segmentflow import (
     AsyncSegmentflowClient,
     ConflictError,
+    DuplicateTemplatesRequestBody,
     ForbiddenError,
     InternalServerError,
     NotFoundError,
@@ -190,7 +191,46 @@ SCHEDULED: Json = {
     "from_": "hello@example.com", "scheduled_at": "in 1 hour", "send": True,
 }
 
+CONTENT_ID = "018f7a35-1111-7111-8111-111111111111"
+CONTENT_CASES = [
+    Case("templates.duplicate", [CONTENT_ID], {"request": DuplicateTemplatesRequestBody(name="Copy")}, "POST", f"/templates/{CONTENT_ID}/duplicate", {"name": "Copy"}, {}),
+    Case("templates.archive", [CONTENT_ID], {}, "POST", f"/templates/{CONTENT_ID}/archive", None, {}),
+    Case("templates.unarchive", [CONTENT_ID], {}, "POST", f"/templates/{CONTENT_ID}/unarchive", None, {}),
+    Case("templates.assign_template_group", [CONTENT_ID], {"assignment": None}, "PUT", f"/templates/{CONTENT_ID}/template-group", {"assignment": None}, {}),
+    Case("brand_kits.clear", [CONTENT_ID], {}, "POST", f"/brand-kit/{CONTENT_ID}/clear", None, {}),
+    Case("brand_kits.set_default", [CONTENT_ID], {}, "POST", f"/brand-kit/{CONTENT_ID}/set-default", None, {}),
+    Case("brand_kits.extract_from_website", [], {"website_url": "https://example.com"}, "POST", "/brand-kit/extract", {"websiteUrl": "https://example.com"}, {}),
+    Case("assets.list", [], {}, "GET", "/assets", None, {}),
+    Case("assets.create", [], {"filename": "hero.png", "content_type": "image/png", "size": 512, "s3key": "upload/hero.png"}, "POST", "/assets", {"filename": "hero.png", "contentType": "image/png", "size": 512, "s3Key": "upload/hero.png"}, {}),
+    Case("assets.get_upload_url", [], {"filename": "hero.png", "content_type": "image/png", "size": 512}, "POST", "/assets/upload-url", {"filename": "hero.png", "contentType": "image/png", "size": 512}, {}),
+    Case("assets.request_upload", [], {"filename": "hero.png", "content_type": "image/png", "size": 512}, "POST", "/assets/upload-request", {"filename": "hero.png", "contentType": "image/png", "size": 512}, {}),
+    Case("assets.finalize", [CONTENT_ID], {"alt_text": "Tea"}, "POST", f"/assets/{CONTENT_ID}/finalize", {"altText": "Tea"}, {}),
+    Case("assets.update_metadata", [CONTENT_ID], {"tags": ["tea"]}, "PATCH", f"/assets/{CONTENT_ID}", {"tags": ["tea"]}, {}),
+    Case("assets.enrich", [CONTENT_ID], {}, "POST", f"/assets/{CONTENT_ID}/enrich", None, {}),
+    Case("assets.bulk_enrich", [], {"ids": [CONTENT_ID]}, "POST", "/assets/enrich", {"ids": [CONTENT_ID]}, {}),
+    Case("assets.delete", [CONTENT_ID], {}, "DELETE", f"/assets/{CONTENT_ID}", None, {}),
+    Case("background_jobs.status", ["job-1"], {}, "GET", "/background-jobs/job-1/status", None, {}),
+]
+
+
 CASES = [
+    Case("assets.request_upload", [], {"filename": "hero.png", "content_type": "image/png", "size": 512},
+         "POST", "/assets/upload-request", {"filename": "hero.png", "contentType": "image/png", "size": 512},
+         {"assetId": CONTENT_ID, "uploadUrl": "https://upload.example.com/hero.png",
+          "headers": {"content-type": "image/png"}, "expiresAt": NOW}),
+    Case("assets.finalize", [CONTENT_ID], {"alt_text": "Tea"}, "POST", f"/assets/{CONTENT_ID}/finalize",
+         {"altText": "Tea"}, {"asset": {"id": CONTENT_ID, "filename": "hero.png", "contentType": "image/png",
+                                         "size": 512, "url": "https://cdn.example.com/hero.png",
+                                         "width": 64, "height": 64, "createdAt": NOW}}),
+    Case("brand_kits.extract_from_website", [], {"website_url": "https://example.com"}, "POST",
+         "/brand-kit/extract", {"websiteUrl": "https://example.com"},
+         {"success": True, "workflowId": "job-1", "message": "Started", "brandId": CONTENT_ID}),
+    Case("templates.archive", [CONTENT_ID], {}, "POST", f"/templates/{CONTENT_ID}/archive", None,
+         {"id": CONTENT_ID, "organizationId": GROUP_ID, "name": "Launch", "type": "Email", "status": "Archived",
+          "statusBeforeArchive": "Active", "createdAt": NOW, "updatedAt": NOW}),
+    Case("background_jobs.status", ["job-1"], {}, "GET", "/background-jobs/job-1/status", None,
+         {"workflowId": "job-1", "workflowType": "asset", "status": "RUNNING", "startTime": NOW}),
+    Case("assets.list", [], {}, "GET", "/assets", None, {"success": True, "assets": []}),
     Case("segments.get", ["vip"], {}, "GET", "/segments/vip", None, {
         "id": GROUP_ID, "key": "vip", "name": "VIP", "membershipType": "computed",
         "status": "Running", "userCount": 5, "createdAt": NOW, "updatedAt": NOW,
@@ -662,3 +702,22 @@ def test_group_delete_and_broadcast_no_retry() -> None:
     assert [(req.method, str(req.url)) for req in recorder.requests] == [
         ("DELETE", f"{API}/subscription-groups/{GROUP_ID}"), ("POST", f"{API}/broadcasts")
     ] * 2
+
+
+@pytest.mark.parametrize("case", CONTENT_CASES, ids=lambda case: case.name)
+def test_content_requests_and_typed_errors(case: Case) -> None:
+    """Exercise the sync and async wire format without fabricating large editor responses."""
+    recorder = Recorder(*(httpx.Response(403, json={"errorCode": "FORBIDDEN", "message": "Forbidden"}) for _ in range(2)))
+    with pytest.raises(ForbiddenError):
+        operation(client(recorder), case.name)(*case.args, **case.kwargs)
+
+    async def run() -> None:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(recorder)) as http:
+            sdk = AsyncSegmentflowClient(api_key="sf_test_key", httpx_client=http)
+            with pytest.raises(ForbiddenError):
+                await operation(sdk, case.name)(*case.args, **case.kwargs)
+
+    asyncio.run(run())
+    assert len(recorder.requests) == 2
+    for request in recorder.requests:
+        assert_request(request, case)

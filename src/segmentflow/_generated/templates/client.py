@@ -7,17 +7,23 @@ from ..core.request_options import RequestOptions
 from ..types.list_templates_request_default_design_eligible import ListTemplatesRequestDefaultDesignEligible
 from ..types.template_status_input import TemplateStatusInput
 from .raw_client import AsyncRawTemplatesClient, RawTemplatesClient
+from .types.archive_templates_response import ArchiveTemplatesResponse
+from .types.assign_template_group_templates_request_assignment import AssignTemplateGroupTemplatesRequestAssignment
+from .types.assign_template_group_templates_response import AssignTemplateGroupTemplatesResponse
 from .types.create_templates_request_definition import CreateTemplatesRequestDefinition
 from .types.create_templates_request_generation_inputs import CreateTemplatesRequestGenerationInputs
 from .types.create_templates_request_purpose import CreateTemplatesRequestPurpose
 from .types.create_templates_request_template_group import CreateTemplatesRequestTemplateGroup
 from .types.create_templates_response import CreateTemplatesResponse
 from .types.delete_templates_response import DeleteTemplatesResponse
+from .types.duplicate_templates_request_body import DuplicateTemplatesRequestBody
+from .types.duplicate_templates_response import DuplicateTemplatesResponse
 from .types.get_by_key_templates_response import GetByKeyTemplatesResponse
 from .types.get_templates_response import GetTemplatesResponse
 from .types.list_templates_request_purpose import ListTemplatesRequestPurpose
 from .types.list_templates_request_usable_as import ListTemplatesRequestUsableAs
 from .types.list_templates_response_item import ListTemplatesResponseItem
+from .types.unarchive_templates_response import UnarchiveTemplatesResponse
 from .types.update_templates_request_definition import UpdateTemplatesRequestDefinition
 from .types.update_templates_request_generation_inputs import UpdateTemplatesRequestGenerationInputs
 from .types.update_templates_request_purpose import UpdateTemplatesRequestPurpose
@@ -182,6 +188,42 @@ class TemplatesClient:
             template_group=template_group,
             request_options=request_options,
         )
+        return _response.data
+
+    def assign_template_group(
+        self,
+        id: str,
+        *,
+        assignment: typing.Optional[AssignTemplateGroupTemplatesRequestAssignment] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.Optional[AssignTemplateGroupTemplatesResponse]:
+        """
+        Parameters
+        ----------
+        id : str
+
+        assignment : typing.Optional[AssignTemplateGroupTemplatesRequestAssignment]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.Optional[AssignTemplateGroupTemplatesResponse]
+            Reusable locale-to-Template map used to seed localized drafts. Not editable send-time content.
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.templates.assign_template_group(
+            id="id",
+        )
+        """
+        _response = self._raw_client.assign_template_group(id, assignment=assignment, request_options=request_options)
         return _response.data
 
     def get_by_key(
@@ -458,6 +500,104 @@ class TemplatesClient:
         )
         return _response.data
 
+    def duplicate(
+        self,
+        id: str,
+        *,
+        request: typing.Optional[DuplicateTemplatesRequestBody] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> DuplicateTemplatesResponse:
+        """
+        Create an editable copy of an existing template in the current organization
+
+        Parameters
+        ----------
+        id : str
+
+        request : typing.Optional[DuplicateTemplatesRequestBody]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        DuplicateTemplatesResponse
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+        from segmentflow.templates import DuplicateTemplatesRequestBody
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.templates.duplicate(
+            id="id",
+            request=DuplicateTemplatesRequestBody(),
+        )
+        """
+        _response = self._raw_client.duplicate(id, request=request, request_options=request_options)
+        return _response.data
+
+    def archive(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> ArchiveTemplatesResponse:
+        """
+        Parameters
+        ----------
+        id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ArchiveTemplatesResponse
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.templates.archive(
+            id="id",
+        )
+        """
+        _response = self._raw_client.archive(id, request_options=request_options)
+        return _response.data
+
+    def unarchive(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> UnarchiveTemplatesResponse:
+        """
+        Parameters
+        ----------
+        id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UnarchiveTemplatesResponse
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.templates.unarchive(
+            id="id",
+        )
+        """
+        _response = self._raw_client.unarchive(id, request_options=request_options)
+        return _response.data
+
 
 class AsyncTemplatesClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -625,6 +765,52 @@ class AsyncTemplatesClient:
             discount_id=discount_id,
             template_group=template_group,
             request_options=request_options,
+        )
+        return _response.data
+
+    async def assign_template_group(
+        self,
+        id: str,
+        *,
+        assignment: typing.Optional[AssignTemplateGroupTemplatesRequestAssignment] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.Optional[AssignTemplateGroupTemplatesResponse]:
+        """
+        Parameters
+        ----------
+        id : str
+
+        assignment : typing.Optional[AssignTemplateGroupTemplatesRequestAssignment]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.Optional[AssignTemplateGroupTemplatesResponse]
+            Reusable locale-to-Template map used to seed localized drafts. Not editable send-time content.
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.templates.assign_template_group(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.assign_template_group(
+            id, assignment=assignment, request_options=request_options
         )
         return _response.data
 
@@ -940,4 +1126,128 @@ class AsyncTemplatesClient:
         _response = await self._raw_client.delete(
             id, next_fallback_locale=next_fallback_locale, request_options=request_options
         )
+        return _response.data
+
+    async def duplicate(
+        self,
+        id: str,
+        *,
+        request: typing.Optional[DuplicateTemplatesRequestBody] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> DuplicateTemplatesResponse:
+        """
+        Create an editable copy of an existing template in the current organization
+
+        Parameters
+        ----------
+        id : str
+
+        request : typing.Optional[DuplicateTemplatesRequestBody]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        DuplicateTemplatesResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+        from segmentflow.templates import DuplicateTemplatesRequestBody
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.templates.duplicate(
+                id="id",
+                request=DuplicateTemplatesRequestBody(),
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.duplicate(id, request=request, request_options=request_options)
+        return _response.data
+
+    async def archive(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ArchiveTemplatesResponse:
+        """
+        Parameters
+        ----------
+        id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ArchiveTemplatesResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.templates.archive(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.archive(id, request_options=request_options)
+        return _response.data
+
+    async def unarchive(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> UnarchiveTemplatesResponse:
+        """
+        Parameters
+        ----------
+        id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UnarchiveTemplatesResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.templates.unarchive(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.unarchive(id, request_options=request_options)
         return _response.data

@@ -10,6 +10,8 @@ from .core.logging import LogConfig, Logger
 from .environment import SegmentflowClientEnvironment
 
 if typing.TYPE_CHECKING:
+    from .assets.client import AssetsClient, AsyncAssetsClient
+    from .background_jobs.client import AsyncBackgroundJobsClient, BackgroundJobsClient
     from .brand_kits.client import AsyncBrandKitsClient, BrandKitsClient
     from .broadcasts.client import AsyncBroadcastsClient, BroadcastsClient
     from .catalog_products.client import AsyncCatalogProductsClient, CatalogProductsClient
@@ -114,6 +116,8 @@ class SegmentflowClient:
         )
         self._profiles: typing.Optional[ProfilesClient] = None
         self._subscription_groups: typing.Optional[SubscriptionGroupsClient] = None
+        self._assets: typing.Optional[AssetsClient] = None
+        self._background_jobs: typing.Optional[BackgroundJobsClient] = None
         self._brand_kits: typing.Optional[BrandKitsClient] = None
         self._catalog_products: typing.Optional[CatalogProductsClient] = None
         self._templates: typing.Optional[TemplatesClient] = None
@@ -144,6 +148,22 @@ class SegmentflowClient:
 
             self._subscription_groups = SubscriptionGroupsClient(client_wrapper=self._client_wrapper)
         return self._subscription_groups
+
+    @property
+    def assets(self):
+        if self._assets is None:
+            from .assets.client import AssetsClient  # noqa: E402
+
+            self._assets = AssetsClient(client_wrapper=self._client_wrapper)
+        return self._assets
+
+    @property
+    def background_jobs(self):
+        if self._background_jobs is None:
+            from .background_jobs.client import BackgroundJobsClient  # noqa: E402
+
+            self._background_jobs = BackgroundJobsClient(client_wrapper=self._client_wrapper)
+        return self._background_jobs
 
     @property
     def brand_kits(self):
@@ -360,6 +380,8 @@ class AsyncSegmentflowClient:
         )
         self._profiles: typing.Optional[AsyncProfilesClient] = None
         self._subscription_groups: typing.Optional[AsyncSubscriptionGroupsClient] = None
+        self._assets: typing.Optional[AsyncAssetsClient] = None
+        self._background_jobs: typing.Optional[AsyncBackgroundJobsClient] = None
         self._brand_kits: typing.Optional[AsyncBrandKitsClient] = None
         self._catalog_products: typing.Optional[AsyncCatalogProductsClient] = None
         self._templates: typing.Optional[AsyncTemplatesClient] = None
@@ -390,6 +412,22 @@ class AsyncSegmentflowClient:
 
             self._subscription_groups = AsyncSubscriptionGroupsClient(client_wrapper=self._client_wrapper)
         return self._subscription_groups
+
+    @property
+    def assets(self):
+        if self._assets is None:
+            from .assets.client import AsyncAssetsClient  # noqa: E402
+
+            self._assets = AsyncAssetsClient(client_wrapper=self._client_wrapper)
+        return self._assets
+
+    @property
+    def background_jobs(self):
+        if self._background_jobs is None:
+            from .background_jobs.client import AsyncBackgroundJobsClient  # noqa: E402
+
+            self._background_jobs = AsyncBackgroundJobsClient(client_wrapper=self._client_wrapper)
+        return self._background_jobs
 
     @property
     def brand_kits(self):

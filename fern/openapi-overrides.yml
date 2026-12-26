@@ -2,7 +2,7 @@
 # The SDK covers sending and receiving email, domains, sender profiles,
 # mailboxes, Conversations, Brand Kits, templates, form sign-ups, profiles,
 # catalog products, events, order transactions, Journey triggers,
-# broadcasts, segments and subscription groups.
+# broadcasts, segments, subscription groups, assets and background jobs.
 # Every other operation is left out with x-fern-ignore.
 # To add an operation, give it a group and method name here.
 #
@@ -138,32 +138,42 @@ paths:
       x-fern-sdk-method-name: delete
   "/api/v1/assets":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: assets
+      x-fern-sdk-method-name: list
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: assets
+      x-fern-sdk-method-name: create
   "/api/v1/assets/upload-url":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: assets
+      x-fern-sdk-method-name: getUploadUrl
   "/api/v1/assets/{id}":
     patch:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: assets
+      x-fern-sdk-method-name: updateMetadata
     delete:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: assets
+      x-fern-sdk-method-name: delete
   "/api/v1/assets/enrich":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: assets
+      x-fern-sdk-method-name: bulkEnrich
   "/api/v1/assets/{id}/enrich":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: assets
+      x-fern-sdk-method-name: enrich
   "/api/v1/assets/upload-request":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: assets
+      x-fern-sdk-method-name: requestUpload
   "/api/v1/assets/{assetId}/finalize":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: assets
+      x-fern-sdk-method-name: finalize
   "/api/v1/background-jobs/{workflowId}/status":
     get:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: backgroundJobs
+      x-fern-sdk-method-name: status
   "/api/v1/brand-kit":
     get:
       x-fern-sdk-group-name: brandKits
@@ -186,10 +196,12 @@ paths:
       x-fern-sdk-method-name: delete
   "/api/v1/brand-kit/{brandId}/clear":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: brandKits
+      x-fern-sdk-method-name: clear
   "/api/v1/brand-kit/{brandId}/set-default":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: brandKits
+      x-fern-sdk-method-name: setDefault
   "/api/v1/brand-kit/{brandId}/extraction-progress":
     get:
       x-fern-sdk-group-name: brandKits
@@ -200,7 +212,8 @@ paths:
       x-fern-sdk-method-name: extract
   "/api/v1/brand-kit/extract":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: brandKits
+      x-fern-sdk-method-name: extractFromWebsite
   "/api/v1/catalog-products":
     get:
       x-fern-sdk-group-name: catalogProducts
@@ -266,7 +279,8 @@ paths:
                   allOf: null
   "/api/v1/templates/{id}/template-group":
     put:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: templates
+      x-fern-sdk-method-name: assignTemplateGroup
   "/api/v1/templates/key/{templateKey}":
     get:
       x-fern-sdk-group-name: templates
@@ -287,13 +301,16 @@ paths:
       x-fern-sdk-method-name: delete
   "/api/v1/templates/{id}/duplicate":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: templates
+      x-fern-sdk-method-name: duplicate
   "/api/v1/templates/{id}/archive":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: templates
+      x-fern-sdk-method-name: archive
   "/api/v1/templates/{id}/unarchive":
     post:
-      x-fern-ignore: true
+      x-fern-sdk-group-name: templates
+      x-fern-sdk-method-name: unarchive
   "/api/v1/broadcasts":
     post:
       x-fern-sdk-group-name: broadcasts

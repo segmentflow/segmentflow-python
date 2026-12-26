@@ -6,13 +6,16 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from ..types.brand_kit_input import BrandKitInput
 from .raw_client import AsyncRawBrandKitsClient, RawBrandKitsClient
+from .types.clear_brand_kits_response import ClearBrandKitsResponse
 from .types.create_brand_kits_response import CreateBrandKitsResponse
 from .types.delete_brand_kits_response import DeleteBrandKitsResponse
 from .types.extract_brand_kits_response import ExtractBrandKitsResponse
+from .types.extract_from_website_brand_kits_response import ExtractFromWebsiteBrandKitsResponse
 from .types.extraction_progress_brand_kits_response import ExtractionProgressBrandKitsResponse
 from .types.get_brand_kits_response import GetBrandKitsResponse
 from .types.list_brand_kits_response import ListBrandKitsResponse
 from .types.rename_brand_kits_response import RenameBrandKitsResponse
+from .types.set_default_brand_kits_response import SetDefaultBrandKitsResponse
 from .types.update_brand_kits_response import UpdateBrandKitsResponse
 
 # this is used as the default value for optional parameters
@@ -251,6 +254,66 @@ class BrandKitsClient:
         _response = self._raw_client.rename(brand_id, name=name, request_options=request_options)
         return _response.data
 
+    def clear(
+        self, brand_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ClearBrandKitsResponse:
+        """
+        Parameters
+        ----------
+        brand_id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ClearBrandKitsResponse
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.brand_kits.clear(
+            brand_id="brandId",
+        )
+        """
+        _response = self._raw_client.clear(brand_id, request_options=request_options)
+        return _response.data
+
+    def set_default(
+        self, brand_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> SetDefaultBrandKitsResponse:
+        """
+        Parameters
+        ----------
+        brand_id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SetDefaultBrandKitsResponse
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.brand_kits.set_default(
+            brand_id="brandId",
+        )
+        """
+        _response = self._raw_client.set_default(brand_id, request_options=request_options)
+        return _response.data
+
     def extraction_progress(
         self, brand_id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> ExtractionProgressBrandKitsResponse:
@@ -314,6 +377,36 @@ class BrandKitsClient:
         )
         """
         _response = self._raw_client.extract(brand_id, website_url=website_url, request_options=request_options)
+        return _response.data
+
+    def extract_from_website(
+        self, *, website_url: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> ExtractFromWebsiteBrandKitsResponse:
+        """
+        Parameters
+        ----------
+        website_url : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ExtractFromWebsiteBrandKitsResponse
+            Default Response
+
+        Examples
+        --------
+        from segmentflow import SegmentflowClient
+
+        client = SegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.brand_kits.extract_from_website(
+            website_url="websiteUrl",
+        )
+        """
+        _response = self._raw_client.extract_from_website(website_url=website_url, request_options=request_options)
         return _response.data
 
 
@@ -599,6 +692,82 @@ class AsyncBrandKitsClient:
         _response = await self._raw_client.rename(brand_id, name=name, request_options=request_options)
         return _response.data
 
+    async def clear(
+        self, brand_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ClearBrandKitsResponse:
+        """
+        Parameters
+        ----------
+        brand_id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ClearBrandKitsResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.brand_kits.clear(
+                brand_id="brandId",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.clear(brand_id, request_options=request_options)
+        return _response.data
+
+    async def set_default(
+        self, brand_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> SetDefaultBrandKitsResponse:
+        """
+        Parameters
+        ----------
+        brand_id : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SetDefaultBrandKitsResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.brand_kits.set_default(
+                brand_id="brandId",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.set_default(brand_id, request_options=request_options)
+        return _response.data
+
     async def extraction_progress(
         self, brand_id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> ExtractionProgressBrandKitsResponse:
@@ -678,4 +847,44 @@ class AsyncBrandKitsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.extract(brand_id, website_url=website_url, request_options=request_options)
+        return _response.data
+
+    async def extract_from_website(
+        self, *, website_url: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> ExtractFromWebsiteBrandKitsResponse:
+        """
+        Parameters
+        ----------
+        website_url : str
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ExtractFromWebsiteBrandKitsResponse
+            Default Response
+
+        Examples
+        --------
+        import asyncio
+
+        from segmentflow import AsyncSegmentflowClient
+
+        client = AsyncSegmentflowClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.brand_kits.extract_from_website(
+                website_url="websiteUrl",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.extract_from_website(
+            website_url=website_url, request_options=request_options
+        )
         return _response.data
