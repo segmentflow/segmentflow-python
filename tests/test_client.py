@@ -379,6 +379,61 @@ UPSERTED: typing.Dict[str, typing.Any] = {
 }
 
 
+def test_phone_only_profile_and_mixed_batch() -> None:
+    saved = {**UPSERTED, "subscriptionStatus": "not_subscribed", "segment": None}
+    phone = "+37255512345"
+    recorder = Recorder(
+        queued(200, saved),
+        queued(200, {
+            "results": [{"index": i, "status": "upserted", **saved} for i in range(3)],
+            "summary": {"upserted": 3, "rejected": 0},
+        }),
+    )
+    profiles = client(recorder).profiles
+    result = profiles.upsert(phone=phone, external_customer_id="user_42")
+    assert result.subscription_status == "not_subscribed"
+    assert recorder.body(0) == {"phone": phone, "externalCustomerId": "user_42"}
+    batch = profiles.batch_upsert(profiles=[
+        {"phone": phone, "external_customer_id": "user_42"},
+        {"email": "ada@example.com"},
+        {"email": "pat@example.com", "phone": "+37255512346", "subscribed": False},
+    ])
+    assert batch.summary.upserted == 3
+    assert recorder.body(1) == {"profiles": [
+        {"phone": phone, "externalCustomerId": "user_42"},
+        {"email": "ada@example.com"},
+        {"email": "pat@example.com", "phone": "+37255512346", "subscribed": False},
+    ]}
+
+
+def test_async_phone_only_profile_and_first_email() -> None:
+    phone = "+37255512345"
+    email = "ada@example.com"
+    contact = {
+        "id": PROFILE_ID, "phone": phone, "email": None, "sources": [], "segments": [],
+        "deliverySuppression": {"suppressed": False, "email": None}, "properties": {},
+        "createdAt": QUEUED["createdAt"], "updatedAt": QUEUED["updatedAt"],
+    }
+    recorder = Recorder(
+        queued(200, {**UPSERTED, "subscriptionStatus": "not_subscribed", "segment": None}),
+        queued(200, contact),
+        queued(200, {**contact, "email": email}),
+    )
+
+    async def run() -> None:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(recorder)) as http:
+            profiles = AsyncSegmentflowClient(api_key="sf_test_key", httpx_client=http).profiles
+            saved = await profiles.upsert(phone=phone)
+            profile = await profiles.get(saved.profile_id)
+            assert profile.email is None and profile.phone == phone
+            assert profile.delivery_suppression.email is None
+            assert (await profiles.update(profile.id, email=email)).email == email
+
+    asyncio.run(run())
+    assert recorder.body(0) == {"phone": phone}
+    assert recorder.body(2) == {"email": email}
+
+
 def test_profiles_upsert_pushes_one_of_your_apps_users() -> None:
     recorder = Recorder(httpx.Response(200, json=UPSERTED))
 

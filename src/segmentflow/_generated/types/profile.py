@@ -17,9 +17,9 @@ class Profile(UniversalBaseModel):
     """
 
     id: str
-    email: str = pydantic.Field()
+    email: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Canonical email identifier from Profile.email (always present).
+    Email address, or null for a phone-only contact.
     """
 
     phone: typing.Optional[str] = pydantic.Field(default=None)

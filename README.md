@@ -397,9 +397,9 @@ signs the visitor up twice.
 
 ## Add your app's users
 
-When someone signs up to your app, push them into Segmentflow with
-`profiles.upsert`, so your newsletters and Broadcasts reach them. Pushing the
-same person again updates their Profile; it never makes a duplicate.
+With SDK 0.20.0 or later, call `profiles.upsert` with an email address, a phone number with its country code,
+or both. Include a stable `external_customer_id` from the first call so a retry
+can find the same person. Batches can mix all three kinds of contact.
 
 ```python
 result = segmentflow.profiles.upsert(
@@ -412,9 +412,22 @@ result = segmentflow.profiles.upsert(
 # result.profile_id, result.created, result.subscription_status
 ```
 
-They are subscribed to your Newsletter subscription group unless you pass
-`subscribed=False`; someone who unsubscribed stays unsubscribed. Adding them
-to `segment` starts its Journeys. To add the users you already have, send up
+For a phone-only Profile, reading the Profile returns `None` for email.
+Saving a number grants no texting permission and creates no email subscription.
+Omit `subscribed=True` when there is no email. A phone-only push for a number
+already on file without a matching customer ID returns HTTP 409 or
+`identity_conflict` for that batch item.
+
+```python
+saved = segmentflow.profiles.upsert(phone="+37255512345", external_customer_id="user_43")
+
+# Add the first email later without subscribing the contact.
+segmentflow.profiles.update(saved.profile_id, email="sam@example.com")
+```
+
+An upsert with an email subscribes the contact to the Newsletter subscription
+group unless you pass `subscribed=False`. An existing opt-out stays in effect.
+Adding them to `segment` starts its Journeys. To add the users you already have, send up
 to 100 at a time with `start_journeys=False`:
 
 ```python

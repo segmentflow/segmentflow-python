@@ -12,9 +12,9 @@ from .profile_delivery_suppression_reason import ProfileDeliverySuppressionReaso
 class ProfileDeliverySuppression(UniversalBaseModel):
     suppressed: bool
     reason: typing.Optional[ProfileDeliverySuppressionReason] = None
-    email: str = pydantic.Field()
+    email: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Canonical Profile/email this state applies to.
+    Email subject to suppression, if present.
     """
 
     suppressed_at: typing_extensions.Annotated[

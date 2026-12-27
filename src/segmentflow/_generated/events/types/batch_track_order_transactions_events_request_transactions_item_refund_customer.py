@@ -21,16 +21,21 @@ class BatchTrackOrderTransactionsEventsRequestTransactionsItemRefundCustomer(Uni
     Customer email. Resolves the Profile, or creates one when no Profile matches.
     """
 
+    phone: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The customer's phone. Include its country code when no email is supplied. An order can fill a missing phone number.
+    """
+
     external_customer_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="externalCustomerId"),
         pydantic.Field(
             alias="externalCustomerId",
-            description="Your customer ID, scoped to the authenticated Organization. Resolves an existing Profile; a new Profile needs an email.",
+            description="Your customer ID, scoped to the authenticated Organization. Resolves an existing Profile; a new Profile needs an email or international phone.",
         ),
     ] = None
     """
-    Your customer ID, scoped to the authenticated Organization. Resolves an existing Profile; a new Profile needs an email.
+    Your customer ID, scoped to the authenticated Organization. Resolves an existing Profile; a new Profile needs an email or international phone.
     """
 
     marketing_consent: typing_extensions.Annotated[

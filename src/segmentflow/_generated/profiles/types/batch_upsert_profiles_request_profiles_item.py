@@ -9,9 +9,14 @@ from ...core.serialization import FieldMetadata
 
 
 class BatchUpsertProfilesRequestProfilesItem(UniversalBaseModel):
-    email: str = pydantic.Field()
+    email: typing.Optional[str] = pydantic.Field(default=None)
     """
     The person's email address. Pushing the same address again updates the same Profile.
+    """
+
+    phone: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    A phone number, preferably with its country code, like +37255512345. Replaces the stored number when supplied. Omit to keep it. This does not grant permission to send texts.
     """
 
     first_name: typing_extensions.Annotated[
@@ -55,7 +60,7 @@ class BatchUpsertProfilesRequestProfilesItem(UniversalBaseModel):
 
     subscribed: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Subscribe the person to your Newsletter subscription group, so your newsletters and Broadcasts reach them. Defaults to true. A person who unsubscribed stays unsubscribed. Set false to record no subscription.
+    Subscribe the person to your Newsletter subscription group, so your newsletters and Broadcasts reach them. Defaults to true with email. Omit or set false without email. A person who unsubscribed stays unsubscribed. Set false to record no subscription.
     """
 
     start_journeys: typing_extensions.Annotated[

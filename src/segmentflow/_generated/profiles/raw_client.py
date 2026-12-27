@@ -328,7 +328,8 @@ class RawProfilesClient:
     def upsert(
         self,
         *,
-        email: str,
+        email: typing.Optional[str] = OMIT,
+        phone: typing.Optional[str] = OMIT,
         first_name: typing.Optional[str] = OMIT,
         last_name: typing.Optional[str] = OMIT,
         external_customer_id: typing.Optional[str] = OMIT,
@@ -338,12 +339,15 @@ class RawProfilesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[UpsertProfilesResponse]:
         """
-        Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. By default it subscribes them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. An API Key made for an AI assistant must set `startJourneys` to false; otherwise it gets 403 AI_ASSISTANT_KEY_CANNOT_SEND. Sending the same request again is safe.
+        Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. Send email, international phone or both. A number alone never selects an existing Profile. Include a stable externalCustomerId for retries. With email it defaults to subscribing them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. An API Key made for an AI assistant must set `startJourneys` to false; otherwise it gets 403 AI_ASSISTANT_KEY_CANNOT_SEND. Repeating a phone-only request without a linked customer ID returns a conflict.
 
         Parameters
         ----------
-        email : str
+        email : typing.Optional[str]
             The person's email address. Pushing the same address again updates the same Profile.
+
+        phone : typing.Optional[str]
+            A phone number, preferably with its country code, like +37255512345. Replaces the stored number when supplied. Omit to keep it. This does not grant permission to send texts.
 
         first_name : typing.Optional[str]
             The person's first name. Left out or blank, the stored name stays.
@@ -358,7 +362,7 @@ class RawProfilesClient:
             The key of a static Segment (a list) to add the person to, such as `trial-users`. Segmentflow creates the list the first time you name it. A key that names a rule-based Segment is refused with 400.
 
         subscribed : typing.Optional[bool]
-            Subscribe the person to your Newsletter subscription group, so your newsletters and Broadcasts reach them. Defaults to true. A person who unsubscribed stays unsubscribed. Set false to record no subscription.
+            Subscribe the person to your Newsletter subscription group, so your newsletters and Broadcasts reach them. Defaults to true with email. Omit or set false without email. A person who unsubscribed stays unsubscribed. Set false to record no subscription.
 
         start_journeys : typing.Optional[bool]
             Whether being added to the Segment starts its Journeys. Defaults to true. Set false when you backfill existing users.
@@ -376,6 +380,7 @@ class RawProfilesClient:
             method="POST",
             json={
                 "email": email,
+                "phone": phone,
                 "firstName": first_name,
                 "lastName": last_name,
                 "externalCustomerId": external_customer_id,
@@ -816,16 +821,24 @@ class RawProfilesClient:
         self,
         profile_id: str,
         *,
+        email: typing.Optional[str] = OMIT,
+        phone: typing.Optional[str] = OMIT,
         language: typing.Optional[str] = OMIT,
         country: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[Profile]:
         """
-        Set a Profile's language (BCP-47) and/or country (ISO 3166-1 alpha-2). Each value is saved as a manual edit, which later imports and integration syncs don't overwrite, and updates the Profile's `language` / `country`. Values can be changed but not cleared. Returns the updated Profile.
+        Add a first email address to a phone-only Profile, or set a Profile's phone, language (BCP-47) or country (ISO 3166-1 alpha-2). Changing a phone number does not change marketing permissions. Manual language and country edits take priority over imports and syncs. Values can be changed but not cleared. Returns the updated Profile.
 
         Parameters
         ----------
         profile_id : str
+
+        email : typing.Optional[str]
+            Add the first email address to a phone-only Profile without subscribing it.
+
+        phone : typing.Optional[str]
+            A phone number, preferably with its country code, like +37255512345. Replaces the stored number when supplied. Omit to keep it. This does not grant permission to send texts.
 
         language : typing.Optional[str]
             BCP-47 language tag (en, et-EE). Stored normalized: a bare language gets its default region (en becomes en-US).
@@ -845,6 +858,8 @@ class RawProfilesClient:
             f"api/v1/profiles/{quote_path_param(profile_id)}",
             method="PATCH",
             json={
+                "email": email,
+                "phone": phone,
                 "language": language,
                 "country": country,
             },
@@ -904,6 +919,17 @@ class RawProfilesClient:
                         ErrorResponse,
                         parse_obj_as(
                             type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1420,7 +1446,8 @@ class AsyncRawProfilesClient:
     async def upsert(
         self,
         *,
-        email: str,
+        email: typing.Optional[str] = OMIT,
+        phone: typing.Optional[str] = OMIT,
         first_name: typing.Optional[str] = OMIT,
         last_name: typing.Optional[str] = OMIT,
         external_customer_id: typing.Optional[str] = OMIT,
@@ -1430,12 +1457,15 @@ class AsyncRawProfilesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[UpsertProfilesResponse]:
         """
-        Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. By default it subscribes them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. An API Key made for an AI assistant must set `startJourneys` to false; otherwise it gets 403 AI_ASSISTANT_KEY_CANNOT_SEND. Sending the same request again is safe.
+        Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. Send email, international phone or both. A number alone never selects an existing Profile. Include a stable externalCustomerId for retries. With email it defaults to subscribing them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. An API Key made for an AI assistant must set `startJourneys` to false; otherwise it gets 403 AI_ASSISTANT_KEY_CANNOT_SEND. Repeating a phone-only request without a linked customer ID returns a conflict.
 
         Parameters
         ----------
-        email : str
+        email : typing.Optional[str]
             The person's email address. Pushing the same address again updates the same Profile.
+
+        phone : typing.Optional[str]
+            A phone number, preferably with its country code, like +37255512345. Replaces the stored number when supplied. Omit to keep it. This does not grant permission to send texts.
 
         first_name : typing.Optional[str]
             The person's first name. Left out or blank, the stored name stays.
@@ -1450,7 +1480,7 @@ class AsyncRawProfilesClient:
             The key of a static Segment (a list) to add the person to, such as `trial-users`. Segmentflow creates the list the first time you name it. A key that names a rule-based Segment is refused with 400.
 
         subscribed : typing.Optional[bool]
-            Subscribe the person to your Newsletter subscription group, so your newsletters and Broadcasts reach them. Defaults to true. A person who unsubscribed stays unsubscribed. Set false to record no subscription.
+            Subscribe the person to your Newsletter subscription group, so your newsletters and Broadcasts reach them. Defaults to true with email. Omit or set false without email. A person who unsubscribed stays unsubscribed. Set false to record no subscription.
 
         start_journeys : typing.Optional[bool]
             Whether being added to the Segment starts its Journeys. Defaults to true. Set false when you backfill existing users.
@@ -1468,6 +1498,7 @@ class AsyncRawProfilesClient:
             method="POST",
             json={
                 "email": email,
+                "phone": phone,
                 "firstName": first_name,
                 "lastName": last_name,
                 "externalCustomerId": external_customer_id,
@@ -1910,16 +1941,24 @@ class AsyncRawProfilesClient:
         self,
         profile_id: str,
         *,
+        email: typing.Optional[str] = OMIT,
+        phone: typing.Optional[str] = OMIT,
         language: typing.Optional[str] = OMIT,
         country: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[Profile]:
         """
-        Set a Profile's language (BCP-47) and/or country (ISO 3166-1 alpha-2). Each value is saved as a manual edit, which later imports and integration syncs don't overwrite, and updates the Profile's `language` / `country`. Values can be changed but not cleared. Returns the updated Profile.
+        Add a first email address to a phone-only Profile, or set a Profile's phone, language (BCP-47) or country (ISO 3166-1 alpha-2). Changing a phone number does not change marketing permissions. Manual language and country edits take priority over imports and syncs. Values can be changed but not cleared. Returns the updated Profile.
 
         Parameters
         ----------
         profile_id : str
+
+        email : typing.Optional[str]
+            Add the first email address to a phone-only Profile without subscribing it.
+
+        phone : typing.Optional[str]
+            A phone number, preferably with its country code, like +37255512345. Replaces the stored number when supplied. Omit to keep it. This does not grant permission to send texts.
 
         language : typing.Optional[str]
             BCP-47 language tag (en, et-EE). Stored normalized: a bare language gets its default region (en becomes en-US).
@@ -1939,6 +1978,8 @@ class AsyncRawProfilesClient:
             f"api/v1/profiles/{quote_path_param(profile_id)}",
             method="PATCH",
             json={
+                "email": email,
+                "phone": phone,
                 "language": language,
                 "country": country,
             },
@@ -1998,6 +2039,17 @@ class AsyncRawProfilesClient:
                         ErrorResponse,
                         parse_obj_as(
                             type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

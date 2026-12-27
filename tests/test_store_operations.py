@@ -355,6 +355,15 @@ CASES = [
     Case(
         "events.track_order_transaction",
         [],
+        {"request": {**ORDER, "customer": {"phone": "+37255512345"}}},
+        "POST",
+        "/events/order-transactions",
+        {**ORDER_BODY, "customer": {"phone": "+37255512345"}},
+        {**TRACKED, "outcome": "created"},
+    ),
+    Case(
+        "events.track_order_transaction",
+        [],
         {"request": REFUND},
         "POST",
         "/events/order-transactions",

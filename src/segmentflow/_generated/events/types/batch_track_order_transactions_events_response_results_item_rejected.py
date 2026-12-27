@@ -13,7 +13,7 @@ class BatchTrackOrderTransactionsEventsResponseResultsItemRejected(UniversalBase
     index: int
     code: BatchTrackOrderTransactionsEventsResponseResultsItemRejectedCode = pydantic.Field()
     """
-    profile_not_found: no Profile matches and there is no email to create one. profile_erased: the Profile was erased. identity_conflict: the email and customer ID belong to different Profiles, or the order belongs to another Profile. order_not_found: a refund without a customer references an order that isn't stored.
+    profile_not_found: no Profile matches and there is no email or phone to create one. profile_erased: the Profile was erased. identity_conflict: the email and customer ID belong to different Profiles, or the order belongs to another Profile. order_not_found: a refund without a customer references an order that isn't stored.
     """
 
     message: str

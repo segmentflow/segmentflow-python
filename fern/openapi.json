@@ -241,8 +241,9 @@
             "type": "string"
           },
           "email": {
-            "type": "string",
-            "description": "Canonical email identifier from Profile.email (always present)."
+            "nullable": true,
+            "description": "Email address, or null for a phone-only contact.",
+            "type": "string"
           },
           "phone": {
             "nullable": true,
@@ -393,8 +394,9 @@
                 ]
               },
               "email": {
-                "type": "string",
-                "description": "Canonical Profile/email this state applies to."
+                "nullable": true,
+                "description": "Email subject to suppression, if present.",
+                "type": "string"
               },
               "suppressedAt": {
                 "nullable": true,
@@ -6254,6 +6256,7 @@
                 "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
               },
               "email": {
+                "nullable": true,
                 "type": "string"
               }
             },
@@ -6380,6 +6383,7 @@
                 "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
               },
               "email": {
+                "nullable": true,
                 "type": "string"
               }
             },
@@ -6519,6 +6523,7 @@
                 "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
               },
               "email": {
+                "nullable": true,
                 "type": "string"
               }
             },
@@ -6677,6 +6682,12 @@
           "STAFF_PASSKEY_REQUIRED",
           "STAFF_SESSION_TOO_OLD",
           "STAFF_STEP_UP_REQUIRED",
+          "STAFF_CHANGE_NOT_OPEN",
+          "STAFF_CHANGE_NOT_YOURS",
+          "STAFF_CHANGE_SIGN_IN_REQUIRED",
+          "STAFF_CHANGE_SUBJECT_CHANGED",
+          "STAFF_CHANGE_TOO_MANY_OPEN",
+          "STAFF_CHANGE_ADMIN_APP_REQUIRED",
           "IMPERSONATION_NOT_ALLOWED",
           "AI_ALLOWANCE_EXHAUSTED",
           "WARMING_REQUIRED",
@@ -11148,7 +11159,7 @@
         "tags": [
           "Profiles"
         ],
-        "description": "Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. By default it subscribes them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. An API Key made for an AI assistant must set `startJourneys` to false; otherwise it gets 403 AI_ASSISTANT_KEY_CANNOT_SEND. Sending the same request again is safe.",
+        "description": "Push one of your app's users into Segmentflow, for example when they sign up. Segmentflow creates their Profile, or updates it when the email address or externalCustomerId is already known, so pushing the same person again never makes a duplicate. Send email, international phone or both. A number alone never selects an existing Profile. Include a stable externalCustomerId for retries. With email it defaults to subscribing them to your Newsletter subscription group, so your newsletters and Broadcasts reach them; a person who unsubscribed stays unsubscribed. With `segment`, it adds them to that static Segment, creating it the first time, and starts its Journeys. An API Key made for an AI assistant must set `startJourneys` to false; otherwise it gets 403 AI_ASSISTANT_KEY_CANNOT_SEND. Repeating a phone-only request without a linked customer ID returns a conflict.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -11156,11 +11167,16 @@
                 "type": "object",
                 "properties": {
                   "email": {
+                    "description": "The person's email address. Pushing the same address again updates the same Profile.",
                     "format": "email",
                     "minLength": 1,
                     "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$",
-                    "description": "The person's email address. Pushing the same address again updates the same Profile.",
                     "type": "string"
+                  },
+                  "phone": {
+                    "description": "A phone number, preferably with its country code, like +37255512345. Replaces the stored number when supplied. Omit to keep it. This does not grant permission to send texts.",
+                    "type": "string",
+                    "maxLength": 64
                   },
                   "firstName": {
                     "description": "The person's first name. Left out or blank, the stored name stays.",
@@ -11185,8 +11201,7 @@
                     "maxLength": 120
                   },
                   "subscribed": {
-                    "default": true,
-                    "description": "Subscribe the person to your Newsletter subscription group, so your newsletters and Broadcasts reach them. Defaults to true. A person who unsubscribed stays unsubscribed. Set false to record no subscription.",
+                    "description": "Subscribe the person to your Newsletter subscription group, so your newsletters and Broadcasts reach them. Defaults to true with email. Omit or set false without email. A person who unsubscribed stays unsubscribed. Set false to record no subscription.",
                     "type": "boolean"
                   },
                   "startJourneys": {
@@ -11195,14 +11210,10 @@
                     "type": "boolean"
                   }
                 },
-                "required": [
-                  "email"
-                ],
                 "additionalProperties": false
               }
             }
-          },
-          "required": true
+          }
         },
         "x-required-scopes": [
           "profiles:write"
@@ -11396,11 +11407,16 @@
                       "type": "object",
                       "properties": {
                         "email": {
+                          "description": "The person's email address. Pushing the same address again updates the same Profile.",
                           "format": "email",
                           "minLength": 1,
                           "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$",
-                          "description": "The person's email address. Pushing the same address again updates the same Profile.",
                           "type": "string"
+                        },
+                        "phone": {
+                          "description": "A phone number, preferably with its country code, like +37255512345. Replaces the stored number when supplied. Omit to keep it. This does not grant permission to send texts.",
+                          "type": "string",
+                          "maxLength": 64
                         },
                         "firstName": {
                           "description": "The person's first name. Left out or blank, the stored name stays.",
@@ -11425,8 +11441,7 @@
                           "maxLength": 120
                         },
                         "subscribed": {
-                          "default": true,
-                          "description": "Subscribe the person to your Newsletter subscription group, so your newsletters and Broadcasts reach them. Defaults to true. A person who unsubscribed stays unsubscribed. Set false to record no subscription.",
+                          "description": "Subscribe the person to your Newsletter subscription group, so your newsletters and Broadcasts reach them. Defaults to true with email. Omit or set false without email. A person who unsubscribed stays unsubscribed. Set false to record no subscription.",
                           "type": "boolean"
                         },
                         "startJourneys": {
@@ -11435,9 +11450,6 @@
                           "type": "boolean"
                         }
                       },
-                      "required": [
-                        "email"
-                      ],
                       "additionalProperties": false
                     },
                     "description": "Up to 100 people, pushed one by one in this order."
@@ -11560,7 +11572,7 @@
                                   "identity_conflict",
                                   "segment_not_static"
                                 ],
-                                "description": "profile_erased: the email address was erased from Segmentflow and can't be added again. identity_conflict: the email and externalCustomerId belong to different Profiles. segment_not_static: the segment key names a rule-based Segment."
+                                "description": "profile_erased: the identifier is blocked by an erasure. identity_conflict: the identifiers disagree or the phone number alone cannot safely identify an existing Profile. segment_not_static: the segment key names a rule-based Segment."
                               },
                               "message": {
                                 "type": "string"
@@ -11816,13 +11828,25 @@
         "tags": [
           "Profiles"
         ],
-        "description": "Set a Profile's language (BCP-47) and/or country (ISO 3166-1 alpha-2). Each value is saved as a manual edit, which later imports and integration syncs don't overwrite, and updates the Profile's `language` / `country`. Values can be changed but not cleared. Returns the updated Profile.",
+        "description": "Add a first email address to a phone-only Profile, or set a Profile's phone, language (BCP-47) or country (ISO 3166-1 alpha-2). Changing a phone number does not change marketing permissions. Manual language and country edits take priority over imports and syncs. Values can be changed but not cleared. Returns the updated Profile.",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
                 "properties": {
+                  "email": {
+                    "description": "Add the first email address to a phone-only Profile without subscribing it.",
+                    "format": "email",
+                    "minLength": 1,
+                    "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$",
+                    "type": "string"
+                  },
+                  "phone": {
+                    "description": "A phone number, preferably with its country code, like +37255512345. Replaces the stored number when supplied. Omit to keep it. This does not grant permission to send texts.",
+                    "type": "string",
+                    "maxLength": 64
+                  },
                   "language": {
                     "description": "BCP-47 language tag (en, et-EE). Stored normalized: a bare language gets its default region (en becomes en-US).",
                     "type": "string"
@@ -11893,6 +11917,16 @@
             }
           },
           "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
             "description": "Default Response",
             "content": {
               "application/json": {
@@ -61553,8 +61587,13 @@
                             "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$",
                             "type": "string"
                           },
+                          "phone": {
+                            "description": "The customer's phone. Include its country code when no email is supplied. An order can fill a missing phone number.",
+                            "type": "string",
+                            "maxLength": 64
+                          },
                           "externalCustomerId": {
-                            "description": "Your customer ID, scoped to the authenticated Organization. Resolves an existing Profile; a new Profile needs an email.",
+                            "description": "Your customer ID, scoped to the authenticated Organization. Resolves an existing Profile; a new Profile needs an email or international phone.",
                             "type": "string",
                             "minLength": 1,
                             "maxLength": 255
@@ -61699,8 +61738,13 @@
                             "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$",
                             "type": "string"
                           },
+                          "phone": {
+                            "description": "The customer's phone. Include its country code when no email is supplied. An order can fill a missing phone number.",
+                            "type": "string",
+                            "maxLength": 64
+                          },
                           "externalCustomerId": {
-                            "description": "Your customer ID, scoped to the authenticated Organization. Resolves an existing Profile; a new Profile needs an email.",
+                            "description": "Your customer ID, scoped to the authenticated Organization. Resolves an existing Profile; a new Profile needs an email or international phone.",
                             "type": "string",
                             "minLength": 1,
                             "maxLength": 255
@@ -62047,8 +62091,13 @@
                                   "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$",
                                   "type": "string"
                                 },
+                                "phone": {
+                                  "description": "The customer's phone. Include its country code when no email is supplied. An order can fill a missing phone number.",
+                                  "type": "string",
+                                  "maxLength": 64
+                                },
                                 "externalCustomerId": {
-                                  "description": "Your customer ID, scoped to the authenticated Organization. Resolves an existing Profile; a new Profile needs an email.",
+                                  "description": "Your customer ID, scoped to the authenticated Organization. Resolves an existing Profile; a new Profile needs an email or international phone.",
                                   "type": "string",
                                   "minLength": 1,
                                   "maxLength": 255
@@ -62193,8 +62242,13 @@
                                   "pattern": "^(?:[A-Za-z0-9_'+-]+\\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\\.)+[A-Za-z]{2,}$",
                                   "type": "string"
                                 },
+                                "phone": {
+                                  "description": "The customer's phone. Include its country code when no email is supplied. An order can fill a missing phone number.",
+                                  "type": "string",
+                                  "maxLength": 64
+                                },
                                 "externalCustomerId": {
-                                  "description": "Your customer ID, scoped to the authenticated Organization. Resolves an existing Profile; a new Profile needs an email.",
+                                  "description": "Your customer ID, scoped to the authenticated Organization. Resolves an existing Profile; a new Profile needs an email or international phone.",
                                   "type": "string",
                                   "minLength": 1,
                                   "maxLength": 255
@@ -62399,7 +62453,7 @@
                                   "identity_conflict",
                                   "order_not_found"
                                 ],
-                                "description": "profile_not_found: no Profile matches and there is no email to create one. profile_erased: the Profile was erased. identity_conflict: the email and customer ID belong to different Profiles, or the order belongs to another Profile. order_not_found: a refund without a customer references an order that isn't stored."
+                                "description": "profile_not_found: no Profile matches and there is no email or phone to create one. profile_erased: the Profile was erased. identity_conflict: the email and customer ID belong to different Profiles, or the order belongs to another Profile. order_not_found: a refund without a customer references an order that isn't stored."
                               },
                               "message": {
                                 "type": "string"
@@ -62858,6 +62912,7 @@
                               "type": "string"
                             },
                             "email": {
+                              "nullable": true,
                               "type": "string"
                             }
                           },
@@ -63101,6 +63156,7 @@
                                 "type": "string"
                               },
                               "email": {
+                                "nullable": true,
                                 "type": "string"
                               }
                             },
@@ -63322,6 +63378,7 @@
                           "type": "string"
                         },
                         "email": {
+                          "nullable": true,
                           "type": "string"
                         }
                       },

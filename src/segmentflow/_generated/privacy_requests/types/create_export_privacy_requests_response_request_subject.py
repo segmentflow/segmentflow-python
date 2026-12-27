@@ -14,7 +14,7 @@ class CreateExportPrivacyRequestsResponseRequestSubject(UniversalBaseModel):
     """
 
     profile_id: typing_extensions.Annotated[str, FieldMetadata(alias="profileId"), pydantic.Field(alias="profileId")]
-    email: str
+    email: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
